@@ -22,7 +22,7 @@ Whether things work was tested by scripts. These points are for you, because onl
 14. **Late guns:** does each new family feel different from the last? Wrong: only the number is higher.
 15. **Late missions:** are they a great battle or just long? In our runs the alien turn took one to two minutes. Wrong: you start doing something else meanwhile.
 
-## New with 2.6.0 (not installed yet)
+## New with 2.6.0 (installed 2027-01-01)
 
 - **Settings:** Settings > Gameplay, at the very end, four groups "XO Overhaul". Wrong: a row is cut off, or a choice is forgotten after Apply.
 - **Squad size** 1x: the ninth soldier cannot board a Skyhawk, changing one for another still works. Wrong: the dropship cannot be launched.

@@ -2,7 +2,7 @@
 
 > **This guide spoils everything:** every enemy, every late weapon, the way to the end. The short page without spoilers is the `README.md` in the main folder of the repository.
 
-**Version 2.5.1**, for game version 7.29.0. The whole overhaul in one mod. What each version changed stands at the end, under Changelog.
+**Version 2.6.0**, for game version 7.29.0. The whole overhaul in one mod. What each version changed stands at the end, under Changelog.
 
 **What is new, in short:** six families of weapons, from Division to AntiMatter; combat droids, three tanks, two light mechs, the Mastiff APC and the URSA; six new aircraft and squadrons of five; artillery and air strikes on both sides; medals and mutations; a deeper research tree with a Xenopedia page for each project; and new aliens that bring the same firepower to you.
 

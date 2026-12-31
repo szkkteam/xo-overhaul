@@ -69,6 +69,54 @@ def insist(what, *args):
             time.sleep(wait)
 
 
+def filled(path):
+    """There, and not only the empty folders that another program would not let go of."""
+    return path.is_file() or path.is_dir() and any(f.is_file() for f in path.rglob("*"))
+
+
+def shift(a, b):
+    """Renames a to b. An editor or Explorer that watches one folder inside blocks the rename of the whole: then its parts move one by one,
+    and at most empty folders stay behind. Never overwrites a file."""
+    if not filled(b):
+        clear(b)
+        if not b.exists():
+            try:
+                return insist(os.rename, a, b)
+            except PermissionError:
+                if not a.is_dir():
+                    raise
+    if not (a.is_dir() and b.is_dir() or not b.exists()):
+        raise Fault(f"{b} is in the way")
+    both = [f for f in a.rglob("*") if f.is_file() and (b / f.relative_to(a)).exists()] if b.exists() else []
+    if both:
+        raise Fault(f"{a} and {b} both hold {both[0].relative_to(a)}, nothing overwritten: look at them, then --undo again")
+    b.mkdir(exist_ok=True)
+    for part in sorted(a.iterdir()):
+        shift(part, b / part.name)
+    clear(a)
+
+
+def clear(folder):
+    """Takes empty folders away as far as Windows lets go of them."""
+    if folder.is_dir():
+        for d in sorted((d for d in folder.rglob("*") if d.is_dir()), reverse=True):
+            try_rmdir(d)
+        try_rmdir(folder)
+
+
+def try_rmdir(d):
+    try:
+        d.rmdir()
+    except OSError:
+        pass
+
+
+def erase(folder):
+    for f in [f for f in folder.rglob("*") if not f.is_dir()]:
+        insist(os.remove, f)
+    clear(folder)
+
+
 def write(path, data):
     tmp = path.with_name(path.name + ".tmp")
     tmp.write_bytes(data)
@@ -86,15 +134,15 @@ def save(j):
 
 
 def move(j, a, b):
-    if b.exists():
+    if filled(b):
         raise Fault(f"{b} is in the way")
     b.parent.mkdir(parents=True, exist_ok=True)
     note(j, "move", a, b)
-    insist(os.rename, a, b)
+    shift(a, b)
 
 
 def make(j, folder, how):
-    if folder.exists():
+    if filled(folder):
         raise Fault(f"{folder} is in the way")
     note(j, "make", folder)
     how()
@@ -114,17 +162,15 @@ def back():
     while j["steps"]:
         kind, a, *more = j["steps"][-1]
         a = Path(a)
-        if kind == "move" and Path(more[0]).exists():
-            if a.exists():
-                raise Fault(f"{a} and {more[0]} both exist, nothing overwritten: look at them, then --undo again")
-            insist(os.rename, more[0], a)
-        elif kind == "make" and a.exists():
+        if kind == "move" and filled(Path(more[0])):
+            shift(Path(more[0]), a)
+        elif kind == "make" and filled(a):
             if j["made"].get(str(a), tree(a)) != tree(a):  # changed after the release, e.g. a switch in modules.json
                 kept = MODS / f"_xo_changed_{time.strftime('%Y%m%d_%H%M%S')}_{'source' if a.parent == MODS else 'game'}"
-                insist(os.rename, a, kept)
+                shift(a, kept)
                 print(f"  {a} was changed after the release: kept as {kept}")
             else:
-                insist(shutil.rmtree, a)
+                erase(a)
         elif kind == "text":
             s = a.read_bytes().decode("utf-8")
             if s.count(more[1]) == 1:
@@ -188,7 +234,7 @@ def plan(name, version):
         move(j, live, UNDO / "source" / LIVE)
 
     def copy(j):
-        make(j, live, lambda: shutil.copytree(src, live, ignore=lambda d, n: [f for f in n if f in ("__pycache__", ".deploy.json") or f in ("obj", "bin") and Path(d).name == "src"]))
+        make(j, live, lambda: shutil.copytree(src, live, dirs_exist_ok=True, ignore=lambda d, n: [f for f in n if f in ("__pycache__", ".deploy.json") or f in ("obj", "bin") and Path(d).name == "src"]))
         man = (live / "manifest.json").read_bytes().decode("utf-8")
         for key, value in (("Name", TITLE), ("UID", uid), ("Version", version)):
             man, n = re.subn(rf'("{key}": ")[^"]*"', lambda m: f'{m[1]}{value}"', man)
