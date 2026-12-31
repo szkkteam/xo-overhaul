@@ -1,0 +1,71 @@
+# What s4_medals left open: does Leap make a vault cost 3 instead of 5, does Run For Your Life make five tiles cost 10 instead of 15 when he really walks, and does the soldier page show the award?
+# Mod: one frozen copy from _xo_slice10h on, alone. Needs --dll tools/harness/next11/XoAutoTest.dll. About 2 minutes, limit --timeout 300.
+# Two rules of the game: nobody with a shield can vault or climb (the first seat has one), and a turn costs 1 TU per 45 degrees on top of every path.
+# needs: strategy
+policy dialogs cancel
+wait 3
+wait strategy
+must cmd seat *
+cmd stats *
+must cmd man bearer next
+must cmd man jumper next
+must cmd man runner next
+must cmd man caller next
+must cmd man all4 next
+must cmd medal jumper DistinguishedServiceMedal
+must cmd medal runner CrimsonHeart
+must cmd award caller clear_mind
+wait 0.5
+
+# ---- the page of the man with the award, opened from the geoscape
+section tooltips
+cmd soldier caller
+wait 2
+assert tip? portrait "Clear Mind Citation.*Snap Out Of It"
+assert tip? bravery Awards
+shot award_caller
+cmd screen GeoscapeMain
+wait 1
+
+cmd daylight day
+must mission terror/terror.tier0
+must cmd nowin on
+must cmd men
+cmd tu alien:* 0
+cmd kill local:*
+cmd kill alien:*
+wait 2
+
+section leap
+must cmd vaultspot low all4
+must cmd put all4 mark:low.from
+cmd face all4 mark:low.to
+assert pathcost? all4 mark:low.to == 5
+must cmd put all4 far:mark:low.from:10
+must cmd put jumper mark:low.from
+cmd face jumper mark:low.to
+assert pathcost? jumper mark:low.to == 3
+cmd focus jumper
+wait 1
+shot leap_before
+cmd tu jumper max
+move jumper mark:low.to
+assert arrived?
+assert movecost? == 3
+wait 1
+shot leap_after
+
+section run
+must cmd lane run runner 5
+must cmd put all4 mark:run.from
+cmd face all4 mark:run.to
+assert pathcost? all4 mark:run.to == 15
+must cmd put all4 far:mark:run.from:14
+must cmd put runner mark:run.from
+cmd face runner mark:run.to
+assert pathcost? runner mark:run.to == 10
+cmd tu runner max
+move runner mark:run.to
+assert arrived?
+assert movecost? == 10
+assert nofail?

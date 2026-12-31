@@ -1,0 +1,188 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-masters/item/armour/armour_xenonaut.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_fox",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Fox Armour",
+    "$t": "Name"
+   },
+   {
+    "$content": "The Fox is a sealed suit with a heat-shedding outer layer and thin alloy plates. Its wearer is immune to gas and takes 30% less damage from heat and chemicals and 15% less from energy weapons. Against bullets it is weaker than the Jackal. It carries a light kit.",
+    "$t": "Description"
+   },
+   {
+    "$content": "tactical",
+    "$t": "ArmorID"
+   },
+   {
+    "_min": 0.0,
+    "_val": 10.0,
+    "_max": 10.0,
+    "$t": "HitPoints"
+   },
+   {
+    "_min": 0.0,
+    "_val": 6.0,
+    "_max": 6.0,
+    "$t": "Weight"
+   },
+   {
+    "kinetic": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "shock": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "chemical": {
+     "_min": 0.0,
+     "_val": 30.0,
+     "_max": 100.0
+    },
+    "default": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "thermal": {
+     "_min": 0.0,
+     "_val": 30.0,
+     "_max": 100.0
+    },
+    "gas": {
+     "_min": 0.0,
+     "_val": 100.0,
+     "_max": 100.0
+    },
+    "psionic": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "suppression": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "alien_atmosphere": {
+     "_min": 0.0,
+     "_val": 100.0,
+     "_max": 100.0
+    },
+    "energy": {
+     "_min": 0.0,
+     "_val": 15.0,
+     "_max": 100.0
+    },
+    "fall": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "heal": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "$t": "Resistances"
+   },
+   {
+    "Portrait": [
+     {
+      "Filename": null,
+      "armor": "tactical",
+      "modules": [
+       "extra_armour"
+      ],
+      "gender": "default",
+      "images": []
+     },
+     {
+      "Filename": null,
+      "armor": "tactical",
+      "modules": [],
+      "gender": "male",
+      "images": [
+       "ST-::-ui/portraits/torso/xo_fox^male^torso.png"
+      ]
+     },
+     {
+      "Filename": null,
+      "armor": "tactical",
+      "modules": [],
+      "gender": "female",
+      "images": [
+       "ST-::-ui/portraits/torso/xo_fox^female^torso.png"
+      ]
+     }
+    ],
+    "Paperdoll": [
+     {
+      "Filename": null,
+      "armor": "tactical",
+      "modules": [],
+      "gender": "male",
+      "images": [
+       "ST-::-ui/paperdoll/armour/xo_fox^default^armour_mask.png",
+       "ST-::-ui/paperdoll/armour/xo_fox^male^helmet.png"
+      ]
+     },
+     {
+      "Filename": null,
+      "armor": "tactical",
+      "modules": [],
+      "gender": "female",
+      "images": [
+       "ST-::-ui/paperdoll/armour/xo_fox^default^armour_mask.png",
+       "ST-::-ui/paperdoll/armour/xo_fox^female^helmet.png"
+      ]
+     }
+    ],
+    "$t": "PortraitAndPaperdollLayers"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/armour/human/xenonaut/xo_fox.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

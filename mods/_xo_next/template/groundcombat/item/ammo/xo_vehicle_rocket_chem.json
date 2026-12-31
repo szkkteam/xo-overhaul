@@ -1,0 +1,100 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-item/ammo/vehicle_rocket_standard.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_vehicle_rocket_chem",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Chemical Rocket Turret Ammo",
+    "$t": "Name"
+   },
+   {
+    "$content": "Its rockets leave a cloud. Damage: 10 for every tile walked through it and 20 for ending the turn inside. Armour does not stop it. Gas filters and rebreathers protect against it, and machines are immune. It does not tell friend from foe. It holds two rockets per mission. A new cloud replaces a weaker one.",
+    "$t": "Description"
+   },
+   {
+    "$content": "xo_rocket_chem",
+    "$t": "AmmoStandard"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 0.0,
+    "$t": "DamageModifier"
+   },
+   {
+    "Range": 2.0,
+    "Force": 500.0,
+    "NonDestructive": true,
+    "SpawnOnExplosion": [
+     {
+      "Chance": 100,
+      "Quantity": {
+       "Value": 0,
+       "IsSet": false
+      },
+      "Template": {
+       "$content": "GC-::-blueprints/common/common/simple/effect/environmental/xo_cloud_chem.json",
+       "$t": "ar_Template"
+      },
+      "SpawnStyles": {
+       "Value": [
+        "SpawnAsGas",
+        "CanSpawnOnImpassableWater",
+        "CanSpawnInMidAir"
+       ],
+       "IsSet": true
+      },
+      "AIWorth": 0.0
+     }
+    ],
+    "$t": "DamageVector",
+    "$valuetype": "Xenonauts.GroundCombat.Components.DamageVectorComponent+ExplosionVector"
+   },
+   {
+    "_min": 0.0,
+    "_val": 2.0,
+    "_max": 2.0,
+    "$t": "Shots"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/ammo/xo_vehicle_rocket_chem.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

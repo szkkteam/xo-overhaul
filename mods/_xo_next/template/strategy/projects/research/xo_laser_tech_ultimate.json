@@ -1,0 +1,150 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/projects/research/research_duration2.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_laser_tech_ultimate",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Laser Weaponry MK3",
+    "$t": "Name"
+   },
+   {
+    "$content": "Our lasers lose half their strength to heat in the lens. The enemy solved this with a lens that is grown and not ground. With an officer to explain the recipe, we can grow one too, for our laser guns and for the Advanced Laser Lance of our aircraft.\n\nYou can then build: Laser Machinegun, Pistol, Rifle, Shotgun and Sniper Rifle MK3\nYou can then build: Advanced Laser Lance",
+    "$t": "Description"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 14500.0,
+    "$t": "ProgressPoints"
+   },
+   {
+    "$content": [
+     {
+      "Operator": "Any",
+      "Number": 0,
+      "selector": {
+       "Player": "xenonauts",
+       "$t": "PlayerSe"
+      },
+      "prerequisites": [
+       {
+        "Selector": {
+         "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+         "$t": "GEntitySe"
+        },
+        "Quantity": 0,
+        "Item": {
+         "$content": "ST-::-item/weapon/alien_plasma_weapon.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": false,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Unlocks",
+        "$t": "AggregateItemsPq"
+       },
+       {
+        "Selector": {
+         "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+         "$t": "GEntitySe"
+        },
+        "Quantity": 0,
+        "Item": {
+         "$content": "ST-::-item/corpse/corpse_mentarch.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": false,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Unlocks",
+        "$t": "AggregateItemsPq"
+       }
+      ],
+      "Variant": "Unlocks",
+      "$t": "ADelegatePq"
+     },
+     {
+      "Operator": "Any",
+      "Number": 0,
+      "Children": [
+       {
+        "Project": {
+         "$content": "ST-::-projects/research/xo_int_officer_psyon.json",
+         "$t": "ar_Template"
+        },
+        "Status": "Finished",
+        "Variant": "Unlocks",
+        "$t": "ProjectPq"
+       },
+       {
+        "Project": {
+         "$content": "ST-::-projects/research/xo_int_officer_sebillian.json",
+         "$t": "ar_Template"
+        },
+        "Status": "Finished",
+        "Variant": "Unlocks",
+        "$t": "ProjectPq"
+       },
+       {
+        "Project": {
+         "$content": "ST-::-projects/research/xo_int_officer_wraith.json",
+         "$t": "ar_Template"
+        },
+        "Status": "Finished",
+        "Variant": "Unlocks",
+        "$t": "ProjectPq"
+       }
+      ],
+      "Variant": "Unlocks",
+      "$t": "LogicPq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/weapon_lasers_heavy.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_alenium_handling.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 5.0,
+    "$t": "SortOrder"
+   },
+   {
+    "TriggerEffects": {},
+    "EntryEffects": {},
+    "ExitEffects": {},
+    "Prerequisites": {},
+    "State": "Setup",
+    "$t": "ProjectFSM"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

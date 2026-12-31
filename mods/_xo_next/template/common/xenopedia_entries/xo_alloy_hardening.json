@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_alloy_hardening",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Alloy Hardening",
+    "$t": "Name"
+   },
+   {
+    "$content": "The plates of a Cruiser are harder at the edge than in the middle, and that is no accident. Cooling them in an Alenium bath does it, and the first bath gave us 10 Reinforced Alloys. The workshop can now build our first armour insert, the Hardened Plates (+12 Armour), and new instruments make all research a little faster.\n\nUnlocks: Hardened Plates\nDelivered to every base: 10 Reinforced Alloys\nResearch speed: +5%",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_alloy_hardening.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_alloy_hardening.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 260.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_xenonaut_armour.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

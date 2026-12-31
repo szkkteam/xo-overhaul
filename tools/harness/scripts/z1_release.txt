@@ -1,0 +1,108 @@
+# Release batch, the heart of it: both machines built at home, flown with the squad, one shot, one strike, saved and loaded in the middle, alien turns as shipped, won, everybody home as before.
+# Nothing is switched: modules as they ship. Look at the pictures. The batch: f1_startup z1_release t2_wing_fight t2_wing_auto z3_days30 smoke
+# needs: strategy
+cmd nogameover
+cmd clock stop
+cmd mods
+cmd project.force engineering/xo_apc_mastiff
+cmd project.force engineering/xo_mech_ursa
+wait 2
+must assert own? xo_apc_mastiff == 1
+must assert own? xo_mech_ursa == 1
+# the armoury fills a gun from the stores only: without a magazine there the URSA flies with an empty gun (s6m_magazine, live 09:53)
+cmd give xo_mech_gun_rail 1
+cmd give xo_mech_cell_rail 2
+wait 0.5
+cmd unseat 3
+wait 0.5
+must cmd seat ^Mastiff
+must cmd seat ^URSA
+wait 0.5
+cmd dress ^URSA primary weapon/xo_mech_gun_rail\.json$
+wait 0.5
+assert mag? ^URSA primary == 1
+save z_geo
+must load z_geo
+wait strategy 60
+cmd daylight day
+must mission terror/terror.tier0
+must cmd nowin on
+cmd name one soldier:0
+cmd name apc ^Mastiff
+cmd name ursa ^URSA
+assert xo_machine? apc mastiff
+assert xo_machine? ursa ursa
+cmd select apc
+cmd focus apc
+wait 1
+assert hud? name Mastiff-
+shot apc_landed
+cmd select ursa
+cmd focus ursa
+wait 1
+assert hud? name URSA-
+assert visible? ursa
+shot ursa_landed
+section fire
+cmd kill alien:*
+wait 3
+need cmd spawn ^sebillian.default.leader.default$ alien far:ursa:4 as t
+cmd tu t 0
+cmd tu ursa max
+assert ammo? ursa > 0
+cmd select ursa
+cmd face ursa t
+cmd focus ursa
+wait 1
+cmd trigger ursa t
+assert trigger? shot
+wait 5
+shot ursa_fires
+cmd kill t
+wait 2
+section strike
+need cmd lane L one 8
+cmd put one mark:L.from
+wait 1
+need cmd s8.give one xo_marker_artillery 1
+cmd tu one 99
+need cmd throw one xo_marker_artillery mark:L.to
+need until 20 s8.effects? xo_mark_artillery == 1
+# saved and loaded with the countdown running, enemies on the map. No psyons: they may take the thrower over
+cmd spawn ^sebillian.default.soldier.default$ alien far:one:14 as foe
+cmd spawn ^sebillian.default.soldier.default$ alien free:foe:2 as foe2
+cmd hp one 3000
+save z_gc
+must load z_gc
+wait gc 60
+must cmd nowin on
+assert s8.effects? xo_mark_artillery == 1
+endturn 1 400
+# the group plans are on as shipped: without the switch this check does not exist
+assert xo_tac? units >= 1
+assert s8.effects? xo_zone_artillery >= 1
+assert s8.effects? xo_shell_ >= 1
+assert s8.warned?
+cmd focus mark:L.to
+wait 1
+shot strike_zone
+endturn 1 400
+assert s8.effects? xo_shell_ == 0
+assert s8.effects? xo_zone_ == 0
+cmd focus mark:L.to
+wait 1
+shot strike_after
+section home
+cmd nowin off
+must win
+assert won? == 1
+wait strategy 60
+days 1
+assert own? xo_apc_mastiff == 1
+assert own? xo_mech_ursa == 1
+assert homehp? ^Mastiff == 250
+assert homehp? ^URSA == 480
+shot home
+assert exceptions? == 0
+assert nofail?
+quit

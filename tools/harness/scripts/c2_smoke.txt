@@ -1,0 +1,154 @@
+# Dense and thermal smoke, thrown by hand: what they take off a shot, that they hide nobody, who falls asleep in them, how much is left after a round
+# Proves: every tile of the smoke on the line takes 40% off the true chance to hit, counted here tile by tile: 1, 2 and 3 tiles give 0.6, 0.2 and 0 of the chance noted BEFORE the smoke;
+#   a burst that hits before the smoke hits nothing through three tiles; the shooter still sees the target; dense smoke stuns nobody, thermal smoke does (5 and 22, rolled 0.5 to 1.5), a gas filter and a machine take nothing.
+# Does not prove: that the AI holds its fire in smoke, nor what it looks like. The round from the HEVY launcher is in c4_rounds.
+# Mod fault: `odds?` differs (SMOKE lines). Script fault: `cmd odds` refuses because the chance is near 0 or 100 (change `cmd aim`), `thick?` counts other tiles than asked.
+# needs: strategy, DLL next_clouds. About 6 minutes, --timeout 600.
+cmd nogameover
+cmd daylight day
+must mission terror/terror.tier0
+must cmd nowin on
+cmd kill alien:*
+cmd reveal
+cmd calm soldier:*
+cmd freeze local:*
+cmd name one soldier:0
+cmd name two soldier:1
+cmd name bare soldier:2
+cmd name filter soldier:3
+must cmd lane L one 8
+must cmd along K1 L 1 0
+must cmd along K2 L 2 0
+must cmd along K3 L 3 0
+must cmd along K4 L 4 0
+must cmd along B L 5 1
+must cmd along M L 3 1
+must cmd put one mark:L.from
+must cmd put two mark:L.side
+must cmd spawn sebillian/default/soldier/default alien mark:K1 as foe
+must cmd spawn sebillian/default/soldier/default alien mark:L.to as shot
+cmd freeze foe
+cmd freeze shot
+cmd tu foe 0
+cmd tu shot 0
+cmd hp foe 900
+cmd hp shot 900
+must cmd arm one ballistic_rifle clip=ballistic_rifle
+must cmd face one mark:L.to
+wait 1
+# the chances without smoke, at 1, 2 and 3 tiles
+cmd aim one 40
+must cmd odds d1 one foe "Aimed Shot"
+must cmd put foe mark:K2
+wait 0.5
+must cmd odds d2 one foe "Aimed Shot"
+must cmd put foe mark:K3
+wait 0.5
+must cmd odds d3 one foe "Aimed Shot"
+must assert sees? one foe
+# the control: a burst that cannot miss
+must cmd put foe free:mark:L.side2
+must cmd put shot mark:K3
+cmd face one shot
+wait 0.5
+cmd tu one max
+cmd aim one 400
+must fire one shot "Short Burst"
+must assert hits? >= 2
+must cmd put shot mark:L.to
+cmd dealt on
+section dense
+need cmd s8.give two xo_grenade_smoke_dense
+cmd tu two max
+cmd dealt on
+need cmd throw two xo_grenade_smoke_dense mark:K4
+need until 20 s8.effects? xo_smoke_dense >= 1
+# range 3 reaches three tiles from the centre K4: K1 is the first smoke tile, and the target's own tile counts (as in vanilla smoke)
+wait 1
+cmd focus mark:K4
+wait 1
+shot dense_cloud new
+cmd face one mark:L.to
+need cmd put foe mark:K1
+wait 0.5
+cmd aim one 40
+assert thick? one foe xo_smoke_dense == 1
+assert odds? d1 one foe "Aimed Shot" xo_smoke_dense:40
+assert odds? d1 one foe "Aimed Shot" 0.6
+need cmd put foe mark:K2
+wait 0.5
+assert thick? one foe xo_smoke_dense == 2
+assert odds? d2 one foe "Aimed Shot" 0.2
+need cmd put foe mark:K3
+wait 0.5
+assert thick? one foe xo_smoke_dense == 3
+assert odds? d3 one foe "Aimed Shot" 0
+# it hides nobody
+assert sees? one foe
+need cmd put foe free:mark:L.side2
+need cmd put shot mark:K3
+cmd face one shot
+wait 0.5
+cmd rounds one 20
+cmd tu one max
+cmd aim one 400
+need fire one shot "Short Burst"
+assert hits? == 0
+# nobody is stunned in it, and part of it goes every round
+need cmd put shot mark:L.to
+need cmd put bare mark:K4
+need assert s8.covers? xo_smoke_dense bare
+need cmd cloud DENSE xo_smoke_dense
+endturn 1
+assert stun? bare == 0
+assert dealt? bare xo_smoke_dense times == 0
+assert cloud? DENSE >= 20
+assert cloud? DENSE < 100
+section thermal
+need cmd s8.give filter xo_gas_filter
+need cmd put bare mark:K4
+need cmd put filter mark:B
+need cmd spawn mechanical^xenonaut^default^mars soldier mark:M as tank
+wait 1
+need assert resist? filter gas >= 100
+need assert resist? bare gas < 50
+cmd hp bare 300
+need cmd s8.give two xo_grenade_smoke_thermal
+cmd tu two max
+cmd dealt clear
+need cmd throw two xo_grenade_smoke_thermal mark:K4
+need until 20 s8.effects? xo_smoke_thermal >= 1
+wait 1
+need assert s8.covers? xo_smoke_thermal bare
+need assert s8.covers? xo_smoke_thermal filter
+need assert s8.covers? xo_smoke_thermal tank
+cmd focus mark:K4
+wait 1
+shot thermal_cloud new
+assert dealt? bare xo_smoke_thermal stun >= 1
+assert dealt? bare xo_smoke_thermal stun <= 8
+assert dealt? bare xo_smoke_thermal hp == 0
+assert dealt? filter xo_smoke_thermal stun == 0
+assert dealt? tank xo_smoke_thermal stun == 0
+# the smoke works on shots like the dense one: he stands at K2, so K1 and K2 are smoke between them
+need cmd put foe mark:K2
+cmd face one foe
+wait 0.5
+cmd aim one 40
+assert thick? one foe xo_smoke_thermal == 2
+assert odds? d2 one foe "Aimed Shot" xo_smoke_thermal:40
+assert odds? d2 one foe "Aimed Shot" 0.2
+assert sees? one foe
+need cmd cloud THERMAL xo_smoke_thermal
+cmd dealt clear
+endturn 1
+assert dealt? bare xo_smoke_thermal stun >= 5
+assert dealt? bare xo_smoke_thermal stun <= 33
+assert dealt? filter xo_smoke_thermal times == 1
+assert dealt? filter xo_smoke_thermal stun == 0
+assert dealt? tank xo_smoke_thermal stun == 0
+assert dealt? foe xo_smoke_thermal stun >= 5
+assert cloud? THERMAL >= 20
+assert cloud? THERMAL < 100
+assert nofail?
+quit

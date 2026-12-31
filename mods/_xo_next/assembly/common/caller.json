@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "_about": "Reserve of the Psyon Caller. Inert until our code reads it: the crew files place every unit, so without the code the mission has its full crew. The code holds back up to `reserve` units matching `from` (first match first, only with target General, only while a Caller is in the crew) instead of spawning them, and brings them in on a call.",
+  "caller": {
+    "species": "psyon",
+    "rank": "engineer"
+  },
+  "reserve": 4,
+  "perCall": 2,
+  "maxCalls": 2,
+  "everyAlienTurns": 3,
+  "withinTiles": 4,
+  "spawnTarget": "General",
+  "from": [
+    {
+      "species": "psyon",
+      "rank": "warrior"
+    },
+    {
+      "species": "secton",
+      "rank": "warrior"
+    },
+    {
+      "species": "psyon",
+      "rank": "soldier"
+    },
+    {
+      "species": "secton",
+      "rank": "soldier"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+# T1: our own aircraft in a fight: own picture, size and muzzles, health pictures, fire, damage, death
+# needs: strategy, mod _xo_next from 1.10.0 on
+cmd cash 9000000
+cmd clock stop          # else the squadron flies on and the game opens its own interception window
+must cmd hangar 1
+wait 0.1
+cmd give alloys 300
+cmd give alenium 300
+must cmd project.force research/xo_air_corsair
+wait 1
+must cmd air.construct
+wait 1
+cmd air.finish
+wait 1
+must assert air.state? Corsair Grounded
+must cmd air.ready     # weapons, plating and fuel full
+must cmd air.ufo 1 fighter^psyon    # no plating: the first cannon cannot hurt a Destroyer
+wait 1
+wait strategy 30        # closes the "UFO detected" window, it opens by itself
+save t1ready
+must cmd air.launch 1 Corsair   # no window
+wait 1
+wait strategy 30
+assert air.squad? 1
+assert air.state? Corsair Airborne
+must cmd air.engage              # no window
+must until 60 air.phase? Deploy
+wait 2
+assert air.planes? xenonaut 1
+assert air.look? ac_combatant_xo_corsair
+assert air.health? ac_combatant_xo_corsair^100
+assert air.hud? 1
+shot before_the_fight
+cmd air.attack
+cmd air.begin 1
+cmd air.keep 1          # at once: two missiles kill it in the first six seconds. Repaired at half health, the pictures below need it alive
+wait 3
+assert air.phase? Combat
+shot flying_1
+wait 3
+shot flying_2
+cmd air.attack
+cmd air.speed 3         # 1 is half speed, 3 double
+until 60 air.spent? xenonaut > 0
+until 40 air.hurt? alien > 0
+until 40 air.hurt? xenonaut > 0
+cmd air.speed 1
+shot flying_3
+assert air.look? ac_combatant_xo_corsair
+cmd air.speed 0
+cmd air.hp xenonaut 1 45
+wait 0.5
+assert air.health? ac_combatant_xo_corsair^040
+shot damaged
+cmd air.hp xenonaut 1 5
+wait 0.5
+assert air.health? ac_combatant_xo_corsair^000
+cmd air.report
+cmd air.speed 1
+cmd air.kill xenonaut 1
+until 2 air.living? xenonaut 0     # the fight closes 2 s after the last plane
+shot dying
+wait 0.3
+shot dead
+until 45 air.ui? AirMissionResult
+assert air.phase? none
+wait 1
+assert air.rows? 1
+shot result
+cmd air.done
+wait 2
+wait strategy 30
+assert air.own? Corsair 1
+assert air.state? Corsair Replacing
+cmd air.hangar Corsair
+wait 3
+shot hangar_shot_down
+
+# the launch window last: a fault in it must not block the fight
+must load t1ready
+wait 2
+wait strategy 30
+cmd air.launch
+must until 15 air.ui? AirLaunchControl
+wait 1
+cmd air.pick 1 Corsair
+wait 0.5
+assert air.filled? 1
+shot launch_window
+cmd air.close
+wait 1
+assert nofail?
+quit

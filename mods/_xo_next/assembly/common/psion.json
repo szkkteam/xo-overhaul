@@ -1,0 +1,6 @@
+{
+  "_doc": "The Psion Master. species and rank are how the code knows him: no other Psyon is a general. A soldier he controls does not come back by himself: only when he is pinned, stunned or killed. While he holds one, or is pinned, he cannot take another. The Praetor does not protect him from being pinned (praetor.json, except).",
+  "schema": 1,
+  "species": "psyon",
+  "rank": "general"
+}

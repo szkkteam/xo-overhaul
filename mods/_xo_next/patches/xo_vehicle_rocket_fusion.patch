@@ -1,0 +1,49 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/weapon/vehicle_rocket_fusion.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Name>/$content",
+   "value": "Fusion Rocket Turret"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Portrait>/$content",
+   "value": "GC-::-ui/item/weapon/vehicle/vehicle_rocket_fusion.png"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Damage>/_val",
+   "value": 120.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<LocalizableGUID>/$content",
+   "value": []
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Name>/$content",
+   "value": "Heavy Fusion Rocket Turret"
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "$content": "The largest rockets a vehicle can carry. They break plates and walls, and one salvo empties half the rack. It replaces every older rocket turret we own.",
+    "$t": "Description"
+   }
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Portrait>/$content",
+   "value": "GC-::-ui/item/weapon/vehicle/xo_vehicle_rocket_fusion.png"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Damage>/_val",
+   "value": 96.0
+  }
+ ]
+}

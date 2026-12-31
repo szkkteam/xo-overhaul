@@ -1,0 +1,54 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-projectiles/xenonaut_bullet.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_point_defence_round",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Point Defence Round",
+    "$t": "Name"
+   },
+   {
+    "$content": [
+     "Missile"
+    ],
+    "$t": "ACCollisionMatrix"
+   },
+   {
+    "$content": 25.0,
+    "$t": "ACIntendedSpeed"
+   },
+   {
+    "_min": 0.0,
+    "_val": 25.0,
+    "_max": 25.0,
+    "$t": "ACSpeed"
+   },
+   {
+    "$content": 999.0,
+    "$t": "ACTurnAcceleration"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 720.0,
+    "$t": "ACTurnSpeed"
+   },
+   {
+    "_min": 0.0,
+    "_val": 3.0,
+    "_max": 3.0,
+    "$t": "ACFuel"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

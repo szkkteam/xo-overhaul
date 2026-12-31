@@ -1,0 +1,200 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-item/weapon/gauss_rifle_v2.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_gauss_rifle_mk3",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Gauss Rifle MK3",
+    "$t": "Name"
+   },
+   {
+    "$content": "Gauss weapons fire solid slugs at high speed. The MK3 is the cheap choice: it is cheaper than a MAG MK3 and lighter on cores. A versatile rifle with single shots and a full-auto mode for suppression.",
+    "$t": "Description"
+   },
+   {
+    "_min": 0.0,
+    "_val": 73.0,
+    "_max": 3.402823e+38,
+    "$t": "Damage"
+   },
+   {
+    "_min": 0.0,
+    "_val": 10.0,
+    "_max": 100.0,
+    "$t": "ArmourPenetration"
+   },
+   {
+    "_min": 0.0,
+    "_val": 14.0,
+    "_max": 3.402823e+38,
+    "$t": "SuppressionDamage"
+   },
+   {
+    "_min": 0.0,
+    "_val": 30.0,
+    "_max": 3.402823e+38,
+    "$t": "ReloadCost"
+   },
+   {
+    "_min": 0.0,
+    "_val": 12.0,
+    "_max": 12.0,
+    "$t": "Weight"
+   },
+   {
+    "$content": [
+     "xo_gauss_rifle_mk3_clip"
+    ],
+    "$t": "CompatibleAmmo"
+   },
+   {
+    "$content": [
+     {
+      "FireMode": "snap",
+      "Trajectory": "Straight",
+      "NoMoveAccuracyBonus": false,
+      "Ik": true,
+      "ConsumesAmmo": true,
+      "Shots": 1,
+      "ShotsDelay": 0.1,
+      "Name": "Snap Shot",
+      "AbsoluteCostTimeUnits": 12,
+      "PercentageCostTimeUnits": 0.0,
+      "ImportanceScale": 1.0,
+      "Crosshair": "GC-::-ui/crosshairs/crosshair_snap",
+      "Accuracy": 43,
+      "Tooltip": false,
+      "$t": "114"
+     },
+     {
+      "FireMode": "aimed",
+      "Trajectory": "Straight",
+      "NoMoveAccuracyBonus": false,
+      "Ik": true,
+      "ConsumesAmmo": true,
+      "Shots": 1,
+      "ShotsDelay": 0.1,
+      "Name": "Aimed Shot",
+      "AbsoluteCostTimeUnits": 25,
+      "PercentageCostTimeUnits": 0.0,
+      "ImportanceScale": 1.0,
+      "Crosshair": "GC-::-ui/crosshairs/crosshair_aimed",
+      "Accuracy": 120,
+      "Tooltip": false,
+      "$t": "114"
+     },
+     {
+      "FireMode": "burst",
+      "Trajectory": "Straight",
+      "NoMoveAccuracyBonus": false,
+      "Ik": true,
+      "ConsumesAmmo": true,
+      "Shots": 3,
+      "ShotsDelay": 0.05,
+      "Name": "Short Burst",
+      "AbsoluteCostTimeUnits": 26,
+      "PercentageCostTimeUnits": 0.0,
+      "ImportanceScale": 0.75,
+      "Crosshair": "GC-::-ui/crosshairs/crosshair_burst",
+      "Accuracy": 40,
+      "Tooltip": false,
+      "$t": "114"
+     },
+     {
+      "FireMode": "burst10",
+      "Trajectory": "Straight",
+      "NoMoveAccuracyBonus": false,
+      "Ik": true,
+      "ConsumesAmmo": true,
+      "Shots": 10,
+      "ShotsDelay": 0.05,
+      "Name": "Long Burst",
+      "AbsoluteCostTimeUnits": 31,
+      "PercentageCostTimeUnits": 0.0,
+      "ImportanceScale": 0.34,
+      "Crosshair": "GC-::-ui/crosshairs/crosshair_burst10.prefab",
+      "Accuracy": 18,
+      "Tooltip": false,
+      "$t": "114"
+     }
+    ],
+    "$t": "GCAbilityDefinitions"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.1,
+    "_max": 1.0,
+    "$t": "Recoil"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/xo_gauss_rifle_mk3.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/xo_gauss_rifle_mk3_mask.png",
+    "$t": "Silhouette"
+   },
+   {
+    "value": "GC-::-item/weapon/human_gauss_rifle.prefab",
+    "addColliders": false,
+    "dontInstantiate": true,
+    "pool": false,
+    "$t": "Prototype"
+   },
+   {
+    "single": [
+     "GC-::-sfx/weapon/fire/fire_mag_rifle.ogg"
+    ],
+    "burst": [],
+    "empty": [
+     "GC-::-sfx/weapon/empty/empty_default.ogg"
+    ],
+    "reload": [
+     "GC-::-sfx/weapon/reload/reload_mag_precision_1.ogg"
+    ],
+    "meleeHit": [],
+    "meleeMiss": [],
+    "$t": "FireSounds"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/weapon/xo_gauss_rifle_mk3.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

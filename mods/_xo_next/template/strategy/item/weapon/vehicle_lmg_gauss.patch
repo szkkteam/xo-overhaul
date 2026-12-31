@@ -1,0 +1,19 @@
+{
+ "$version": 1,
+ "target": "template/strategy/item/weapon/vehicle_lmg_gauss.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Name>/$content",
+   "value": "Gauss Heavy Machinegun"
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "$content": "ExcludeFromBaseStoresSell,ShowAmmoInArmory,Transferable",
+    "$t": "SItemMeta"
+   }
+  }
+ ]
+}

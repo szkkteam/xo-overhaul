@@ -1,0 +1,1 @@
+# <mod>|<profile>|<timeout per script>|<more options or ->|scripts

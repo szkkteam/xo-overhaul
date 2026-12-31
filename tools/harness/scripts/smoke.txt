@@ -1,0 +1,37 @@
+# whole loop: new campaign, two days, save and load on the geoscape, first mission, one turn, save and load in the mission, win, back
+newgame
+wait strategy
+cmd mods
+days 2
+save smoke_geo
+load smoke_geo
+assert strategy?
+cmd sites
+cmd daylight day
+mission next
+assert tactical?
+assert count? soldier >= 1
+assert count? alien >= 1
+cmd units
+cmd focus
+wait 1
+assert visible? selected
+shot mission
+cmd name first soldier:0
+# he is looked for after loading: he must live through the turn
+cmd hp first 3000
+endturn 1
+assert turn? >= 2
+save smoke_gc
+load smoke_gc
+assert tactical?
+assert exists? first
+assert onboard? first
+win
+assert strategy?
+assert missions? == 1
+assert won? == 1
+shot back
+days 1
+assert nofail?
+quit

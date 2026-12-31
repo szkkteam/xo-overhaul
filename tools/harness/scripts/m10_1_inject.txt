@@ -1,0 +1,325 @@
+# Serums at home, the player's way: made in the workshop, a click on the portrait, the windows, No and Yes, the price in health, one mutation per site, two with the Surgery Suite, never the same twice, then saved and loaded
+# Mod: _xo_slice10q or later. Needs --dll tools/harness/next11/XoAutoTest.dll (commands mut.*). About 5 minutes.
+# Shortcuts, preparation only: money, corpses, the genome research, instant healing (mut.heal), further serums by `give`. Every injection is a click through the game's own mouse ray and the buttons of the windows.
+# The start base heals by itself: its access lift gives 1.5 health a day (vanilla), so the refusal "no working Medical Center" cannot come here and is not asked for.
+# Not here: the effect in battle (m10_3), all twelve serums (m10_2), too little health with the Surgery Suite (m10_4), a soldier who is away from the base, the refusal while a team is in its mission (the player cannot open the base then; that it is over afterwards: end of m10_3).
+# Mod fault or script fault: "a window is open already", "page is not open", "N buttons match", "no two free tiles", "no spot found" and every failed must/need are the script or the scene. A failed assert mut.* after a click that is logged as "takes it with PortraitClick" is the mod.
+# needs: strategy
+policy dialogs none
+wait 3
+wait strategy
+cmd dialog.clear
+wait 3
+cmd dialog.clear
+wait 3
+cmd dialog.clear
+wait 3
+must assert dialog? none
+must cmd seat *
+# the first seat carries a shield: he gets no part here
+must cmd man bearer next
+must cmd man a next
+must cmd man b next
+must cmd man plain next
+must cmd mut.same a plain
+must cmd mut.same b plain
+wait 0.5
+
+# ---- no serum: the click does nothing
+section no_serum
+cmd mut.close
+wait 1
+must assert store? xo_serum_ == 0
+cmd mut.note *
+cmd soldier a
+wait 2
+cmd mut.click a
+wait 2
+assert dialog? none
+assert mut.unchanged? a
+
+# ---- one serum out of the workshop: locked, then the genome, then two corpses and 40000 for exactly one
+section workshop
+cmd mut.close
+wait 1
+cmd screen GeoscapeMain
+wait 1
+cmd cash 1000000
+must assert project? engineering/xo_serum_regeneration locked
+must cmd project.force research/xo_genome_secton
+wait 1
+assert project? engineering/xo_serum_regeneration open
+must cmd give ^item/corpse/corpse_secton(\.|$) 2
+wait 0.5
+must assert store? ^item/corpse/corpse_secton(\.|$) == 2
+cmd remember player Cash
+cmd project.start engineering/xo_serum_regeneration
+wait 0.2
+assert grew? player Cash == -40000
+assert store? ^item/corpse/corpse_secton(\.|$) == 0
+assert store? xo_serum_regeneration == 0
+cmd research
+wait 1
+assert store? xo_serum_regeneration == 1
+cmd clock stop
+wait 1
+
+# ---- the question: No changes nothing, Yes uses one of two
+section yes_no
+cmd mut.close
+wait 1
+must cmd screen GeoscapeMain
+must cmd give ^item/xo_serum_regeneration(\.|$) 1
+wait 1
+must assert store? xo_serum_regeneration == 2
+cmd mut.note *
+cmd screen GeoscapeMain
+wait 1
+cmd soldier a
+wait 2
+cmd mut.click a
+need until 10 dialog? a "<b>Regeneration</b>"
+assert dialog? a "Drawback: -5 Strength"
+assert dialog? a "drops to 45% health and has to recover"
+assert dialog? a "closes the site .Chest."
+wait 1
+shot mut_question new
+cmd mut.pick "^No$"
+wait 1
+assert dialog? none
+assert mut.unchanged? a
+assert mut.has? a none
+cmd mut.click a
+need until 10 dialog? a "<b>Regeneration</b>"
+wait 1
+cmd mut.pick "^Yes, inject$"
+need until 10 history? a xo.mut.regeneration == 1
+wait 1
+assert dialog? none
+assert store? xo_serum_regeneration == 1
+assert mut.has? a regeneration
+assert mut.only? a strength=-5
+assert mut.health? a 45
+assert mut.state? a Recovering
+assert !mut.seated? a
+# the control: nobody else has lost or won anything
+assert mut.only? plain nothing
+assert mut.health? plain 100
+assert mut.state? plain Available
+cmd screen GeoscapeMain
+wait 1
+cmd soldier a
+wait 2
+assert tip? portrait "Mutations[\s\S]*Regeneration"
+assert tip? strength "Mutations"
+assert !tip? accuracy "Mutations"
+shot mut_injected new
+cmd screen GeoscapeMain
+wait 1
+cmd soldier plain
+wait 2
+assert !tip? strength "Mutations"
+
+# ---- he is wounded now: refused
+section wounded
+cmd mut.close
+wait 1
+need assert mut.has? a regeneration
+must cmd give ^item/xo_serum_night_eyes(\.|$) 1
+cmd mut.note *
+cmd screen GeoscapeMain
+wait 1
+cmd soldier a
+wait 2
+cmd mut.click a
+need until 10 dialog? a "wounded and must recover first"
+wait 1
+cmd mut.pick "^Close$"
+wait 1
+assert mut.unchanged? a
+
+# ---- healed: the same serum and another one for the same site are refused, the free site is offered
+section site
+cmd mut.close
+wait 1
+need assert mut.has? a regeneration
+must cmd mut.heal a
+wait 1
+assert mut.state? a Available
+must cmd give ^item/xo_serum_second_heart(\.|$) 1
+must cmd give ^item/xo_serum_thick_skin(\.|$) 1
+wait 0.5
+cmd mut.note *
+cmd screen GeoscapeMain
+wait 1
+cmd soldier a
+wait 2
+cmd mut.click a
+need until 10 dialog? a "Regeneration: not possible, Chest already carries Regeneration"
+assert dialog? a "Second Heart: not possible, Chest already carries Regeneration"
+assert dialog? a "Night Eyes .Eyes."
+assert dialog? a "Thick Skin .Skin."
+wait 1
+shot mut_choice new
+cmd mut.pick "^None$"
+wait 1
+assert dialog? none
+assert mut.unchanged? a
+cmd mut.click a
+need until 10 dialog? a "Night Eyes .Eyes."
+wait 1
+cmd mut.pick "^Night Eyes"
+need until 10 dialog? a "drops to 45% health"
+assert dialog? a "<b>Night Eyes</b>"
+assert mut.unchanged? a
+wait 1
+cmd mut.pick "^Yes, inject$"
+need until 10 history? a xo.mut.night_eyes == 1
+wait 1
+assert mut.only? a accuracy=-5
+assert mut.has? a night_eyes,regeneration
+assert store? xo_serum_night_eyes == 0
+assert store? xo_serum_thick_skin == 1
+assert store? xo_serum_second_heart == 1
+assert store? xo_serum_regeneration == 1
+
+# ---- from the third on every one costs 5 bravery more
+section third
+cmd mut.close
+wait 1
+need assert mut.has? a night_eyes,regeneration
+must cmd mut.heal a
+wait 1
+cmd mut.note *
+cmd screen GeoscapeMain
+wait 1
+cmd soldier a
+wait 2
+cmd mut.click a
+need until 10 dialog? a "<b>Thick Skin</b>"
+assert dialog? a "mutation number 3"
+wait 1
+cmd mut.pick "^Yes, inject$"
+need until 10 history? a xo.mut.thick_skin == 1
+wait 1
+assert mut.only? a kinetic=15,reflexes=-4,bravery=-5
+
+# ---- the Surgery Suite: a second one in the chest, 70 % health, he stays on duty; a third is refused, the same one too
+section suite
+cmd mut.close
+wait 1
+need assert mut.has? a night_eyes,regeneration,thick_skin
+must cmd mut.heal a
+wait 1
+cmd screen GeoscapeMain
+wait 1
+cmd soldier a
+wait 2
+cmd mut.click a
+need until 10 dialog? a "Second Heart: not possible"
+wait 1
+cmd mut.pick "^Close$"
+wait 1
+cmd screen GeoscapeMain
+wait 1
+must cmd project.force research/xo_surgery_suite
+wait 1
+must assert project? research/xo_surgery_suite done
+cmd mut.note *
+cmd screen GeoscapeMain
+wait 1
+cmd soldier a
+wait 2
+cmd mut.click a
+need until 10 dialog? a "<b>Second Heart</b>"
+assert dialog? a "drops to 70% health"
+wait 1
+cmd mut.pick "^Yes, inject$"
+need until 10 history? a xo.mut.second_heart == 1
+wait 1
+assert mut.only? a hitPoints=15,timeUnits=-5,bravery=-5
+assert mut.health? a 70
+assert mut.state? a Available
+assert mut.has? a night_eyes,regeneration,second_heart,thick_skin
+must cmd mut.heal a
+must cmd give ^item/xo_serum_eternal_flesh(\.|$) 1
+wait 1
+cmd mut.note *
+cmd mut.click a
+need until 10 dialog? a "Eternal Flesh: not possible, Chest already carries"
+assert dialog? a "Regeneration: not possible, Chest already carries"
+wait 1
+cmd mut.pick "^Close$"
+wait 1
+assert mut.unchanged? a
+
+# ---- saved and loaded in the base
+section saved
+cmd mut.close
+wait 1
+need assert mut.has? a night_eyes,regeneration,second_heart,thick_skin
+cmd screen GeoscapeMain
+wait 1
+cmd mut.note *
+policy dialogs cancel
+save m10_home
+must load m10_home
+wait 3
+wait strategy
+policy dialogs none
+cmd clock stop
+wait 1
+assert mut.unchanged? a
+assert mut.unchanged? plain
+assert mut.has? a night_eyes,regeneration,second_heart,thick_skin
+assert mut.has? plain none
+cmd soldier a
+wait 2
+assert tip? portrait "Night Eyes"
+assert tip? strength "Mutations"
+# the full sites are still full
+cmd mut.click a
+need until 10 dialog? a "Eternal Flesh: not possible, Chest already carries"
+wait 1
+cmd mut.pick "^Close$"
+wait 1
+# and another man can still get one after loading
+cmd mut.note *
+cmd screen GeoscapeMain
+wait 1
+cmd soldier b
+wait 2
+cmd mut.click b
+need until 10 dialog? b "Eternal Flesh .Chest."
+wait 1
+cmd mut.pick "^Eternal Flesh"
+need until 10 dialog? b "<b>Eternal Flesh</b>"
+wait 1
+cmd mut.pick "^Yes, inject$"
+need until 10 history? b xo.mut.eternal_flesh == 1
+wait 1
+assert mut.only? b hitPoints=-10%
+assert mut.health? b 70
+
+# ---- a terror site merely waits on the map: that blocks nothing, the question comes as always
+section site_on_map
+cmd mut.close
+wait 1
+cmd screen GeoscapeMain
+wait 1
+must cmd mut.heal b
+must cmd mut.site
+wait 2
+need assert store? xo_serum_regeneration == 1
+cmd mut.note *
+cmd soldier b
+wait 2
+cmd mut.click b
+need until 10 dialog? b "<b>Regeneration</b>"
+assert dialog? b "Yes, inject"
+assert !dialog? b "ground mission is still open"
+wait 1
+cmd mut.pick "^No$"
+wait 1
+assert mut.unchanged? b
+assert nofail?

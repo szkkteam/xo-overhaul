@@ -1,0 +1,347 @@
+# Do our ten suits give in battle what their texts say? One man puts them on one after the other; the same man in the Jackal, which has no bonus, is the control for every value.
+# Proven: armour points; what 100 damage from the front leaves of it, with armour penetration 0 (kinetic and energy), 20, 40 and 90; time units, strength, reflexes, sight, resistances; which cells of vest, pouches and pack take
+# something, and that no item lies across two pouches; Ripper and Devastator: machine gun cheaper by 35 % and 20 %, no vaulting.
+# Loss = 100 less resistance, less (armour - (penetration - what the suit cancels)).
+# Not proven: that battlesuits are never pinned (u4: the game settles it when a man enters the mission), suits put on in the armoury (u1, u3, u4), wear and tear of the armour, "Heavy Armour over a full kit without losing Time Units", real gas on the ground, the alien guns themselves (their penetration is played by ours).
+# Script fault: every suit is off by the same factor in the hit lines (then the test hit is wrong). Mod fault: one suit or one line is off.
+# Mod: _xo_slice10q or later. --dll tools/harness/next11/XoAutoTest.dll. About 6 minutes. He is kept alive with 900 hit points; the loss is measured per hit.
+# needs: strategy
+policy dialogs cancel
+wait 3
+wait strategy
+cmd clock stop
+must cmd seat *
+# the first seat carries a shield: he gets no part here
+must cmd man bearer next
+must cmd man dummy next
+must cmd man ap0 next
+must cmd man laser next
+must cmd man ap20 next
+must cmd man ap40 next
+must cmd man ap90 next
+cmd screen GeoscapeMain
+wait 1
+cmd daylight day
+must mission terror/terror.tier0
+must cmd nowin on
+must cmd men
+cmd reveal
+cmd kill alien:*
+cmd calm soldier:*
+must cmd arm ap0 ballistic_rifle clip=ballistic_rifle
+must cmd arm laser xo_laser_rifle_mk3 clip=laser_rifle_v2
+must cmd arm ap20 xo_mag_rifle_mk1 clip=xo_mag_rifle_mk1_clip
+must cmd arm ap40 xo_rail_sniper_mk1 clip=xo_rail_sniper_mk1_clip
+must cmd arm ap90 xo_antimatter_rifle_mk1 clip=xo_antimatter_cell_rifle
+must cmd wear dummy xo_jackal
+wait 1
+must cmd arm dummy ballistic_lmg clip=ballistic_lmg
+must cmd strip dummy
+must cmd vaultspot low dummy
+must cmd put dummy mark:low.from
+
+section jackal
+need cmd wear dummy xo_jackal
+wait 1
+need assert wears? dummy xo_jackal
+assert armour? dummy == 12
+cmd hp dummy 900
+cmd xo_hit ap0 dummy front 100
+assert xo_lost? == 88
+cmd hp dummy 900
+cmd xo_hit laser dummy front 100
+assert xo_lost? == 88
+cmd hp dummy 900
+cmd xo_hit ap20 dummy front 100
+assert xo_lost? == 100
+cmd hp dummy 900
+cmd xo_hit ap40 dummy front 100
+assert xo_lost? == 100
+assert resist? dummy chemical == 0
+assert resist? dummy thermal == 0
+assert resist? dummy energy == 0
+assert resist? dummy gas == 0
+assert resist? dummy psionic == 0
+assert suit.cells? dummy belt "xxxx. xxxx. xx.xx xx.xx"
+assert suit.cells? dummy pack "xxxx. xxxx. xxxx."
+assert suit.fits? dummy xo_trauma_kit belt 3,2
+assert !suit.fits? dummy xo_trauma_kit belt 2,2
+assert !suit.fits? dummy xo_trauma_kit belt 3,0
+# the control of the two battlesuits
+assert suit.way? dummy mark:low.to vault
+
+section fox
+need cmd wear dummy xo_fox
+wait 1
+need assert wears? dummy xo_fox
+assert armour? dummy == 10
+cmd hp dummy 900
+cmd xo_hit ap0 dummy front 100
+assert xo_lost? == 90
+cmd hp dummy 900
+cmd xo_hit laser dummy front 100
+assert xo_lost? == 75
+cmd hp dummy 900
+cmd xo_hit ap20 dummy front 100
+assert xo_lost? == 100
+cmd hp dummy 900
+cmd xo_hit ap40 dummy front 100
+assert xo_lost? == 100
+assert resist? dummy chemical == 30
+assert resist? dummy thermal == 30
+assert resist? dummy energy == 15
+assert resist? dummy gas == 100
+assert resist? dummy kinetic == 0
+assert suit.cells? dummy belt "xxxx. xxxx. xx.xx xx.xx"
+assert suit.cells? dummy pack "xxxx. xxxx. xxxx."
+assert suit.fits? dummy xo_trauma_kit belt 3,2
+assert !suit.fits? dummy xo_trauma_kit belt 2,2
+assert !suit.fits? dummy xo_trauma_kit belt 3,0
+cmd suit.note dummy
+need cmd wear dummy xo_jackal
+wait 1
+assert suit.was? dummy tu + 0
+assert suit.was? dummy strength + 0
+assert suit.was? dummy range + 0
+
+section buzzard
+need cmd wear dummy xo_buzzard
+wait 1
+need assert wears? dummy xo_buzzard
+assert armour? dummy == 12
+cmd hp dummy 900
+cmd xo_hit ap0 dummy front 100
+assert xo_lost? == 88
+cmd hp dummy 900
+cmd xo_hit laser dummy front 100
+assert xo_lost? == 88
+cmd hp dummy 900
+cmd xo_hit ap20 dummy front 100
+assert xo_lost? == 100
+cmd hp dummy 900
+cmd xo_hit ap40 dummy front 100
+assert xo_lost? == 100
+assert suit.cells? dummy belt "xxxx. xxxx. xx.xx xx.xx"
+assert suit.cells? dummy pack "xxxx. xxxx. xxxx."
+assert suit.fits? dummy xo_trauma_kit belt 3,2
+assert !suit.fits? dummy xo_trauma_kit belt 2,2
+assert !suit.fits? dummy xo_trauma_kit belt 3,0
+cmd suit.note dummy
+need cmd wear dummy xo_jackal
+wait 1
+assert suit.was? dummy tu + 6
+
+section direwolf
+need cmd wear dummy xo_direwolf
+wait 1
+need assert wears? dummy xo_direwolf
+assert armour? dummy == 24
+cmd hp dummy 900
+cmd xo_hit ap0 dummy front 100
+assert xo_lost? == 76
+cmd hp dummy 900
+cmd xo_hit laser dummy front 100
+assert xo_lost? == 76
+cmd hp dummy 900
+cmd xo_hit ap20 dummy front 100
+assert xo_lost? == 84
+cmd hp dummy 900
+cmd xo_hit ap40 dummy front 100
+assert xo_lost? == 100
+assert suit.cells? dummy belt "xxxxx xxxxx xx.xx xx.xx xx.xx"
+assert suit.cells? dummy pack "xxxxx xxxxx xxxxx"
+assert suit.fits? dummy xo_trauma_kit belt 3,0
+assert suit.fits? dummy xo_trauma_kit belt 0,4
+assert !suit.fits? dummy xo_trauma_kit belt 1,2
+cmd suit.note dummy
+need cmd wear dummy xo_jackal
+wait 1
+assert suit.was? dummy tu + 0
+assert suit.was? dummy strength + 15
+
+section alphawolf
+need cmd wear dummy xo_alphawolf
+wait 1
+need assert wears? dummy xo_alphawolf
+assert armour? dummy == 30
+cmd hp dummy 900
+cmd xo_hit ap0 dummy front 100
+assert xo_lost? == 70
+cmd hp dummy 900
+cmd xo_hit laser dummy front 100
+assert xo_lost? == 70
+cmd hp dummy 900
+cmd xo_hit ap20 dummy front 100
+assert xo_lost? == 70
+cmd hp dummy 900
+cmd xo_hit ap40 dummy front 100
+assert xo_lost? == 90
+assert suit.cells? dummy belt "xxxxx xxxxx xx.xx xx.xx xx.xx"
+assert suit.cells? dummy pack "xxxxx xxxxx xxxxx"
+assert suit.fits? dummy xo_trauma_kit belt 3,0
+assert suit.fits? dummy xo_trauma_kit belt 0,4
+assert !suit.fits? dummy xo_trauma_kit belt 1,2
+cmd suit.note dummy
+need cmd wear dummy xo_jackal
+wait 1
+assert suit.was? dummy strength + 20
+
+section warder
+need cmd wear dummy xo_warder
+wait 1
+need assert wears? dummy xo_warder
+assert armour? dummy == 40
+cmd hp dummy 900
+cmd xo_hit ap0 dummy front 100
+assert xo_lost? == 60
+cmd hp dummy 900
+cmd xo_hit laser dummy front 100
+assert xo_lost? == 60
+cmd hp dummy 900
+cmd xo_hit ap20 dummy front 100
+assert xo_lost? == 60
+cmd hp dummy 900
+cmd xo_hit ap40 dummy front 100
+assert xo_lost? == 70
+assert resist? dummy gas == 100
+assert suit.cells? dummy belt "xxxxx xxxxx xx.xx xx.xx xx.xx"
+assert suit.cells? dummy pack "xxxxx xxxxx xxxxx"
+assert suit.fits? dummy xo_trauma_kit belt 3,0
+assert suit.fits? dummy xo_trauma_kit belt 0,4
+assert !suit.fits? dummy xo_trauma_kit belt 1,2
+cmd suit.note dummy
+need cmd wear dummy xo_jackal
+wait 1
+assert suit.was? dummy tu + 12
+assert suit.was? dummy strength + 0
+
+section sentinel
+need cmd wear dummy xo_sentinel
+wait 1
+need assert wears? dummy xo_sentinel
+assert armour? dummy == 30
+cmd hp dummy 900
+cmd xo_hit ap0 dummy front 100
+assert xo_lost? == 70
+cmd hp dummy 900
+cmd xo_hit laser dummy front 100
+assert xo_lost? == 70
+cmd hp dummy 900
+cmd xo_hit ap20 dummy front 100
+assert xo_lost? == 70
+cmd hp dummy 900
+cmd xo_hit ap40 dummy front 100
+assert xo_lost? == 90
+assert resist? dummy gas == 100
+assert suit.cells? dummy belt "xxxxx xxxxx xx.xx xx.xx xx.xx"
+assert suit.cells? dummy pack "xxxxx xxxxx xxxxx"
+assert suit.fits? dummy xo_trauma_kit belt 3,0
+assert suit.fits? dummy xo_trauma_kit belt 0,4
+assert !suit.fits? dummy xo_trauma_kit belt 1,2
+cmd suit.note dummy
+need cmd wear dummy xo_jackal
+wait 1
+assert suit.was? dummy tu + 15
+
+section paragon
+need cmd wear dummy xo_paragon
+wait 1
+need assert wears? dummy xo_paragon
+assert armour? dummy == 48
+cmd hp dummy 900
+cmd xo_hit ap0 dummy front 100
+assert xo_lost? == 52
+cmd hp dummy 900
+cmd xo_hit laser dummy front 100
+assert xo_lost? == 52
+cmd hp dummy 900
+cmd xo_hit ap20 dummy front 100
+assert xo_lost? == 52
+cmd hp dummy 900
+cmd xo_hit ap40 dummy front 100
+assert xo_lost? == 52
+assert resist? dummy gas == 100
+assert resist? dummy psionic == 100
+assert suit.cells? dummy belt "xxxxx xxxxx xx.xx xx.xx xx.xx"
+assert suit.cells? dummy pack "xxxxx xxxxx xxxxx"
+assert suit.fits? dummy xo_trauma_kit belt 3,0
+assert suit.fits? dummy xo_trauma_kit belt 0,4
+assert !suit.fits? dummy xo_trauma_kit belt 1,2
+cmd suit.note dummy
+need cmd wear dummy xo_jackal
+wait 1
+assert suit.was? dummy tu + 12
+assert suit.was? dummy strength + 20
+
+section ripper
+need cmd wear dummy xo_ripper
+wait 1
+need assert wears? dummy xo_ripper
+assert armour? dummy == 40
+cmd hp dummy 900
+cmd xo_hit ap0 dummy front 100
+assert xo_lost? == 60
+cmd hp dummy 900
+cmd xo_hit laser dummy front 100
+assert xo_lost? == 60
+cmd hp dummy 900
+cmd xo_hit ap20 dummy front 100
+assert xo_lost? == 60
+cmd hp dummy 900
+cmd xo_hit ap40 dummy front 100
+assert xo_lost? == 80
+assert resist? dummy gas == 100
+assert suit.cells? dummy belt "xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx"
+assert suit.cells? dummy pack "xxxxx xxxxx xxxxx xxxxx"
+assert suit.fits? dummy xo_trauma_kit belt 3,2
+assert suit.fits? dummy xo_trauma_kit belt 0,3
+assert suit.fits? dummy xo_trauma_kit belt 3,5
+assert !suit.fits? dummy xo_trauma_kit belt 1,3
+assert !suit.fits? dummy xo_trauma_kit belt 2,4
+assert suit.value? dummy strength == 100
+assert !suit.way? dummy mark:low.to vault
+cmd suit.note dummy
+need cmd wear dummy xo_jackal
+wait 1
+assert suit.was? dummy reflexes x 0.5
+assert suit.was? dummy range + -3
+assert suit.was? dummy fire x 0.65
+assert suit.was? dummy tu + 0
+
+section devastator
+need cmd wear dummy xo_devastator
+wait 1
+need assert wears? dummy xo_devastator
+assert armour? dummy == 95
+cmd hp dummy 900
+cmd xo_hit ap0 dummy front 100
+assert xo_lost? == 5
+cmd hp dummy 900
+cmd xo_hit laser dummy front 100
+assert xo_lost? == 5
+cmd hp dummy 900
+cmd xo_hit ap20 dummy front 100
+assert xo_lost? == 5
+cmd hp dummy 900
+cmd xo_hit ap40 dummy front 100
+assert xo_lost? == 5
+cmd hp dummy 900
+cmd xo_hit ap90 dummy front 100
+assert xo_lost? == 35
+assert resist? dummy gas == 100
+assert suit.cells? dummy belt "xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx"
+assert suit.cells? dummy pack "xxxxx xxxxx xxxxx xxxxx"
+assert suit.fits? dummy xo_trauma_kit belt 3,2
+assert suit.fits? dummy xo_trauma_kit belt 0,3
+assert suit.fits? dummy xo_trauma_kit belt 3,5
+assert !suit.fits? dummy xo_trauma_kit belt 1,3
+assert !suit.fits? dummy xo_trauma_kit belt 2,4
+assert suit.value? dummy strength == 100
+assert !suit.way? dummy mark:low.to vault
+cmd suit.note dummy
+need cmd wear dummy xo_jackal
+wait 1
+assert suit.was? dummy reflexes x 0.5
+assert suit.was? dummy range + -3
+assert suit.was? dummy fire x 0.8
+assert suit.was? dummy tu + 0

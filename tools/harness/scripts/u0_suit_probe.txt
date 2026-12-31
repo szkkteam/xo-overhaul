@@ -1,0 +1,77 @@
+# Every new command of the suit scripts (suit.*) once. No question about the mod: a red line here is a fault of the test mod or of the scene, and the scripts u1 to u5 that use this command are worthless until it is mended.
+# Mod: _xo_slice10q or later. --dll tools/harness/next11/XoAutoTest.dll. About 4 minutes. Best run alone and early, so that there is time to repair.
+# needs: strategy
+policy dialogs cancel
+wait 3
+wait strategy
+cmd clock stop
+must cmd seat *
+# the first seat carries a shield: he gets no part here
+must cmd man bearer next
+must cmd man one next
+must cmd man two next
+must cmd man mate next
+must cmd give xo_sentinel 2
+must cmd give xo_jackal 2
+must cmd give exosuit^jetpack 2
+must cmd give grenade_plasma 40
+wait 0.5
+cmd screen GeoscapeMain
+wait 1
+must cmd soldier one
+wait 2
+must cmd suit.empty one
+must cmd suit.pick one xo_sentinel(\.|$)
+wait 1
+must cmd suit.click one jetpack
+wait 1
+must assert suit.box? one jetpack on
+assert suit.module? one jetpack
+assert suit.has? one xo_sentinel == 1
+assert suit.waits? one == 0
+cmd suit.count
+must cmd suit.cell one grenade_plasma 0,0
+assert suit.lies? one grenade_plasma 0,0
+assert suit.count?
+cmd give grenade_plasma 1
+assert !suit.count?
+cmd suit.empty one
+assert suit.has? one grenade_plasma == 0
+cmd suit.fill one grenade_plasma
+assert suit.has? one grenade_plasma > 10
+shot u0_page new
+cmd screen GeoscapeMain
+wait 1
+cmd daylight day
+must mission terror/terror.tier0
+must cmd nowin on
+must cmd men
+cmd reveal
+cmd kill alien:*
+cmd calm soldier:*
+cmd suit.note one
+must cmd wear one xo_jackal
+wait 1
+assert suit.was? one hp + 0
+assert suit.value? one hp > 0
+cmd strip one
+assert suit.cells? one pack "xxxx. xxxx. xxxx."
+assert suit.fits? one xo_trauma_kit pack 0,0
+must cmd lane open two 6
+must cmd put two mark:open.from
+assert suit.way? two mark:open.to walk
+assert !suit.way? two mark:open.to fly
+must cmd put mate free:mark:open.from
+cmd hp mate 30
+cmd suit.bleed mate 2
+assert suit.value? mate bleed == 2
+must cmd strip two
+must cmd stow two weapon medikit belt
+cmd tu two max
+must cmd suit.use two medikit mate
+until 20 suit.idle? two
+assert suit.value? mate bleed == 0
+must cmd put mate far:two:12
+assert suit.refuses? two medikit mate
+cmd suit.hold mate .
+until 10 suit.idle? mate

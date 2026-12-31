@@ -1,0 +1,110 @@
+# Every new command of MachinePages.cs once, before the long scripts (first in the queue): a line that fails here is a fault of the harness and spoils the same section of v1 to v5.
+# Mod: _xo_slice10q or later. --dll tools/harness/next11/XoAutoTest.dll. About 4 minutes.
+# needs: strategy
+cmd nogameover
+cmd xo_module tactics off
+cmd project.force engineering/xo_tank_scimitar
+cmd project.force engineering/xo_mech_spiritwolf
+cmd give xo_scimitar_composite 1
+cmd give item/weapon/vehicle_cannon_gauss(\.|$) 1
+cmd give item/ammo/vehicle_cannon_gauss(\.|$) 3
+wait 2
+cmd cashnote
+cmd clock stop
+must cmd soldier ^Scimitar-
+wait 2.5
+assert page.shows? name ^Scimitar
+cmd page.shows? armour .
+cmd page.shows? secondary .
+assert page.offers? plate ^xo_scimitar == 2
+assert page.offers? gun ^vehicle_cannon_gauss$ == 1
+cmd page.plate ^xo_scimitar_composite$
+wait 1
+assert page.shows? plate "^Scimitar Composite Plates"
+cmd page.gun ^vehicle_cannon_gauss$ primary
+wait 1
+assert page.shows? primary ^vehicle_cannon_gauss$
+shot page new
+assert cashdrop? == 0
+cmd screen GeoscapeMain
+wait 1
+cmd unseat 3
+must cmd seat ^Scimitar-
+must cmd seat ^Spiritwolf-
+wait 0.5
+cmd daylight day
+must mission terror/terror.tier0 400
+must cmd nowin on
+must cmd name tank ^Scimitar-
+must cmd name mech ^Spiritwolf-
+must cmd name man soldier:0
+must cmd name man2 soldier:1
+# from here on nobody but the units of the script acts
+cmd kill alien:*
+cmd kill local:*
+wait 4
+cmd doorspot door mech
+cmd door? door closed
+# only a look: 0 for both = no stairs on this map
+cmd floors? mech > 0
+cmd floors? man > 0
+cmd wallline wall tank 5
+cmd vaultspot low man
+assert wayvaults? low man
+assert !wayvaults? low mech
+cmd strip man
+cmd stow man weapon medikit belt
+cmd hp man2 20
+assert cantreat? man man2
+assert !cantreat? man mech
+cmd lane l tank 7
+cmd put tank mark:l.from
+cmd tu tank max
+cmd select tank
+cmd face tank mark:l.to
+wait 1
+assert smoke? mark:l.to 5 == 0
+# armed on the page, magazine in the stores: loaded in the battle
+assert hand? tank /vehicle_cannon_gauss\.json$
+assert ammo? tank > 0
+cmd hudgun tank secondary "Normal Shot"
+assert hand? tank vehicle_smokelauncher
+wait 0.5
+shot second_weapon new
+cmd shootground tank mark:l.to
+wait 6
+assert ammo? tank == 3
+assert smoke? mark:l.to 6 >= 5
+cmd aimnote tank
+cmd armside tank vehicle_rangefinder_advanced none
+wait 1
+assert aimgain? tank == 15
+cmd armside tank vehicle_smg_gauss clip=vehicle_smg_gauss
+wait 1
+cmd tu tank max
+cmd hudgun tank secondary "Short Burst"
+assert hand? tank vehicle_smg_gauss
+need cmd spawn sebillian/default/soldier/default alien free:tank as t loadout=^sebillian.default.soldier.default$
+wait 1
+cmd hp t 3000
+cmd tu t 0
+# seen before the shot: who turns for a shot and sees a new alien only turns (vanilla)
+cmd face tank t
+wait 1
+cmd tu tank max
+fire tank t "Short Burst"
+assert fired?
+assert ammoused? == 4
+shot battle new
+# and back to the main gun
+wait 1
+cmd tu tank max
+need cmd pickgun tank primary
+need until 10 hand? tank /vehicle_cannon_gauss\.json$
+cmd hudgun tank primary "Normal Shot"
+fire tank t "Normal Shot"
+assert fired?
+assert ammoused? == 1
+section end
+assert nofail?
+quit

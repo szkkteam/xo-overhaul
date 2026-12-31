@@ -1,0 +1,129 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/projects/research/research_duration_autocomplete.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_air_awacs",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "AWACS",
+    "$t": "Name"
+   },
+   {
+    "$content": "A slow aircraft with a large dish can see what a fast one flies into. This one sees three times as far as an interceptor, and the squadron it flies with sees as far as it does. It carries no weapons and cannot evade, so keep it away from the fight.\n\nYou can then build: AWACS Aircraft",
+    "$t": "Description"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 0.0,
+    "$t": "ProgressPoints"
+   },
+   {
+    "$content": [
+     {
+      "Operator": "Any",
+      "Number": 0,
+      "selector": {
+       "Player": "xenonauts",
+       "$t": "PlayerSe"
+      },
+      "prerequisites": [
+       {
+        "Selector": {
+         "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+         "$t": "GEntitySe"
+        },
+        "Quantity": 0,
+        "Item": {
+         "$content": "ST-::-item/datacore_observer.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": false,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Unlocks",
+        "$t": "AggregateItemsPq"
+       },
+       {
+        "Selector": {
+         "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+         "$t": "GEntitySe"
+        },
+        "Quantity": 0,
+        "Item": {
+         "$content": "ST-::-item/datacore_scout.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": false,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Unlocks",
+        "$t": "AggregateItemsPq"
+       }
+      ],
+      "Variant": "Unlocks",
+      "$t": "ADelegatePq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_signal_intercept.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/aircraft_aerial_warfare.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_escort_doctrine.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_air_corsair.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "TriggerEffects": {},
+    "EntryEffects": {},
+    "ExitEffects": {},
+    "Prerequisites": {},
+    "State": "Setup",
+    "$t": "ProjectFSM"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

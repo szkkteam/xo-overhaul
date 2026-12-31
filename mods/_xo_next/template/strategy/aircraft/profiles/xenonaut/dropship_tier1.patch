@@ -1,0 +1,20 @@
+{
+  "$version": 1,
+  "target": "template/strategy/aircraft/profiles/xenonaut/dropship_tier1.json",
+  "operations": [
+    {"op": "test", "path": "/_components/<InventoryTemplate>/Value/_components/<TemplateRelationships>/ManyLinkTemplates/Xenonauts.Common.Components.Item.InventorySlotsLink/0/Value/_components/<InventorySlotSize>/_val", "value": 8.0},
+    {"op": "test", "path": "/_components/<InventoryTemplate>/Value/_components/<TemplateRelationships>/ManyLinkTemplates/Xenonauts.Common.Components.Item.InventorySlotsLink/0/Value/_components/<StrikeTeamSlotPreferredPositions>/$content", "value": [[0.0, 0.0, 0.0], [0.0, 0.0, 1.0], [0.0, 0.0, 2.0], [1.0, 0.0, 0.0], [1.0, 0.0, 1.0], [1.0, 0.0, 2.0], [2.0, 0.0, 0.0], [2.0, 0.0, 1.0]]},
+    {"op": "test", "path": "/_components/<TemplateRelationships>/ManyLinkTemplates/Xenonauts.Common.Components.Item.InventorySlotsLink/0/Value/_components/<InventorySlotSize>/_val", "value": 8.0},
+    {"op": "test", "path": "/_components/<TemplateRelationships>/ManyLinkTemplates/Xenonauts.Common.Components.Item.InventorySlotsLink/0/Value/_components/<StrikeTeamSlotPreferredPositions>/$content", "value": [[0.0, 0.0, 0.0], [0.0, 0.0, 1.0], [0.0, 0.0, 2.0], [1.0, 0.0, 0.0], [1.0, 0.0, 1.0], [1.0, 0.0, 2.0], [2.0, 0.0, 0.0], [2.0, 0.0, 1.0]]},
+    {"op": "test", "path": "/_components/<StrikeTeamPrerequisites>/$content/<StrikeTeamMechanicalMembersLimitPq>/Limit", "value": 1},
+    {"op": "replace", "path": "/_components/<InventoryTemplate>/Value/_components/<TemplateRelationships>/ManyLinkTemplates/Xenonauts.Common.Components.Item.InventorySlotsLink/0/Value/_components/<InventorySlotSize>/_max", "value": 16.0},
+    {"op": "replace", "path": "/_components/<InventoryTemplate>/Value/_components/<TemplateRelationships>/ManyLinkTemplates/Xenonauts.Common.Components.Item.InventorySlotsLink/0/Value/_components/<InventorySlotSize>/_val", "value": 16.0},
+    {"op": "replace", "path": "/_components/<InventoryTemplate>/Value/_components/<TemplateRelationships>/ManyLinkTemplates/Xenonauts.Common.Components.Item.InventorySlotsLink/0/Value/_components/<InventorySlotSize>/_min", "value": 16.0},
+    {"op": "replace", "path": "/_components/<InventoryTemplate>/Value/_components/<TemplateRelationships>/ManyLinkTemplates/Xenonauts.Common.Components.Item.InventorySlotsLink/0/Value/_components/<StrikeTeamSlotPreferredPositions>/$content", "value": [[0.0, 0.0, 0.0], [0.0, 0.0, 1.0], [0.0, 0.0, 2.0], [1.0, 0.0, 0.0], [1.0, 0.0, 1.0], [1.0, 0.0, 2.0], [2.0, 0.0, 0.0], [2.0, 0.0, 1.0], [2.0, 0.0, 2.0], [3.0, 0.0, 0.0], [3.0, 0.0, 1.0], [3.0, 0.0, 2.0], [4.0, 0.0, 0.0], [4.0, 0.0, 1.0], [4.0, 0.0, 2.0], [5.0, 0.0, 0.0]]},
+    {"op": "replace", "path": "/_components/<TemplateRelationships>/ManyLinkTemplates/Xenonauts.Common.Components.Item.InventorySlotsLink/0/Value/_components/<InventorySlotSize>/_max", "value": 16.0},
+    {"op": "replace", "path": "/_components/<TemplateRelationships>/ManyLinkTemplates/Xenonauts.Common.Components.Item.InventorySlotsLink/0/Value/_components/<InventorySlotSize>/_val", "value": 16.0},
+    {"op": "replace", "path": "/_components/<TemplateRelationships>/ManyLinkTemplates/Xenonauts.Common.Components.Item.InventorySlotsLink/0/Value/_components/<InventorySlotSize>/_min", "value": 16.0},
+    {"op": "replace", "path": "/_components/<TemplateRelationships>/ManyLinkTemplates/Xenonauts.Common.Components.Item.InventorySlotsLink/0/Value/_components/<StrikeTeamSlotPreferredPositions>/$content", "value": [[0.0, 0.0, 0.0], [0.0, 0.0, 1.0], [0.0, 0.0, 2.0], [1.0, 0.0, 0.0], [1.0, 0.0, 1.0], [1.0, 0.0, 2.0], [2.0, 0.0, 0.0], [2.0, 0.0, 1.0], [2.0, 0.0, 2.0], [3.0, 0.0, 0.0], [3.0, 0.0, 1.0], [3.0, 0.0, 2.0], [4.0, 0.0, 0.0], [4.0, 0.0, 1.0], [4.0, 0.0, 2.0], [5.0, 0.0, 0.0]]},
+    {"op": "replace", "path": "/_components/<StrikeTeamPrerequisites>/$content/<StrikeTeamMechanicalMembersLimitPq>/Limit", "value": 16}
+  ]
+}

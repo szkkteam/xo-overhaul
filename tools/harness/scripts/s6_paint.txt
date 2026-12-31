@@ -1,0 +1,25 @@
+# Slice 6, paint of held things: the Goliath's shell and cannon keep our paint and their size when the game makes them again. Mod: _xo_next
+# needs: strategy
+cmd daylight day
+must mission terror/terror.tier0
+cmd reveal
+cmd name man soldier:0
+must cmd spawn ^drone.default.gundrone_heavy.default alien free:man:4 as goliath
+wait 1
+assert xo_size? goliath == 1.35
+assert xo_painted? goliath
+cmd focus goliath
+wait 1
+assert visible? goliath
+shot goliath_before_swap
+cmd xo_swap goliath
+wait 2
+assert xo_newheld? goliath
+assert xo_painted? goliath
+assert xo_heldsize? goliath == 1.35
+cmd focus goliath
+wait 1
+assert visible? goliath
+shot goliath_after_swap
+assert nofail?
+quit

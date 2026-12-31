@@ -1,0 +1,99 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-item/ammo/vehicle_smokelauncher.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_vehicle_mortar",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Vehicle Mortar Ammo",
+    "$t": "Name"
+   },
+   {
+    "$content": "Fires a marker round in a high arc. The danger zone lights up at the end of the round, and one round later up to three shells land in it.\n\nAnybody in the zone can be hit, friend or foe. It is best for driving the enemy out of cover. The strike comes even if the caller dies. Its kills count for nobody. It carries four rounds per mission.",
+    "$t": "Description"
+   },
+   {
+    "$content": "xo_mortar",
+    "$t": "AmmoStandard"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 0.0,
+    "$t": "DamageModifier"
+   },
+   {
+    "Range": 0.6,
+    "Force": 500.0,
+    "NonDestructive": true,
+    "SpawnOnExplosion": [
+     {
+      "Chance": 100,
+      "Quantity": {
+       "Value": 0,
+       "IsSet": false
+      },
+      "Template": {
+       "$content": "GC-::-blueprints/common/common/simple/effect/environmental/strike/xo_mark_mortar.json",
+       "$t": "ar_Template"
+      },
+      "SpawnStyles": {
+       "Value": [
+        "SpawnAsGas",
+        "SearchNeighboursForSpace"
+       ],
+       "IsSet": true
+      },
+      "AIWorth": 0.0
+     }
+    ],
+    "$t": "DamageVector",
+    "$valuetype": "Xenonauts.GroundCombat.Components.DamageVectorComponent+ExplosionVector"
+   },
+   {
+    "_min": 0.0,
+    "_val": 4.0,
+    "_max": 4.0,
+    "$t": "Shots"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/ammo/xo_vehicle_mortar.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

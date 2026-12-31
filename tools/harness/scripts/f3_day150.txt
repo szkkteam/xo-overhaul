@@ -1,0 +1,164 @@
+# The first 150 days of f2_days (made from it, not by hand) for a picture of the research list
+# 300 days of campaign as a player has them: no exception, a late save loads, the research list on day 150 and 300
+# written by tools/xo_livetest.py --campaign, do not edit
+# needs: strategy
+policy missions autoresolve
+cmd nogameover
+cmd cash 50000000
+days 10
+assert exceptions? == 0
+cmd nogameover
+cmd regions.hold
+cmd cash 3000000
+cmd evidence item/corpse/captured_cleaner_agent item/corpse/captured_commander item/corpse/corpse_cleaner item/corpse/corpse_cleaner_agent item/corpse/corpse_commander item/token_atlas_base item/weapon/ballistic_pistol item/weapon/ballistic_smg_local
+wait 1
+cmd project.play research/abstract_waveform_analysis research/vehicle_mars
+wait 1
+days 10
+assert exceptions? == 0
+cmd nogameover
+cmd regions.hold
+cmd cash 3000000
+cmd evidence item/datacore_mimic item/weapon/medikit
+wait 1
+cmd project.play research/autopsy_cleaner_commander research/cleaner_2
+wait 1
+cmd project.play research/xo_perimeter_study
+wait 1
+days 10
+assert exceptions? == 0
+cmd nogameover
+cmd regions.hold
+cmd cash 3000000
+cmd evidence item/alloys item/corpse/corpse_secton item/objective_cleaner_data item/weapon/alien_magnetic_weapon item/weapon/ballistic_rifle
+wait 1
+cmd project.play research/interrogation_commander research/xo_cleaner_arsenal research/xo_int_cleaner_command
+wait 1
+days 10
+assert exceptions? == 0
+cmd nogameover
+cmd regions.hold
+cmd cash 3000000
+cmd evidence item/corpse/captured_cleaner_soldier item/corpse/captured_secton item/corpse/corpse_cleaner_soldier item/objective_cleaner_supplies item/weapon/alien_biter_launcher item/weapon/ballistic_rifle_cleanermag
+wait 1
+cmd project.play research/armour_soldier_warden
+wait 1
+days 10
+assert exceptions? == 0
+cmd nogameover
+cmd regions.hold
+cmd cash 3000000
+cmd evidence item/alenium item/corpse/captured_cleaner_leader item/corpse/corpse_mantid item/datacore_scout
+wait 1
+cmd project.play research/aircraft_aerial_warfare
+wait 1
+cmd projects.finish engineering/ 6
+cmd where
+days 10
+assert exceptions? == 0
+cmd nogameover
+cmd regions.hold
+cmd cash 3000000
+cmd evidence item/corpse/captured_mantid item/corpse/corpse_mentarch
+wait 1
+cmd project.play research/abstract_xenobiology research/xo_salvage_protocol
+wait 1
+days 10
+assert exceptions? == 0
+cmd nogameover
+cmd regions.hold
+cmd cash 3000000
+cmd project.play research/alien_weapons_magnetic research/xo_autopsy_secton_warden
+wait 1
+cmd project.play research/xo_division_tech
+wait 1
+days 10
+assert exceptions? == 0
+cmd nogameover
+cmd regions.hold
+cmd cash 3000000
+cmd evidence item/alien_hyperdrive item/corpse/captured_mentarch item/corpse/captured_sebillian_large
+wait 1
+cmd project.play research/building_alenium_generator research/xo_field_webbing research/xo_suppression_study
+wait 1
+days 10
+assert exceptions? == 0
+cmd nogameover
+cmd regions.hold
+cmd cash 3000000
+cmd evidence item/corpse/corpse_wraith item/corpse/corpse_xo_swarm_drone item/weapon/alien_grenade_poisongas
+wait 1
+cmd project.play research/weapon_lasers research/xo_armour_jackal
+wait 1
+days 10
+assert exceptions? == 0
+cmd nogameover
+cmd regions.hold
+cmd cash 3000000
+cmd evidence item/corpse/captured_sebillian item/corpse/corpse_sebillian item/datacore_destroyer item/weapon/alien_lance_weapon item/weapon/alien_plasma_weapon
+wait 1
+cmd project.play research/interrogation_mentarch research/interrogation_secton research/xo_black_market
+wait 1
+cmd projects.finish engineering/ 6
+cmd where
+save f2_mid
+load f2_mid
+wait strategy 60
+assert strategy?
+policy missions autoresolve
+days 10
+assert exceptions? == 0
+cmd nogameover
+cmd regions.hold
+cmd cash 3000000
+cmd evidence item/corpse/captured_wraith item/corpse/corpse_sebillian_large item/corpse/corpse_servitor
+wait 1
+cmd project.play research/abstract_ufo_hull_plating research/autopsy_brute
+wait 1
+days 10
+assert exceptions? == 0
+cmd nogameover
+cmd regions.hold
+cmd cash 3000000
+cmd evidence item/corpse/corpse_xo_chieftain item/token_cleaner_base
+wait 1
+cmd project.play research/abstract_quantum_teleportation
+wait 1
+days 10
+assert exceptions? == 0
+cmd nogameover
+cmd regions.hold
+cmd cash 3000000
+cmd evidence item/corpse/captured_reaper item/datacore_fighter
+wait 1
+cmd project.play research/aircraft_dropship_tier2
+wait 1
+days 10
+assert exceptions? == 0
+cmd nogameover
+cmd regions.hold
+cmd cash 3000000
+cmd evidence item/corpse/corpse_andron item/corpse/corpse_xo_shieldbearer item/corpse/corpse_xo_wraith_stalker item/datacore_defender item/weapon/alien_beacon
+wait 1
+cmd project.play research/aircraft_interceptor_tier2 research/weapon_lasers_heavy research/xo_trauma_kit
+wait 1
+days 10
+assert exceptions? == 0
+cmd nogameover
+cmd regions.hold
+cmd cash 3000000
+cmd evidence item/corpse/captured_psyon item/weapon/alien_grenade item/weapon/alien_wave_weapon
+wait 1
+cmd project.play research/alien_weapons_plasma research/interrogation_psyon research/interrogation_wraith
+wait 1
+cmd projects.finish engineering/ 6
+cmd where
+cmd clock stop
+wait strategy 180
+wait 3
+wait strategy 180
+cmd screen ResearchQueue
+wait 2
+shot research_day_150
+assert nofail?
+quit

@@ -1,0 +1,75 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-item/weapon/vehicle_smg_gauss.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_vehicle_smg_mag",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "MAG Autorifle (Vehicle)",
+    "$t": "Name"
+   },
+   {
+    "_min": 0.0,
+    "_val": 44.0,
+    "_max": 3.402823e+38,
+    "$t": "Damage"
+   },
+   {
+    "$content": "A MAG rifle on a vehicle mount, with a large magazine that cannot be reloaded in the field. The weight of the vehicle steadies its bursts.",
+    "$t": "Description"
+   },
+   {
+    "_min": 0.0,
+    "_val": 16.0,
+    "_max": 100.0,
+    "$t": "ArmourPenetration"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/vehicle/xo_vehicle_smg_mag.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/vehicle/xo_vehicle_smg_mag_mask.png",
+    "$t": "Silhouette"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/weapon/xo_vehicle_smg_mag.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

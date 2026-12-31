@@ -1,0 +1,28 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/weapon/mind_shield.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Name>/$content",
+   "value": "Mind Shield"
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "$content": "A lined helmet insert. Its wearer takes no psionic damage and has 20 more Bravery, but he can still be mind-controlled. It is bulky and needs a hand slot, the belt or the backpack.",
+    "$t": "Description"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "$content": "NL-::-ui/tooltip/item/weapon/tooltip_undersuit.prefab",
+    "$valuetypekey": "ar_GameObject",
+    "$t": "TooltipReference"
+   }
+  }
+ ]
+}

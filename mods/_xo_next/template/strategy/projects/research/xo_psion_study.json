@@ -1,0 +1,120 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/projects/research/autopsy_autocomplete.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_psion_study",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Psion Master Study",
+    "$t": "Name"
+   },
+   {
+    "$content": "A Psion Master does not let go of a soldier after a turn, as others do. He holds him until he is killed, stunned or pinned down by fire, so shoot at him and not at your own man. The workshop can now build the Mind Shield MK2, which stops mind control and adds 30 Bravery, but each one takes the body of a Psion Master.\n\nYou can then build: Mind Shield MK2",
+    "$t": "Description"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 0.0,
+    "$t": "ProgressPoints"
+   },
+   {
+    "$content": [
+     {
+      "Operator": "Any",
+      "Number": 0,
+      "selector": {
+       "Player": "xenonauts",
+       "$t": "PlayerSe"
+      },
+      "prerequisites": [
+       {
+        "Selector": {
+         "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+         "$t": "GEntitySe"
+        },
+        "Quantity": 0,
+        "Item": {
+         "$content": "ST-::-item/corpse/captured_xo_psion_master.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": false,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Unlocks",
+        "$t": "AggregateItemsPq"
+       },
+       {
+        "Selector": {
+         "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+         "$t": "GEntitySe"
+        },
+        "Quantity": 0,
+        "Item": {
+         "$content": "ST-::-item/corpse/captured_eternal.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": false,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Unlocks",
+        "$t": "AggregateItemsPq"
+       },
+       {
+        "Selector": {
+         "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+         "$t": "GEntitySe"
+        },
+        "Quantity": 0,
+        "Item": {
+         "$content": "ST-::-item/corpse/captured_psyon_leader.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": false,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Unlocks",
+        "$t": "AggregateItemsPq"
+       }
+      ],
+      "Variant": "Unlocks",
+      "$t": "ADelegatePq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_genome_psyon.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "TriggerEffects": {},
+    "EntryEffects": {},
+    "ExitEffects": {},
+    "Prerequisites": {},
+    "State": "Setup",
+    "$t": "ProjectFSM"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

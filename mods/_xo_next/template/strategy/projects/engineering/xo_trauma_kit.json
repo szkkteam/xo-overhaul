@@ -1,0 +1,113 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/projects/engineering/engineering_duration0.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_trauma_kit",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 30.0,
+    "$t": "ProgressPoints"
+   },
+   {
+    "$content": "Field Trauma Kit",
+    "$t": "Name"
+   },
+   {
+    "$content": "Produces one Field Trauma Kit. It stops bleeding in half the time of a Medikit and weighs a third as much, but it heals only a little.",
+    "$t": "Description"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/xo_trauma_kit.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Operator": "All",
+      "Number": 0,
+      "selector": {
+       "Player": "xenonauts",
+       "$t": "PlayerSe"
+      },
+      "prerequisites": [
+       {
+        "value": 6000.0,
+        "Variant": "Cost",
+        "$t": "CashPq"
+       }
+      ],
+      "Variant": "Cost",
+      "$t": "ADelegatePq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_trauma_kit.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "TriggerEffects": {},
+    "EntryEffects": {
+     "Finished": [
+      {
+       "selector": {
+        "Target": null,
+        "$t": "MyGeoBaseSe"
+       },
+       "effects": [
+        {
+         "Quantity": 1.0,
+         "Rounding": "None",
+         "Item": {
+          "$content": "ST-::-item/weapon/xo_trauma_kit.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "DeltaItemEffect"
+        }
+       ],
+       "$t": "ADelegateEffect"
+      }
+     ]
+    },
+    "ExitEffects": {},
+    "Prerequisites": {},
+    "State": "Setup",
+    "$t": "ProjectFSM"
+   },
+   {
+    "$content": [
+     {
+      "$content": "ST-::-sort_categories/project/engineering/soldier_equipment.json",
+      "$t": "ar_Template"
+     }
+    ],
+    "$t": "SortCategoriesReference"
+   },
+   {
+    "$content": 11.0,
+    "$t": "SortOrder"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

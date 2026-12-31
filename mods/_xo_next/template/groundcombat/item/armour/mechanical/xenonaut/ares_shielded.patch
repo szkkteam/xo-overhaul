@@ -1,0 +1,76 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/armour/mechanical/xenonaut/ares_shielded.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<HitPoints>/_val",
+   "value": 50.0
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "kinetic": {
+     "_min": 0.0,
+     "_val": 89.0,
+     "_max": 100.0
+    },
+    "shock": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "chemical": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "default": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "thermal": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "gas": {
+     "_min": 0.0,
+     "_val": 100.0,
+     "_max": 100.0
+    },
+    "psionic": {
+     "_min": 0.0,
+     "_val": 100.0,
+     "_max": 100.0
+    },
+    "suppression": {
+     "_min": 0.0,
+     "_val": 100.0,
+     "_max": 100.0
+    },
+    "alien_atmosphere": {
+     "_min": 0.0,
+     "_val": 100.0,
+     "_max": 100.0
+    },
+    "energy": {
+     "_min": 0.0,
+     "_val": 89.0,
+     "_max": 100.0
+    },
+    "$t": "Resistances"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "$content": "Sloped plates for the ARES hull. They turn aside 89% of the damage of solid shot and energy weapons. Fire, explosives and EMP still do full damage.",
+    "$t": "Description"
+   }
+  }
+ ]
+}

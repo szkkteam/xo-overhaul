@@ -1,0 +1,25 @@
+# A campaign saved with the release before gets the Field Manual when it loads, without a window full of pages, and keeps it
+# Mod: from _xo_slice11c on, with --before xo_overhaul:m1_1_save.txt
+must load m1_old
+wait strategy 60
+cmd nogameover
+assert exceptions? == 0
+shot after_load
+days 1
+must cmd screen XenopediaBrowser
+wait 3
+assert pages.open? xo_manual_ == 8
+cmd page xo_manual_kit
+wait 1
+shot manual_in_old_campaign
+cmd screen GeoscapeMain
+wait 2
+save m1_new
+must load m1_new
+wait strategy 60
+must cmd screen XenopediaBrowser
+wait 3
+assert pages.open? xo_manual_ == 8
+assert exceptions? == 0
+assert nofail?
+quit

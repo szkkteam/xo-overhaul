@@ -1,0 +1,9 @@
+{
+  "_doc": "From where a machine is hit (all units that EMP hurts, on both sides). The angle is measured between its front and the attacker. Up to frontDegrees the worn armour counts in full, beyond rearDegrees x rear, between them x side. Fire, gas, mines and blasts of dying units always meet full armour. showText: SIDE or REAR floats over the machine when armour was lost that way.",
+  "schema": 1,
+  "frontDegrees": 60,
+  "rearDegrees": 120,
+  "side": 0.75,
+  "rear": 0.5,
+  "showText": true
+}

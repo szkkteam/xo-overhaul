@@ -1,0 +1,30 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/items/inventory_module_unlimitedqty.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_gas_filter",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Gas Filter",
+    "$t": "Name"
+   },
+   {
+    "$content": 102.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "ExcludeFromBaseStoresSell,Transferable",
+    "$t": "SItemMeta"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

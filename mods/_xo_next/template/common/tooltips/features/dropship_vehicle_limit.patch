@@ -1,0 +1,25 @@
+{
+ "$version": 1,
+ "target": "template/common/tooltips/features/dropship_vehicle_limit.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Description>/$content",
+   "value": "A dropship cannot carry more vehicles than its Vehicle Limit due to the greater weight of a vehicle compared to a soldier (more advanced dropships are capable of carrying more vehicles)."
+  },
+  {
+   "op": "test",
+   "path": "/_components/<LocalizableGUID>/$content/1/GUID",
+   "value": "b2d78dab-34be-4597-889d-7313db3f080e"
+  },
+  {
+   "op": "remove",
+   "path": "/_components/<LocalizableGUID>/$content/1"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Description>/$content",
+   "value": "A dropship can carry a vehicle in every seat, so its Vehicle Limit is the same as its number of seats (more advanced dropships have more seats)."
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "$version": 1,
+ "target": "template/common/xenopedia_entries/xenopedia_cleaner_2.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Description>/$content",
+   "value": "Although the unknown extraterrestrial forces scouting our planet remain the ultimate threat to humanity, their work has been assisted by a mysterious human organisation known informally as the \"Cleaners\".\n\nWe know little about the Cleaners beyond the fact that they invariably appear within a few hours of suspected alien activity, forcibly taking any eyewitnesses into custody and erasing all evidence that might hint at an extraterrestrial presence.\n\nImportant missions are always handled by teams of Cleaner soldiers carrying military rifles and wearing distinctive green hazmat suits / rebreathers that entirely conceal their identities. More mundane work is usually handled by besuited agents with similar equipment to law enforcement personnel.\n\nAs anyone that develops an interest in the Cleaners tends to disappear without trace, we previously avoided probing too deeply into their organisation. In turn, the Cleaners largely left us alone - one suspects Operations Division's monomaniacal focus on operational security made monitoring our activities far too difficult to be worthwhile. \n\nObviously, this equation has now changed. The Cleaners are clearly devoting significant resources to eliminating us, and we must be prepared to fight them directly if we wish to learn more about our alien enemies.\n\nI hope you and your men are equal to the task, Commander - if we cannot defeat the Cleaners, humanity will stand no chance against their extraterrestrial masters."
+  },
+  {
+   "op": "test",
+   "path": "/_components/<LocalizableGUID>/$content/1/GUID",
+   "value": "b39632b7-60c4-46cb-918b-7a726383756c"
+  },
+  {
+   "op": "remove",
+   "path": "/_components/<LocalizableGUID>/$content/1"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Description>/$content",
+   "value": "Although the unknown extraterrestrial forces scouting our planet remain the ultimate threat to humanity, their work has been assisted by a mysterious human organisation known informally as the \"Cleaners\".\n\nWe know little about the Cleaners beyond the fact that they invariably appear within a few hours of suspected alien activity, forcibly taking any eyewitnesses into custody and erasing all evidence that might hint at an extraterrestrial presence.\n\nImportant missions are always handled by teams of Cleaner soldiers carrying military rifles and wearing distinctive green hazmat suits / rebreathers that entirely conceal their identities. More mundane work is usually handled by besuited agents with similar equipment to law enforcement personnel.\n\nAs anyone that develops an interest in the Cleaners tends to disappear without trace, we previously avoided probing too deeply into their organisation. In turn, the Cleaners largely left us alone - one suspects Operations Division's monomaniacal focus on operational security made monitoring our activities far too difficult to be worthwhile. \n\nObviously, this equation has now changed. The Cleaners are clearly devoting significant resources to eliminating us, and we must be prepared to fight them directly if we wish to learn more about our alien enemies. A living officer is worth more to us than ten dead ones: have your men carry Stun Batons, and bring the next Cleaner leader or alien officer back alive.\n\nI hope you and your men are equal to the task, Commander - if we cannot defeat the Cleaners, humanity will stand no chance against their extraterrestrial masters."
+  }
+ ]
+}

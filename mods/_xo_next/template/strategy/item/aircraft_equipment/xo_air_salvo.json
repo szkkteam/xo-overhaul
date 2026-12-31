@@ -1,0 +1,108 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/items/aircraft/missile_light.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_air_salvo",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Salvo Rack",
+    "$t": "Name"
+   },
+   {
+    "$content": "Six small guided missiles in one rack. It fires two per second, each at a random enemy within range 8, so one aircraft can harass a whole escort at once. Each missile does 5 to 9 damage and pierces light plating; the plating of a big ship still stops it. Two racks take so much power that a small aircraft has none left for plating.",
+    "$t": "Description"
+   },
+   {
+    "_min": 0.0,
+    "_val": 6.0,
+    "_max": 6.0,
+    "$t": "ACAmmo"
+   },
+   {
+    "$content": "RandomEnemy",
+    "$t": "ACAttackMode"
+   },
+   {
+    "$content": "ST-::-ui/aircombat/weapons/xo_air_salvo.png",
+    "$t": "ACUIPortrait"
+   },
+   {
+    "$content": "ST-::-ui/aircraft_weapons/xo_air_salvo.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": 110,
+    "$t": "ACWeaponArc"
+   },
+   {
+    "_min": 5.0,
+    "_val": 7.0,
+    "_max": 9.0,
+    "$t": "ACWeaponDamage"
+   },
+   {
+    "_min": 1.0,
+    "_val": 1.0,
+    "_max": 1.0,
+    "$t": "ArmourDestruction"
+   },
+   {
+    "_min": 20.0,
+    "_val": 20.0,
+    "_max": 20.0,
+    "$t": "ArmourPenetration"
+   },
+   {
+    "$content": 8.0,
+    "$t": "ACWeaponRange"
+   },
+   {
+    "$content": 0.5,
+    "$t": "ACWeaponReloadTime"
+   },
+   {
+    "_min": 3.0,
+    "_val": 3.0,
+    "_max": 3.0,
+    "$t": "PowerUsage"
+   },
+   {
+    "$content": "xo_air_salvo",
+    "$t": "AircraftEquipmentID"
+   },
+   {
+    "$content": [
+     {
+      "ConsumesAmmo": true,
+      "Shots": 1,
+      "ShotsDelay": 0.0,
+      "EvasiveRollSimulationDamageModifier": 1.0,
+      "Name": "Fire Missile",
+      "Interactive": true,
+      "AutoActivates": true,
+      "CastWhileRetreatActive": false,
+      "CastWhileAfterBurnerActive": false,
+      "StartEffects": [],
+      "FinishEffects": [],
+      "$t": "77"
+     }
+    ],
+    "$t": "ACAbilityDefinitions"
+   },
+   {
+    "$content": "ST-::-projectiles/xenonaut_missile_light.json",
+    "$t": "ProjectileReference",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

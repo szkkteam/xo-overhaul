@@ -1,0 +1,144 @@
+# Medals instead of tracks: points of a medal, the button, the choice, later, save and load, points of old tracks taken back once, Old Hand, real medals of a won mission
+# Mod: from code 1.22.0 on, alone. Needs --dll tools/harness/next11/XoAutoTest.dll. About 6 minutes.
+# needs: strategy
+policy dialogs none
+wait 3
+must cmd seat *
+cmd stats *
+must cmd man vet next
+must cmd man plain next
+must cmd man hand next
+assert dialog? none
+cmd clock stop
+cmd soldier plain
+wait 2
+assert xo_skillbutton? none
+cmd screen GeoscapeMain
+wait 1
+
+section points
+must cmd medal vet AwardForBravery
+cmd history vet xo.medal.AwardForBravery 2
+must cmd medal vet CrimsonHeart
+cmd history vet xo.medal.CrimsonHeart 2
+must cmd award vet clear_mind
+wait 1
+assert history? vet xo.award.clear_mind == 2
+assert gained? vet reflexes == 2
+assert gained? vet accuracy == 1
+assert gained? vet hitPoints == 3
+assert gained? vet bravery == 3
+assert dialog? none
+
+section choice
+cmd soldier vet
+wait 2
+must assert xo_skillbutton? CHOOSE ABILITY
+assert xo_skillfits?
+assert tip? portrait "to choose, Close and Personal or High Ground"
+shot button
+must cmd xo_skillclick
+until 5 dialog? vet "Close and Personal"
+wait 1
+shot dialog_two
+must cmd dialog.pick later
+wait 3
+assert dialog? none
+assert xo_skillbutton? CHOOSE ABILITY
+must cmd xo_skillclick
+until 5 dialog? vet "Close and Personal"
+wait 1
+must cmd dialog.pick 1
+until 8 dialog? vet "Too Angry to Die"
+wait 1
+shot dialog_three
+must cmd dialog.pick 2
+until 8 dialog? vet "Cold Blood"
+wait 1
+must cmd dialog.pick later
+wait 3
+assert history? vet xo.pick.AwardForBravery.high_ground == 1
+assert history? vet xo.pick.AwardForBravery.close_and_personal == 0
+assert history? vet xo.pick.CrimsonHeart.too_angry_to_die == 1
+assert xo_skillbutton? CHOOSE ABILITY
+save s15_choice
+must load s15_choice
+wait strategy 60
+policy dialogs none
+wait 5
+assert dialog? none
+shot one_note
+cmd clock go
+days 0.05
+wait 1
+shot note_later
+cmd soldier vet
+wait 2
+must assert xo_skillbutton? CHOOSE ABILITY
+must cmd xo_skillclick
+until 5 dialog? vet "Cold Blood"
+wait 1
+must cmd dialog.pick 1
+wait 3
+assert dialog? none
+assert xo_skillbutton? none
+assert tip? portrait "High Ground"
+assert tip? portrait "Cold Blood"
+shot all_chosen
+assert gained? vet accuracy == 1
+assert gained? vet hitPoints == 3
+cmd screen GeoscapeMain
+wait 1
+
+section old_points
+cmd history plain xo.ver 1
+cmd history plain xo.track 3
+cmd history plain xo.skill.steady 1
+cmd history plain xo.got.steady.accuracy 5
+cmd history plain xo.got.steady.timeUnits 3
+cmd history plain xo.got.second.accuracy 5
+cmd history plain xo.got.second.hitPoints 5
+# the command writes 1 = a medal of 2.3.0: it gives today's points, and the difference goes once more
+must cmd medal plain GoldenStar
+wait 1
+cmd clock go
+days 0.1
+wait 1
+assert history? plain xo.track == 0
+assert history? plain xo.skill.steady == 0
+assert history? plain xo.got.steady.accuracy == 0
+assert history? plain xo.medal.GoldenStar == 2
+assert gained? plain accuracy == -9
+assert gained? plain timeUnits == -3
+assert gained? plain hitPoints == -5
+assert gained? plain reflexes == 1
+days 0.1
+assert gained? plain accuracy == -9
+assert gained? plain hitPoints == -5
+
+section old_hand
+cmd history hand xo.pick.DistinguishedServiceMedal.old_hand 1
+must mission terror/terror.tier0
+wait 2
+cmd endmission won
+wait strategy 240
+assert won? == 1
+wait 5
+assert dialog? none
+assert history? hand xo.awardgot.old_hand_1.accuracy == 1
+assert history? hand xo.awardgot.old_hand_2.accuracy == 0
+assert history? vet xo.awardgot.old_hand_1.accuracy == 0
+assert medal? hand AwardForCourage
+assert history? hand xo.medal.AwardForCourage == 2
+assert gained? hand bravery >= 3
+shot after_mission
+cmd soldier hand
+wait 2
+must assert xo_skillbutton? CHOOSE ABILITY
+assert tip? portrait "Steel Nerves or Shake It Off"
+shot medal_real
+cmd screen GeoscapeMain
+wait 1
+assert exceptions? == 0
+assert nofail?
+quit

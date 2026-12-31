@@ -1,0 +1,166 @@
+# A6: is a soldier under mind control held and freed as designed, with gear and accuracy as before, also when the mission ends while he is held? Is the Paragon wearer immune?
+# Mod: _xo_next alone. Commands: docs/tools.md (pin, select, mindcontrol, cancontrol?, wear, note, note soldiers, kept?, endmission).
+# The script takes the soldier itself (the game rolls a chance); everything after that is the game's and our code.
+# needs: strategy
+# the values of all soldiers at home: in battle they are about a tenth higher, so kept? compares home with home
+must cmd note soldiers
+must mission terror/terror.tier0
+must cmd nowin on
+cmd kill local:*
+cmd kill alien:*
+wait 3
+cmd mark arena free:soldier:0:5
+cmd mark post mark:arena+2,0
+cmd name man soldier:0
+cmd name guard soldier:1
+cmd name other soldier:2
+cmd put man mark:arena
+cmd put guard mark:arena+0,1
+cmd put other mark:arena+0,-1
+must cmd spawn psyon/default/general/default alien mark:post as master loadout=^psyon.default.general.default$
+cmd face man master
+cmd face master man
+wait 1
+
+# ---- Paragon: immune
+assert cancontrol? master guard
+must cmd wear guard xo_paragon
+assert armour? guard == 48
+# what the suit gives (immunity, 12 TU, 20 strength) counts a moment later
+wait 1
+assert !cancontrol? master guard
+assert cancontrol? master man
+assert cancontrol? master other
+
+# ---- the Psion Master holds one at a time; suppression below his bravery (70) does not free the soldier
+cmd note man
+cmd note other
+cmd mindcontrol master man
+wait 5
+assert side? man alien
+assert !cancontrol? master other
+shot held
+cmd pin master 30
+wait 2
+assert suppression? master == 30
+assert side? man alien
+
+# ---- pinned once, without loading: he is free at once, with TU, and a pinned Master gets nobody
+cmd tu man 0
+cmd pin master
+wait 2
+assert side? man soldier
+assert tu? man > 0
+cmd tu master max
+assert !cancontrol? master other
+cmd mindcontrol master man
+wait 5
+assert side? man soldier
+cmd pin master off
+wait 1
+cmd tu master max
+assert cancontrol? master other
+cmd heal
+wait 1
+assert kept? man
+
+# ---- held through a whole alien turn and through saving and loading, then pinned once
+cmd mindcontrol master man
+wait 5
+assert side? man alien
+cmd heal
+cmd tu soldier:* 0
+# the held man shoots at his comrades in the alien turn (that is right): these two must live to the end
+cmd put guard far:master:22
+cmd put other far:master:24
+assert armour? guard > 0
+endturn 1 200
+assert side? man alien
+assert side? guard soldier
+save a6_held
+must load a6_held
+assert exists? master
+assert side? man alien
+assert armour? guard > 0
+cmd tu man 0
+cmd pin master
+wait 2
+assert side? man soldier
+assert tu? man > 0
+cmd heal
+wait 1
+assert kept? man
+
+# ---- killed: free as well
+cmd pin master off
+wait 1
+cmd mindcontrol master man
+wait 5
+assert side? man alien
+cmd kill master
+wait 5
+assert side? man soldier
+cmd heal
+wait 1
+assert kept? man
+
+# ---- an ordinary Psyon Leader: over by itself. The mod counts alien turns: taken here by command in OUR turn he is still held after the first endturn and free after the second. The soldier is the selected one when he is taken: the HUD must stand that
+cmd put man mark:arena
+must cmd spawn psyon/default/leader/default alien free:mark:post as leader loadout=^psyon.default.leader.default$
+cmd face man leader
+cmd face leader man
+wait 1
+assert cancontrol? leader man
+cmd put guard mark:arena+0,1
+wait 1
+assert !cancontrol? leader guard
+cmd put guard far:leader:22
+cmd select man
+wait 1
+assert selected? man
+cmd mindcontrol leader man
+wait 5
+assert side? man alien
+cmd heal
+cmd tu soldier:* 0
+assert armour? guard > 0
+must endturn 1 200
+assert side? man alien
+cmd heal
+cmd tu soldier:* 0
+assert armour? guard > 0
+must endturn 1 200
+assert side? man soldier
+assert side? guard soldier
+# shot at by his own side he may have a lasting wound (the game's rule: less health and accuracy until the hospital), so his values are noted anew
+cmd heal
+wait 1
+cmd note man
+cmd kill leader
+wait 3
+
+# ---- the mission ends while a wounded soldier is held: he comes home with his gear and without the penalty of the wound
+must cmd spawn psyon/default/general/default alien free:mark:post as master2 loadout=^psyon.default.general.default$
+wait 1
+# below half of his health he is wounded and shoots worse (GCInjurySystem follows the hit points). `other` is the control case: as badly wounded, never held
+cmd hp man 15
+cmd hp other 15
+wait 1
+assert !kept? man
+assert !kept? other
+cmd mindcontrol master2 man
+wait 5
+assert side? man alien
+# `win` would kill his controller first and so free him
+cmd endmission won
+wait strategy 240
+assert strategy?
+assert won? == 1
+# at home: gear as in the mission, no value lower than his own at home before (medals may add); health = his own, not the wounded maximum
+assert kept? other
+assert kept? man
+days 1
+assert kept? other
+assert kept? man
+assert nofail?
+quit

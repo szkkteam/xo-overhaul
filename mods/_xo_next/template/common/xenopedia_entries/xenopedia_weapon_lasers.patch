@@ -1,0 +1,20 @@
+{
+ "$version": 1,
+ "target": "template/common/xenopedia_entries/xenopedia_weapon_lasers.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<LocalizableGUID>/$content/1/GUID",
+   "value": "9cb92fe5-30ef-450f-922d-9a1450375178"
+  },
+  {
+   "op": "remove",
+   "path": "/_components/<LocalizableGUID>/$content/1"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Description>/$content",
+   "value": "The remarkable properties of Alenium have finally brought handheld laser weapons within our grasp, Commander - a prospect that appears to have generated a significant degree of excitement among the rest of our organisation.\r\n\r\nAlthough annoying, this enthusiasm is not misplaced. My research suggests lasers will substantially outperform basic ballistic firearms in terms of damage output, while also being much easier to aim (due to the \"projectile\" traveling at the speed of light).\r\n\r\nThe laser apparatus in these weapons is relatively simple, differing little from those already commonplace in modern electronics. The challenge has always been that delivering sufficient power for military use requires an energy source the size of a truck, rather defeating the point of making them man-portable in the first place.\n\nThankfully, the enormous energy density of Alenium virtually eliminates this problem. The resulting weapons already match the firepower of our first Division weapons against targets without armour - and, with further refinement, should exceed it.\n\nFinally, as you are no doubt ignorant of the finer points of laser physics, note that these weapons are not heat rays. As such, they do not cut or burn their victims - rather, they are beams of coherent light that \"pulse\" many hundreds of times per second, each one superheating the surface of the target until it blasts away.\n\nWhile such weapons have little trouble tearing gaping holes in biological flesh, this \"pulse\" action also makes them far more destructive to battlefield terrain than any conventional firearm. Armour plating, unfortunately, absorbs a beam rather better than it stops a Division bullet."
+  }
+ ]
+}

@@ -1,0 +1,120 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/projects/research/research_duration0.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_genome_sebillian",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Sebillian Genome",
+    "$t": "Name"
+   },
+   {
+    "$content": "Sebillians were bred for war by somebody with patience. The workshop can now make two serums from them: Thick Skin blunts bullets but slows the reflexes, and a Second Heart keeps a wounded soldier on his feet but costs him Time Units. A soldier who takes one takes it for good.\n\nYou can then build: the serums Second Heart and Thick Skin",
+    "$t": "Description"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 9500.0,
+    "$t": "ProgressPoints"
+   },
+   {
+    "$content": [
+     {
+      "Operator": "Any",
+      "Number": 0,
+      "selector": {
+       "Player": "xenonauts",
+       "$t": "PlayerSe"
+      },
+      "prerequisites": [
+       {
+        "Selector": {
+         "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+         "$t": "GEntitySe"
+        },
+        "Quantity": 0,
+        "Item": {
+         "$content": "ST-::-item/corpse/corpse_sebillian.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": false,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Unlocks",
+        "$t": "AggregateItemsPq"
+       },
+       {
+        "Selector": {
+         "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+         "$t": "GEntitySe"
+        },
+        "Quantity": 0,
+        "Item": {
+         "$content": "ST-::-item/corpse/captured_sebillian.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": false,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Unlocks",
+        "$t": "AggregateItemsPq"
+       }
+      ],
+      "Variant": "Unlocks",
+      "$t": "ADelegatePq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_chieftain_study.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_toxin_samples.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_gene_therapy.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "TriggerEffects": {},
+    "EntryEffects": {},
+    "ExitEffects": {},
+    "Prerequisites": {},
+    "State": "Setup",
+    "$t": "ProjectFSM"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

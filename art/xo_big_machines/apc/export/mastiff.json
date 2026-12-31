@@ -1,0 +1,258 @@
+{
+ "fps": 30,
+ "wheel_turn_units": 2.533,
+ "clips": {
+  "idle": {
+   "frames": 60,
+   "seconds": 2.0,
+   "loop": true
+  },
+  "drive": {
+   "frames": 30,
+   "seconds": 1.0,
+   "loop": true
+  },
+  "drive_stop": {
+   "frames": 42,
+   "seconds": 1.4,
+   "loop": false
+  },
+  "turn_left": {
+   "frames": 30,
+   "seconds": 1.0,
+   "loop": true
+  },
+  "turn_right": {
+   "frames": 30,
+   "seconds": 1.0,
+   "loop": true
+  },
+  "turret_sweep": {
+   "frames": 120,
+   "seconds": 4.0,
+   "loop": false
+  },
+  "mg_burst": {
+   "frames": 54,
+   "seconds": 1.8,
+   "loop": false
+  },
+  "main_gun": {
+   "frames": 48,
+   "seconds": 1.6,
+   "loop": false
+  },
+  "ramp_open": {
+   "frames": 40,
+   "seconds": 1.33,
+   "loop": false
+  },
+  "ramp_close": {
+   "frames": 40,
+   "seconds": 1.33,
+   "loop": false
+  },
+  "door_open": {
+   "frames": 24,
+   "seconds": 0.8,
+   "loop": false
+  },
+  "door_close": {
+   "frames": 24,
+   "seconds": 0.8,
+   "loop": false
+  },
+  "destroyed": {
+   "frames": 60,
+   "seconds": 2.0,
+   "loop": false
+  }
+ },
+ "sockets": {
+  "exit_rear_1": {
+   "bone": "hull",
+   "unity": [
+    0.36,
+    0.0,
+    -2.592
+   ],
+   "yaw": 180
+  },
+  "exit_rear_2": {
+   "bone": "hull",
+   "unity": [
+    -0.36,
+    0.0,
+    -2.592
+   ],
+   "yaw": 180
+  },
+  "exit_side": {
+   "bone": "hull",
+   "unity": [
+    -1.404,
+    0.0,
+    0.281
+   ],
+   "yaw": 270
+  },
+  "muzzle_main": {
+   "bone": "gun",
+   "unity": [
+    -0.0,
+    1.267,
+    1.044
+   ],
+   "yaw": 0
+  },
+  "muzzle_mg": {
+   "bone": "mount",
+   "unity": [
+    -0.0,
+    1.404,
+    0.684
+   ],
+   "yaw": 0
+  },
+  "seat_1": {
+   "bone": "hull",
+   "unity": [
+    0.371,
+    0.288,
+    -0.216
+   ],
+   "yaw": 270
+  },
+  "seat_2": {
+   "bone": "hull",
+   "unity": [
+    -0.371,
+    0.288,
+    -0.216
+   ],
+   "yaw": 90
+  },
+  "seat_3": {
+   "bone": "hull",
+   "unity": [
+    0.371,
+    0.288,
+    -0.706
+   ],
+   "yaw": 270
+  },
+  "seat_4": {
+   "bone": "hull",
+   "unity": [
+    -0.371,
+    0.288,
+    -0.706
+   ],
+   "yaw": 90
+  },
+  "seat_5": {
+   "bone": "hull",
+   "unity": [
+    0.371,
+    0.288,
+    -1.195
+   ],
+   "yaw": 270
+  },
+  "seat_6": {
+   "bone": "hull",
+   "unity": [
+    -0.371,
+    0.288,
+    -1.195
+   ],
+   "yaw": 90
+  },
+  "seat_driver": {
+   "bone": "hull",
+   "unity": [
+    -0.0,
+    0.288,
+    0.648
+   ],
+   "yaw": 0
+  }
+ },
+ "pivots": {
+  "root": [
+   -0.0,
+   0.0,
+   -0.0
+  ],
+  "hull": [
+   -0.0,
+   0.45,
+   -0.0
+  ],
+  "turret": [
+   -0.0,
+   1.102,
+   -0.706
+  ],
+  "mount": [
+   -0.0,
+   1.292,
+   -0.374
+  ],
+  "gun": [
+   -0.0,
+   1.267,
+   -0.374
+  ],
+  "mg": [
+   -0.0,
+   1.404,
+   0.67
+  ],
+  "ramp": [
+   -0.0,
+   0.108,
+   -1.75
+  ],
+  "rear_hatch": [
+   -0.0,
+   1.08,
+   -1.454
+  ],
+  "side_door": [
+   -1.008,
+   0.216,
+   0.281
+  ],
+  "steer_FL": [
+   -0.832,
+   0.403,
+   1.03
+  ],
+  "steer_FR": [
+   0.832,
+   0.403,
+   1.03
+  ],
+  "wheel_FL": [
+   -0.832,
+   0.403,
+   1.03
+  ],
+  "wheel_FR": [
+   0.832,
+   0.403,
+   1.03
+  ],
+  "wheel_RL": [
+   -0.832,
+   0.403,
+   -1.08
+  ],
+  "wheel_RR": [
+   0.832,
+   0.403,
+   -1.08
+  ]
+ }
+}

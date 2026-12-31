@@ -1,0 +1,208 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-masters/item/alien_grenade.json",
+   "$t": "ar_Template"
+  },
+  "Name": "alien_beacon",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Lance Beacon",
+    "$t": "Name"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/alien_beacon.png",
+    "$t": "Portrait"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 3.402823e+38,
+    "$t": "Damage"
+   },
+   {
+    "Range": 0.6,
+    "Force": 500.0,
+    "NonDestructive": true,
+    "SpawnOnExplosion": [
+     {
+      "Chance": 100,
+      "Quantity": {
+       "Value": 0,
+       "IsSet": false
+      },
+      "Template": {
+       "$content": "GC-::-blueprints/common/common/simple/effect/environmental/strike/xo_shell_lance.json",
+       "$t": "ar_Template"
+      },
+      "SpawnStyles": {
+       "Value": [
+        "SpawnAsGas"
+       ],
+       "IsSet": true
+      },
+      "AIWorth": 100.0
+     }
+    ],
+    "$t": "DamageVector",
+    "$valuetype": "Xenonauts.GroundCombat.Components.DamageVectorComponent+ExplosionVector"
+   },
+   {
+    "value": "GC-::-item/weapon/alien_grenade_advanced.prefab",
+    "addColliders": false,
+    "dontInstantiate": true,
+    "pool": false,
+    "$t": "Prototype"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/alloys.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     },
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/weapon/alien_beacon.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   },
+   {
+    "$content": "alien_grenade_gas",
+    "$t": "WeaponID"
+   },
+   {
+    "$content": "CannotBeActive,NonDestructiveExplosion",
+    "$t": "GCItemMeta"
+   },
+   {
+    "$content": "Calls an alien lance down on the marked tiles: they glow violet, and we have one turn to leave them. We cannot use a captured one, but our scientists can learn from it how to build markers of our own.",
+    "$t": "Description"
+   },
+   {
+    "$content": [
+     {
+      "Name": "Throw",
+      "AbsoluteCostTimeUnits": 0,
+      "PercentageCostTimeUnits": 51.0,
+      "ImportanceScale": 0.0,
+      "Crosshair": "GC-::-ui/crosshairs/crosshair_grenade.prefab",
+      "Accuracy": 100,
+      "Tooltip": false,
+      "$t": "101"
+     }
+    ],
+    "$t": "GCAbilityDefinitions"
+   },
+   {
+    "$content": [
+     {
+      "Trigger": [
+       {
+        "IsModifiedByMissionTimersCampaignSetting": false,
+        "StartOfTurn": false,
+        "Countdown": 2,
+        "$t": "124"
+       }
+      ],
+      "Handler": [
+       {
+        "Target": {
+         "$content": [
+          {
+           "Name": "Throw",
+           "AbsoluteCostTimeUnits": 0,
+           "PercentageCostTimeUnits": 51.0,
+           "ImportanceScale": 1.0,
+           "Crosshair": "GC-::-ui/crosshairs/crosshair_grenade.prefab",
+           "Accuracy": 100,
+           "Tooltip": false,
+           "$t": "101"
+          }
+         ],
+         "$t": "GCAbilityDefinitions"
+        },
+        "$t": "123"
+       }
+      ],
+      "$t": "129"
+     }
+    ],
+    "$t": "EnvironmentEffect"
+   },
+   {
+    "Active": {
+     "_components": []
+    },
+    "Disabled": {
+     "_components": []
+    },
+    "$t": "EnvironmentEffectState",
+    "$state": "Active"
+   },
+   {
+    "$content": "EnvironmentEffect",
+    "$t": "GameLogic"
+   },
+   {
+    "_min": 0.0,
+    "_val": 10.0,
+    "_max": 3.402823e+38,
+    "$t": "LongRange"
+   },
+   {
+    "_min": 0.0,
+    "_val": 10.0,
+    "_max": 3.402823e+38,
+    "$t": "ShortRange"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

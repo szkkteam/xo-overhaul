@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_genome_wraith",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Wraith Genome",
+    "$t": "Name"
+   },
+   {
+    "$content": "Wraith tissue is never quite where the instruments say it is. The workshop can now make two serums from it: Night Eyes see further but aim worse, and a Blurred Outline is harder to hit but leaves less Health. There is no way back from either.\n\nUnlocks: the serums Blurred Outline and Night Eyes",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_genome_wraith.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_genome_wraith.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 237.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_alien_lifeforms.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

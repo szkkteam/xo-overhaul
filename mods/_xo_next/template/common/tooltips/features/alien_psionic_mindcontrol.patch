@@ -1,0 +1,25 @@
+{
+ "$version": 1,
+ "target": "template/common/tooltips/features/alien_psionic_mindcontrol.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Description>/$content",
+   "value": "This unit is capable of using the psionic Mind Control attack, which can cause your troops to temporarily fall under alien control.\n\nThe chance of success is based upon the Psionic Strength of the attacker, whereas the Bravery and current Morale of the target provide a bonus to defence. The attack also becomes weaker with distance.\n\nMind Control will wear off at the end of the following alien turn, but soldiers can also be freed by killing the alien responsible."
+  },
+  {
+   "op": "test",
+   "path": "/_components/<LocalizableGUID>/$content/1/GUID",
+   "value": "2ed211a0-a085-47e3-9e1c-6ffe0c3c4ad1"
+  },
+  {
+   "op": "remove",
+   "path": "/_components/<LocalizableGUID>/$content/1"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Description>/$content",
+   "value": "This unit is capable of using the psionic Mind Control attack, which can cause your troops to temporarily fall under alien control.\n\nThe chance of success is based upon the Psionic Strength of the attacker, whereas the Bravery and current Morale of the target provide a bonus to defence. The attack also becomes weaker with distance.\n\nMind Control will wear off at the end of the following alien turn, but soldiers can also be freed by killing the alien responsible. A Psion Master does not let go until he is suppressed, stunned or dead."
+  }
+ ]
+}

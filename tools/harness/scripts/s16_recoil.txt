@@ -1,0 +1,34 @@
+# Steady Hands on a man before and after he has it, and on one without.
+# needs: strategy
+policy dialogs none
+wait 3
+must cmd seat *
+must cmd man burst next
+must cmd man plain next
+must mission terror/terror.tier0
+must cmd nowin on
+must cmd men
+cmd tu alien:* 0
+cmd kill local:*
+cmd kill alien:*
+wait 2
+must cmd spawn ^sebillian.default.leader.default$ alien far:plain:8 as foe
+cmd tu foe 0
+cmd freeze foe
+must cmd arm burst ballistic_lmg clip=ballistic_lmg
+must cmd arm plain ballistic_lmg clip=ballistic_lmg
+wait 0.5
+# recoil = 0.1 less 0.001 for each point of Strength: at Strength 63 bullet 31 keeps about 32 %.
+section without
+assert xo_recoil? burst foe 30 < 60
+assert xo_recoil? burst foe 4 < 100
+assert xo_recoil? burst foe 0 == 100
+section with
+cmd history burst xo.pick.GoldenStar.steady_hands 2
+assert xo_recoil? burst foe 0 == 100
+assert xo_recoil? burst foe 4 == 100
+assert xo_recoil? burst foe 14 == 100
+assert xo_recoil? burst foe 30 == 100
+assert xo_recoil? plain foe 30 < 60
+assert exceptions? == 0
+quit

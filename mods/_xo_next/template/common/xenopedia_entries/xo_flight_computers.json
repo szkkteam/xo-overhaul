@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_flight_computers",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Alien Flight Computers",
+    "$t": "Name"
+   },
+   {
+    "$content": "The small craft shadowing our cities carry computers no larger than a fist. They are damaged, but the way they divide a problem into parts is something our laboratories can imitate at once. Every other project will gain a little from it.\n\nResearch speed: +5%",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/research_ufo_mimic.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_flight_computers.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 206.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_alien_technology.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

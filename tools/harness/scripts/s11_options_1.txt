@@ -1,0 +1,117 @@
+# mod options, first start: are the six rows at the end of the General tab, do Discard and Apply treat them like the game's own rows, and when does a change count?
+# Mod: _xo_next with the module options. Run s11_options_2 afterwards in a SECOND start with the same --profile and --keep-saves: it asks what is left after a restart.
+# needs: strategy
+policy dialogs none
+cmd nogameover
+cmd clock stop
+cmd xo_optreset
+wait 1
+
+# ---- geoscape
+cmd xo_optpause
+wait 1
+cmd xo_optopen
+wait 3
+must assert xo_optrows? == 6
+assert xo_optrow? tactics on
+assert xo_optrow? combatlog on
+assert xo_optfits?
+shot geoscape_top
+cmd xo_optscroll 0
+wait 0.5
+shot geoscape_end
+# picked and discarded
+cmd xo_optpick tactics off
+cmd xo_optpress discard
+wait 1
+cmd mm.answer accept
+wait 2
+assert xo_option? tactics on
+# picked, applied, and "discard" in the question of the game
+cmd xo_optclose
+wait 2
+cmd xo_optpause
+wait 1
+cmd xo_optopen
+wait 3
+assert xo_optrow? tactics on
+cmd xo_optpick tactics off
+cmd xo_optpress apply
+wait 1
+cmd mm.answer cancel
+wait 2
+assert xo_option? tactics on
+assert xo_optrow? tactics on
+# picked, applied, kept
+cmd xo_optpick tactics off
+cmd xo_optpick drawbacks off
+cmd xo_optpress apply
+wait 1
+cmd mm.answer accept
+wait 2
+assert xo_option? tactics off
+assert xo_option? drawbacks off
+assert xo_optfile? tactics off
+assert xo_optfile? drawbacks off
+assert xo_optfile? choice none
+cmd xo_optclose
+wait 2
+policy dialogs accept
+
+# ---- mission: the combat log goes and comes at once
+must mission terror/terror.tier0 400
+must cmd nowin on
+cmd xo_log open
+wait 1
+assert xo_logopen?
+policy dialogs none
+cmd xo_optpause
+wait 1
+cmd xo_optopen
+wait 3
+assert xo_optrows? == 6
+assert xo_optrow? tactics off
+assert xo_optfits?
+cmd xo_optscroll 0
+wait 0.5
+shot mission_end
+cmd xo_optpick combatlog off
+cmd xo_optpress apply
+wait 1
+cmd mm.answer accept
+wait 2
+cmd xo_optclose
+wait 2
+assert xo_option? combatlog off
+assert !xo_logopen?
+shot log_is_gone
+cmd xo_optpause
+wait 1
+cmd xo_optopen
+wait 3
+cmd xo_optpick combatlog on
+cmd xo_optpress apply
+wait 1
+cmd mm.answer accept
+wait 2
+cmd xo_optclose
+wait 2
+assert xo_logopen?
+assert xo_optfile? combatlog none
+endturn 1 400
+
+# ---- main menu, from there the game's own way in
+menu
+wait 2
+cmd xo_optopen
+wait 3
+must assert xo_optrows? == 6
+assert xo_optfits?
+assert xo_optrow? tactics off
+assert xo_optrow? drawbacks off
+assert xo_optrow? combatlog on
+cmd xo_optscroll 0
+wait 0.5
+shot menu_end
+cmd xo_optpress discard
+wait 2

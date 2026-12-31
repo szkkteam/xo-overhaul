@@ -1,0 +1,16 @@
+{
+ "$version": 1,
+ "target": "template/strategy/actor/combatant/mechanical/xenonauts/sentry.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<SellPrice>/$content",
+   "value": 25000.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<SellPrice>/$content",
+   "value": 20000.0
+  }
+ ]
+}

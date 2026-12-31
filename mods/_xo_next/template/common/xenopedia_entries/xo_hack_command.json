@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_hack_command",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Data Hack: Command",
+    "$t": "Name"
+   },
+   {
+    "$content": "Command traffic is guarded by something close to a living mind. A captured leader knows how to greet it. Behind that greeting are the orders for the coming month, worth 250 Operation Points to us.\n\nOperation Points: +250",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/research_alien_electronics.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_hack_command.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 271.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_lore.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

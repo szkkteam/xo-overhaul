@@ -1,0 +1,13 @@
+{
+  "version": "0.1.0",
+  "asset": {
+    "Parent": {
+      "$content": "ST-::-masters/actor/combatant/human/xenonauts/soldier_roles/soldier_sniper.json",
+      "$t": "ar_Template"
+    },
+    "Name": "xo_soldier_starting14",
+    "_components": [],
+    "$t": "4"
+  },
+  "$t": "15"
+}

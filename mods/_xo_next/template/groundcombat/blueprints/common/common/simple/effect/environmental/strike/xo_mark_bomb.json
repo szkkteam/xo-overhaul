@@ -1,0 +1,167 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-masters/blueprints/simple/minimal.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_mark_bomb",
+  "_components": [
+   {
+    "$content": [
+     {
+      "Trigger": [
+       {
+        "IsModifiedByMissionTimersCampaignSetting": false,
+        "StartOfTurn": false,
+        "Countdown": 1,
+        "$t": "124"
+       }
+      ],
+      "Handler": [
+       {
+        "Target": "Effect",
+        "Damage": {
+         "explosion": null,
+         "explosionRange": 2.0,
+         "explosionForce": 0.0,
+         "explosionPrefab": {
+          "descriptor": null,
+          "$t": "ar_GameObject"
+         },
+         "damage": {
+          "damageType": "kinetic",
+          "direct": 0.0,
+          "stun": 0.0,
+          "morale": 0.0,
+          "suppression": 0.0,
+          "empDamage": 0.0,
+          "armour": 0.0,
+          "scale": 1.0,
+          "damageLocation": {
+           "Value": null,
+           "IsSet": false
+          },
+          "gibs": "Allow",
+          "destroyedItemsOnDeath": false,
+          "spawnOnImpact": null
+         },
+         "spawnInExplosion": [
+          {
+           "Chance": 100,
+           "Quantity": {
+            "Value": 1,
+            "IsSet": true
+           },
+           "Template": {
+            "$content": "GC-::-blueprints/common/common/simple/effect/environmental/strike/xo_shell_none.json",
+            "$t": "ar_Template"
+           },
+           "SpawnStyles": {
+            "Value": [
+             "SpawnAsGas"
+            ],
+            "IsSet": true
+           },
+           "AIWorth": 0.0
+          },
+          {
+           "Chance": 100,
+           "Quantity": {
+            "Value": 2,
+            "IsSet": true
+           },
+           "Template": {
+            "$content": "GC-::-blueprints/common/common/simple/effect/environmental/strike/xo_shell_bomb.json",
+            "$t": "ar_Template"
+           },
+           "SpawnStyles": {
+            "Value": [
+             "SpawnAsGas"
+            ],
+            "IsSet": true
+           },
+           "AIWorth": 0.0
+          },
+          {
+           "Chance": 100,
+           "Quantity": {
+            "Value": 2,
+            "IsSet": true
+           },
+           "Template": {
+            "$content": "GC-::-blueprints/common/common/simple/effect/environmental/strike/xo_shell_bomb_2.json",
+            "$t": "ar_Template"
+           },
+           "SpawnStyles": {
+            "Value": [
+             "SpawnAsGas"
+            ],
+            "IsSet": true
+           },
+           "AIWorth": 0.0
+          },
+          {
+           "Chance": 100,
+           "Quantity": {
+            "Value": 2,
+            "IsSet": true
+           },
+           "Template": {
+            "$content": "GC-::-blueprints/common/common/simple/effect/environmental/strike/xo_shell_bomb_3.json",
+            "$t": "ar_Template"
+           },
+           "SpawnStyles": {
+            "Value": [
+             "SpawnAsGas"
+            ],
+            "IsSet": true
+           },
+           "AIWorth": 0.0
+          }
+         ],
+         "$t": "89"
+        },
+        "Origin": null,
+        "$t": "125"
+       },
+       {
+        "Target": "Effect",
+        "$t": "126"
+       }
+      ],
+      "$t": "129"
+     }
+    ],
+    "$t": "EnvironmentEffect"
+   },
+   {
+    "Active": {
+     "_components": []
+    },
+    "Disabled": {
+     "_components": []
+    },
+    "$t": "EnvironmentEffectState",
+    "$state": "Active"
+   },
+   {
+    "$content": "EnvironmentEffect",
+    "$t": "GameLogic"
+   },
+   {
+    "$content": "simple/environment_effect",
+    "$t": "Taxonomy"
+   },
+   {
+    "value": "GC-::-effects/environmental/smoke.prefab",
+    "addColliders": false,
+    "dontInstantiate": false,
+    "pool": false,
+    "$t": "Prototype"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

@@ -1,0 +1,55 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/weapon/vehicle_cannon_gauss.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<PortraitAndPaperdollLayers>/Paperdoll/0/armor",
+   "value": "default"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<PortraitAndPaperdollLayers>/Paperdoll/0/images/0",
+   "value": "ST-::-ui/paperdoll/armour/vehicle_cannon_gauss^weapon.png"
+  },
+  {
+   "op": "add",
+   "path": "/_components/<PortraitAndPaperdollLayers>/Paperdoll/0",
+   "value": {
+    "Filename": null,
+    "armor": "xo_hunter",
+    "modules": [],
+    "gender": "default",
+    "images": [
+     "ST-::-ui/paperdoll/armour/vehicle_cannon_gauss_xo_hunter^weapon.png"
+    ]
+   }
+  },
+  {
+   "op": "add",
+   "path": "/_components/<PortraitAndPaperdollLayers>/Paperdoll/1",
+   "value": {
+    "Filename": null,
+    "armor": "xo_scimitar",
+    "modules": [],
+    "gender": "default",
+    "images": [
+     "ST-::-ui/paperdoll/armour/vehicle_cannon_gauss_xo_scimitar^weapon.png"
+    ]
+   }
+  },
+  {
+   "op": "add",
+   "path": "/_components/<PortraitAndPaperdollLayers>/Paperdoll/2",
+   "value": {
+    "Filename": null,
+    "armor": "xo_siege",
+    "modules": [],
+    "gender": "default",
+    "images": [
+     "ST-::-ui/paperdoll/armour/vehicle_cannon_gauss_xo_siege^weapon.png"
+    ]
+   }
+  }
+ ]
+}

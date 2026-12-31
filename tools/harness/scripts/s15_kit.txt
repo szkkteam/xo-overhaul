@@ -1,0 +1,135 @@
+# The four abilities of medals that change a price (as the skills did until 1.21.0), a burst against Too Angry to Die
+# Mod: from code 1.22.0 on, alone. Needs --dll tools/harness/next11/XoAutoTest.dll (home.hp). About 5 minutes.
+# needs: strategy
+cmd number quick_pin 0.8
+policy dialogs none
+wait 3
+must cmd seat *
+cmd stats *
+must cmd man gunner next
+cmd history gunner xo.pick.AwardForValor.belt_fed 1
+must cmd man thrower next
+cmd history thrower xo.pick.DistinguishedServiceMedal.quick_pin 1
+must cmd man mule next
+cmd history mule xo.pick.AwardForValor.pack_mule 1
+must cmd man drawer next
+cmd history drawer xo.pick.GoldenStar.quickdraw 1
+must cmd man angry next
+cmd history angry xo.pick.CrimsonHeart.too_angry_to_die 1
+must cmd man plain next
+
+must mission terror/terror.tier0
+must cmd nowin on
+must cmd men
+cmd tu alien:* 0
+cmd kill local:*
+cmd kill alien:*
+wait 2
+cmd strip gunner
+cmd strip thrower
+cmd strip mule
+cmd strip drawer
+cmd strip plain
+wait 0.5
+must cmd wear gunner tactical
+must cmd wear thrower tactical
+must cmd wear mule tactical
+must cmd wear drawer tactical
+must cmd wear plain tactical
+wait 1
+
+section belt_fed
+must cmd arm gunner ballistic_lmg clip=ballistic_lmg
+must cmd arm plain ballistic_lmg clip=ballistic_lmg
+must cmd stow gunner ammo ballistic_lmg belt
+must cmd stow plain ammo ballistic_lmg belt
+wait 0.5
+assert price? plain reload == 40
+assert price? gunner reload == 20
+cmd rounds gunner 5
+cmd rounds plain 5
+cmd tu gunner max
+cmd tu plain max
+cmd reload gunner
+wait 4
+assert paid? gunner == 20
+assert ammo? gunner > 5
+cmd reload plain
+wait 4
+assert paid? plain == 40
+assert ammo? plain > 5
+
+section quick_pin
+must cmd stow thrower weapon grenade_smoke belt
+must cmd stow plain weapon grenade_smoke belt
+wait 0.5
+assert cheaper? thrower plain quick_pin throw grenade_smoke
+
+section pack_mule
+must cmd stow mule weapon ballistic_pistol pack
+must cmd stow plain weapon ballistic_pistol pack
+wait 0.5
+assert price? plain move ballistic_pistol hand == 12
+assert price? mule move ballistic_pistol hand == 6
+assert price? plain move /weapon/ballistic_lmg pack == 6
+must cmd arm mule ballistic_lmg clip=ballistic_lmg
+assert price? mule move /weapon/ballistic_lmg pack == 3
+
+section quickdraw
+cmd strip plain
+wait 0.5
+must cmd stow drawer weapon ballistic_pistol belt
+must cmd stow plain weapon ballistic_pistol belt
+wait 0.5
+assert price? plain move ballistic_pistol hand == 2
+assert price? drawer move ballistic_pistol hand == 0
+must cmd arm drawer ballistic_pistol clip=ballistic_pistol
+must cmd arm plain ballistic_pistol clip=ballistic_pistol
+cmd strip drawer
+cmd strip plain
+wait 0.5
+assert price? plain move /weapon/ballistic_pistol off == 4
+assert price? drawer move /weapon/ballistic_pistol off == 0
+
+# ---- the same after loading in the mission
+section loaded
+must cmd stow plain weapon grenade_smoke belt
+save s15_kit
+must load s15_kit
+wait gc 60
+must cmd nowin on
+assert price? drawer move /weapon/ballistic_pistol off == 0
+assert price? mule move ballistic_pistol hand == 6
+assert cheaper? thrower plain quick_pin throw grenade_smoke
+must cmd stow gunner ammo ballistic_lmg belt
+wait 0.5
+assert price? gunner reload == 20
+
+
+# ---- many pellets in one shot: the first would kill, and so would the next
+section burst
+must cmd arm plain ballistic_shotgun clip=ballistic_shotgun
+must cmd lane shot plain 2
+must cmd put plain mark:shot.from
+must cmd put angry mark:shot.to
+cmd strip angry
+cmd hp angry 2
+cmd tu plain max
+wait 1
+cmd aim plain 300
+fire plain angry
+wait 4
+assert alive? angry
+assert hp? angry == 1
+assert history? angry xo.run.angry == 1
+shot burst
+# the next attack is another one
+cmd hp angry 2
+cmd tu plain max
+cmd aim plain 300
+fire plain angry
+wait 4
+assert !alive? angry
+assert exceptions? == 0
+assert nofail?
+quit

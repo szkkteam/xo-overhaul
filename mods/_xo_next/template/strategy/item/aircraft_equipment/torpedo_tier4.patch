@@ -1,0 +1,61 @@
+{
+ "$version": 1,
+ "target": "template/strategy/item/aircraft_equipment/torpedo_tier4.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Name>/$content",
+   "value": "Fusion Torpedo"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<LocalizableGUID>/$content",
+   "value": [
+    {
+     "GUID": "fa8754dc-c5bc-4009-9959-1ed745551627",
+     "TargetComponent": "Common.Components.NameComponent",
+     "Request": "Translate"
+    },
+    {
+     "GUID": "20edb5b4-8d5e-49cc-9c03-d18e1bad0e6f",
+     "TargetComponent": "Common.Components.DescriptionComponent",
+     "Request": "Translate"
+    }
+   ]
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Portrait>/$content",
+   "value": "ST-::-ui/aircraft_weapons/torpedo_tier4.png"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Portrait>/$content",
+   "value": "ST-::-ui/aircraft_weapons/xo_torpedo_tier4.png"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Name>/$content",
+   "value": "Heavy Fusion Torpedo"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<LocalizableGUID>/$content",
+   "value": [
+    {
+     "GUID": "20edb5b4-8d5e-49cc-9c03-d18e1bad0e6f",
+     "TargetComponent": "Common.Components.DescriptionComponent",
+     "Request": "Translate"
+    }
+   ]
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "$content": "ST-::-ui/aircombat/weapons/xo_torpedo_tier4.png",
+    "$t": "ACUIPortrait"
+   }
+  }
+ ]
+}

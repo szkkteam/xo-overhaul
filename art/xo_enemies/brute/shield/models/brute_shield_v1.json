@@ -1,0 +1,87 @@
+{
+  "objects": {
+    "grip": {
+      "tris": 360,
+      "min_m": [
+        -0.126,
+        -0.178175,
+        -0.163
+      ],
+      "max_m": [
+        -0.047,
+        0.044,
+        0.108
+      ]
+    },
+    "shield_undamaged": {
+      "tris": 2512,
+      "min_m": [
+        -0.427,
+        -0.329892,
+        -0.62
+      ],
+      "max_m": [
+        0.427,
+        -0.067241,
+        0.548
+      ],
+      "offset_from_safe_plane_m": [
+        0.003,
+        0.087
+      ]
+    },
+    "shield_damaged": {
+      "tris": 2640,
+      "min_m": [
+        -0.427,
+        -0.329892,
+        -0.62
+      ],
+      "max_m": [
+        0.427,
+        -0.067241,
+        0.548
+      ],
+      "offset_from_safe_plane_m": [
+        0.003,
+        0.087
+      ]
+    }
+  },
+  "textures": [
+    "brute_shield_v1_basecolor.png",
+    "brute_shield_v1_emission.png",
+    "brute_shield_v1_metallic.png",
+    "brute_shield_v1_ao.png",
+    "brute_shield_v1_damaged_basecolor.png",
+    "brute_shield_v1_damaged_emission.png",
+    "brute_shield_v1_damaged_metallic.png",
+    "brute_shield_v1_damaged_ao.png"
+  ],
+  "key_totals_body_pistol_arm": {
+    "undamaged": {
+      "large_light": [
+        0,
+        0,
+        0
+      ],
+      "large_powerarmor_helmet": [
+        0,
+        0,
+        0
+      ]
+    },
+    "damaged": {
+      "large_light": [
+        0,
+        0,
+        0
+      ],
+      "large_powerarmor_helmet": [
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

@@ -1,0 +1,146 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/projects/research/research_duration_autocomplete.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_droid_mk2",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Combat Droid MK2",
+    "$t": "Name"
+   },
+   {
+    "$content": "The second droid has an alloy shell and carries a Gauss machinegun. An officer's account of how his machines are drilled helped more than any blueprint, and the workshop can now build better guns for the first model too. It is still a machine, so keep it away from electroshock and Wave guns.\n\nYou can then build: Combat Droid MK2, Droid Gauss Machinegun and Droid Laser Machinegun",
+    "$t": "Description"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 0.0,
+    "$t": "ProgressPoints"
+   },
+   {
+    "$content": [
+     {
+      "Operator": "Any",
+      "Number": 0,
+      "selector": {
+       "Player": "xenonauts",
+       "$t": "PlayerSe"
+      },
+      "prerequisites": [
+       {
+        "Selector": {
+         "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+         "$t": "GEntitySe"
+        },
+        "Quantity": 0,
+        "Item": {
+         "$content": "ST-::-item/corpse/corpse_cyberdrone.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": false,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Unlocks",
+        "$t": "AggregateItemsPq"
+       },
+       {
+        "Selector": {
+         "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+         "$t": "GEntitySe"
+        },
+        "Quantity": 0,
+        "Item": {
+         "$content": "ST-::-item/corpse/corpse_andron.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": false,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Unlocks",
+        "$t": "AggregateItemsPq"
+       }
+      ],
+      "Variant": "Unlocks",
+      "$t": "ADelegatePq"
+     },
+     {
+      "Operator": "Any",
+      "Number": 0,
+      "Children": [
+       {
+        "Project": {
+         "$content": "ST-::-projects/research/xo_int_officer_psyon.json",
+         "$t": "ar_Template"
+        },
+        "Status": "Finished",
+        "Variant": "Unlocks",
+        "$t": "ProjectPq"
+       },
+       {
+        "Project": {
+         "$content": "ST-::-projects/research/xo_int_officer_sebillian.json",
+         "$t": "ar_Template"
+        },
+        "Status": "Finished",
+        "Variant": "Unlocks",
+        "$t": "ProjectPq"
+       },
+       {
+        "Project": {
+         "$content": "ST-::-projects/research/xo_int_officer_wraith.json",
+         "$t": "ar_Template"
+        },
+        "Status": "Finished",
+        "Variant": "Unlocks",
+        "$t": "ProjectPq"
+       }
+      ],
+      "Variant": "Unlocks",
+      "$t": "LogicPq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_droid_mk1.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_alloy_fabrication.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "TriggerEffects": {},
+    "EntryEffects": {},
+    "ExitEffects": {},
+    "Prerequisites": {},
+    "State": "Setup",
+    "$t": "ProjectFSM"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

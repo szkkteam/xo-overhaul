@@ -1,0 +1,24 @@
+{
+  "$version": 1,
+  "target": "template/strategy/actor/combatant/human/xenonauts/rank/sergeant_rescuesoldiers.json",
+  "operations": [
+    {"op": "test", "path": "/_components/<Strength>/_min", "value": 42.0},
+    {"op": "test", "path": "/_components/<Strength>/_val", "value": 55.0},
+    {"op": "test", "path": "/_components/<Strength>/_max", "value": 66.0},
+    {"op": "test", "path": "/_components/<HitPoints>/_min", "value": 42.0},
+    {"op": "test", "path": "/_components/<HitPoints>/_val", "value": 55.0},
+    {"op": "test", "path": "/_components/<HitPoints>/_max", "value": 68.0},
+    {"op": "test", "path": "/_components/<TimeUnits>/_min", "value": 47.0},
+    {"op": "test", "path": "/_components/<TimeUnits>/_val", "value": 55.0},
+    {"op": "test", "path": "/_components/<TimeUnits>/_max", "value": 66.0},
+    {"op": "replace", "path": "/_components/<Strength>/_max", "value": 71.0},
+    {"op": "replace", "path": "/_components/<Strength>/_val", "value": 60.0},
+    {"op": "replace", "path": "/_components/<Strength>/_min", "value": 47.0},
+    {"op": "replace", "path": "/_components/<HitPoints>/_max", "value": 73.0},
+    {"op": "replace", "path": "/_components/<HitPoints>/_val", "value": 60.0},
+    {"op": "replace", "path": "/_components/<HitPoints>/_min", "value": 47.0},
+    {"op": "replace", "path": "/_components/<TimeUnits>/_max", "value": 76.0},
+    {"op": "replace", "path": "/_components/<TimeUnits>/_val", "value": 65.0},
+    {"op": "replace", "path": "/_components/<TimeUnits>/_min", "value": 57.0}
+  ]
+}

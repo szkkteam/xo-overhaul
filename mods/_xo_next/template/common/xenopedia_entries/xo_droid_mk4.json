@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_droid_mk4",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Combat Droid MK4",
+    "$t": "Name"
+   },
+   {
+    "$content": "The last droid has the frame of an Andronx and the loyalty we gave it. It is our toughest, repairs 20 Health every turn and carries a Rail machinegun. Give it a door to hold and it will still be there at the end.\n\nUnlocks: Combat Droid MK4",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_droid_mk4.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_droid_mk4.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 294.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_xenonaut_vehicles.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

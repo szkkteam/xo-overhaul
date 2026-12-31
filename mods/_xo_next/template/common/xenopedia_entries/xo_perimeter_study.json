@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_perimeter_study",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "After-Action: ATLAS Perimeter",
+    "$t": "Name"
+   },
+   {
+    "$content": "Our teams walked into prepared firing lanes when they retook the ATLAS base. We are rebuilding those lanes on our own training ground and sending every squad through them until nobody bunches up in a doorway. Soldiers will learn faster at our bases from now on.\n\nTraining: our soldiers improve faster",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/research_cleaner_base.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_perimeter_study.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 201.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_lore.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

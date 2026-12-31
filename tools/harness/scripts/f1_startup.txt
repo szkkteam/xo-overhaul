@@ -1,0 +1,36 @@
+# Release candidate: does everything load, is the research list right on day 1, and can every Xenopedia page of ours be shown?
+# needs: strategy
+cmd mods
+assert exceptions? == 0
+cmd nogameover
+cmd clock stop
+cmd screen ResearchQueue
+wait 2
+shot research_day_1
+cmd screen EngineeringQueue
+wait 2
+shot workshop_day_1
+cmd screen GeoscapeMain
+wait 2
+assert projects.art? /xo_
+assert items.art? /xo_
+cmd pages.unlock xo_
+wait 2
+wait strategy 60
+must cmd screen XenopediaBrowser
+wait 3
+shot xenopedia
+assert pages.open? xo_ > 100
+wait 1
+cmd page xo_fs_artillery
+wait 1
+shot page_artillery
+cmd page xo_mech_ursa|ursa
+wait 1
+shot page_ursa
+cmd page xo_air_corsair|corsair
+wait 1
+shot page_corsair
+cmd screen GeoscapeMain
+wait 2
+assert nofail?

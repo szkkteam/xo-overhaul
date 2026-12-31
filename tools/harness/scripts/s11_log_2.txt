@@ -1,0 +1,21 @@
+# combat log in a real fight: four rounds with everybody alive, reaction fire, grenades; are there faults, and do the lines read well? Read the lines of xo_logdump and the pictures.
+# Mod: _xo_next with the module combatlog.
+# needs: strategy
+cmd nogameover
+must mission crash_site/crash_site.cruiser 400
+must cmd nowin on
+cmd hp soldier:* 2000
+cmd xo_log open
+endturn 2 900
+assert !xo_logdead?
+shot round_2
+cmd xo_logdump
+endturn 2 900
+assert !xo_logdead?
+assert xo_logfree?
+shot round_4
+cmd xo_logdump
+# the end of the mission: the log is still there as long as the banner stands
+cmd nowin off
+win
+wait strategy 90

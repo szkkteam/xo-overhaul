@@ -1,0 +1,491 @@
+{
+  "model": "Harridan v1",
+  "axes": "metres, +Z up, -Y facing, floor origin",
+  "modules": {
+    "Harridan_Body": {
+      "tris": 4672,
+      "vertices": 2352,
+      "material": "m_harridan_body",
+      "bounds_m": [
+        [
+          -0.473126,
+          -0.184278,
+          0.062111
+        ],
+        [
+          0.473026,
+          0.136,
+          1.352
+        ]
+      ],
+      "min_face_area_m2": 4.04824641009327e-05
+    },
+    "Harridan_Helmet": {
+      "tris": 3216,
+      "vertices": 1630,
+      "material": "m_harridan_helmet",
+      "bounds_m": [
+        [
+          -0.172,
+          -0.259057,
+          1.292061
+        ],
+        [
+          0.175999,
+          0.187,
+          1.703
+        ]
+      ],
+      "min_face_area_m2": 3.4729580988823727e-07
+    },
+    "Harridan_ChestShell": {
+      "tris": 2328,
+      "vertices": 1178,
+      "material": "m_harridan_shell",
+      "bounds_m": [
+        [
+          -0.324,
+          -0.174,
+          0.878
+        ],
+        [
+          0.324,
+          0.171,
+          1.367
+        ]
+      ],
+      "min_face_area_m2": 2.4846551241353154e-05
+    },
+    "Harridan_ArmsArmor": {
+      "tris": 2680,
+      "vertices": 1376,
+      "material": "m_harridan_arms",
+      "bounds_m": [
+        [
+          -0.573991,
+          -0.290321,
+          0.691918
+        ],
+        [
+          0.573885,
+          0.053796,
+          1.001696
+        ]
+      ],
+      "min_face_area_m2": 8.838734174787533e-06
+    },
+    "Harridan_LegsArmor": {
+      "tris": 1988,
+      "vertices": 1014,
+      "material": "m_harridan_legs",
+      "bounds_m": [
+        [
+          -0.333903,
+          -0.18461,
+          0.0
+        ],
+        [
+          0.333903,
+          0.12861,
+          0.466125
+        ]
+      ],
+      "min_face_area_m2": 2.683250386326108e-05
+    },
+    "Harridan_BackArmor": {
+      "tris": 2444,
+      "vertices": 1248,
+      "material": "m_harridan_back",
+      "bounds_m": [
+        [
+          -0.522281,
+          0.038,
+          0.937036
+        ],
+        [
+          0.522281,
+          0.341192,
+          2.018343
+        ]
+      ],
+      "min_face_area_m2": 8.999625606520567e-06
+    }
+  },
+  "triangles_total": 17328,
+  "dimensions_xyz_m": [
+    1.147876,
+    0.631513,
+    2.018343
+  ],
+  "bounds_m": [
+    [
+      -0.573991,
+      -0.290321,
+      0.0
+    ],
+    [
+      0.573885,
+      0.341192,
+      2.018343
+    ]
+  ],
+  "joint_source": "ref/harridan_target_joints.json",
+  "fit_method": "Minimum distance to corresponding triangulated volume. Inside = 0. Per-part ray parity and nearest triangle, not distance to skin or pivot error.",
+  "joint_fit": {
+    "Bip001": {
+      "distance_m": 0.0,
+      "volume": "Flight suit"
+    },
+    "Bip001 Pelvis": {
+      "distance_m": 0.0,
+      "volume": "Flight suit"
+    },
+    "Bip001 L Thigh": {
+      "distance_m": 0.0,
+      "volume": "L leg"
+    },
+    "Bip001 L Calf": {
+      "distance_m": 0.0,
+      "volume": "L leg"
+    },
+    "Bip001 L Foot": {
+      "distance_m": 0.0,
+      "volume": "L leg"
+    },
+    "Bip001 L Toe0": {
+      "distance_m": 0.0,
+      "volume": "L boot"
+    },
+    "Bip001 L Toe01": {
+      "distance_m": 0.0,
+      "volume": "L boot"
+    },
+    "Bip001 L Toe02": {
+      "distance_m": 0.0,
+      "volume": "L boot"
+    },
+    "Bip001 L Toe1": {
+      "distance_m": 0.0,
+      "volume": "L boot"
+    },
+    "Bip001 L Toe11": {
+      "distance_m": 0.0,
+      "volume": "L boot"
+    },
+    "Bip001 L Toe12": {
+      "distance_m": 0.0,
+      "volume": "L boot"
+    },
+    "Bip001 L Toe2": {
+      "distance_m": 0.0,
+      "volume": "L boot"
+    },
+    "Bip001 L Toe21": {
+      "distance_m": 0.0,
+      "volume": "L boot"
+    },
+    "Bip001 L Toe22": {
+      "distance_m": 0.0,
+      "volume": "L boot"
+    },
+    "Bip001 R Thigh": {
+      "distance_m": 0.0,
+      "volume": "R leg"
+    },
+    "Bip001 R Calf": {
+      "distance_m": 0.0,
+      "volume": "R leg"
+    },
+    "Bip001 R Foot": {
+      "distance_m": 0.0,
+      "volume": "R leg"
+    },
+    "Bip001 R Toe0": {
+      "distance_m": 0.0,
+      "volume": "R boot"
+    },
+    "Bip001 R Toe01": {
+      "distance_m": 0.0,
+      "volume": "R boot"
+    },
+    "Bip001 R Toe02": {
+      "distance_m": 0.0,
+      "volume": "R boot"
+    },
+    "Bip001 R Toe1": {
+      "distance_m": 0.0,
+      "volume": "R boot"
+    },
+    "Bip001 R Toe11": {
+      "distance_m": 0.0,
+      "volume": "R boot"
+    },
+    "Bip001 R Toe12": {
+      "distance_m": 0.0,
+      "volume": "R boot"
+    },
+    "Bip001 R Toe2": {
+      "distance_m": 0.0,
+      "volume": "R boot"
+    },
+    "Bip001 R Toe21": {
+      "distance_m": 0.0,
+      "volume": "R boot"
+    },
+    "Bip001 R Toe22": {
+      "distance_m": 0.0,
+      "volume": "R boot"
+    },
+    "Bip001 Spine": {
+      "distance_m": 0.0,
+      "volume": "Flight suit"
+    },
+    "Bip001 Spine1": {
+      "distance_m": 0.0,
+      "volume": "Flight suit"
+    },
+    "Bip001 L Clavicle": {
+      "distance_m": 0.0,
+      "volume": "Breast"
+    },
+    "Bip001 L UpperArm": {
+      "distance_m": 0.0,
+      "volume": "L sleeve"
+    },
+    "Bip001 L Forearm": {
+      "distance_m": 0.0,
+      "volume": "L sleeve"
+    },
+    "Bip001 L Hand": {
+      "distance_m": 0.0,
+      "volume": "L sleeve"
+    },
+    "Bip001 L Finger0": {
+      "distance_m": 0.0,
+      "volume": "L digit 0"
+    },
+    "Bip001 L Finger01": {
+      "distance_m": 0.0,
+      "volume": "L digit 0"
+    },
+    "Bip001 L Finger02": {
+      "distance_m": 0.0,
+      "volume": "L digit 0"
+    },
+    "Bip001 L Finger1": {
+      "distance_m": 0.0,
+      "volume": "L digit 1"
+    },
+    "Bip001 L Finger11": {
+      "distance_m": 0.0,
+      "volume": "L digit 1"
+    },
+    "Bip001 L Finger12": {
+      "distance_m": 0.0,
+      "volume": "L digit 1"
+    },
+    "Bip001 L Finger2": {
+      "distance_m": 0.0,
+      "volume": "L digit 2"
+    },
+    "Bip001 L Finger21": {
+      "distance_m": 0.0,
+      "volume": "L digit 2"
+    },
+    "Bip001 L Finger22": {
+      "distance_m": 0.0,
+      "volume": "L digit 2"
+    },
+    "LeftPalm": {
+      "distance_m": 0.0,
+      "volume": "L glove"
+    },
+    "Bip001 Neck": {
+      "distance_m": 0.0,
+      "volume": "Neck seal"
+    },
+    "Bip001 Head": {
+      "distance_m": 0.0,
+      "volume": "Ovoid"
+    },
+    "Bip001 R Clavicle": {
+      "distance_m": 0.0,
+      "volume": "Breast"
+    },
+    "Bip001 R UpperArm": {
+      "distance_m": 0.0,
+      "volume": "R sleeve"
+    },
+    "Bip001 R Forearm": {
+      "distance_m": 0.0,
+      "volume": "R sleeve"
+    },
+    "Bip001 R Hand": {
+      "distance_m": 0.0,
+      "volume": "R sleeve"
+    },
+    "Bip001 R Finger0": {
+      "distance_m": 0.0,
+      "volume": "R digit 0"
+    },
+    "Bip001 R Finger01": {
+      "distance_m": 0.0,
+      "volume": "R digit 0"
+    },
+    "Bip001 R Finger02": {
+      "distance_m": 0.0,
+      "volume": "R digit 0"
+    },
+    "Bip001 R Finger1": {
+      "distance_m": 0.0,
+      "volume": "R digit 1"
+    },
+    "Bip001 R Finger11": {
+      "distance_m": 0.0,
+      "volume": "R digit 1"
+    },
+    "Bip001 R Finger12": {
+      "distance_m": 0.0,
+      "volume": "R digit 1"
+    },
+    "Bip001 R Finger2": {
+      "distance_m": 0.0,
+      "volume": "R digit 2"
+    },
+    "Bip001 R Finger21": {
+      "distance_m": 0.0,
+      "volume": "R digit 2"
+    },
+    "Bip001 R Finger22": {
+      "distance_m": 0.0,
+      "volume": "R digit 2"
+    },
+    "RightPalm": {
+      "distance_m": 0.0,
+      "volume": "R glove"
+    }
+  },
+  "max_distance_m": 0.0,
+  "tolerance_m": 0.03,
+  "within_tolerance": true,
+  "rigid_bind": {
+    "Body/Harness": "Bip001 Spine",
+    "Body/Clasp": "Bip001 Spine",
+    "Helmet/Ovoid": "Bip001 Head",
+    "Helmet/Ocular 0": "Bip001 Head",
+    "Helmet/Ocular 1": "Bip001 Head",
+    "Helmet/Ocular 2": "Bip001 Head",
+    "Helmet/Ocular 3": "Bip001 Head",
+    "Helmet/Rangefinder": "Bip001 Head",
+    "Helmet/Intake": "Bip001 Head",
+    "ChestShell/Gorget": "Bip001 Spine1",
+    "ChestShell/Breast": "Bip001 Spine1",
+    "ChestShell/Floating rib": "Bip001 Spine1",
+    "BackArmor/Spinal fairing": "Bip001 Spine1",
+    "ChestShell/L mantle": "Bip001 L UpperArm",
+    "Helmet/L scrubber": "Bip001 Head",
+    "Helmet/L oxygen return": "Bip001 Head",
+    "ArmsArmor/L bracer": "Bip001 L Forearm",
+    "ArmsArmor/L cuff": "Bip001 L Forearm",
+    "ArmsArmor/L metacarpal": "Bip001 L Hand",
+    "LegsArmor/L greave": "Bip001 L Calf",
+    "LegsArmor/L patella": "Bip001 L Calf",
+    "LegsArmor/L boot": "Bip001 L Foot",
+    "BackArmor/L thruster": "Bip001 Spine1",
+    "BackArmor/L exhaust": "Bip001 Spine1",
+    "BackArmor/L mast socket": "Bip001 Spine1",
+    "BackArmor/L aerial": "Bip001 Spine1",
+    "ChestShell/L glenoid seal": "Bip001 L Clavicle",
+    "LegsArmor/L ankle seal": "Bip001 L Calf",
+    "LegsArmor/L tibial shield": "Bip001 L Calf",
+    "ArmsArmor/L dorsal guard": "Bip001 L Forearm",
+    "BackArmor/L jet turbine": "Bip001 Spine1",
+    "BackArmor/L vector coupling": "Bip001 Spine1",
+    "ChestShell/R mantle": "Bip001 R UpperArm",
+    "Helmet/R scrubber": "Bip001 Head",
+    "Helmet/R oxygen return": "Bip001 Head",
+    "ArmsArmor/R bracer": "Bip001 R Forearm",
+    "ArmsArmor/R cuff": "Bip001 R Forearm",
+    "ArmsArmor/R metacarpal": "Bip001 R Hand",
+    "LegsArmor/R greave": "Bip001 R Calf",
+    "LegsArmor/R patella": "Bip001 R Calf",
+    "LegsArmor/R boot": "Bip001 R Foot",
+    "BackArmor/R thruster": "Bip001 Spine1",
+    "BackArmor/R exhaust": "Bip001 Spine1",
+    "BackArmor/R mast socket": "Bip001 Spine1",
+    "BackArmor/R aerial": "Bip001 Spine1",
+    "ChestShell/R glenoid seal": "Bip001 R Clavicle",
+    "LegsArmor/R ankle seal": "Bip001 R Calf",
+    "LegsArmor/R tibial shield": "Bip001 R Calf",
+    "ArmsArmor/R dorsal guard": "Bip001 R Forearm",
+    "BackArmor/R jet turbine": "Bip001 Spine1",
+    "BackArmor/R vector coupling": "Bip001 Spine1"
+  },
+  "flexible_parts": {
+    "suit": "Pelvis, Spine, Spine1",
+    "sleeves": "UpperArm / Forearm / Hand",
+    "legs": "Thigh / Calf / Foot",
+    "gloves": "Hand, Finger0 thumb, Finger1 index, shared middle follows Finger2, Finger2 outer. Use 01/02, 11/12 and 21/22 for bends.",
+    "boot": "Foot drives the rigid last. Blend the toe box to Toe0 when rigging. Toe1 and Toe2 stay enclosed.",
+    "neck": "Neck / Head"
+  },
+  "proportion_delta": {
+    "actual_bone_delta_m": 0,
+    "unbuilt_long_limb_variant_bilateral": {
+      "UpperArm": {
+        "current_m": 0.2274,
+        "add_m": 0.01592,
+        "increase_percent": 7.0
+      },
+      "Forearm": {
+        "current_m": 0.27421,
+        "add_m": 0.02468,
+        "increase_percent": 9.0
+      },
+      "Thigh": {
+        "current_m": 0.34875,
+        "add_m": 0.01918,
+        "increase_percent": 5.5
+      },
+      "Calf": {
+        "current_m": 0.34906,
+        "add_m": 0.02269,
+        "increase_percent": 6.5
+      }
+    }
+  },
+  "textures": [
+    "textures/harridan_v1_color.png",
+    "textures/harridan_v1_ao.png"
+  ],
+  "atlas": {
+    "size": [
+      2048,
+      2048
+    ],
+    "format": "RGB8",
+    "base_color": "sRGB",
+    "ao": "linear data, Cycles CPU 24 samples",
+    "uv_charts": 201,
+    "minimum_gutter_px": 10,
+    "nominal_px_per_m": 680,
+    "face_scale": 1.23,
+    "lens_scale": 1.92
+  },
+  "materials": [
+    "m_harridan_body",
+    "m_harridan_helmet",
+    "m_harridan_shell",
+    "m_harridan_arms",
+    "m_harridan_legs",
+    "m_harridan_back"
+  ],
+  "rigged": false,
+  "geometry_checks": {
+    "all_triangles": true,
+    "closed_components": true,
+    "within_part_self_intersections": 0,
+    "positive_triangle_areas": true,
+    "uv_rectangles_disjoint": true
+  }
+}

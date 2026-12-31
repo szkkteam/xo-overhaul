@@ -1,0 +1,275 @@
+# With picks (code 1.22.0 and later): does each of the six older abilities work once in a real mission, and does its limit hold, also after loading?
+# Mod: one frozen copy from _xo_slice10h on, alone. Needs --dll tools/harness/next11/XoAutoTest.dll (commands man, men, medal, award, panic, over, mindshield?, vaultspot, freeze ...). About 6 minutes.
+# Medals are given at home by command the way the ceremony writes them; at the end the game's own ceremony gives the real ones (Courage, Crux Solaris, Clear Mind).
+# Not shown here: climbing with Leap (only vaulting), and the Guardian Angel earned with a real medikit.
+# Code versions: every number here holds for 1.17.0 (_xo_slice10h) and for 1.17.2, medals.json and src/Medals are the same. The throw (51 % of the TU up to 1.17.1, flat 31 from 1.17.2) and Quick Pin (0.7, then 0.8) matter only in s2_skills.
+# needs: strategy
+policy dialogs cancel
+wait 3
+wait strategy
+must cmd seat *
+cmd stats *
+# the first seat carries a shield, and nobody with a shield can vault or climb (vanilla rule, masters/item/shield): he gets no part here
+must cmd man bearer next
+must cmd man jumper next
+must cmd man runner next
+must cmd man killer next
+must cmd man steady next
+must cmd man caller next
+must cmd man medic next
+must cmd man held next
+must cmd man down next
+must cmd man plain next
+must cmd man all4 next
+
+# ---- at home: medals and picks (points: s15_choice)
+must cmd medal jumper DistinguishedServiceMedal
+cmd history jumper xo.medal.DistinguishedServiceMedal 2
+cmd history jumper xo.pick.DistinguishedServiceMedal.leap 1
+must cmd medal runner CrimsonHeart
+cmd history runner xo.medal.CrimsonHeart 2
+cmd history runner xo.pick.CrimsonHeart.run_for_your_life 1
+must cmd medal killer CruxSolaris
+cmd history killer xo.medal.CruxSolaris 2
+cmd history killer xo.pick.CruxSolaris.in_the_zone 1
+must cmd medal steady GallantryCitation
+cmd history steady xo.medal.GallantryCitation 2
+cmd history steady xo.pick.GallantryCitation.unbroken 1
+must cmd award caller clear_mind
+cmd history caller xo.pick.clear_mind.snap_out_of_it 1
+must cmd award medic guardian_angel
+cmd history medic xo.pick.guardian_angel.on_your_feet 1
+cmd medal all4 AwardForBravery
+wait 0.5
+
+# what the player reads
+cmd soldier jumper
+wait 2
+assert tip? portrait "Leap"
+shot medal_jumper
+# the armoury must be left first: a second `cmd soldier` inside it shows no page
+cmd screen GeoscapeMain
+wait 1
+cmd soldier caller
+wait 2
+assert tip? portrait "Clear Mind Citation.*Snap Out Of It"
+assert tip? bravery Awards
+shot award_caller
+cmd screen GeoscapeMain
+wait 1
+
+# ---- the mission
+cmd daylight day
+must mission terror/terror.tier0
+must cmd nowin on
+must cmd men
+cmd tu alien:* 0
+cmd kill local:*
+cmd kill alien:*
+wait 2
+must cmd mark arena free:steady:5
+
+# ---- Unbroken: never panics; +15 bravery against pinning within 6 tiles; 40 points less for mind control, 7.5 for a comrade near him
+section unbroken
+must cmd put steady mark:arena
+must cmd put held mark:arena+0,1
+must cmd put plain far:steady:14
+cmd tu plain 0
+cmd s8.morale steady 0
+cmd s8.morale plain 0
+wait 0.5
+cmd panic steady
+assert !broke?
+cmd panic plain
+assert broke?
+wait 4
+cmd s8.morale plain 100
+cmd over held 5
+wait 0.5
+assert !pinned? held
+cmd over held 20
+wait 0.5
+assert pinned? held
+cmd pin held off
+must cmd spawn psyon/default/general/default alien free:mark:arena+2,0 as master loadout=^psyon.default.general.default$
+cmd tu master 0
+cmd freeze master
+cmd face master steady
+cmd s8.morale held 0
+wait 1
+assert mindshield? master steady == 40
+assert mindshield? master held == 7.5
+# he goes away: no help any more
+must cmd put steady far:held:14
+cmd s8.morale steady 100
+wait 0.5
+assert mindshield? master held == 0
+cmd over held 5
+wait 0.5
+assert pinned? held
+cmd pin held off
+cmd s8.morale held 100
+wait 0.5
+assert !pinned? held
+
+# ---- Leap: vaulting 5 -> 3
+section leap
+must cmd vaultspot low all4
+must cmd put all4 mark:low.from
+assert pathcost? all4 mark:low.to == 5
+must cmd put all4 far:mark:low.from:10
+must cmd put jumper mark:low.from
+# a turn costs 1 TU per 45 degrees and is no part of any ability: look there first
+cmd face jumper mark:low.to
+assert pathcost? jumper mark:low.to == 3
+cmd tu jumper max
+move jumper mark:low.to
+assert arrived?
+assert movecost? == 3
+
+# ---- Run For Your Life: five tiles for 10 and not 15, until he has attacked
+section run
+must cmd lane run runner 5
+must cmd put all4 mark:run.from
+cmd face all4 mark:run.to
+assert pathcost? all4 mark:run.to == 15
+must cmd put all4 far:mark:run.from:14
+must cmd put runner mark:run.from
+cmd face runner mark:run.to
+assert pathcost? runner mark:run.to == 10
+cmd tu runner max
+move runner mark:run.to
+assert arrived?
+assert movecost? == 10
+must cmd put runner mark:run.from
+must cmd spawn ^sebillian.default.leader.default$ alien mark:run.to as target
+cmd tu target 0
+cmd hp target 900
+cmd freeze target
+cmd tu runner max
+fire runner target
+assert fired?
+must cmd put target far:runner:14
+assert history? runner xo.run.attacked > 0
+assert pathcost? runner mark:run.to == 15
+
+# ---- In the Zone: the first kill of the turn gives 15, the second nothing
+section zone
+must cmd spawn ^sebillian.default.leader.default$ alien free:killer as t1
+cmd tu t1 0
+cmd tu killer 20
+must cmd xo_hit killer t1 front 3000
+until 20 !alive? t1
+until 20 tu? killer == 35
+
+# ---- save and load in the middle of the turn: the limits must still count
+cmd tu killer 20
+save s4_mid
+must load s4_mid
+wait gc 60
+must cmd nowin on
+cmd freeze master
+cmd freeze target
+assert medal? jumper DistinguishedServiceMedal
+assert history? caller xo.award.clear_mind == 2
+assert pathcost? runner mark:run.to == 15
+must cmd spawn ^sebillian.default.leader.default$ alien free:killer as t2
+cmd tu t2 0
+cmd tu killer 20
+must cmd xo_hit killer t2 front 3000
+until 20 !alive? t2
+wait 4
+assert tu? killer == 20
+
+# ---- Snap Out Of It and On Your Feet, both at the start of our next turn
+section wake
+must cmd put caller mark:arena
+must cmd put held mark:arena+2,1
+must cmd put medic mark:arena+-1,2
+must cmd put down mark:arena+0,2
+must cmd put steady far:mark:arena:16
+cmd mindcontrol master held
+wait 5
+must assert side? held alien
+must cmd put master far:caller:20
+cmd freeze held
+cmd tu held 0
+cmd stun down
+wait 4
+must assert !conscious? down
+must endturn 1 200
+assert side? held soldier
+assert s8.tupart? held >= 95
+assert history? caller xo.run.snap == 1
+assert conscious? down
+assert s8.tupart? down >= 45
+assert s8.tupart? down <= 50
+assert history? medic xo.run.feet == 1
+cmd focus down
+wait 1
+shot woken
+# a new turn: the runner runs again, the killer gets his 15 again
+assert pathcost? runner mark:run.to == 10
+must cmd spawn ^sebillian.default.leader.default$ alien free:killer as t3
+cmd tu t3 0
+cmd tu killer 20
+must cmd xo_hit killer t3 front 3000
+until 20 tu? killer == 35
+
+# ---- a second time in the same mission: nothing, also after loading
+section limits
+must cmd put caller mark:arena
+must cmd put held mark:arena+2,1
+must cmd put medic mark:arena+-1,2
+must cmd put down mark:arena+0,2
+cmd mindcontrol master held
+wait 5
+must assert side? held alien
+cmd freeze held
+cmd tu held 0
+cmd stun down
+wait 4
+must assert !conscious? down
+must endturn 1 200
+assert side? held alien
+assert !conscious? down
+cmd kill master
+wait 5
+assert side? held soldier
+
+# ---- real medals: four kills in one mission (plain) and a won terror mission
+section home
+must cmd spawn ^sebillian.default.leader.default$ alien free:plain as k1
+cmd xo_hit plain k1 front 3000
+until 20 !alive? k1
+must cmd spawn ^sebillian.default.leader.default$ alien free:plain as k2
+cmd xo_hit plain k2 front 3000
+until 20 !alive? k2
+must cmd spawn ^sebillian.default.leader.default$ alien free:plain as k3
+cmd xo_hit plain k3 front 3000
+until 20 !alive? k3
+must cmd spawn ^sebillian.default.leader.default$ alien free:plain as k4
+cmd xo_hit plain k4 front 3000
+until 20 !alive? k4
+wait 2
+cmd endmission won
+wait strategy 240
+assert won? == 1
+wait 2
+assert medal? plain CruxSolaris
+assert history? plain xo.medal.CruxSolaris == 2
+assert medal? plain AwardForCourage
+# at least: he may also have learned something in the mission
+assert gained? plain accuracy >= 3
+assert gained? plain bravery >= 2
+assert gained? plain timeUnits >= 1
+assert history? held xo.award.clear_mind == 2
+assert gained? held bravery >= 5
+assert gained? jumper timeUnits >= 2
+assert gained? jumper strength >= 2
+assert gained? runner hitPoints >= 3
+cmd soldier held
+wait 2
+assert tip? portrait "Clear Mind Citation"
+shot award_real
+assert nofail?

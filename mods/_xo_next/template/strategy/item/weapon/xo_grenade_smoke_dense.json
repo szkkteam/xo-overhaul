@@ -1,0 +1,30 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/items/grenade.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_grenade_smoke_dense",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Dense Smoke Grenade",
+    "$t": "Name"
+   },
+   {
+    "$content": 17.1,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "ExcludeFromBaseStoresSell,Transferable",
+    "$t": "SItemMeta"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

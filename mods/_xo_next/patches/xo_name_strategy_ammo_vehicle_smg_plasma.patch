@@ -1,0 +1,25 @@
+{
+ "$version": 1,
+ "target": "template/strategy/item/ammo/vehicle_smg_plasma.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Name>/$content",
+   "value": "Plasma Autorifle Ammo (Vehicle)"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<LocalizableGUID>/$content/0/GUID",
+   "value": "7d58c553-74b8-4065-a366-62c90c4e6cce"
+  },
+  {
+   "op": "remove",
+   "path": "/_components/<LocalizableGUID>/$content/0"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Name>/$content",
+   "value": "Fusion Autorifle Ammo (Vehicle)"
+  }
+ ]
+}

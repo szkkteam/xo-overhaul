@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_pulse_tech_ultimate",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Pulse Weaponry MK3",
+    "$t": "Name"
+   },
+   {
+    "$content": "At full output a Pulse rifle outshines its own sights. A grown lens and an alien timing circuit bring it back under control. The MK3 weapons are the last of the Pulse family, and they take more Emitter Cores than any before.\n\nUnlocks: Pulse Cannon, Machinegun, Minigun, Pistol, Rifle, SMG, Shotgun and Sniper Rifle MK3\nUnlimited supply: the ammunition for these weapons",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_pulse_tech_ultimate.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_pulse_tech_ultimate.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 232.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_xenonaut_weapons.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

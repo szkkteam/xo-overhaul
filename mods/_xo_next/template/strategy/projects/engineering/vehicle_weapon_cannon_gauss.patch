@@ -1,0 +1,67 @@
+{
+ "$version": 1,
+ "target": "template/strategy/projects/engineering/vehicle_weapon_cannon_gauss.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<ProjectFSM>/EntryEffects/Finished/0/effects/0/To/$content",
+   "value": "ST-::-item/weapon/vehicle_cannon_gauss.json"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Prerequisites>/$content/2/prerequisites/0/value",
+   "value": 200000.0
+  },
+  {
+   "op": "add",
+   "path": "/_components/<ProjectFSM>/EntryEffects/Finished/0/effects/-",
+   "value": {
+    "From": {
+     "$content": "ST-::-item/weapon/xo_vehicle_cannon_mag.json",
+     "$t": "ar_Template"
+    },
+    "To": {
+     "$content": "ST-::-item/weapon/vehicle_cannon_gauss.json",
+     "$t": "ar_Template"
+    },
+    "$t": "UpgradeItemsEffect"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/_components/<ProjectFSM>/EntryEffects/Finished/0/effects/-",
+   "value": {
+    "From": {
+     "$content": "ST-::-item/ammo/xo_vehicle_cannon_mag.json",
+     "$t": "ar_Template"
+    },
+    "To": {
+     "$content": "ST-::-item/ammo/vehicle_cannon_gauss.json",
+     "$t": "ar_Template"
+    },
+    "$t": "UpgradeItemsEffect"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/_components/<Prerequisites>/$content/-",
+   "value": {
+    "Operator": "None",
+    "Number": 0,
+    "Children": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/engineering/xo_vehicle_cannon_rail.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "Variant": "Unlocks",
+    "$t": "LogicPq"
+   }
+  }
+ ]
+}

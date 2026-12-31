@@ -1,0 +1,71 @@
+file,id,column,old,new
+weapons.csv,xo_mech_gun_singularity,source,(new row),variant
+weapons.csv,xo_mech_gun_singularity,owner,(new row),xo_overhaul
+weapons.csv,xo_mech_gun_singularity,branch,(new row),mech
+weapons.csv,xo_mech_gun_singularity,class,(new row),mech_cannon
+weapons.csv,xo_mech_gun_singularity,name,(new row),Singularity Mech Gun
+weapons.csv,xo_mech_gun_singularity,parent,(new row),xo_antimatter_cannon_mk3
+weapons.csv,xo_mech_gun_singularity,ammo,(new row),xo_mech_cell_singularity
+weapons.csv,xo_mech_gun_singularity,damage,(new row),310
+weapons.csv,xo_mech_gun_singularity,armour_pen,(new row),60
+weapons.csv,xo_mech_gun_singularity,suppression,(new row),70
+weapons.csv,xo_mech_gun_singularity,modes,(new row),normal:1:90:26:Normal Shot;aimed:1:130:40:Aimed Shot
+weapons.csv,xo_mech_gun_singularity,cost,(new row),330000
+weapons.csv,xo_mech_gun_singularity,eng_items,(new row),item/alloys:12;item/alenium:12;item/xo_core_anti:1;item/alien_singularity_core:1
+weapons.csv,xo_mech_gun_singularity,eng_master,(new row),engineering_duration5
+weapons.csv,xo_mech_gun_singularity,research,(new row),xo_singularity_weapons
+weapons.csv,xo_mech_gun_singularity,sort_order,(new row),275
+weapons.csv,xo_mech_gun_singularity,icon,(new row),GC-::-ui/item/weapon/xo_mech_gun_singularity.png
+weapons.csv,xo_mech_gun_singularity,armour_destruction,(new row),28
+weapons.csv,xo_mech_gun_singularity,blurb,(new row),"Three very heavy shots a turn. Each one goes through almost any armour and brings down most aliens alone, but after a longer move only two are left. Its magazine lasts eight turns. It adds no EMP damage. Built into the mech; the magazine cannot be changed in the field."
+weapons.csv,xo_mech_gun_singularity,slice,(new row),9
+ammo.csv,xo_mech_cell_singularity,source,(new row),variant
+ammo.csv,xo_mech_cell_singularity,owner,(new row),xo_overhaul
+ammo.csv,xo_mech_cell_singularity,branch,(new row),mech
+ammo.csv,xo_mech_cell_singularity,name,(new row),Singularity Mech Gun Magazine
+ammo.csv,xo_mech_cell_singularity,parent,(new row),plasma_lmg_cell
+ammo.csv,xo_mech_cell_singularity,shots,(new row),24
+ammo.csv,xo_mech_cell_singularity,damage_type,(new row),energy
+ammo.csv,xo_mech_cell_singularity,icon,(new row),GC-::-ui/item/ammo/xo_mech_cell_singularity.png
+ammo.csv,xo_mech_cell_singularity,slice,(new row),9
+hull_plates.csv,,research,(new column),
+hull_plates.csv,xo_ursa_plate_full,hull,(new row),xo_mech_ursa
+hull_plates.csv,xo_ursa_plate_full,name,(new row),URSA Singularity Plates
+hull_plates.csv,xo_ursa_plate_full,armour,(new row),75
+hull_plates.csv,xo_ursa_plate_full,pen_reduction,(new row),30
+hull_plates.csv,xo_ursa_plate_full,kinetic,(new row),90
+hull_plates.csv,xo_ursa_plate_full,energy,(new row),90
+hull_plates.csv,xo_ursa_plate_full,thermal,(new row),50
+hull_plates.csv,xo_ursa_plate_full,shock,(new row),0
+hull_plates.csv,xo_ursa_plate_full,chemical,(new row),0
+hull_plates.csv,xo_ursa_plate_full,cash,(new row),300000
+hull_plates.csv,xo_ursa_plate_full,items,(new row),item/alloys:25;item/alloys_ultradense:2;item/alien_singularity_core:1
+hull_plates.csv,xo_ursa_plate_full,man_hours,(new row),600
+hull_plates.csv,xo_ursa_plate_full,research,(new row),xo_mech_ursa_full
+hulls.csv,xo_mech_ursa,guns,xo_mech_gun_rail;xo_mech_cannon_rail;xo_mech_cannon_pulse;xo_mech_cannon_ion,xo_mech_gun_rail;xo_mech_cannon_rail;xo_mech_cannon_pulse;xo_mech_cannon_ion;xo_mech_gun_singularity
+air_weapons.csv,xo_air_singularity,name,(new row),Singularity Torpedo
+air_weapons.csv,xo_air_singularity,status,(new row),slice 9
+air_weapons.csv,xo_air_singularity,side,(new row),xenonaut
+air_weapons.csv,xo_air_singularity,built_from,(new row),torpedo_tier4
+air_weapons.csv,xo_air_singularity,width,(new row),Half
+air_weapons.csv,xo_air_singularity,power,(new row),4
+air_weapons.csv,xo_air_singularity,dmg_min,(new row),143
+air_weapons.csv,xo_air_singularity,dmg_mid,(new row),160
+air_weapons.csv,xo_air_singularity,dmg_max,(new row),177
+air_weapons.csv,xo_air_singularity,armour_wear,(new row),45
+air_weapons.csv,xo_air_singularity,penetration,(new row),45
+air_weapons.csv,xo_air_singularity,range,(new row),12
+air_weapons.csv,xo_air_singularity,range_min,(new row),0.2
+air_weapons.csv,xo_air_singularity,arc,(new row),75
+air_weapons.csv,xo_air_singularity,reload,(new row),1
+air_weapons.csv,xo_air_singularity,ammo,(new row),1
+air_weapons.csv,xo_air_singularity,shots,(new row),1
+air_weapons.csv,xo_air_singularity,shots_delay,(new row),0
+air_weapons.csv,xo_air_singularity,attack_mode,(new row),TargetEnemy
+air_weapons.csv,xo_air_singularity,targets,(new row),Aircraft
+air_weapons.csv,xo_air_singularity,roll_modifier,(new row),0
+air_weapons.csv,xo_air_singularity,projectile,(new row),xenonaut_missile_heavy
+air_weapons.csv,xo_air_singularity,research,(new row),xo_singularity_weapons
+air_weapons.csv,xo_air_singularity,day,(new row),300
+air_weapons.csv,xo_air_singularity,price,(new row),500000
+air_weapons.csv,xo_air_singularity,note,(new row),"upgrades every torpedo; keeps the equipment id torpedo_tier4, so the Angel H4 still takes two at most"

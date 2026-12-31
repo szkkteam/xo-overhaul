@@ -1,0 +1,94 @@
+# Slice 10, step 5: bait and ambush. Four aliens behind a corner, a scout who has our man in sight, so that they know of him.
+# One of them shows himself and goes back, the others keep the corner in sight; nobody comes: after two rounds they poke; somebody comes: they shoot.
+# Read "[xo] tactics" (BaitAndAmbush, corner, Bait, Hidden, "has shown himself, goes back"), "[xo] test: baits", "SCENE" and "ATTACK".
+# The place comes from `cmd scene` (mods/xo_autotest/src/Scenes): it plays the plan through on the map of this mission until a place works five times of five; tried on all 8 maps of terror.tier0.
+# The scout is a reaper (never joins a group) without time units: he only sees our man. No psyons: they take our only man over, and then nobody is left to find (live 12:55).
+# "really noticed" = our man has had the bait in his own view; it is only read, not asserted.
+# Mod: code 1.17.4 (_xo_slice10l; 1.17.1 failed here: the bait stayed in cover and nobody saw him). Harness: tools/harness/next11/XoAutoTest.dll or newer.
+# needs: strategy
+cmd nogameover
+must cmd xo_module tactics on
+must mission terror/terror.tier0 400
+must cmd nowin on
+cmd daylight day
+cmd kill local:*
+cmd kill alien:*
+cmd xo_squad 1
+wait 5
+cmd name man soldier:0
+cmd hp man 3000
+cmd rounds man 0
+must cmd spawn sebillian/default/leader/default alien far:man:18 as a1 loadout=^sebillian.default.leader.default$
+must cmd spawn sebillian/default/soldier/default alien free:a1:2 as a2 loadout=^sebillian.default.soldier.default$
+must cmd spawn sebillian/default/soldier/default alien free:a1:3 as a3 loadout=^sebillian.default.soldier.default$
+must cmd spawn sebillian/default/warrior/default alien free:a1:3 as a4 loadout=^sebillian.default.warrior.default$
+must cmd spawn reaper/default/reaper/default alien far:man:10 as scout loadout=^reaper.default.reaper.default$
+cmd hp scout 3000
+must cmd freeze scout
+must cmd calm man
+must cmd scene bait man a1,a2,a3,a4 scout
+cmd xo_tac_trace on
+wait 2
+save s10_bait
+# ---- the bait
+cmd xo_tac_plans baitandambush
+cmd heal
+cmd tu soldier:* 0
+endturn 1 400
+assert xo_tac_rounds? baitandambush == 1
+assert xo_tac_roles? bait == 1
+assert xo_tac_roles? hidden >= 2
+assert xo_land? shown >= 1
+assert xo_land? back >= 1
+cmd heal
+cmd tu soldier:* 0
+endturn 1 400
+assert xo_land? ambush >= 1
+# ---- nobody comes: never a third round, and then they poke
+cmd xo_tac_plans baitandambush poke
+cmd heal
+cmd tu soldier:* 0
+endturn 1 400
+assert xo_tac_rounds? baitandambush == 0
+cmd heal
+cmd tu soldier:* 0
+endturn 1 400
+assert xo_tac_rounds? baitandambush == 0
+assert xo_tac? vanilla == 0
+# ---- somebody comes
+must load s10_bait
+wait gc 60
+must cmd nowin on
+must cmd freeze scout
+must cmd calm man
+cmd xo_tac_plans baitandambush
+cmd heal
+cmd tu soldier:* 0
+endturn 1 400
+assert xo_tac_roles? bait == 1
+must cmd scene come
+cmd attacks
+cmd heal
+cmd tu soldier:* 0
+endturn 1 400
+assert attacks? all > 0
+# ---- all are hurt: nobody can be the bait
+must load s10_bait
+wait gc 60
+must cmd nowin on
+must cmd freeze scout
+must cmd calm man
+cmd xo_tac_plans baitandambush poke
+cmd hp a1 5
+cmd hp a2 5
+cmd hp a3 5
+cmd hp a4 5
+cmd heal
+cmd tu soldier:* 0
+endturn 1 400
+assert xo_tac_rounds? baitandambush == 0
+assert xo_tac? vanilla == 0
+cmd nowin off
+win
+wait strategy 240
+assert nofail?

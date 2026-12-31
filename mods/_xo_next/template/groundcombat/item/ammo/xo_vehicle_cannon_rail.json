@@ -1,0 +1,55 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-item/ammo/vehicle_cannon_plasma.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_vehicle_cannon_rail",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Rail Cannon Ammo (Vehicle)",
+    "$t": "Name"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/ammo/xo_vehicle_cannon_rail.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   },
+   {
+    "$content": "kinetic",
+    "$t": "DamageType"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

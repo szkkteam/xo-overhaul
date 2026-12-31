@@ -1,0 +1,34 @@
+{
+  "version": "0.1.0",
+  "asset": {
+    "Parent": {
+      "$content": "ST-::-masters/items/grenade.json",
+      "$t": "ar_Template"
+    },
+    "Name": "alien_grenade_role_smoke",
+    "_components": [
+      {
+        "$content": [],
+        "$t": "LocalizableGUID"
+      },
+      {
+        "$content": "Alien Smoke Grenade",
+        "$t": "Name"
+      },
+      {
+        "$content": 103.3,
+        "$t": "SortOrder"
+      },
+      {
+        "$content": "ExcludeFromArmory,ExcludeFromBaseStoresSell,ExcludeFromBaseStoresTransfer",
+        "$t": "SItemMeta"
+      },
+      {
+        "$content": 0.0,
+        "$t": "SellPrice"
+      }
+    ],
+    "$t": "4"
+  },
+  "$t": "15"
+}

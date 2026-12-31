@@ -1,0 +1,17 @@
+# A campaign of slice 1 (what the user has installed) for m1_2_load: three projects done, a mission fought, 30 days played, saved
+# Mod: xo_overhaul, --profile old1. Then m1_2_load with the release candidate, the same profile and --keep-saves
+# needs: strategy
+cmd mods
+cmd nogameover
+cmd cash 5000000
+must cmd project.force research/xo_salvage_protocol
+must cmd project.force research/xo_perimeter_study
+must cmd project.force research/xo_division_tech
+wait 1
+must mission next
+endturn 1
+win
+wait strategy 60
+days 30
+assert own? . >= 0
+save m1_old

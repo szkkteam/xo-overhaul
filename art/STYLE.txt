@@ -1,0 +1,14 @@
+Xenonauts 2 house style (derived from vanilla icons/textures, 2026-12-21; refs: art/_reference/renders/vanilla_icons.png, vanilla_weapon_textures.png)
+ICON VIEW: strict orthographic side view of the item's right side, muzzle/front pointing LEFT, no perspective, no tilt; armour = straight front view of the torso piece.
+ICON FRAME: transparent PNG; 112 px per inventory cell (rifle/shotgun/LMG 560x224, pistol 336x224, grenade 112x112, armour 290x206); item fills ~95% of the width, vertically centred, nothing cropped.
+ICON RENDER: semi-realistic painted 3D render, soft flat light from straight above, gentle top highlights and darker undersides, crisp 1 px dark outline, faint soft black halo (very low alpha) around the shape; no background, no text, no drop shadow on a floor.
+MASK (_mask.png): solid white silhouette of the same side view on transparent, 24 px per cell high (rifle 96x24, pistol 48x24).
+MATERIALS: matte to satin, non-metallic look (no chrome), fine scratches and light edge wear on corners, small stencil/serial decals; no grime piles, no rust.
+BALLISTIC: dark gunmetal grey receivers, black polymer stocks/grips/handguards, steel-grey magazines; 1970s-80s real-world military shapes (M16/AK/Remington/Beretta family).
+LASER: black and dark-grey angular shells, saturated red bands, yellow/black hazard stripes, a red glowing emitter strip; boxy, slab-sided, folding skeleton stock.
+PLASMA: off-white / light-grey armour panels over a black frame, cyan(-green) glowing cells and readouts; chunkier, rounded panel edges.
+ALIEN: smooth organic glossy shells in a per-race colour (e.g. lacquer red), cyan glowing slots and rings, no visible screws or human ergonomics.
+ARMOUR: charcoal / dark olive-grey layered plates over black undersuit, thin coloured accent lines (blue or red), bulky shoulders.
+ROBOTS/DRONES (MARS family): military vehicle paint, weathered plates, painted markings; recolour by palette, keep the vanilla wear.
+3D MODELS: silhouette first; exaggerate barrels, magazines, stocks, scopes 10-20%; drop details under ~2 cm; chamfered edges (1-segment bevel + weighted normals); one material.
+PROMPT PREFIX for image generators: "Xenonauts 2 inventory icon, orthographic side view, muzzle pointing left, semi-realistic painted 3D render, flat top lighting, thin dark outline, transparent background, centred, no text"

@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_ares_weapons",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "ARES Heavy Mounts",
+    "$t": "Name"
+   },
+   {
+    "$content": "The ARES floats, so it does not care what its guns weigh. The workshop can now refit every vehicle cannon we own as a Rail Cannon, and build a Sonic machinegun. The first breaks armour, and the second pins everything that has none.\n\nUnlocks: Rail Cannon and Sonic Heavy Machinegun (Vehicles)",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_ares_weapons.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_ares_weapons.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 295.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_xenonaut_vehicles.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

@@ -1,0 +1,145 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-projects/engineering/aircraft_interceptor_tier1.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_interceptor_tier1_hp4",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "ST-::-ui/engineering/xo_interceptor_tier1_hp4.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": "Angel H4 Interceptor",
+    "$t": "Name"
+   },
+   {
+    "$content": "Produces one Angel H4, an Angel with reinforced wing roots (requires an empty Hangar). It carries four full weapons instead of two and has the power to use them, but only two of the four hardpoints take torpedoes. Everything else about it is the same as before. Aircraft that already exist are not changed.",
+    "$t": "Description"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_hardpoint_airframes.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     },
+     {
+      "Prerequisite": {
+       "Operator": "All",
+       "Number": 0,
+       "selector": {
+        "Target": null,
+        "$t": "MyGeoBaseSe"
+       },
+       "prerequisites": [
+        {
+         "Operator": "AtLeast",
+         "Number": 1,
+         "selector": {
+          "ManyComponent": "Xenonauts.Strategy.Components.BuildingsLink",
+          "$t": "ManyEntitySe"
+         },
+         "prerequisite": {
+          "Variant": "Cost",
+          "$t": "HasEmptyHangarPq"
+         },
+         "Variant": "Cost",
+         "$t": "AManyDelegatePq"
+        }
+       ],
+       "Variant": "Cost",
+       "$t": "ADelegatePq"
+      },
+      "FailMessage": "An empty hangar is required to construct an aircraft",
+      "DisplayMessage": null,
+      "Variant": "Cost",
+      "$t": "CustomMessagePq"
+     },
+     {
+      "Operator": "All",
+      "Number": 0,
+      "selector": {
+       "Player": "xenonauts",
+       "$t": "PlayerSe"
+      },
+      "prerequisites": [
+       {
+        "value": 650000.0,
+        "Variant": "Cost",
+        "$t": "CashPq"
+       }
+      ],
+      "Variant": "Cost",
+      "$t": "ADelegatePq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "TriggerEffects": {},
+    "EntryEffects": {
+     "Finished": [
+      {
+       "$t": "FinishBuildAircraftEffect"
+      }
+     ],
+     "InProgress": [
+      {
+       "Arg0Selector": {
+        "Selectors": [
+         {
+          "OneComponent": "Xenonauts.Strategy.Components.ContainingProjectQueueComponent",
+          "$t": "OneEntitySe"
+         },
+         {
+          "OneComponent": "Xenonauts.Strategy.Components.ProjectQueueOwnerLink",
+          "$t": "OneEntitySe"
+         }
+        ],
+        "$t": "PipelineSe"
+       },
+       "Arg1Selector": {
+        "$t": "IdentitySe"
+       },
+       "Effect": {
+        "AircraftType": "Angel H4",
+        "$t": "StartBuildAircraftEffect"
+       },
+       "$t": "BinaryArgsDelegateEffect"
+      }
+     ],
+     "Cancelled": [
+      {
+       "$t": "CancelBuildAircraftEffect"
+      }
+     ]
+    },
+    "ExitEffects": {},
+    "Prerequisites": {},
+    "State": "Setup",
+    "$t": "ProjectFSM"
+   },
+   {
+    "$content": "Repeatable,Cancellable,CompleteNotification,AvailableNotification",
+    "$t": "ProjectMeta"
+   },
+   {
+    "$content": 439.0,
+    "$t": "SortOrder"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

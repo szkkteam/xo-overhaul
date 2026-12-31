@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_mech_guns_mag",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Mech Guns: MAG",
+    "$t": "Name"
+   },
+   {
+    "$content": "A mech can hold a gun that no soldier could lift. The workshop can now build the MAG Mech Gun, which empties long bursts into whole groups, and the MAG Mech Cannon, which goes through heavy armour. Their built-in magazines last five to six turns of steady fire and cannot be reloaded in the field.\n\nUnlocks: MAG Mech Cannon and MAG Mech Gun",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_mech_guns_mag.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_mech_guns_mag.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 306.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_xenonaut_vehicles.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

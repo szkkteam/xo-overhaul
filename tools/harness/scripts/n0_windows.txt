@@ -1,0 +1,57 @@
+# Probe for the commands mm.* (mods/xo_autotest/src/AutoTestMissions.cs), about 3 minutes, run it FIRST: a failure here is a script fault and spoils the other n scripts too.
+# It goes the player's way into a small mission: click on the site, launch window, start window, one round, all enemies dead by hand, result window.
+# needs: strategy
+cmd regions.hold
+cmd hire soldier 8
+wait 1
+cmd mm.men
+assert mm.lost? == 0
+assert mm.newmen? == 0
+must cmd mm.fill Skyhawk 16
+# "give laser_rifle" gives the ammunition: item/ammo and item/weapon both have a laser_rifle, so name the folder.
+must cmd give weapon/laser_rifle(\.|$) 2
+wait 0.5
+cmd mm.gear weapon/laser_rifle(\.|$)
+cmd mm.dress Skyhawk last:1 primary weapon/laser_rifle(\.|$)
+wait 0.5
+assert mm.gear? weapon/laser_rifle(\.|$) ==
+must cmd give weapon/laser_rifle(\.|$) 1
+wait 0.5
+assert !mm.gear? weapon/laser_rifle(\.|$) ==
+assert mm.aboard? Skyhawk == 16
+must cmd mm.new terror/terror^tier0
+wait 1
+must cmd mm.open
+must until 60 mm.see? GroundMissionInfoAny
+shot site
+must cmd mm.press launchButton
+must until 30 mm.see? AirLaunchControl
+must cmd mm.pick Skyhawk
+wait 0.5
+shot launch
+must cmd mm.press launchButton right
+must until 400 mm.see? LaunchGCMission
+assert mm.away? >= 16
+must cmd mm.press startButton
+must wait gc 400
+assert total? soldier == 16
+assert mm.foes? > 0
+cmd mm.snap
+assert mm.same?
+cmd tu soldier:0 1
+assert !mm.same?
+cmd hp soldier:* 3000
+endturn 1 400
+must cmd mm.finish
+must until 200 mm.see? GroundMissionResultAll
+assert mm.result? won
+assert mm.rows? == 16
+assert mm.filled? titleText outcomeText aliensKilledText unitsKilledText localsKilledText
+shot result
+must cmd mm.press okButton
+wait strategy 90
+days 1
+assert mm.lost? == 0
+assert mm.away? == 0
+assert nofail?
+quit

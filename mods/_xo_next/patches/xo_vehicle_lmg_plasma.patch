@@ -1,0 +1,49 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/weapon/vehicle_lmg_plasma.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Name>/$content",
+   "value": "Plasma Heavy Machinegun"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Hands>/$content",
+   "value": "TwoHanded"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<DisableReactionFire>/$content",
+   "value": true
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<LocalizableGUID>/$content",
+   "value": []
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Name>/$content",
+   "value": "Fusion Heavy Machinegun"
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "$content": "A heavy fusion machinegun for the main mount. It pins whole groups and hits harder than the gauss version, but thick plates still stop much of it. It can fire on reaction.",
+    "$t": "Description"
+   }
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Hands>/$content",
+   "value": "MainHand"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<DisableReactionFire>/$content",
+   "value": false
+  }
+ ]
+}

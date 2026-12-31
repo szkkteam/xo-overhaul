@@ -1,0 +1,67 @@
+# The whistle: a sergeant's, six tiles, once per turn, half the time units for who broke in this turn
+# Mod: _xo_next.
+# needs: strategy
+cmd nogameover
+cmd daylight day
+# real sergeants, promoted by the game's own code before they fly out
+must cmd s8.promote 17
+must mission terror/terror.tier0
+must cmd nowin on
+cmd kill alien:*    # else they shoot the thrower, and walk off the shown tiles
+cmd tu alien:* 0
+cmd name one soldier:0
+cmd name two soldier:1
+cmd name three soldier:2
+must cmd s8.give one xo_rally
+cmd select one
+wait 1
+assert s8.rank? one sergeant
+assert s8.whistle? on
+cmd s8.rank one Private
+wait 1
+assert s8.rank? one private
+assert s8.whistle? off
+cmd s8.rank one Sergeant
+wait 1
+assert s8.rank? one sergeant
+assert s8.whistle? on
+shot whistle_button
+must cmd put two free:one
+cmd s8.broke two
+cmd s8.morale two 20
+cmd tu one 99
+cmd tu three 0
+must cmd s8.blow one
+wait 1
+assert s8.tupart? two >= 45
+assert s8.tupart? two <= 55
+assert s8.tupart? three == 0
+assert s8.morale? two > 35
+assert s8.whistle? off
+# a second time in the same turn: nothing
+cmd s8.broke two
+cmd s8.blow one
+assert s8.tupart? two == 0
+# a second sergeant's whistle in the same turn: no more morale, no more time units
+must cmd s8.give two xo_rally
+cmd s8.rank two Sergeant
+cmd s8.morale two 20
+cmd s8.morale one 20
+cmd tu one 0
+cmd tu two 20
+cmd s8.blow two
+assert s8.morale? two <= 21
+assert s8.morale? one <= 21
+assert s8.tupart? one == 0
+# nor after loading
+save s8_whistle
+load s8_whistle
+wait gc 60
+cmd select one
+wait 1
+assert s8.whistle? off
+cmd s8.morale one 100    # at 20 he panics, drops his gun and has no time units for the whistle
+endturn 1
+cmd select one
+wait 1
+assert s8.whistle? on

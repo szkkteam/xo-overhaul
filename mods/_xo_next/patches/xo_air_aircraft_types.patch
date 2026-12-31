@@ -1,0 +1,31 @@
+{
+ "$version": 1,
+ "target": "data/common/enums/xenonaut_aircraft_types.json",
+ "operations": [
+  {
+   "op": "add",
+   "path": "/$content/-",
+   "value": "Contrail"
+  },
+  {
+   "op": "add",
+   "path": "/$content/-",
+   "value": "Lancer"
+  },
+  {
+   "op": "add",
+   "path": "/$content/-",
+   "value": "Merlin"
+  },
+  {
+   "op": "add",
+   "path": "/$content/-",
+   "value": "Z-1"
+  },
+  {
+   "op": "add",
+   "path": "/$content/-",
+   "value": "AWACS"
+  }
+ ]
+}

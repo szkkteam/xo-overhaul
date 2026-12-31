@@ -1,0 +1,57 @@
+{
+  "name": "Sonic Machinegun MK-3",
+  "units": "metres",
+  "objects": [
+    "sonic_heavy_mk3",
+    "sonic_heavy_mk3_mag"
+  ],
+  "triangles": {
+    "sonic_heavy_mk3": 5594,
+    "sonic_heavy_mk3_mag": 162
+  },
+  "dimensions_m": {
+    "length": 1.063,
+    "width": 0.12,
+    "height": 0.372
+  },
+  "origin": "grip",
+  "blender_axes": "-Y forward, +Z up",
+  "uv": {
+    "size_px": [
+      1024,
+      1024
+    ],
+    "overlap_pairs": 0,
+    "coverage_percent": 58.28
+  },
+  "sockets_blender_m": {
+    "muzzle": [
+      0,
+      -0.788,
+      0.135
+    ],
+    "left_handler": [
+      0,
+      -0.285,
+      0.05
+    ]
+  },
+  "sockets_unity_local_m": {
+    "muzzle": [
+      0,
+      0.135,
+      0.788
+    ],
+    "left_handler": [
+      0,
+      0.05,
+      0.285
+    ]
+  },
+  "textures": [
+    "../textures/sonic_heavy_mk3_v2_d.png",
+    "../textures/sonic_heavy_mk3_v2_e.png"
+  ],
+  "material": "m_sonic_heavy_mk3_v2",
+  "reference": "../refs/xo_sonic_heavy_mk3_x3.png"
+}

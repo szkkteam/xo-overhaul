@@ -1,0 +1,25 @@
+# mod options, second start with the same profile after s11_options_1: is what was kept still there after a restart, and does Defaults bring the mod's values back?
+# needs: strategy
+policy dialogs none
+cmd clock stop
+assert xo_option? tactics off
+assert xo_option? drawbacks off
+assert xo_option? fastturns on
+cmd xo_optpause
+wait 1
+cmd xo_optopen
+wait 3
+must assert xo_optrows? == 6
+assert xo_optrow? tactics off
+assert xo_optrow? drawbacks off
+cmd xo_optscroll 0
+wait 0.5
+shot after_restart
+cmd xo_optpress default
+wait 1
+cmd mm.answer accept
+wait 2
+assert xo_optrow? tactics on
+assert xo_option? tactics on
+assert xo_optfile? tactics none
+assert xo_optfile? drawbacks none

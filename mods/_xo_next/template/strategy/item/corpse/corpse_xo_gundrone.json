@@ -1,0 +1,34 @@
+{
+  "version": "0.1.0",
+  "asset": {
+    "Parent": {
+      "$content": "ST-::-item/corpse/corpse_cyberdrone.json",
+      "$t": "ar_Template"
+    },
+    "Name": "corpse_xo_gundrone",
+    "_components": [
+      {
+        "$content": [],
+        "$t": "LocalizableGUID"
+      },
+      {
+        "$content": "Gundrone Wreckage",
+        "$t": "Name"
+      },
+      {
+        "$content": "GC-::-ui/item/corpse/drone^default^xo_gundrone^dead^default^default.png",
+        "$t": "Portrait"
+      },
+      {
+        "$content": 20000.0,
+        "$t": "SellPrice"
+      },
+      {
+        "$content": 1024.5,
+        "$t": "SortOrder"
+      }
+    ],
+    "$t": "4"
+  },
+  "$t": "15"
+}

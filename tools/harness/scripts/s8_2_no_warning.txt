@@ -1,0 +1,52 @@
+# No warning, no strike (spec amendment 28): laying the zone is made to fail, so every shell must go, nothing may explode. The log names it, that is expected
+# Mod: _xo_next.
+# needs: strategy
+policy exceptions warn
+cmd nogameover
+cmd daylight day
+must mission terror/terror.tier0
+must cmd nowin on
+cmd kill alien:*    # else they shoot the thrower, and walk off the shown tiles
+cmd tu alien:* 0
+cmd name one soldier:0
+must cmd lane L one 8
+must cmd put one mark:L.from
+wait 1
+cmd s8.give one xo_marker_artillery
+cmd s8.give one xo_marker_strafe
+cmd s8.give one alien_beacon
+section artillery
+cmd s8.fault on
+cmd tu one 99
+need cmd throw one xo_marker_artillery mark:L.to
+need until 20 s8.effects? xo_mark_artillery == 1
+endturn 1
+assert s8.effects? xo_zone_ == 0
+assert s8.effects? xo_shell_artillery == 0
+assert s8.left? artillery == 4    # given back
+section strafe
+cmd s8.fault on
+cmd tu one 99
+need cmd throw one xo_marker_strafe mark:L.to
+need until 20 s8.effects? xo_mark_strafe == 1
+endturn 1
+assert s8.effects? xo_zone_ == 0
+assert s8.effects? xo_shell_strafe == 0
+assert s8.left? strafe == 1
+section beacon
+cmd s8.fault on
+cmd tu one 99
+need cmd throw one alien_beacon mark:L.to
+wait 5
+assert s8.effects? xo_zone_ == 0
+assert s8.effects? xo_shell_lance == 0
+cmd s8.fault off
+section again
+# without the fault the next one works
+need cmd s8.give one xo_marker_artillery
+cmd tu one 99
+need cmd throw one xo_marker_artillery mark:L.to
+need until 20 s8.effects? xo_mark_artillery == 1
+endturn 1
+assert s8.effects? xo_zone_artillery >= 1
+assert s8.warned?

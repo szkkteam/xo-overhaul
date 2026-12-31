@@ -1,0 +1,39 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia_starting.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_manual_skills",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Medal Abilities",
+    "$t": "Name"
+   },
+   {
+    "$content": "Each medal offers two or three abilities, and a soldier learns one of them. They work by themselves, in every mission from then on, as long as the soldier is awake and in his right mind. All of them together give at most +25 Accuracy on one shot and make a soldier at most 25 points harder to hit.\n\n<b>AWARD FOR BRAVERY</b>\n- Close and Personal: +15 Accuracy against enemies within 6 tiles.\n- Hold the Line: +15 Accuracy while this soldier has not moved since the start of your turn.\n\n<b>AWARD FOR COURAGE</b>\n- Steel Nerves: Loses 50% less Morale, whatever the cause.\n- Shake It Off: Takes 50% less suppression.\n\n<b>GOLDEN STAR</b>\n- Executioner: +15 Accuracy against enemies below half of their Health.\n- Steady Hands: Bursts lose no accuracy to recoil.\n- On Guard: Reaction fire: Reflexes count 25% higher, and the shot gets +10 Accuracy.\n\n<b>AWARD FOR VALOR</b>\n- Will to Survive: Shots do 25% less damage while this soldier has cover against the shooter.\n- Tactical Sense: This soldier is 2 points harder to hit for every enemy in sight, up to 10.\n- Keep Their Heads Down: The shots of this soldier cause 30% more suppression.\n\n<b>DISTINGUISHED SERVICE MEDAL</b>\n- Quick Pin: Throwing costs 30% fewer Time Units.\n- Lock and Load: Reloading costs half when the ammunition is in the vest or a pouch. Reaching into the pouch costs the same as before.\n\n<b>CRIMSON HEART</b>\n- Run For Your Life: Moves up to 50% further as long as this soldier has not attacked in the turn. Together with other boosts never more than 75%.\n- Second Wind: The first medikit used on this soldier in a mission also gives back all the maximum Health lost to wounds in it.\n- Too Angry to Die: Once per mission a hit that would kill leaves this soldier with 1 Health and stops the bleeding. Passing out is still possible.\n\n<b>CRUX SOLARIS</b>\n- In the Zone: The first kill in each of your turns gives back 15 Time Units.\n- Untouchable: After a kill, enemies aim at this soldier with 20 less Accuracy until the end of the alien turn.\n- Make an Example: A kill puts 30 suppression on every enemy within 4 tiles of the victim.\n\n<b>GALLANTRY CITATION</b>\n- Unbroken: Never panics. Mind control and mesmerising have 40 points less chance to succeed. While this soldier stands, comrades within 6 tiles act as if they had 15 more Bravery.\n- Last Stand: Below half Health: +15 Accuracy, and cannot be pinned.\n\n<b>CLEAR MIND CITATION</b>\n- Snap Out Of It: Once per mission: at the start of your turn a mind-controlled comrade within 5 tiles and in sight comes back to his senses.\n- Cold Blood: +5 Accuracy for every enemy this soldier sees, up to +15.\n\n<b>GUARDIAN ANGEL</b>\n- On Your Feet: Once per mission: at the start of your turn an unconscious comrade right next to this soldier gets up with 50% of his Time Units.\n- Field Medic: Using a medikit costs half the Time Units.",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_manual_skills.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": 3.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/xo_category_manual.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

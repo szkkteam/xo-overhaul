@@ -1,0 +1,67 @@
+# combat log: does a real shot that kills carry the death in its own line, also when the same alien was shot some seconds before?
+# Mod: _xo_next with the module combatlog. (In the first live run the last line was "Psyon Leader died" after "3 of 3 pellets hit, 87 damage".)
+# He may miss: up to four shots, the one that kills is asked.
+# needs: strategy
+cmd nogameover
+must mission terror/terror.tier0 400
+must cmd nowin on
+cmd kill local:*
+cmd kill alien:*
+wait 4
+cmd mark arena free:soldier:0:5
+cmd name man soldier:0
+cmd put man mark:arena
+cmd arm man xo_rail_rifle_mk2 clip=xo_rail_rifle_mk2_clip
+cmd xo_log open
+must cmd spawn psyon/default/general/default alien mark:arena+1,0 as one
+cmd hp one 900
+cmd face man one
+wait 1
+cmd xo_hit man one front 60
+wait 6
+cmd xo_logmark
+cmd hp one 1
+cmd tu man max
+cmd tryfire man one
+wait 4
+cmd tu man max
+cmd tryfire man one
+wait 4
+cmd tu man max
+cmd tryfire man one
+wait 4
+cmd tu man max
+cmd tryfire man one
+wait 4
+cmd xo_logdump
+must assert !alive? one
+assert xo_logsays? killed
+assert !xo_logsays? died
+
+must cmd spawn psyon/default/general/default alien mark:arena+0,1 as two
+cmd hp two 900
+cmd face man two
+cmd tu man max
+wait 1
+cmd xo_hit man two front 60
+wait 6
+cmd xo_logmark
+cmd hp two 1
+cmd tu man max
+cmd tryfire man two
+wait 4
+cmd tu man max
+cmd tryfire man two
+wait 4
+cmd tu man max
+cmd tryfire man two
+wait 4
+cmd tu man max
+cmd tryfire man two
+wait 4
+cmd xo_logdump
+must assert !alive? two
+assert xo_logsays? killed
+assert !xo_logsays? died
+shot killed
+assert !xo_logdead?

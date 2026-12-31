@@ -1,0 +1,125 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/projects/research/autopsy_autocomplete.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_shieldbearer_study",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Shield-Bearer Study",
+    "$t": "Name"
+   },
+   {
+    "$content": "The Shield-bearer is a Brute with a slab of alloy on one arm, and shots from the front are wasted on it. Get beside or behind him, or use explosives, which do not care which way he is facing. Our soldiers now drill both, and they train faster for it.\n\nTraining: our soldiers improve faster",
+    "$t": "Description"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 0.0,
+    "$t": "ProgressPoints"
+   },
+   {
+    "$content": [
+     {
+      "Operator": "Any",
+      "Number": 0,
+      "selector": {
+       "Player": "xenonauts",
+       "$t": "PlayerSe"
+      },
+      "prerequisites": [
+       {
+        "Selector": {
+         "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+         "$t": "GEntitySe"
+        },
+        "Quantity": 0,
+        "Item": {
+         "$content": "ST-::-item/corpse/corpse_xo_shieldbearer.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": false,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Unlocks",
+        "$t": "AggregateItemsPq"
+       },
+       {
+        "Selector": {
+         "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+         "$t": "GEntitySe"
+        },
+        "Quantity": 0,
+        "Item": {
+         "$content": "ST-::-item/corpse/captured_sebillian_officer.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": false,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Unlocks",
+        "$t": "AggregateItemsPq"
+       }
+      ],
+      "Variant": "Unlocks",
+      "$t": "ADelegatePq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_chieftain_study.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "TriggerEffects": {},
+    "EntryEffects": {
+     "Finished": [
+      {
+       "selector": {
+        "Player": "xenonauts",
+        "$t": "PlayerSe"
+       },
+       "effects": [
+        {
+         "ComponentType": "Xenonauts.Strategy.Components.TrainingPointProduction",
+         "OperationType": "Additive",
+         "Minimum": 0.0,
+         "MinimumRounding": "None",
+         "Value": 0.25,
+         "ValueRounding": "None",
+         "Maximum": 0.0,
+         "MaximumRounding": "None",
+         "$t": "DeltaRangeEffect"
+        }
+       ],
+       "$t": "ADelegateEffect"
+      }
+     ]
+    },
+    "ExitEffects": {},
+    "Prerequisites": {},
+    "State": "Setup",
+    "$t": "ProjectFSM"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

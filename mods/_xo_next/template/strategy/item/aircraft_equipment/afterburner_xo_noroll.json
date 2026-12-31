@@ -1,0 +1,168 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/items/aircraft/equipment.json",
+   "$t": "ar_Template"
+  },
+  "Name": "afterburner_xo_noroll",
+  "_components": [
+   {
+    "$content": [
+     {
+      "Cooldown": 0.0,
+      "CasterActiveModifiers": [
+       {
+        "Target": "Xenonauts.Strategy.Components.AirCombatFuelConsumptionRateComponent",
+        "Type": "Multiplication",
+        "DeltaMinimum": 1.35,
+        "DeltaValue": 1.35,
+        "DeltaMaximum": 1.35,
+        "MinimumRounding": "None",
+        "ValueRounding": "None",
+        "MaximumRounding": "None",
+        "Precedence": 0,
+        "UniqueKey": false,
+        "$t": "36"
+       },
+       {
+        "Target": "Xenonauts.Strategy.Components.AirCombatSpeedComponent",
+        "Type": "Multiplication",
+        "DeltaMinimum": 1.35,
+        "DeltaValue": 1.35,
+        "DeltaMaximum": 1.35,
+        "MinimumRounding": "None",
+        "ValueRounding": "None",
+        "MaximumRounding": "None",
+        "Precedence": 0,
+        "UniqueKey": false,
+        "$t": "36"
+       },
+       {
+        "ComponentType": "Xenonauts.Strategy.Components.AirCombatAccelerationComponent",
+        "OperationType": "Additive",
+        "Value": 0.1,
+        "Precedence": 0,
+        "UniqueKey": false,
+        "$t": "32"
+       }
+      ],
+      "Name": "Afterburner",
+      "Interactive": true,
+      "AutoActivates": false,
+      "CastWhileRetreatActive": false,
+      "CastWhileAfterBurnerActive": true,
+      "StartEffects": [],
+      "FinishEffects": [],
+      "$t": "75"
+     },
+     {
+      "CastDuration": 0.0,
+      "CooldownDuration": 0.0,
+      "NavigateToRetreatZone": true,
+      "RequireRetreatZone": true,
+      "CasterActiveModifiers": [
+       {
+        "Target": "Xenonauts.Strategy.Components.AirCombatFuelConsumptionRateComponent",
+        "Type": "Multiplication",
+        "DeltaMinimum": 1.35,
+        "DeltaValue": 1.35,
+        "DeltaMaximum": 1.35,
+        "MinimumRounding": "None",
+        "ValueRounding": "None",
+        "MaximumRounding": "None",
+        "Precedence": 0,
+        "UniqueKey": false,
+        "$t": "36"
+       },
+       {
+        "Target": "Xenonauts.Strategy.Components.AirCombatSpeedComponent",
+        "Type": "Multiplication",
+        "DeltaMinimum": 1.35,
+        "DeltaValue": 1.35,
+        "DeltaMaximum": 1.35,
+        "MinimumRounding": "None",
+        "ValueRounding": "None",
+        "MaximumRounding": "None",
+        "Precedence": 0,
+        "UniqueKey": false,
+        "$t": "36"
+       },
+       {
+        "ComponentType": "Xenonauts.Strategy.Components.AirCombatAccelerationComponent",
+        "OperationType": "Additive",
+        "Value": 0.1,
+        "Precedence": 0,
+        "UniqueKey": false,
+        "$t": "32"
+       }
+      ],
+      "Name": "Retreat",
+      "Interactive": true,
+      "AutoActivates": false,
+      "CastWhileRetreatActive": false,
+      "CastWhileAfterBurnerActive": true,
+      "StartEffects": [],
+      "FinishEffects": [],
+      "$t": "78"
+     },
+     {
+      "AllowedManeuvers": "None",
+      "CastDuration": 0.0,
+      "ManeuverDuration": 0.6,
+      "CooldownDuration": 1.6,
+      "ManeuverDistance": 1.4,
+      "CasterActiveModifiers": [],
+      "Name": "Evasive Roll",
+      "Interactive": true,
+      "AutoActivates": false,
+      "CastWhileRetreatActive": true,
+      "CastWhileAfterBurnerActive": true,
+      "StartEffects": [],
+      "FinishEffects": [],
+      "$t": "76"
+     }
+    ],
+    "$t": "ACAbilityDefinitions"
+   },
+   {
+    "$content": "Engine",
+    "$t": "HardpointType"
+   },
+   {
+    "$content": [
+     {
+      "GUID": "5154f380-b38d-4899-b500-b4d8302bbc2d",
+      "TargetComponent": "Common.Components.NameComponent",
+      "Request": "Translate"
+     },
+     {
+      "GUID": "79dad4da-c18d-4257-b5f8-b8bff93eb197",
+      "TargetComponent": "Common.Components.DescriptionComponent",
+      "Request": "Translate"
+     }
+    ],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Afterburner",
+    "$t": "Name"
+   },
+   {
+    "$content": "ST-::-ui/aircraft_weapons/engine_tier1.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": "ExcludeFromArmory,ExcludeFromBaseStoresSell,ExcludeFromBaseStoresTransfer",
+    "$t": "SItemMeta"
+   },
+   {
+    "$content": "NL-::-ui/tooltip/item/weapon/tooltip_aircraft_reactor.prefab",
+    "$t": "TooltipReference",
+    "$valuetypekey": "ar_GameObject"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

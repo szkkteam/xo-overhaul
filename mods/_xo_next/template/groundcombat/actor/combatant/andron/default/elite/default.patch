@@ -1,0 +1,22 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/actor/combatant/andron/default/elite/default.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Rank>/$content",
+   "value": "elite"
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "Dead": {
+     "$content": "GC-::-item/corpse/corpse_xo_andron_elite.json",
+     "$t": "ar_Template"
+    },
+    "$t": "RecoveredBody"
+   }
+  }
+ ]
+}

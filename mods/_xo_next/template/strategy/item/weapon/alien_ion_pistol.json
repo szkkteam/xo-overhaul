@@ -1,0 +1,37 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/items/weapon_primary_alien.json",
+   "$t": "ar_Template"
+  },
+  "Name": "alien_ion_pistol",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Alien Ion Blaster",
+    "$t": "Name"
+   },
+   {
+    "$content": "ST-::-item/ammo/alien_ion_clip_small.json",
+    "$valuetypekey": "ar_Template",
+    "$t": "DefaultAmmo"
+   },
+   {
+    "$content": 10000.0,
+    "$t": "SellPrice"
+   },
+   {
+    "_min": 0.0,
+    "_val": 3.0,
+    "_max": 3.0,
+    "$t": "Weight"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

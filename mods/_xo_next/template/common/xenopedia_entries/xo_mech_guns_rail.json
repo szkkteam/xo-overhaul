@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_mech_guns_rail",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Mech Guns: Gauss and Rail",
+    "$t": "Name"
+   },
+   {
+    "$content": "The long rails that no soldier could carry fit neatly along a mech's arm. The first shot turned the test mech around, and the second was fired with its feet dug in. The workshop can now build a gun and a cannon of both kinds, Gauss and Rail, and the Rail Cannon stops for almost no armour.\n\nUnlocks: Gauss Mech Cannon and Gauss Mech Gun\nUnlocks: Rail Mech Cannon and Rail Mech Gun",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_mech_guns_rail.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_mech_guns_rail.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 307.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_xenonaut_vehicles.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

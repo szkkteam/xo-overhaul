@@ -1,0 +1,86 @@
+# The reviewer's findings: beacon between two floors, tiles under solid cover are marked, an old zone does not vouch for new shells, a mark that finds no room or moves one tile. s8.drop lands exactly on the tile, no throw
+# Mod: _xo_next. A map without the wanted tile fails that section only: then start again for another town.
+# needs: strategy
+cmd nogameover
+cmd daylight day
+must mission terror/terror.tier0
+must cmd nowin on
+cmd kill alien:*    # else they shoot the thrower, and walk off the shown tiles
+cmd reveal
+cmd tu alien:* 0
+cmd name one soldier:0
+section between_floors
+# finding 1: the lance must survive the check, and both floors are marked
+need cmd s8.spot F floors one
+need cmd s8.drop alien_beacon mark:F
+wait 2
+assert s8.effects? xo_shell_lance == 1
+assert s8.warned?
+assert s8.covers? xo_zone_lance mark:F
+assert s8.covers? xo_zone_lance mark:F+0,0,1
+endturn 2
+assert s8.effects? xo_zone_lance == 0
+section under_cover
+# finding 2: a tile under solid cover belongs to the zone
+need cmd s8.spot C cover one
+need cmd mark D free:mark:C
+need cmd s8.drop xo_marker_artillery mark:D
+wait 2
+assert s8.fair? artillery
+endturn 1
+assert s8.warned?
+assert s8.covers? xo_zone_artillery mark:C
+cmd focus one
+wait 1
+shot zone_with_cover
+# finding 4: a second strike on the same tile while the first zone still lies, so old zone and new shells meet in one round end
+need cmd s8.drop xo_marker_artillery mark:D
+wait 2
+endturn 1
+assert s8.effects? xo_shell_artillery > 2
+assert s8.warned?
+assert s8.under? artillery
+assert s8.rounds? artillery == 1
+endturn 1
+assert s8.effects? xo_shell_ == 0
+assert s8.effects? xo_zone_ == 0
+section on_cover
+# finding 5: right onto solid cover. Either the mark moves beside it and counts, or there is none and nothing is counted. Fresh numbers: battery
+need cmd s8.spot C cover one
+need cmd s8.drop xo_marker_battery mark:C
+wait 2
+assert s8.fair? battery
+log battery_onto_cover
+endturn 1
+assert s8.warned?
+assert s8.under? battery
+endturn 2
+section occupied
+# somebody stands on the target: the mark lies beside him, zone and line start from there
+need cmd s8.drop xo_marker_strafe one one+0,-6
+wait 2
+assert s8.fair? strafe
+assert !s8.covers? xo_mark_strafe one
+endturn 1
+assert s8.under? strafe
+assert s8.warned?
+section map_edge
+# beside the black border: its three rows are real tiles, nothing may be marked or hit there (code 1.12.4)
+need cmd s8.spot E edge one
+need cmd s8.drop xo_marker_artillery mark:E
+wait 2
+assert s8.effects? xo_mark_artillery == 1
+endturn 1
+assert s8.inside? xo_zone_artillery
+assert s8.inside? xo_shell_artillery
+assert s8.under? artillery
+assert s8.warned?
+cmd focus mark:E
+wait 1
+shot zone_at_the_edge
+endturn 1
+assert s8.effects? xo_zone_ == 0
+need cmd s8.drop alien_beacon mark:E
+wait 2
+assert s8.inside? xo_zone_lance
+endturn 2

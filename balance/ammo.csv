@@ -1,0 +1,196 @@
+id,source,owner,branch,tier,mk,class,weapon,name,parent,shots,weight,damage_type,research,icon,overrides,notes,slice
+ballistic_pistol,vanilla,vanilla,ballistic,0,1,,,Ballistic Pistol Ammo,ammo,15,2,kinetic,,,,,
+ballistic_smg,vanilla,vanilla,ballistic,0,1,,,Ballistic SMG Ammo,ammo,20,4,kinetic,,,,,
+ballistic_rifle,vanilla,vanilla,ballistic,0,1,,,Ballistic Rifle Ammo,ammo,20,4,kinetic,,,,,
+ballistic_shotgun,vanilla,vanilla,ballistic,0,1,,,Ballistic Shotgun Rounds,ammo,8,4,kinetic,,,,,
+ballistic_sniper,vanilla,vanilla,ballistic,0,1,,,Ballistic Sniper Rifle Ammo,ammo,5,4,kinetic,,,,,
+ballistic_lmg,vanilla,vanilla,ballistic,0,1,,,Ballistic Machinegun Ammo,ammo,50,8,kinetic,,,,,
+laser_pistol,vanilla,vanilla,laser,1,1,,,Laser Pistol Battery,ammo,5,4,energy,,,,,
+laser_rifle,vanilla,vanilla,laser,1,1,,,Laser Rifle Battery,ammo,5,4,energy,,,,,
+laser_shotgun,vanilla,vanilla,laser,1,1,,,Laser Shotgun Battery,ammo,4,4,energy,,,,,
+laser_sniper,vanilla,vanilla,laser,1,1,,,Precision Laser Battery,ammo,3,4,energy,,,,,
+laser_lmg,vanilla,vanilla,laser,1,1,,,Laser Machinegun Battery,ammo,30,6,energy,,,,,
+gauss_rifle_clip,vanilla,vanilla,gauss,3,1,,,Gauss Rifle Magazine,ammo,16,4,kinetic,,,,,
+plasma_rifle_cell,vanilla,vanilla,plasma,4,1,,,Fusion Rifle Cell,ammo,12,4,energy,,,,,
+xo_division_pistol_mk1_clip,xdivision,xo_weapons_division,division,1,1,pistol,xo_division_pistol_mk1,Division Pistol MK1 Magazine,ballistic_pistol,18,2,kinetic,xo_division_tech,GC-::-ui/item/ammo/xo_division_pistol_mk1_clip.png,,,
+xo_division_pistol_mk2_clip,xdivision,xo_weapons_division,division,1,2,pistol,xo_division_pistol_mk2,Division Pistol MK2 Magazine,ballistic_pistol,18,2,kinetic,xo_division_tech_advanced,GC-::-ui/item/ammo/xo_division_pistol_mk2_clip.png,,,
+xo_division_pistol_mk3_clip,xdivision,xo_weapons_division,division,1,3,pistol,xo_division_pistol_mk3,Division Pistol MK3 Magazine,ballistic_pistol,20,2,kinetic,xo_division_tech_ultimate,GC-::-ui/item/ammo/xo_division_pistol_mk3_clip.png,,,
+xo_division_smg_mk1_clip,xdivision,xo_weapons_division,division,1,1,smg,xo_division_smg_mk1,Division SMG MK1 Magazine,ballistic_smg,30,4,kinetic,xo_division_tech,GC-::-ui/item/ammo/xo_division_smg_mk1_clip.png,,,
+xo_division_smg_mk2_clip,xdivision,xo_weapons_division,division,1,2,smg,xo_division_smg_mk2,Division SMG MK2 Magazine,ballistic_smg,40,4,kinetic,xo_division_tech_advanced,GC-::-ui/item/ammo/xo_division_smg_mk2_clip.png,,,
+xo_division_smg_mk3_clip,xdivision,xo_weapons_division,division,1,3,smg,xo_division_smg_mk3,Division SMG MK3 Magazine,ballistic_smg,40,4,kinetic,xo_division_tech_ultimate,GC-::-ui/item/ammo/xo_division_smg_mk3_clip.png,,,
+xo_division_rifle_mk1_clip,xdivision,xo_weapons_division,division,1,1,rifle,xo_division_rifle_mk1,Division Rifle MK1 Magazine,ballistic_rifle,30,4,kinetic,xo_division_tech,GC-::-ui/item/ammo/xo_division_rifle_mk1_clip.png,,,
+xo_division_rifle_mk2_clip,xdivision,xo_weapons_division,division,1,2,rifle,xo_division_rifle_mk2,Division Rifle MK2 Magazine,ballistic_rifle,40,4,kinetic,xo_division_tech_advanced,GC-::-ui/item/ammo/xo_division_rifle_mk2_clip.png,,,
+xo_division_rifle_mk3_clip,xdivision,xo_weapons_division,division,1,3,rifle,xo_division_rifle_mk3,Division Rifle MK3 Magazine,ballistic_rifle,50,4,kinetic,xo_division_tech_ultimate,GC-::-ui/item/ammo/xo_division_rifle_mk3_clip.png,,,
+xo_division_shotgun_mk1_clip,xdivision,xo_weapons_division,division,1,1,shotgun,xo_division_shotgun_mk1,Division Shotgun MK1 Shell Box,ballistic_shotgun,9,4,kinetic,xo_division_tech,GC-::-ui/item/ammo/xo_division_shotgun_mk1_clip.png,,,
+xo_division_shotgun_mk2_clip,xdivision,xo_weapons_division,division,1,2,shotgun,xo_division_shotgun_mk2,Division Shotgun MK2 Shell Box,ballistic_shotgun,9,4,kinetic,xo_division_tech_advanced,GC-::-ui/item/ammo/xo_division_shotgun_mk2_clip.png,,,
+xo_division_shotgun_mk3_clip,xdivision,xo_weapons_division,division,1,3,shotgun,xo_division_shotgun_mk3,Division Shotgun MK3 Shell Box,ballistic_shotgun,9,4,kinetic,xo_division_tech_ultimate,GC-::-ui/item/ammo/xo_division_shotgun_mk3_clip.png,,,
+xo_division_sniper_mk1_clip,xdivision,xo_weapons_division,division,1,1,sniper,xo_division_sniper_mk1,Division Sniper Rifle MK1 Magazine,ballistic_sniper,7,4,kinetic,xo_division_tech,GC-::-ui/item/ammo/xo_division_sniper_mk1_clip.png,,,
+xo_division_sniper_mk2_clip,xdivision,xo_weapons_division,division,1,2,sniper,xo_division_sniper_mk2,Division Sniper Rifle MK2 Magazine,ballistic_sniper,7,4,kinetic,xo_division_tech_advanced,GC-::-ui/item/ammo/xo_division_sniper_mk2_clip.png,,,
+xo_division_sniper_mk3_clip,xdivision,xo_weapons_division,division,1,3,sniper,xo_division_sniper_mk3,Division Sniper Rifle MK3 Magazine,ballistic_sniper,7,4,kinetic,xo_division_tech_ultimate,GC-::-ui/item/ammo/xo_division_sniper_mk3_clip.png,,,
+xo_division_heavy_mk1_clip,xdivision,xo_weapons_division,division,1,1,heavy,xo_division_heavy_mk1,Division Machinegun MK1 Belt,ballistic_lmg,75,8,kinetic,xo_division_tech,GC-::-ui/item/ammo/xo_division_heavy_mk1_clip.png,,,
+xo_division_heavy_mk2_clip,xdivision,xo_weapons_division,division,1,2,heavy,xo_division_heavy_mk2,Division Machinegun MK2 Belt,ballistic_lmg,75,8,kinetic,xo_division_tech_advanced,GC-::-ui/item/ammo/xo_division_heavy_mk2_clip.png,,,
+xo_division_heavy_mk3_clip,xdivision,xo_weapons_division,division,1,3,heavy,xo_division_heavy_mk3,Division Machinegun MK3 Belt,ballistic_lmg,85,8,kinetic,xo_division_tech_ultimate,GC-::-ui/item/ammo/xo_division_heavy_mk3_clip.png,,,
+xo_division_minigun_mk1_clip,xdivision,xo_weapons_division,division,1,1,minigun,xo_division_minigun_mk1,Division Minigun MK1 Ammo Drum,ballistic_lmg,150,12,kinetic,xo_division_tech,GC-::-ui/item/ammo/xo_division_minigun_mk1_clip.png,,,
+xo_division_minigun_mk2_clip,xdivision,xo_weapons_division,division,1,2,minigun,xo_division_minigun_mk2,Division Minigun MK2 Ammo Drum,ballistic_lmg,150,12,kinetic,xo_division_tech_advanced,GC-::-ui/item/ammo/xo_division_minigun_mk2_clip.png,,,
+xo_division_minigun_mk3_clip,xdivision,xo_weapons_division,division,1,3,minigun,xo_division_minigun_mk3,Division Minigun MK3 Ammo Drum,ballistic_lmg,150,12,kinetic,xo_division_tech_ultimate,GC-::-ui/item/ammo/xo_division_minigun_mk3_clip.png,,,
+xo_division_cannon_mk1_clip,xdivision,xo_weapons_division,division,1,1,cannon,xo_division_cannon_mk1,Division Cannon MK1 Shell Box,ballistic_sniper,6,6,kinetic,xo_division_tech,GC-::-ui/item/ammo/xo_division_cannon_mk1_clip.png,,,
+xo_division_cannon_mk2_clip,xdivision,xo_weapons_division,division,1,2,cannon,xo_division_cannon_mk2,Division Cannon MK2 Shell Box,ballistic_sniper,6,6,kinetic,xo_division_tech_advanced,GC-::-ui/item/ammo/xo_division_cannon_mk2_clip.png,,,
+xo_division_cannon_mk3_clip,xdivision,xo_weapons_division,division,1,3,cannon,xo_division_cannon_mk3,Division Cannon MK3 Shell Box,ballistic_sniper,6,6,kinetic,xo_division_tech_ultimate,GC-::-ui/item/ammo/xo_division_cannon_mk3_clip.png,,,
+ballistic_rifle,firefight,xo_overhaul,ballistic,,,,,,,x1.5,,,,,,alloy and local clips inherit,
+ballistic_smg,firefight,xo_overhaul,ballistic,,,,,,,x1.5,,,,,,local clip inherits,
+ballistic_lmg,firefight,xo_overhaul,ballistic,,,,,,,x1.5,,,,,,alloy and local clips inherit; sentries keep 200,
+ballistic_lmg_highcapacity,firefight,xo_overhaul,ballistic,,,,,,,x1.5,,,,,,,
+laser_rifle,firefight,xo_overhaul,laser,,,,,,,30,,,,,,v2 battery inherits,
+laser_pistol,firefight,xo_overhaul,laser,,,,,,,8,,,,,,v2 battery inherits,
+laser_sniper,firefight,xo_overhaul,laser,,,,,,,5,,,,,,v2 battery inherits,
+laser_lmg,firefight,xo_overhaul,laser,,,,,,,75,,,,,,v2 battery inherits,
+laser_shotgun,firefight,xo_overhaul,laser,,,,,,,7,,,,,,v2 battery inherits,
+gauss_rifle_clip,firefight,xo_overhaul,gauss,,,,,,,x1.5,,,,,,v2 inherits,
+gauss_lmg_clip,firefight,xo_overhaul,gauss,,,,,,,x1.5,,,,,,v2 inherits,
+plasma_rifle_cell,firefight,xo_overhaul,plasma,,,,,,,x1.5,,,,,,v2 inherits,
+plasma_lmg_cell,firefight,xo_overhaul,plasma,,,,,,,x1.5,,,,,,v2 inherits,
+electroshock_battery_large,firefight,xo_overhaul,electroshock,,,,,,,x1.5,,,,,,,
+vehicle_smg_ballistic,firefight,xo_overhaul,vehicle,,,,,,,x1.5,,,,,,,
+vehicle_smg_gauss,firefight,xo_overhaul,vehicle,,,,,,,x1.5,,,,,,,
+vehicle_smg_laser,firefight,xo_overhaul,vehicle,,,,,,,x1.5,,,,,,,
+vehicle_smg_plasma,firefight,xo_overhaul,vehicle,,,,,,,x1.5,,,,,,,
+vehicle_lmg_ballistic,firefight,xo_overhaul,vehicle,,,,,,,x1.5,,,,,,"laser, gauss and plasma inherit",
+xo_mag_pistol_mk1_clip,xdivision,xo_overhaul,mag,2,1,pistol,xo_mag_pistol_mk1,MAG Pistol MK1 Magazine,gauss_pistol_clip,18,2,kinetic,xo_mag_tech,GC-::-ui/item/ammo/xo_mag_pistol_mk1_clip.png,,,
+xo_mag_smg_mk1_clip,xdivision,xo_overhaul,mag,2,1,smg,xo_mag_smg_mk1,MAG SMG MK1 Magazine,gauss_rifle_clip,30,4,kinetic,xo_mag_tech,GC-::-ui/item/ammo/xo_mag_smg_mk1_clip.png,,,
+xo_mag_rifle_mk1_clip,xdivision,xo_overhaul,mag,2,1,rifle,xo_mag_rifle_mk1,MAG Rifle MK1 Magazine,gauss_rifle_clip,50,4,kinetic,xo_mag_tech,GC-::-ui/item/ammo/xo_mag_rifle_mk1_clip.png,,,
+xo_mag_shotgun_mk1_clip,xdivision,xo_overhaul,mag,2,1,shotgun,xo_mag_shotgun_mk1,MAG Shotgun MK1 Shell Box,gauss_shotgun_clip,9,4,kinetic,xo_mag_tech,GC-::-ui/item/ammo/xo_mag_shotgun_mk1_clip.png,,,
+xo_mag_sniper_mk1_clip,xdivision,xo_overhaul,mag,2,1,sniper,xo_mag_sniper_mk1,MAG Sniper Rifle MK1 Magazine,gauss_sniper_clip,15,4,kinetic,xo_mag_tech,GC-::-ui/item/ammo/xo_mag_sniper_mk1_clip.png,,,
+xo_mag_heavy_mk1_clip,xdivision,xo_overhaul,mag,2,1,heavy,xo_mag_heavy_mk1,MAG Machinegun MK1 Belt,gauss_lmg_clip,110,8,kinetic,xo_mag_tech,GC-::-ui/item/ammo/xo_mag_heavy_mk1_clip.png,,,
+xo_mag_minigun_mk1_clip,xdivision,xo_overhaul,mag,2,1,minigun,xo_mag_minigun_mk1,MAG Minigun MK1 Ammo Drum,gauss_lmg_clip,180,12,kinetic,xo_mag_tech,GC-::-ui/item/ammo/xo_mag_minigun_mk1_clip.png,,,
+xo_mag_cannon_mk1_clip,xdivision,xo_overhaul,mag,2,1,cannon,xo_mag_cannon_mk1,MAG Cannon MK1 Shell Box,gauss_sniper_clip,6,6,kinetic,xo_mag_tech,GC-::-ui/item/ammo/xo_mag_cannon_mk1_clip.png,,,
+xo_mag_pistol_mk2_clip,xdivision,xo_overhaul,mag,2,2,pistol,xo_mag_pistol_mk2,MAG Pistol MK2 Magazine,gauss_pistol_clip,18,2,kinetic,xo_mag_tech_advanced,GC-::-ui/item/ammo/xo_mag_pistol_mk2_clip.png,,,
+xo_mag_smg_mk2_clip,xdivision,xo_overhaul,mag,2,2,smg,xo_mag_smg_mk2,MAG SMG MK2 Magazine,gauss_rifle_clip,30,4,kinetic,xo_mag_tech_advanced,GC-::-ui/item/ammo/xo_mag_smg_mk2_clip.png,,,
+xo_mag_rifle_mk2_clip,xdivision,xo_overhaul,mag,2,2,rifle,xo_mag_rifle_mk2,MAG Rifle MK2 Magazine,gauss_rifle_clip,60,4,kinetic,xo_mag_tech_advanced,GC-::-ui/item/ammo/xo_mag_rifle_mk2_clip.png,,,
+xo_mag_shotgun_mk2_clip,xdivision,xo_overhaul,mag,2,2,shotgun,xo_mag_shotgun_mk2,MAG Shotgun MK2 Shell Box,gauss_shotgun_clip,11,4,kinetic,xo_mag_tech_advanced,GC-::-ui/item/ammo/xo_mag_shotgun_mk2_clip.png,,,
+xo_mag_sniper_mk2_clip,xdivision,xo_overhaul,mag,2,2,sniper,xo_mag_sniper_mk2,MAG Sniper Rifle MK2 Magazine,gauss_sniper_clip,15,4,kinetic,xo_mag_tech_advanced,GC-::-ui/item/ammo/xo_mag_sniper_mk2_clip.png,,,
+xo_mag_heavy_mk2_clip,xdivision,xo_overhaul,mag,2,2,heavy,xo_mag_heavy_mk2,MAG Machinegun MK2 Belt,gauss_lmg_clip,110,8,kinetic,xo_mag_tech_advanced,GC-::-ui/item/ammo/xo_mag_heavy_mk2_clip.png,,,
+xo_mag_minigun_mk2_clip,xdivision,xo_overhaul,mag,2,2,minigun,xo_mag_minigun_mk2,MAG Minigun MK2 Ammo Drum,gauss_lmg_clip,220,12,kinetic,xo_mag_tech_advanced,GC-::-ui/item/ammo/xo_mag_minigun_mk2_clip.png,,,
+xo_mag_cannon_mk2_clip,xdivision,xo_overhaul,mag,2,2,cannon,xo_mag_cannon_mk2,MAG Cannon MK2 Shell Box,gauss_sniper_clip,7,6,kinetic,xo_mag_tech_advanced,GC-::-ui/item/ammo/xo_mag_cannon_mk2_clip.png,,,
+xo_mag_pistol_mk3_clip,xdivision,xo_overhaul,mag,2,3,pistol,xo_mag_pistol_mk3,MAG Pistol MK3 Magazine,gauss_pistol_clip,18,2,kinetic,xo_mag_tech_ultimate,GC-::-ui/item/ammo/xo_mag_pistol_mk3_clip.png,,,
+xo_mag_smg_mk3_clip,xdivision,xo_overhaul,mag,2,3,smg,xo_mag_smg_mk3,MAG SMG MK3 Magazine,gauss_rifle_clip,30,4,kinetic,xo_mag_tech_ultimate,GC-::-ui/item/ammo/xo_mag_smg_mk3_clip.png,,,
+xo_mag_rifle_mk3_clip,xdivision,xo_overhaul,mag,2,3,rifle,xo_mag_rifle_mk3,MAG Rifle MK3 Magazine,gauss_rifle_clip,60,4,kinetic,xo_mag_tech_ultimate,GC-::-ui/item/ammo/xo_mag_rifle_mk3_clip.png,,,
+xo_mag_shotgun_mk3_clip,xdivision,xo_overhaul,mag,2,3,shotgun,xo_mag_shotgun_mk3,MAG Shotgun MK3 Shell Box,gauss_shotgun_clip,11,4,kinetic,xo_mag_tech_ultimate,GC-::-ui/item/ammo/xo_mag_shotgun_mk3_clip.png,,,
+xo_mag_sniper_mk3_clip,xdivision,xo_overhaul,mag,2,3,sniper,xo_mag_sniper_mk3,MAG Sniper Rifle MK3 Magazine,gauss_sniper_clip,15,4,kinetic,xo_mag_tech_ultimate,GC-::-ui/item/ammo/xo_mag_sniper_mk3_clip.png,,,
+xo_mag_heavy_mk3_clip,xdivision,xo_overhaul,mag,2,3,heavy,xo_mag_heavy_mk3,MAG Machinegun MK3 Belt,gauss_lmg_clip,110,8,kinetic,xo_mag_tech_ultimate,GC-::-ui/item/ammo/xo_mag_heavy_mk3_clip.png,,,
+xo_mag_minigun_mk3_clip,xdivision,xo_overhaul,mag,2,3,minigun,xo_mag_minigun_mk3,MAG Minigun MK3 Ammo Drum,gauss_lmg_clip,220,12,kinetic,xo_mag_tech_ultimate,GC-::-ui/item/ammo/xo_mag_minigun_mk3_clip.png,,,
+xo_mag_cannon_mk3_clip,xdivision,xo_overhaul,mag,2,3,cannon,xo_mag_cannon_mk3,MAG Cannon MK3 Shell Box,gauss_sniper_clip,7,6,kinetic,xo_mag_tech_ultimate,GC-::-ui/item/ammo/xo_mag_cannon_mk3_clip.png,,,
+xo_pulse_pistol_mk1_clip,xdivision,xo_overhaul,pulse,2,1,pistol,xo_pulse_pistol_mk1,Pulse Pistol MK1 Magazine,laser_pistol,30,2,energy,xo_pulse_tech,GC-::-ui/item/ammo/xo_pulse_pistol_mk1_clip.png,,,
+xo_pulse_smg_mk1_clip,xdivision,xo_overhaul,pulse,2,1,smg,xo_pulse_smg_mk1,Pulse SMG MK1 Magazine,laser_rifle,30,4,energy,xo_pulse_tech,GC-::-ui/item/ammo/xo_pulse_smg_mk1_clip.png,,,
+xo_pulse_rifle_mk1_clip,xdivision,xo_overhaul,pulse,2,1,rifle,xo_pulse_rifle_mk1,Pulse Rifle MK1 Magazine,laser_rifle,50,4,energy,xo_pulse_tech,GC-::-ui/item/ammo/xo_pulse_rifle_mk1_clip.png,,,
+xo_pulse_shotgun_mk1_clip,xdivision,xo_overhaul,pulse,2,1,shotgun,xo_pulse_shotgun_mk1,Pulse Shotgun MK1 Cell,laser_shotgun,6,4,energy,xo_pulse_tech,GC-::-ui/item/ammo/xo_pulse_shotgun_mk1_clip.png,,,
+xo_pulse_sniper_mk1_clip,xdivision,xo_overhaul,pulse,2,1,sniper,xo_pulse_sniper_mk1,Pulse Sniper Rifle MK1 Magazine,laser_sniper,8,4,energy,xo_pulse_tech,GC-::-ui/item/ammo/xo_pulse_sniper_mk1_clip.png,,,
+xo_pulse_heavy_mk1_clip,xdivision,xo_overhaul,pulse,2,1,heavy,xo_pulse_heavy_mk1,Pulse Machinegun MK1 Cell,laser_lmg,75,8,energy,xo_pulse_tech,GC-::-ui/item/ammo/xo_pulse_heavy_mk1_clip.png,,,
+xo_pulse_minigun_mk1_clip,xdivision,xo_overhaul,pulse,2,1,minigun,xo_pulse_minigun_mk1,Pulse Minigun MK1 Ammo Drum,laser_lmg,180,12,energy,xo_pulse_tech,GC-::-ui/item/ammo/xo_pulse_minigun_mk1_clip.png,,,
+xo_pulse_cannon_mk1_clip,xdivision,xo_overhaul,pulse,2,1,cannon,xo_pulse_cannon_mk1,Pulse Cannon MK1 Cell,laser_sniper,3,6,energy,xo_pulse_tech,GC-::-ui/item/ammo/xo_pulse_cannon_mk1_clip.png,,,
+xo_pulse_pistol_mk2_clip,xdivision,xo_overhaul,pulse,2,2,pistol,xo_pulse_pistol_mk2,Pulse Pistol MK2 Magazine,laser_pistol,30,2,energy,xo_pulse_tech_advanced,GC-::-ui/item/ammo/xo_pulse_pistol_mk2_clip.png,,,
+xo_pulse_smg_mk2_clip,xdivision,xo_overhaul,pulse,2,2,smg,xo_pulse_smg_mk2,Pulse SMG MK2 Magazine,laser_rifle,40,4,energy,xo_pulse_tech_advanced,GC-::-ui/item/ammo/xo_pulse_smg_mk2_clip.png,,,
+xo_pulse_rifle_mk2_clip,xdivision,xo_overhaul,pulse,2,2,rifle,xo_pulse_rifle_mk2,Pulse Rifle MK2 Magazine,laser_rifle,80,4,energy,xo_pulse_tech_advanced,GC-::-ui/item/ammo/xo_pulse_rifle_mk2_clip.png,,,
+xo_pulse_shotgun_mk2_clip,xdivision,xo_overhaul,pulse,2,2,shotgun,xo_pulse_shotgun_mk2,Pulse Shotgun MK2 Cell,laser_shotgun,7,4,energy,xo_pulse_tech_advanced,GC-::-ui/item/ammo/xo_pulse_shotgun_mk2_clip.png,,,
+xo_pulse_sniper_mk2_clip,xdivision,xo_overhaul,pulse,2,2,sniper,xo_pulse_sniper_mk2,Pulse Sniper Rifle MK2 Magazine,laser_sniper,8,4,energy,xo_pulse_tech_advanced,GC-::-ui/item/ammo/xo_pulse_sniper_mk2_clip.png,,,
+xo_pulse_heavy_mk2_clip,xdivision,xo_overhaul,pulse,2,2,heavy,xo_pulse_heavy_mk2,Pulse Machinegun MK2 Cell,laser_lmg,90,8,energy,xo_pulse_tech_advanced,GC-::-ui/item/ammo/xo_pulse_heavy_mk2_clip.png,,,
+xo_pulse_minigun_mk2_clip,xdivision,xo_overhaul,pulse,2,2,minigun,xo_pulse_minigun_mk2,Pulse Minigun MK2 Ammo Drum,laser_lmg,180,12,energy,xo_pulse_tech_advanced,GC-::-ui/item/ammo/xo_pulse_minigun_mk2_clip.png,,,
+xo_pulse_cannon_mk2_clip,xdivision,xo_overhaul,pulse,2,2,cannon,xo_pulse_cannon_mk2,Pulse Cannon MK2 Cell,laser_sniper,3,6,energy,xo_pulse_tech_advanced,GC-::-ui/item/ammo/xo_pulse_cannon_mk2_clip.png,,,
+xo_pulse_pistol_mk3_clip,xdivision,xo_overhaul,pulse,2,3,pistol,xo_pulse_pistol_mk3,Pulse Pistol MK3 Magazine,laser_pistol,30,2,energy,xo_pulse_tech_ultimate,GC-::-ui/item/ammo/xo_pulse_pistol_mk3_clip.png,,,
+xo_pulse_smg_mk3_clip,xdivision,xo_overhaul,pulse,2,3,smg,xo_pulse_smg_mk3,Pulse SMG MK3 Magazine,laser_rifle,40,4,energy,xo_pulse_tech_ultimate,GC-::-ui/item/ammo/xo_pulse_smg_mk3_clip.png,,,
+xo_pulse_rifle_mk3_clip,xdivision,xo_overhaul,pulse,2,3,rifle,xo_pulse_rifle_mk3,Pulse Rifle MK3 Magazine,laser_rifle,80,4,energy,xo_pulse_tech_ultimate,GC-::-ui/item/ammo/xo_pulse_rifle_mk3_clip.png,,,
+xo_pulse_shotgun_mk3_clip,xdivision,xo_overhaul,pulse,2,3,shotgun,xo_pulse_shotgun_mk3,Pulse Shotgun MK3 Cell,laser_shotgun,7,4,energy,xo_pulse_tech_ultimate,GC-::-ui/item/ammo/xo_pulse_shotgun_mk3_clip.png,,,
+xo_pulse_sniper_mk3_clip,xdivision,xo_overhaul,pulse,2,3,sniper,xo_pulse_sniper_mk3,Pulse Sniper Rifle MK3 Magazine,laser_sniper,8,4,energy,xo_pulse_tech_ultimate,GC-::-ui/item/ammo/xo_pulse_sniper_mk3_clip.png,,,
+xo_pulse_heavy_mk3_clip,xdivision,xo_overhaul,pulse,2,3,heavy,xo_pulse_heavy_mk3,Pulse Machinegun MK3 Cell,laser_lmg,90,8,energy,xo_pulse_tech_ultimate,GC-::-ui/item/ammo/xo_pulse_heavy_mk3_clip.png,,,
+xo_pulse_minigun_mk3_clip,xdivision,xo_overhaul,pulse,2,3,minigun,xo_pulse_minigun_mk3,Pulse Minigun MK3 Ammo Drum,laser_lmg,220,12,energy,xo_pulse_tech_ultimate,GC-::-ui/item/ammo/xo_pulse_minigun_mk3_clip.png,,,
+xo_pulse_cannon_mk3_clip,xdivision,xo_overhaul,pulse,2,3,cannon,xo_pulse_cannon_mk3,Pulse Cannon MK3 Cell,laser_sniper,3,6,energy,xo_pulse_tech_ultimate,GC-::-ui/item/ammo/xo_pulse_cannon_mk3_clip.png,,,
+xo_gauss_pistol_mk3_clip,xdivision,xo_overhaul,gauss,3,3,pistol,xo_gauss_pistol_mk3,Gauss Pistol MK3 Magazine,gauss_pistol_clip,12,2,kinetic,xo_gauss_tech_ultimate,GC-::-ui/item/ammo/xo_gauss_pistol_mk3_clip.png,,,4
+xo_gauss_rifle_mk3_clip,xdivision,xo_overhaul,gauss,3,3,rifle,xo_gauss_rifle_mk3,Gauss Rifle MK3 Magazine,gauss_rifle_clip,24,4,kinetic,xo_gauss_tech_ultimate,GC-::-ui/item/ammo/xo_gauss_rifle_mk3_clip.png,,,4
+xo_gauss_shotgun_mk3_clip,xdivision,xo_overhaul,gauss,3,3,shotgun,xo_gauss_shotgun_mk3,Gauss Shotgun MK3 Shell Box,gauss_shotgun_clip,6,4,kinetic,xo_gauss_tech_ultimate,GC-::-ui/item/ammo/xo_gauss_shotgun_mk3_clip.png,,,4
+xo_gauss_sniper_mk3_clip,xdivision,xo_overhaul,gauss,3,3,sniper,xo_gauss_sniper_mk3,Gauss Sniper Rifle MK3 Magazine,gauss_sniper_clip,4,4,kinetic,xo_gauss_tech_ultimate,GC-::-ui/item/ammo/xo_gauss_sniper_mk3_clip.png,,,4
+xo_gauss_heavy_mk3_clip,xdivision,xo_overhaul,gauss,3,3,heavy,xo_gauss_heavy_mk3,Gauss Machinegun MK3 Belt,gauss_lmg_clip,69,8,kinetic,xo_gauss_tech_ultimate,GC-::-ui/item/ammo/xo_gauss_heavy_mk3_clip.png,,,4
+xo_rail_pistol_mk1_clip,xdivision,xo_overhaul,rail,5,1,pistol,xo_rail_pistol_mk1,Rail Pistol MK1 Magazine,gauss_pistol_clip,9,2,kinetic,xo_rail_tech,GC-::-ui/item/ammo/xo_rail_pistol_mk1_clip.png,,,4
+xo_rail_smg_mk1_clip,xdivision,xo_overhaul,rail,5,1,smg,xo_rail_smg_mk1,Rail SMG MK1 Magazine,gauss_rifle_clip,17,4,kinetic,xo_rail_tech,GC-::-ui/item/ammo/xo_rail_smg_mk1_clip.png,,,4
+xo_rail_rifle_mk1_clip,xdivision,xo_overhaul,rail,5,1,rifle,xo_rail_rifle_mk1,Rail Rifle MK1 Magazine,gauss_rifle_clip,44,4,kinetic,xo_rail_tech,GC-::-ui/item/ammo/xo_rail_rifle_mk1_clip.png,,,4
+xo_rail_shotgun_mk1_clip,xdivision,xo_overhaul,rail,5,1,shotgun,xo_rail_shotgun_mk1,Rail Shotgun MK1 Shell Box,gauss_shotgun_clip,6,4,kinetic,xo_rail_tech,GC-::-ui/item/ammo/xo_rail_shotgun_mk1_clip.png,,,4
+xo_rail_sniper_mk1_clip,xdivision,xo_overhaul,rail,5,1,sniper,xo_rail_sniper_mk1,Rail Sniper Rifle MK1 Magazine,gauss_sniper_clip,12,4,kinetic,xo_rail_tech,GC-::-ui/item/ammo/xo_rail_sniper_mk1_clip.png,,,4
+xo_rail_heavy_mk1_clip,xdivision,xo_overhaul,rail,5,1,heavy,xo_rail_heavy_mk1,Rail Machinegun MK1 Belt,gauss_lmg_clip,57,8,kinetic,xo_rail_tech,GC-::-ui/item/ammo/xo_rail_heavy_mk1_clip.png,,,4
+xo_rail_minigun_mk1_clip,xdivision,xo_overhaul,rail,5,1,minigun,xo_rail_minigun_mk1,Rail Minigun MK1 Ammo Drum,gauss_lmg_clip,158,12,kinetic,xo_rail_tech,GC-::-ui/item/ammo/xo_rail_minigun_mk1_clip.png,,,4
+xo_rail_cannon_mk1_clip,xdivision,xo_overhaul,rail,5,1,cannon,xo_rail_cannon_mk1,Rail Cannon MK1 Shell Box,gauss_sniper_clip,6,6,kinetic,xo_rail_tech,GC-::-ui/item/ammo/xo_rail_cannon_mk1_clip.png,,,4
+xo_rail_pistol_mk2_clip,xdivision,xo_overhaul,rail,5,2,pistol,xo_rail_pistol_mk2,Rail Pistol MK2 Magazine,gauss_pistol_clip,12,2,kinetic,xo_rail_tech_advanced,GC-::-ui/item/ammo/xo_rail_pistol_mk2_clip.png,,,4
+xo_rail_smg_mk2_clip,xdivision,xo_overhaul,rail,5,2,smg,xo_rail_smg_mk2,Rail SMG MK2 Magazine,gauss_rifle_clip,20,4,kinetic,xo_rail_tech_advanced,GC-::-ui/item/ammo/xo_rail_smg_mk2_clip.png,,,4
+xo_rail_rifle_mk2_clip,xdivision,xo_overhaul,rail,5,2,rifle,xo_rail_rifle_mk2,Rail Rifle MK2 Magazine,gauss_rifle_clip,51,4,kinetic,xo_rail_tech_advanced,GC-::-ui/item/ammo/xo_rail_rifle_mk2_clip.png,,,4
+xo_rail_shotgun_mk2_clip,xdivision,xo_overhaul,rail,5,2,shotgun,xo_rail_shotgun_mk2,Rail Shotgun MK2 Shell Box,gauss_shotgun_clip,7,4,kinetic,xo_rail_tech_advanced,GC-::-ui/item/ammo/xo_rail_shotgun_mk2_clip.png,,,4
+xo_rail_sniper_mk2_clip,xdivision,xo_overhaul,rail,5,2,sniper,xo_rail_sniper_mk2,Rail Sniper Rifle MK2 Magazine,gauss_sniper_clip,14,4,kinetic,xo_rail_tech_advanced,GC-::-ui/item/ammo/xo_rail_sniper_mk2_clip.png,,,4
+xo_rail_heavy_mk2_clip,xdivision,xo_overhaul,rail,5,2,heavy,xo_rail_heavy_mk2,Rail Machinegun MK2 Belt,gauss_lmg_clip,66,8,kinetic,xo_rail_tech_advanced,GC-::-ui/item/ammo/xo_rail_heavy_mk2_clip.png,,,4
+xo_rail_minigun_mk2_clip,xdivision,xo_overhaul,rail,5,2,minigun,xo_rail_minigun_mk2,Rail Minigun MK2 Ammo Drum,gauss_lmg_clip,182,12,kinetic,xo_rail_tech_advanced,GC-::-ui/item/ammo/xo_rail_minigun_mk2_clip.png,,,4
+xo_rail_cannon_mk2_clip,xdivision,xo_overhaul,rail,5,2,cannon,xo_rail_cannon_mk2,Rail Cannon MK2 Shell Box,gauss_sniper_clip,8,6,kinetic,xo_rail_tech_advanced,GC-::-ui/item/ammo/xo_rail_cannon_mk2_clip.png,,,4
+xo_rail_pistol_mk3_clip,xdivision,xo_overhaul,rail,5,3,pistol,xo_rail_pistol_mk3,Rail Pistol MK3 Magazine,gauss_pistol_clip,12,2,kinetic,xo_rail_tech_ultimate,GC-::-ui/item/ammo/xo_rail_pistol_mk3_clip.png,,,4
+xo_rail_smg_mk3_clip,xdivision,xo_overhaul,rail,5,3,smg,xo_rail_smg_mk3,Rail SMG MK3 Magazine,gauss_rifle_clip,20,4,kinetic,xo_rail_tech_ultimate,GC-::-ui/item/ammo/xo_rail_smg_mk3_clip.png,,,4
+xo_rail_rifle_mk3_clip,xdivision,xo_overhaul,rail,5,3,rifle,xo_rail_rifle_mk3,Rail Rifle MK3 Magazine,gauss_rifle_clip,51,4,kinetic,xo_rail_tech_ultimate,GC-::-ui/item/ammo/xo_rail_rifle_mk3_clip.png,,,4
+xo_rail_shotgun_mk3_clip,xdivision,xo_overhaul,rail,5,3,shotgun,xo_rail_shotgun_mk3,Rail Shotgun MK3 Shell Box,gauss_shotgun_clip,7,4,kinetic,xo_rail_tech_ultimate,GC-::-ui/item/ammo/xo_rail_shotgun_mk3_clip.png,,,4
+xo_rail_sniper_mk3_clip,xdivision,xo_overhaul,rail,5,3,sniper,xo_rail_sniper_mk3,Rail Sniper Rifle MK3 Magazine,gauss_sniper_clip,14,4,kinetic,xo_rail_tech_ultimate,GC-::-ui/item/ammo/xo_rail_sniper_mk3_clip.png,,,4
+xo_rail_heavy_mk3_clip,xdivision,xo_overhaul,rail,5,3,heavy,xo_rail_heavy_mk3,Rail Machinegun MK3 Belt,gauss_lmg_clip,66,8,kinetic,xo_rail_tech_ultimate,GC-::-ui/item/ammo/xo_rail_heavy_mk3_clip.png,,,4
+xo_rail_minigun_mk3_clip,xdivision,xo_overhaul,rail,5,3,minigun,xo_rail_minigun_mk3,Rail Minigun MK3 Ammo Drum,gauss_lmg_clip,182,12,kinetic,xo_rail_tech_ultimate,GC-::-ui/item/ammo/xo_rail_minigun_mk3_clip.png,,,4
+xo_rail_cannon_mk3_clip,xdivision,xo_overhaul,rail,5,3,cannon,xo_rail_cannon_mk3,Rail Cannon MK3 Shell Box,gauss_sniper_clip,8,6,kinetic,xo_rail_tech_ultimate,GC-::-ui/item/ammo/xo_rail_cannon_mk3_clip.png,,,4
+xo_sonic_pistol_mk1_clip,xdivision,xo_overhaul,sonic,5,1,pistol,xo_sonic_pistol_mk1,Sonic Pistol MK1 Magazine,plasma_pistol_cell,9,2,energy,xo_sonic_tech,GC-::-ui/item/ammo/xo_sonic_pistol_mk1_clip.png,,,4
+xo_sonic_smg_mk1_clip,xdivision,xo_overhaul,sonic,5,1,smg,xo_sonic_smg_mk1,Sonic SMG MK1 Magazine,plasma_rifle_cell,35,4,energy,xo_sonic_tech,GC-::-ui/item/ammo/xo_sonic_smg_mk1_clip.png,,,4
+xo_sonic_rifle_mk1_clip,xdivision,xo_overhaul,sonic,5,1,rifle,xo_sonic_rifle_mk1,Sonic Rifle MK1 Magazine,plasma_rifle_cell,30,4,energy,xo_sonic_tech,GC-::-ui/item/ammo/xo_sonic_rifle_mk1_clip.png,,,4
+xo_sonic_shotgun_mk1_clip,xdivision,xo_overhaul,sonic,5,1,shotgun,xo_sonic_shotgun_mk1,Sonic Shotgun MK1 Cell,plasma_shotgun_cell,10,4,energy,xo_sonic_tech,GC-::-ui/item/ammo/xo_sonic_shotgun_mk1_clip.png,,,4
+xo_sonic_sniper_mk1_clip,xdivision,xo_overhaul,sonic,5,1,sniper,xo_sonic_sniper_mk1,Sonic Sniper Rifle MK1 Magazine,plasma_sniper_cell,5,4,energy,xo_sonic_tech,GC-::-ui/item/ammo/xo_sonic_sniper_mk1_clip.png,,,4
+xo_sonic_heavy_mk1_clip,xdivision,xo_overhaul,sonic,5,1,heavy,xo_sonic_heavy_mk1,Sonic Machinegun MK1 Cell,plasma_lmg_cell,44,8,energy,xo_sonic_tech,GC-::-ui/item/ammo/xo_sonic_heavy_mk1_clip.png,,,4
+xo_sonic_minigun_mk1_clip,xdivision,xo_overhaul,sonic,5,1,minigun,xo_sonic_minigun_mk1,Sonic Minigun MK1 Ammo Drum,plasma_lmg_cell,173,12,energy,xo_sonic_tech,GC-::-ui/item/ammo/xo_sonic_minigun_mk1_clip.png,,,4
+xo_sonic_cannon_mk1_clip,xdivision,xo_overhaul,sonic,5,1,cannon,xo_sonic_cannon_mk1,Sonic Cannon MK1 Cell,plasma_sniper_cell,7,6,energy,xo_sonic_tech,GC-::-ui/item/ammo/xo_sonic_cannon_mk1_clip.png,,,4
+xo_sonic_pistol_mk2_clip,xdivision,xo_overhaul,sonic,5,2,pistol,xo_sonic_pistol_mk2,Sonic Pistol MK2 Magazine,plasma_pistol_cell,9,2,energy,xo_sonic_tech_advanced,GC-::-ui/item/ammo/xo_sonic_pistol_mk2_clip.png,,,4
+xo_sonic_smg_mk2_clip,xdivision,xo_overhaul,sonic,5,2,smg,xo_sonic_smg_mk2,Sonic SMG MK2 Magazine,plasma_rifle_cell,35,4,energy,xo_sonic_tech_advanced,GC-::-ui/item/ammo/xo_sonic_smg_mk2_clip.png,,,4
+xo_sonic_rifle_mk2_clip,xdivision,xo_overhaul,sonic,5,2,rifle,xo_sonic_rifle_mk2,Sonic Rifle MK2 Magazine,plasma_rifle_cell,30,4,energy,xo_sonic_tech_advanced,GC-::-ui/item/ammo/xo_sonic_rifle_mk2_clip.png,,,4
+xo_sonic_shotgun_mk2_clip,xdivision,xo_overhaul,sonic,5,2,shotgun,xo_sonic_shotgun_mk2,Sonic Shotgun MK2 Cell,plasma_shotgun_cell,10,4,energy,xo_sonic_tech_advanced,GC-::-ui/item/ammo/xo_sonic_shotgun_mk2_clip.png,,,4
+xo_sonic_sniper_mk2_clip,xdivision,xo_overhaul,sonic,5,2,sniper,xo_sonic_sniper_mk2,Sonic Sniper Rifle MK2 Magazine,plasma_sniper_cell,5,4,energy,xo_sonic_tech_advanced,GC-::-ui/item/ammo/xo_sonic_sniper_mk2_clip.png,,,4
+xo_sonic_heavy_mk2_clip,xdivision,xo_overhaul,sonic,5,2,heavy,xo_sonic_heavy_mk2,Sonic Machinegun MK2 Cell,plasma_lmg_cell,44,8,energy,xo_sonic_tech_advanced,GC-::-ui/item/ammo/xo_sonic_heavy_mk2_clip.png,,,4
+xo_sonic_minigun_mk2_clip,xdivision,xo_overhaul,sonic,5,2,minigun,xo_sonic_minigun_mk2,Sonic Minigun MK2 Ammo Drum,plasma_lmg_cell,173,12,energy,xo_sonic_tech_advanced,GC-::-ui/item/ammo/xo_sonic_minigun_mk2_clip.png,,,4
+xo_sonic_cannon_mk2_clip,xdivision,xo_overhaul,sonic,5,2,cannon,xo_sonic_cannon_mk2,Sonic Cannon MK2 Cell,plasma_sniper_cell,7,6,energy,xo_sonic_tech_advanced,GC-::-ui/item/ammo/xo_sonic_cannon_mk2_clip.png,,,4
+xo_sonic_pistol_mk3_clip,xdivision,xo_overhaul,sonic,5,3,pistol,xo_sonic_pistol_mk3,Sonic Pistol MK3 Magazine,plasma_pistol_cell,11,2,energy,xo_sonic_tech_ultimate,GC-::-ui/item/ammo/xo_sonic_pistol_mk3_clip.png,,,4
+xo_sonic_smg_mk3_clip,xdivision,xo_overhaul,sonic,5,3,smg,xo_sonic_smg_mk3,Sonic SMG MK3 Magazine,plasma_rifle_cell,40,4,energy,xo_sonic_tech_ultimate,GC-::-ui/item/ammo/xo_sonic_smg_mk3_clip.png,,,4
+xo_sonic_rifle_mk3_clip,xdivision,xo_overhaul,sonic,5,3,rifle,xo_sonic_rifle_mk3,Sonic Rifle MK3 Magazine,plasma_rifle_cell,35,4,energy,xo_sonic_tech_ultimate,GC-::-ui/item/ammo/xo_sonic_rifle_mk3_clip.png,,,4
+xo_sonic_shotgun_mk3_clip,xdivision,xo_overhaul,sonic,5,3,shotgun,xo_sonic_shotgun_mk3,Sonic Shotgun MK3 Cell,plasma_shotgun_cell,15,4,energy,xo_sonic_tech_ultimate,GC-::-ui/item/ammo/xo_sonic_shotgun_mk3_clip.png,,,4
+xo_sonic_sniper_mk3_clip,xdivision,xo_overhaul,sonic,5,3,sniper,xo_sonic_sniper_mk3,Sonic Sniper Rifle MK3 Magazine,plasma_sniper_cell,8,4,energy,xo_sonic_tech_ultimate,GC-::-ui/item/ammo/xo_sonic_sniper_mk3_clip.png,,,4
+xo_sonic_heavy_mk3_clip,xdivision,xo_overhaul,sonic,5,3,heavy,xo_sonic_heavy_mk3,Sonic Machinegun MK3 Cell,plasma_lmg_cell,51,8,energy,xo_sonic_tech_ultimate,GC-::-ui/item/ammo/xo_sonic_heavy_mk3_clip.png,,,4
+xo_sonic_minigun_mk3_clip,xdivision,xo_overhaul,sonic,5,3,minigun,xo_sonic_minigun_mk3,Sonic Minigun MK3 Ammo Drum,plasma_lmg_cell,199,12,energy,xo_sonic_tech_ultimate,GC-::-ui/item/ammo/xo_sonic_minigun_mk3_clip.png,,,4
+xo_sonic_cannon_mk3_clip,xdivision,xo_overhaul,sonic,5,3,cannon,xo_sonic_cannon_mk3,Sonic Cannon MK3 Cell,plasma_sniper_cell,8,6,energy,xo_sonic_tech_ultimate,GC-::-ui/item/ammo/xo_sonic_cannon_mk3_clip.png,,,4
+alien_mass_clip,variant,xo_overhaul,alien,,,,,Alien Mass Clip,alien_fusion_cell,20,,kinetic,,GC-::-ui/item/ammo/alien_mass_clip.png,,,4
+alien_ion_clip,variant,xo_overhaul,alien,,,,,Alien Ion Cell,alien_plasma_cell,16,,energy,,GC-::-ui/item/ammo/alien_ion_clip.png,,,4
+alien_ion_clip_small,variant,xo_overhaul,alien,,,,,Alien Small Ion Cell,alien_plasma_cell_small,8,,energy,,GC-::-ui/item/ammo/alien_ion_clip_small.png,,,4
+alien_dark_clip,variant,xo_overhaul,alien,,,,,Alien Dark Cell,alien_fusion_cell,20,,energy,,GC-::-ui/item/ammo/alien_dark_clip.png,,,5
+alien_dark_clip_small,variant,xo_overhaul,alien,,,,,Alien Small Dark Cell,alien_fusion_cell_small,20,,energy,,GC-::-ui/item/ammo/alien_dark_clip_small.png,,,5
+xo_antimatter_cell_pistol,xdivision,xo_overhaul,antimatter,6,1,pistol,xo_antimatter_pistol_mk1,AntiMatter Pistol Cell,plasma_pistol_cell,5,2,energy,xo_antimatter_tech,GC-::-ui/item/ammo/xo_antimatter_cell_pistol.png,,,5
+xo_antimatter_core_pistol,xdivision,xo_overhaul,antimatter,6,4,pistol,xo_antimatter_pistol_mk4,AntiMatter Pistol Core,plasma_pistol_cell,999,0,energy,xo_antimatter_tech_ancient,GC-::-ui/item/ammo/xo_antimatter_core_pistol.png,,,5
+xo_antimatter_cell_smg,xdivision,xo_overhaul,antimatter,6,1,smg,xo_antimatter_smg_mk1,AntiMatter SMG Cell,plasma_rifle_cell,10,4,energy,xo_antimatter_tech,GC-::-ui/item/ammo/xo_antimatter_cell_smg.png,,,5
+xo_antimatter_core_smg,xdivision,xo_overhaul,antimatter,6,4,smg,xo_antimatter_smg_mk4,AntiMatter SMG Core,plasma_rifle_cell,999,0,energy,xo_antimatter_tech_ancient,GC-::-ui/item/ammo/xo_antimatter_core_smg.png,,,5
+xo_antimatter_cell_rifle,xdivision,xo_overhaul,antimatter,6,1,rifle,xo_antimatter_rifle_mk1,AntiMatter Rifle Cell,plasma_rifle_cell,23,4,energy,xo_antimatter_tech,GC-::-ui/item/ammo/xo_antimatter_cell_rifle.png,,,5
+xo_antimatter_core_rifle,xdivision,xo_overhaul,antimatter,6,4,rifle,xo_antimatter_rifle_mk4,AntiMatter Rifle Core,plasma_rifle_cell,999,0,energy,xo_antimatter_tech_ancient,GC-::-ui/item/ammo/xo_antimatter_core_rifle.png,,,5
+xo_antimatter_cell_shotgun,xdivision,xo_overhaul,antimatter,6,1,shotgun,xo_antimatter_shotgun_mk1,AntiMatter Shotgun Cell,plasma_shotgun_cell,4,4,energy,xo_antimatter_tech,GC-::-ui/item/ammo/xo_antimatter_cell_shotgun.png,,,5
+xo_antimatter_core_shotgun,xdivision,xo_overhaul,antimatter,6,4,shotgun,xo_antimatter_shotgun_mk4,AntiMatter Shotgun Core,plasma_shotgun_cell,999,0,energy,xo_antimatter_tech_ancient,GC-::-ui/item/ammo/xo_antimatter_core_shotgun.png,,,5
+xo_antimatter_cell_sniper,xdivision,xo_overhaul,antimatter,6,1,sniper,xo_antimatter_sniper_mk1,AntiMatter Sniper Rifle Cell,plasma_sniper_cell,4,4,energy,xo_antimatter_tech,GC-::-ui/item/ammo/xo_antimatter_cell_sniper.png,,,5
+xo_antimatter_core_sniper,xdivision,xo_overhaul,antimatter,6,4,sniper,xo_antimatter_sniper_mk4,AntiMatter Sniper Rifle Core,plasma_sniper_cell,999,0,energy,xo_antimatter_tech_ancient,GC-::-ui/item/ammo/xo_antimatter_core_sniper.png,,,5
+xo_antimatter_cell_heavy,xdivision,xo_overhaul,antimatter,6,1,heavy,xo_antimatter_heavy_mk1,AntiMatter Machinegun Cell,plasma_lmg_cell,34,8,energy,xo_antimatter_tech,GC-::-ui/item/ammo/xo_antimatter_cell_heavy.png,,,5
+xo_antimatter_core_heavy,xdivision,xo_overhaul,antimatter,6,4,heavy,xo_antimatter_heavy_mk4,AntiMatter Machinegun Core,plasma_lmg_cell,999,0,energy,xo_antimatter_tech_ancient,GC-::-ui/item/ammo/xo_antimatter_core_heavy.png,,,5
+xo_antimatter_cell_minigun,xdivision,xo_overhaul,antimatter,6,1,minigun,xo_antimatter_minigun_mk1,AntiMatter Minigun Cell,plasma_lmg_cell,90,12,energy,xo_antimatter_tech,GC-::-ui/item/ammo/xo_antimatter_cell_minigun.png,,,5
+xo_antimatter_core_minigun,xdivision,xo_overhaul,antimatter,6,4,minigun,xo_antimatter_minigun_mk4,AntiMatter Minigun Core,plasma_lmg_cell,999,0,energy,xo_antimatter_tech_ancient,GC-::-ui/item/ammo/xo_antimatter_core_minigun.png,,,5
+xo_antimatter_cell_cannon,xdivision,xo_overhaul,antimatter,6,1,cannon,xo_antimatter_cannon_mk1,AntiMatter Cannon Cell,plasma_sniper_cell,4,6,energy,xo_antimatter_tech,GC-::-ui/item/ammo/xo_antimatter_cell_cannon.png,,,5
+xo_antimatter_core_cannon,xdivision,xo_overhaul,antimatter,6,4,cannon,xo_antimatter_cannon_mk4,AntiMatter Cannon Core,plasma_sniper_cell,999,0,energy,xo_antimatter_tech_ancient,GC-::-ui/item/ammo/xo_antimatter_core_cannon.png,,,5
+xo_plasma_pistol_mk3_clip,xdivision,xo_overhaul,plasma,4,3,pistol,xo_plasma_pistol_mk3,Fusion Pistol MK3 Magazine,plasma_pistol_cell,10,2,energy,xo_plasma_tech_ultimate,GC-::-ui/item/ammo/xo_plasma_pistol_mk3_clip.png,,,5
+xo_plasma_rifle_mk3_clip,xdivision,xo_overhaul,plasma,4,3,rifle,xo_plasma_rifle_mk3,Fusion Rifle MK3 Magazine,plasma_rifle_cell,23,4,energy,xo_plasma_tech_ultimate,GC-::-ui/item/ammo/xo_plasma_rifle_mk3_clip.png,,,5
+xo_plasma_shotgun_mk3_clip,xdivision,xo_overhaul,plasma,4,3,shotgun,xo_plasma_shotgun_mk3,Fusion Shotgun MK3 Cell,plasma_shotgun_cell,7,4,energy,xo_plasma_tech_ultimate,GC-::-ui/item/ammo/xo_plasma_shotgun_mk3_clip.png,,,5
+xo_plasma_sniper_mk3_clip,xdivision,xo_overhaul,plasma,4,3,sniper,xo_plasma_sniper_mk3,Fusion Sniper Rifle MK3 Magazine,plasma_sniper_cell,9,4,energy,xo_plasma_tech_ultimate,GC-::-ui/item/ammo/xo_plasma_sniper_mk3_clip.png,,,5
+xo_plasma_heavy_mk3_clip,xdivision,xo_overhaul,plasma,4,3,heavy,xo_plasma_heavy_mk3,Fusion Machinegun MK3 Cell,plasma_lmg_cell,52,8,energy,xo_plasma_tech_ultimate,GC-::-ui/item/ammo/xo_plasma_heavy_mk3_clip.png,,,5
+alien_lance_clip,variant,xo_overhaul,alien,,,,,Alien Lance Cell,alien_plasma_cell,10,,energy,,GC-::-ui/item/ammo/alien_lance_clip.png,,,6
+xo_mech_cell_mag,variant,xo_overhaul,mech,,,,,MAG Mech Gun Magazine,gauss_lmg_clip,400,,kinetic,,GC-::-ui/item/ammo/xo_mech_cell_mag.png,,,6
+xo_mech_cell_mag_cannon,variant,xo_overhaul,mech,,,,,MAG Mech Cannon Magazine,gauss_lmg_clip,24,,kinetic,,GC-::-ui/item/ammo/xo_mech_cell_mag_cannon.png,,,6
+xo_mech_cell_gauss,variant,xo_overhaul,mech,,,,,Gauss Mech Gun Magazine,gauss_lmg_clip,400,,kinetic,,GC-::-ui/item/ammo/xo_mech_cell_gauss.png,,,6
+xo_mech_cell_gauss_cannon,variant,xo_overhaul,mech,,,,,Gauss Mech Cannon Magazine,gauss_lmg_clip,24,,kinetic,,GC-::-ui/item/ammo/xo_mech_cell_gauss_cannon.png,,,6
+xo_mech_cell_rail,variant,xo_overhaul,mech,,,,,Rail Mech Gun Magazine,gauss_lmg_clip,400,,kinetic,,GC-::-ui/item/ammo/xo_mech_cell_rail.png,,,6
+xo_mech_cell_rail_cannon,variant,xo_overhaul,mech,,,,,Rail Mech Cannon Magazine,gauss_lmg_clip,24,,kinetic,,GC-::-ui/item/ammo/xo_mech_cell_rail_cannon.png,,,6
+xo_mech_cell_pulse,variant,xo_overhaul,mech,,,,,Pulse Mech Gun Magazine,laser_lmg,400,,energy,,GC-::-ui/item/ammo/xo_mech_cell_pulse.png,,,6
+xo_mech_cell_pulse_cannon,variant,xo_overhaul,mech,,,,,Pulse Mech Cannon Magazine,laser_lmg,24,,energy,,GC-::-ui/item/ammo/xo_mech_cell_pulse_cannon.png,,,6
+xo_mech_cell_ion,variant,xo_overhaul,mech,,,,,Ion Mech Gun Magazine,plasma_lmg_cell,400,,energy,,GC-::-ui/item/ammo/xo_mech_cell_ion.png,,,6
+xo_mech_cell_ion_cannon,variant,xo_overhaul,mech,,,,,Ion Mech Cannon Magazine,plasma_lmg_cell,24,,energy,,GC-::-ui/item/ammo/xo_mech_cell_ion_cannon.png,,,6
+xo_mech_cell_singularity,variant,xo_overhaul,mech,,,,,Singularity Mech Gun Magazine,plasma_lmg_cell,24,,energy,,GC-::-ui/item/ammo/xo_mech_cell_singularity.png,,,9

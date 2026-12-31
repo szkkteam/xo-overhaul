@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_division_tech_ultimate",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Division Weaponry MK3",
+    "$t": "Name"
+   },
+   {
+    "$content": "The last step for chemical propellant is a round that hardens as it flies. Alien officers describe the principle as something their soldiers learn in training. Built our way, it keeps Division weapons useful for months to come.\n\nUnlocks: Division Cannon, Machinegun, Minigun, Pistol, Rifle, SMG, Shotgun and Sniper Rifle MK3\nUnlimited supply: the ammunition for these weapons",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_division_tech_ultimate.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_division_tech_ultimate.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 208.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_xenonaut_weapons.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

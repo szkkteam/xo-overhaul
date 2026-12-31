@@ -1,0 +1,39 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/items/weapon_secondary.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_antimatter_smg_mk2",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "AntiMatter SMG MK2",
+    "$t": "Name"
+   },
+   {
+    "$content": 1079.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": 130000.0,
+    "$t": "SellPrice"
+   },
+   {
+    "$content": 16250.0,
+    "$t": "SellPriceTransactionDelta"
+   },
+   {
+    "$content": "ST-::-item/ammo/xo_antimatter_cell_smg.json",
+    "$valuetypekey": "ar_Template",
+    "$t": "DefaultAmmo"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

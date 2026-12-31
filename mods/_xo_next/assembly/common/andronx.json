@@ -1,0 +1,9 @@
+{
+  "_doc": "The Andronx. species and rank are how the code knows him. machines = the species he commands. While he is conscious, every other alien machine within withinTiles gets accuracy points of Accuracy. When he falls, dead or stunned, every alien machine on the map at that moment loses its next turn, once per Andronx.",
+  "schema": 1,
+  "species": "andron",
+  "rank": "alpha",
+  "machines": ["andron", "drone", "servitor", "mechanical"],
+  "withinTiles": 10,
+  "accuracy": 15
+}

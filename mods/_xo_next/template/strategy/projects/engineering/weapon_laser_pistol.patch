@@ -1,0 +1,21 @@
+{
+ "$version": 1,
+ "target": "template/strategy/projects/engineering/weapon_laser_pistol.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/Parent/$content",
+   "value": "ST-::-masters/projects/engineering/engineering_duration2.json"
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 165.0,
+    "$t": "ProgressPoints"
+   }
+  }
+ ]
+}

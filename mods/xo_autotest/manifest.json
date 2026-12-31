@@ -1,0 +1,16 @@
+{
+	"version": "0.0.4",
+	"asset": {
+		"Name": "XO Auto Test (dev)",
+		"UID": "5ac5a577-b44a-46dc-8033-f467a5815b1a",
+		"Description": "Developer tool: runs unattended test scripts. Does nothing in a normal game.",
+		"Author": "xenonauts-mods",
+		"Website": "",
+		"Tags": [
+			"Mod"
+		],
+		"Version": "1.0.0",
+		"$t": "14"
+	},
+	"$t": "15"
+}

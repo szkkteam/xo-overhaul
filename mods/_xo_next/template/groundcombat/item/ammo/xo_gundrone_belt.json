@@ -1,0 +1,36 @@
+{
+  "version": "0.1.0",
+  "asset": {
+    "Parent": {
+      "$content": "GC-::-item/ammo/alien_mag_clip_large.json",
+      "$t": "ar_Template"
+    },
+    "Name": "xo_gundrone_belt",
+    "_components": [
+      {
+        "$content": [],
+        "$t": "LocalizableGUID"
+      },
+      {
+        "$content": "Gundrone Belt",
+        "$t": "Name"
+      },
+      {
+        "$content": "xo_gundrone_belt",
+        "$t": "AmmoStandard"
+      },
+      {
+        "$content": "Integrated",
+        "$t": "GCItemMeta"
+      },
+      {
+        "_min": 0.0,
+        "_val": 999.0,
+        "_max": 999.0,
+        "$t": "Shots"
+      }
+    ],
+    "$t": "4"
+  },
+  "$t": "15"
+}

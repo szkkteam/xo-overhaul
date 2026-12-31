@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_liaison",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Local Forces Liaison",
+    "$t": "Name"
+   },
+   {
+    "$content": "The regions have soldiers of their own who would rather fight than watch. With a shared radio net, four or five riflemen and a machine gunner now stand at a terror site instead of one or two men at best, and they carry better guns than before. Grateful governments also pay us a little more.\n\nMore and better armed local soldiers at terror sites\nFunding: +$5,000 from every region we hold",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/research_briefing.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_liaison.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 327.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_lore.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

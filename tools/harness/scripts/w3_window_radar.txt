@@ -1,0 +1,114 @@
+# W3: five aircraft picked out of eight in the launch window, and the radar of the AWACS
+# Proves (window): five rows of our choice, not the five the window takes by itself, can be clicked together; exactly those five are chosen, take off as one squadron, the others stay.
+#   A sixth click never makes six. (t2_wing_windows clicks the same five the window had chosen itself, so its two pictures are the same.)
+# Proves (radar): a UFO 90 units beyond a patrol, out of reach of the base, stays unseen for a Corsair (radar 48) and is seen for an AWACS (radar 144) at the same place.
+# Does not prove: what a player gains by the AWACS over days; the click on the map itself (the target goes into the map's own callback).
+# How to read a failure: need/must failing = the scene did not come about. `aw.pick?` or `aw.flies?` failing = the window or the launch does not do what was clicked: the mod (bigwings).
+#   `assert !aw.seen?` failing: read its line; within 235 of the base the base's own radar sees it (script), else the Corsair sees too far (mod).
+#   `aw.seen?` failing for the AWACS with a distance under 144 in its line = its radar does not work (mod).
+# needs: strategy
+cmd cash 50000000
+cmd nogameover
+cmd clock stop
+must cmd hangar 7
+cmd give alloys 900
+cmd give alenium 900
+must cmd project.force research/xo_air_corsair
+must cmd project.force research/xo_air_lancer
+must cmd project.force research/xo_air_merlin
+must cmd project.force research/xo_air_contrail
+must cmd project.force research/xo_air_awacs
+wait 1
+must cmd air.construct xo_air_corsair
+wait 1
+cmd air.finish
+wait 1
+must cmd air.construct xo_air_lancer
+wait 1
+cmd air.finish
+wait 1
+must cmd air.construct xo_air_merlin
+wait 1
+cmd air.finish
+wait 1
+must cmd air.construct xo_air_contrail
+wait 1
+cmd air.finish
+wait 1
+must cmd air.construct xo_air_awacs
+wait 1
+cmd air.finish
+wait 1
+must cmd air.build 2
+wait 1
+wait strategy 30
+must cmd air.ready
+must save airbase
+
+section window
+need cmd air.ufo 5
+wait 1
+wait strategy 30
+need cmd air.launch
+need until 15 air.ui? AirLaunchControl
+wait 1
+assert air.cards? 5
+assert aw.chosen? == 5
+shot window_own_choice new
+need assert aw.pick? Merlin Corsair Angel Lancer Contrail
+wait 0.5
+assert air.filled? 5
+assert air.fits?
+shot window_my_choice new
+# a sixth: the game takes the others off or refuses, but there are never six
+cmd aw.row Angel
+wait 0.5
+assert aw.chosen? <= 5
+need assert aw.pick? Contrail Angel Merlin Corsair Lancer
+wait 0.5
+assert air.filled? 5
+need cmd air.go
+wait 1
+wait strategy 30
+assert aw.flies?
+assert air.squad? 5
+
+section radar
+cmd air.over alien
+wait 5
+wait strategy 30
+need load airbase
+wait 2
+wait strategy 30
+cmd clock stop
+need cmd aw.order at 200
+need until 15 air.ui? AirLaunchControl
+wait 1
+need assert aw.pick? Corsair
+need cmd air.go
+need until 90 aw.run? 1 patrol Corsair
+wait strategy 30
+assert aw.radar? Corsair == 48
+need cmd aw.dark 90
+wait 1
+need assert !aw.seen?
+need until 30 aw.run? 1 minutes 10
+assert !aw.seen?
+shot radar_corsair new
+need cmd aw.order at 200
+need until 15 air.ui? AirLaunchControl
+wait 1
+need assert aw.pick? AWACS
+need cmd air.go
+need until 90 aw.run? 1 patrol AWACS
+wait strategy 30
+assert aw.radar? AWACS == 144
+need cmd aw.dark 90
+need until 30 aw.run? 1 minutes 10
+assert aw.seen?
+wait 1
+shot radar_awacs new
+section end
+assert exceptions? == 0
+assert nofail?
+quit

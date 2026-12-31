@@ -1,0 +1,2 @@
+- **xo_division_pistol_mk1** — 2 attempts. Both blocked by image-generation safety moderation. No file saved.
+- **xo_division_smg_mk1** — [Saved PNG](art/xo_weapons_division/icons/raw/xo_division_smg_mk1.png), 1774 × 887, 2 attempts. First result saved and verified unchanged. Slightly darker than requested, background near-magenta rather than exact `#FF00FF`, proportions 2.28:1. Second attempt blocked by moderation.

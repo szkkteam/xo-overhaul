@@ -1,0 +1,104 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-masters/blueprints/simple/minimal.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_shell_bomb",
+  "_components": [
+   {
+    "$content": [
+     {
+      "Trigger": [
+       {
+        "IsModifiedByMissionTimersCampaignSetting": false,
+        "StartOfTurn": false,
+        "Countdown": 1,
+        "$t": "124"
+       }
+      ],
+      "Handler": [
+       {
+        "Target": "Effect",
+        "Damage": {
+         "explosion": null,
+         "explosionRange": 2.0,
+         "explosionForce": 500.0,
+         "explosionPrefab": {
+          "$content": "GC-::-sfx/weapon/explode/grenade_fusion.prefab",
+          "$t": "ar_GameObject"
+         },
+         "damage": {
+          "damageType": "kinetic",
+          "direct": 80.0,
+          "stun": 0.0,
+          "morale": 0.0,
+          "suppression": 60.0,
+          "empDamage": 0.0,
+          "armour": 8.0,
+          "scale": 1.0,
+          "damageLocation": {
+           "Value": null,
+           "IsSet": false
+          },
+          "gibs": "Allow",
+          "destroyedItemsOnDeath": false,
+          "spawnOnImpact": null
+         },
+         "spawnInExplosion": [],
+         "$t": "89"
+        },
+        "Origin": null,
+        "$t": "125"
+       },
+       {
+        "Target": "Effect",
+        "$t": "126"
+       }
+      ],
+      "$t": "129"
+     }
+    ],
+    "$t": "EnvironmentEffect"
+   },
+   {
+    "Active": {
+     "_components": []
+    },
+    "Disabled": {
+     "_components": []
+    },
+    "$t": "EnvironmentEffectState",
+    "$state": "Active"
+   },
+   {
+    "$content": "EnvironmentEffect",
+    "$t": "GameLogic"
+   },
+   {
+    "$content": "simple/environment_effect",
+    "$t": "Taxonomy"
+   },
+   {
+    "value": "GC-::-effects/xo_strike/xo_strike_ring.prefab",
+    "addColliders": false,
+    "dontInstantiate": false,
+    "pool": false,
+    "$t": "Prototype"
+   },
+   {
+    "_min": 20.0,
+    "_val": 20.0,
+    "_max": 20.0,
+    "$t": "ArmourPenetration"
+   },
+   {
+    "$content": 1001.0,
+    "$t": "Priority"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

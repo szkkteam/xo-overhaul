@@ -1,0 +1,137 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/projects/research/autopsy_autocomplete.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_chieftain_study",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Sebillian Chieftain Study",
+    "$t": "Name"
+   },
+   {
+    "$content": "Near a Chieftain, the other aliens heal half of every wound at once, as long as he can see them. Scars and glands show that he earned the place and was then changed to keep it. Removing him first is the plainest advice this laboratory has ever given.\n\nDamage against Sebillians: +10%\nDamage against Brutes: +5%",
+    "$t": "Description"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 0.0,
+    "$t": "ProgressPoints"
+   },
+   {
+    "$content": [
+     {
+      "Operator": "Any",
+      "Number": 0,
+      "selector": {
+       "Player": "xenonauts",
+       "$t": "PlayerSe"
+      },
+      "prerequisites": [
+       {
+        "Selector": {
+         "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+         "$t": "GEntitySe"
+        },
+        "Quantity": 0,
+        "Item": {
+         "$content": "ST-::-item/corpse/corpse_xo_chieftain.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": false,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Unlocks",
+        "$t": "AggregateItemsPq"
+       },
+       {
+        "Selector": {
+         "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+         "$t": "GEntitySe"
+        },
+        "Quantity": 0,
+        "Item": {
+         "$content": "ST-::-item/corpse/captured_sebillian_officer.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": false,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Unlocks",
+        "$t": "AggregateItemsPq"
+       }
+      ],
+      "Variant": "Unlocks",
+      "$t": "ADelegatePq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/autopsy_sebillian.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_autopsy_secton_warden.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "TriggerEffects": {},
+    "EntryEffects": {
+     "Finished": [
+      {
+       "selector": {
+        "Player": "xenonauts",
+        "$t": "PlayerSe"
+       },
+       "effects": [
+        {
+         "Species": "sebillian",
+         "Minimum": 0.1,
+         "Maximum": 0.1,
+         "Value": 0.1,
+         "$t": "DeltaSpeciesDamageModifiersEffect"
+        },
+        {
+         "Species": "brute",
+         "Minimum": 0.05,
+         "Maximum": 0.05,
+         "Value": 0.05,
+         "$t": "DeltaSpeciesDamageModifiersEffect"
+        }
+       ],
+       "$t": "ADelegateEffect"
+      }
+     ]
+    },
+    "ExitEffects": {},
+    "Prerequisites": {},
+    "State": "Setup",
+    "$t": "ProjectFSM"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

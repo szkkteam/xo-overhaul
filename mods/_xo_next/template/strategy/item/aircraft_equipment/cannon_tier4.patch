@@ -1,0 +1,24 @@
+{
+ "$version": 1,
+ "target": "template/strategy/item/aircraft_equipment/cannon_tier4.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Portrait>/$content",
+   "value": "ST-::-ui/aircraft_weapons/weapon_lance_tier3.png"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Portrait>/$content",
+   "value": "ST-::-ui/aircraft_weapons/cannon_tier4.png"
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "$content": "ST-::-ui/aircombat/weapons/cannon_tier4.png",
+    "$t": "ACUIPortrait"
+   }
+  }
+ ]
+}

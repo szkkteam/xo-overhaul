@@ -1,0 +1,18 @@
+# Loaded in round 1, before anybody has moved: the first round stays quiet (log line "[xo] opening: loaded in round 1", no shot at us in FIGHT load.quiet rounds=1), two saves in a row, and later rounds are played as usual.
+# needs: strategy
+cmd nogameover
+must mission crash_site/crash_site.destroyer 400
+must save s14_r1
+must load s14_r1
+assert tactical?
+must cmd nowin on
+cmd hits on
+need cmd xo_fight load.quiet
+need endturn 1 900
+need endturn 1 900
+must save s14_r3
+must load s14_r3
+assert tactical?
+need endturn 1 900
+assert nofail?
+shot end

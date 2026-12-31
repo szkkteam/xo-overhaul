@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_dis_scuttler",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Scuttler Teardown",
+    "$t": "Name"
+   },
+   {
+    "$content": "Scuttlers come through vents and leave through walls, and each one bursts when it dies. The burst hurts no soldier, but it burns out machines within two tiles, ours and theirs alike, so shoot it early. We now do 10% more damage to drones.\n\nDamage against drones: +10%",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_dis_scuttler.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_dis_scuttler.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 297.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_alien_lifeforms.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

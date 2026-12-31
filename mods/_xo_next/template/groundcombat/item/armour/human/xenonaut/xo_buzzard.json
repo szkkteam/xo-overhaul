@@ -1,0 +1,169 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-masters/item/armour/armour_xenonaut.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_buzzard",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Buzzard Armour",
+    "$t": "Name"
+   },
+   {
+    "$content": "The Buzzard is a stripped-down scout suit with small thrusters at the hips. They give its wearer 6 more Time Units. Every suit leaves the workshop with its own Jetpack: fit it as a module and the soldier can reach rooftops. The plate is thinner than the Warden's. It carries a light kit.",
+    "$t": "Description"
+   },
+   {
+    "$content": "warden",
+    "$t": "ArmorID"
+   },
+   {
+    "_min": 0.0,
+    "_val": 12.0,
+    "_max": 12.0,
+    "$t": "HitPoints"
+   },
+   {
+    "_min": 0.0,
+    "_val": 5.0,
+    "_max": 100.0,
+    "$t": "ArmourPenetrationReduction"
+   },
+   {
+    "_min": 0.0,
+    "_val": 4.0,
+    "_max": 4.0,
+    "$t": "Weight"
+   },
+   {
+    "$content": [
+     {
+      "Target": "Common.Components.UnmodifiedTimeUnits",
+      "Type": "Additive",
+      "DeltaMinimum": 0.0,
+      "DeltaValue": 6.0,
+      "DeltaMaximum": 6.0,
+      "MinimumRounding": "None",
+      "ValueRounding": "None",
+      "MaximumRounding": "None",
+      "Precedence": 0,
+      "UniqueKey": false,
+      "$t": "36"
+     }
+    ],
+    "$t": "Modifiers"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/armour/human/xenonaut/xo_buzzard.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   },
+   {
+    "Portrait": [
+     {
+      "Filename": null,
+      "armor": "warden",
+      "modules": [
+       "extra_armour"
+      ],
+      "gender": "female",
+      "images": [
+       "ST-::-ui/portraits/torso/xo_buzzard_extra_armour^female^collar.png",
+       "ST-::-ui/portraits/torso/xo_buzzard_extra_armour^female^torso.png"
+      ]
+     },
+     {
+      "Filename": null,
+      "armor": "warden",
+      "modules": [
+       "extra_armour"
+      ],
+      "gender": "default",
+      "images": [
+       "ST-::-ui/portraits/torso/xo_buzzard_extra_armour^default^collar.png",
+       "ST-::-ui/portraits/torso/xo_buzzard_extra_armour^default^torso.png"
+      ]
+     },
+     {
+      "Filename": null,
+      "armor": "warden",
+      "modules": [],
+      "gender": "female",
+      "images": [
+       "ST-::-ui/portraits/torso/xo_buzzard^female^collar.png",
+       "ST-::-ui/portraits/torso/xo_buzzard^female^torso.png"
+      ]
+     },
+     {
+      "Filename": null,
+      "armor": "warden",
+      "modules": [],
+      "gender": "default",
+      "images": [
+       "ST-::-ui/portraits/torso/xo_buzzard^default^collar.png",
+       "ST-::-ui/portraits/torso/xo_buzzard^default^torso.png"
+      ]
+     }
+    ],
+    "Paperdoll": [
+     {
+      "Filename": null,
+      "armor": "warden",
+      "modules": [
+       "extra_armour"
+      ],
+      "gender": "default",
+      "images": [
+       "ST-::-ui/paperdoll/armour/xo_buzzard_extra_armour^default^armour.png",
+       "ST-::-ui/paperdoll/armour/xo_buzzard_extra_armour^default^collar.png",
+       "ST-::-ui/paperdoll/armour/xo_buzzard_extra_armour^default^helmet.png"
+      ]
+     },
+     {
+      "Filename": null,
+      "armor": "warden",
+      "modules": [],
+      "gender": "default",
+      "images": [
+       "ST-::-ui/paperdoll/armour/xo_buzzard^default^armour.png",
+       "ST-::-ui/paperdoll/armour/xo_buzzard^default^collar.png"
+      ]
+     }
+    ],
+    "$t": "PortraitAndPaperdollLayers"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

@@ -1,0 +1,88 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/weapon/ballistic_sniper.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/Shots",
+   "value": 1
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/Accuracy",
+   "value": 80
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/PercentageCostTimeUnits",
+   "value": 48.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/1/Shots",
+   "value": 1
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/1/Accuracy",
+   "value": 160
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/1/PercentageCostTimeUnits",
+   "value": 64.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<GCAbilityDefinitions>/$content",
+   "value": [
+    {
+     "FireMode": "aimed",
+     "Trajectory": "Straight",
+     "NoMoveAccuracyBonus": {
+      "&v": {
+       "_min": 20.0,
+       "_val": 20.0,
+       "_max": 20.0
+      }
+     },
+     "Ik": true,
+     "ConsumesAmmo": true,
+     "Shots": 1,
+     "ShotsDelay": 0.1,
+     "Name": "Aimed Shot",
+     "AbsoluteCostTimeUnits": 25,
+     "PercentageCostTimeUnits": 0.0,
+     "ImportanceScale": 1.0,
+     "Crosshair": "GC-::-ui/crosshairs/crosshair_aimed",
+     "Accuracy": 80,
+     "Tooltip": false,
+     "$t": "114"
+    },
+    {
+     "FireMode": "scoped",
+     "Trajectory": "Straight",
+     "NoMoveAccuracyBonus": {
+      "&v": {
+       "_min": 30.0,
+       "_val": 30.0,
+       "_max": 30.0
+      }
+     },
+     "Ik": true,
+     "ConsumesAmmo": true,
+     "Shots": 1,
+     "ShotsDelay": 0.1,
+     "Name": "Scoped Shot",
+     "AbsoluteCostTimeUnits": 33,
+     "PercentageCostTimeUnits": 0.0,
+     "ImportanceScale": 1.0,
+     "Crosshair": "GC-::-ui/crosshairs/crosshair_scoped",
+     "Accuracy": 160,
+     "Tooltip": false,
+     "$t": "114"
+    }
+   ]
+  }
+ ]
+}

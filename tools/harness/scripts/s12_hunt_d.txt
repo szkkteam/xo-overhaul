@@ -1,0 +1,217 @@
+# The gathering (on) against the plans as released in 2.1.1 (off) where the squad lands and has to go to them: terror, a squad that hunts as a player does (xo_hunt), three seeds each, eight rounds.
+# Pass mark, set 2026-12-28 before the first run, terror and cruiser together: a smaller share of the dead fell without an attack, not counting round 1 (nobody can help those), AND more aliens have two others within twelve tiles in round 4.
+# On rescue.soldiers (nine pairs) there was no difference: most are in contact in round 1. Mod: a frozen copy from 1.19.0 on.
+# needs: strategy
+cmd nogameover
+must cmd xo_module aispeed on
+must cmd xo_module tactics on
+must mission terror/terror.tier0 400
+must cmd nowin on
+cmd daylight day
+wait 3
+cmd units alien
+must save s12_hunt_terror
+section off1
+need load s12_hunt_terror
+need wait gc 60
+need cmd nowin on
+cmd xo_tac_trace on
+cmd hits on
+need cmd xo_tac_plans holdquiet poke pinandflank gatherandrush fallback search baitandambush strikerear
+cmd xo_seed 1
+need cmd xo_fight terror.real.hunt.off.1
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_fight? terror.real.hunt.off.1 shots >= 0
+section on1
+need load s12_hunt_terror
+need wait gc 60
+need cmd nowin on
+cmd xo_tac_trace on
+cmd hits on
+need cmd xo_tac_plans holdquiet poke pinandflank gatherandrush fallback search baitandambush strikerear muster
+cmd xo_seed 1
+need cmd xo_fight terror.real.hunt.on.1
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_fight? terror.real.hunt.on.1 shots >= 0
+section off2
+need load s12_hunt_terror
+need wait gc 60
+need cmd nowin on
+cmd xo_tac_trace on
+cmd hits on
+need cmd xo_tac_plans holdquiet poke pinandflank gatherandrush fallback search baitandambush strikerear
+cmd xo_seed 2
+need cmd xo_fight terror.real.hunt.off.2
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_fight? terror.real.hunt.off.2 shots >= 0
+section on2
+need load s12_hunt_terror
+need wait gc 60
+need cmd nowin on
+cmd xo_tac_trace on
+cmd hits on
+need cmd xo_tac_plans holdquiet poke pinandflank gatherandrush fallback search baitandambush strikerear muster
+cmd xo_seed 2
+need cmd xo_fight terror.real.hunt.on.2
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_fight? terror.real.hunt.on.2 shots >= 0
+section off3
+need load s12_hunt_terror
+need wait gc 60
+need cmd nowin on
+cmd xo_tac_trace on
+cmd hits on
+need cmd xo_tac_plans holdquiet poke pinandflank gatherandrush fallback search baitandambush strikerear
+cmd xo_seed 3
+need cmd xo_fight terror.real.hunt.off.3
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_fight? terror.real.hunt.off.3 shots >= 0
+section on3
+need load s12_hunt_terror
+need wait gc 60
+need cmd nowin on
+cmd xo_tac_trace on
+cmd hits on
+need cmd xo_tac_plans holdquiet poke pinandflank gatherandrush fallback search baitandambush strikerear muster
+cmd xo_seed 3
+need cmd xo_fight terror.real.hunt.on.3
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 600
+cmd xo_fight? terror.real.hunt.on.3 shots >= 0

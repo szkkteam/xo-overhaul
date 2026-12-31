@@ -1,0 +1,73 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-masters/item/inventory_module.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_rally",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Signal Whistle",
+    "$t": "Name"
+   },
+   {
+    "$content": "Our soldiers within 6 tiles gain 20 Morale, and those who panicked, fled or went berserk this turn get half their Time Units back. A soldier gains this Morale only once per turn, however many whistles are blown.\n\nOnly a Sergeant or a higher rank can use it, for 10 Time Units. Each whistle works once per turn and is never used up. Carry it in the belt, one per soldier.\n\nIf a save from the middle of a turn is loaded, soldiers who broke before the save only gain Morale.",
+    "$t": "Description"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/xo_rally.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/weapon/xo_rally.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   },
+   {
+    "$content": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "$t": "Size"
+   },
+   {
+    "_min": 0.0,
+    "_val": 2.0,
+    "_max": 2.0,
+    "$t": "Weight"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

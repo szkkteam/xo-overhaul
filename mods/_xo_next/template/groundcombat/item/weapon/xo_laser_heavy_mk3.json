@@ -1,0 +1,166 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-item/weapon/laser_lmg_v2.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_laser_heavy_mk3",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Laser Machinegun MK3",
+    "$t": "Name"
+   },
+   {
+    "_min": 0.0,
+    "_val": 53.0,
+    "_max": 3.402823e+38,
+    "$t": "Damage"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 100.0,
+    "$t": "ArmourPenetration"
+   },
+   {
+    "_min": 0.0,
+    "_val": 20.0,
+    "_max": 3.402823e+38,
+    "$t": "SuppressionDamage"
+   },
+   {
+    "_min": 0.0,
+    "_val": 30.0,
+    "_max": 3.402823e+38,
+    "$t": "ReloadCost"
+   },
+   {
+    "_min": 0.0,
+    "_val": 18.0,
+    "_max": 18.0,
+    "$t": "Weight"
+   },
+   {
+    "$content": [
+     "laser_lmg"
+    ],
+    "$t": "CompatibleAmmo"
+   },
+   {
+    "$content": [
+     {
+      "FireMode": "burst5",
+      "Trajectory": "Line",
+      "NoMoveAccuracyBonus": false,
+      "Ik": true,
+      "ConsumesAmmo": true,
+      "Shots": 5,
+      "ShotsDelay": 0.05,
+      "Name": "Short Burst",
+      "AbsoluteCostTimeUnits": 27,
+      "PercentageCostTimeUnits": 0.0,
+      "ImportanceScale": 1.0,
+      "Crosshair": "GC-::-ui/crosshairs/crosshair_burst5.prefab",
+      "Accuracy": 50,
+      "Tooltip": false,
+      "$t": "114"
+     },
+     {
+      "FireMode": "burst10",
+      "Trajectory": "Line",
+      "NoMoveAccuracyBonus": false,
+      "Ik": true,
+      "ConsumesAmmo": true,
+      "Shots": 15,
+      "ShotsDelay": 0.05,
+      "Name": "Long Burst",
+      "AbsoluteCostTimeUnits": 39,
+      "PercentageCostTimeUnits": 0.0,
+      "ImportanceScale": 0.47,
+      "Crosshair": "GC-::-ui/crosshairs/crosshair_burst10.prefab",
+      "Accuracy": 28,
+      "Tooltip": false,
+      "$t": "114"
+     }
+    ],
+    "$t": "GCAbilityDefinitions"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.05,
+    "_max": 1.0,
+    "$t": "Recoil"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/xo_laser_heavy_mk3.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/xo_laser_heavy_mk3_mask.png",
+    "$t": "Silhouette"
+   },
+   {
+    "value": "GC-::-item/weapon/human_laser_hmg.prefab",
+    "addColliders": false,
+    "dontInstantiate": true,
+    "pool": false,
+    "$t": "Prototype"
+   },
+   {
+    "single": [
+     "GC-::-sfx/weapon/fire/fire_laser_lmg_burst_0.ogg",
+     "GC-::-sfx/weapon/fire/fire_laser_lmg_burst_1.ogg"
+    ],
+    "burst": [
+     "GC-::-sfx/weapon/fire/fire_laser_lmg_burst_0.ogg",
+     "GC-::-sfx/weapon/fire/fire_laser_lmg_burst_1.ogg"
+    ],
+    "empty": [
+     "GC-::-sfx/weapon/empty/empty_default.ogg"
+    ],
+    "reload": [
+     "GC-::-sfx/weapon/reload/reload_scatter_laser_1.ogg"
+    ],
+    "meleeHit": [],
+    "meleeMiss": [],
+    "$t": "FireSounds"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/weapon/xo_laser_heavy_mk3.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_singularity_harness",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Singularity Harness",
+    "$t": "Name"
+   },
+   {
+    "$content": "A Singularity Core is a hole that somebody taught to sit still, and the harness is what does the teaching. The workshop can now build a Plasma Reactor for the Phantom H4 and Gemini H4 (20% more fuel, 7 more power, faster armour repair), and all research is 5% faster. The cores come from Battleships and twelve different builds need one each, so do not sell them.\n\nUnlocks: Plasma Reactor\nResearch speed: +5%",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_singularity_harness.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_singularity_harness.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 286.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_xenonaut_aircraft_equipment.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

@@ -1,0 +1,113 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/projects/engineering/engineering_duration0.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_grenade_stungas",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 20.0,
+    "$t": "ProgressPoints"
+   },
+   {
+    "$content": "Stun Gas Grenades (3)",
+    "$t": "Name"
+   },
+   {
+    "$content": "Produces three Stun Gas Grenades. Each is used up when thrown. The cloud puts enemies to sleep, so that they can be captured. It does nothing to machines, or to anybody who wears a gas filter.",
+    "$t": "Description"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/grenade_stungas.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Operator": "All",
+      "Number": 0,
+      "selector": {
+       "Player": "xenonauts",
+       "$t": "PlayerSe"
+      },
+      "prerequisites": [
+       {
+        "value": 3000.0,
+        "Variant": "Cost",
+        "$t": "CashPq"
+       }
+      ],
+      "Variant": "Cost",
+      "$t": "ADelegatePq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_stun_gas.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "TriggerEffects": {},
+    "EntryEffects": {
+     "Finished": [
+      {
+       "selector": {
+        "Target": null,
+        "$t": "MyGeoBaseSe"
+       },
+       "effects": [
+        {
+         "Quantity": 3.0,
+         "Rounding": "None",
+         "Item": {
+          "$content": "ST-::-item/weapon/grenade_stungas.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "DeltaItemEffect"
+        }
+       ],
+       "$t": "ADelegateEffect"
+      }
+     ]
+    },
+    "ExitEffects": {},
+    "Prerequisites": {},
+    "State": "Setup",
+    "$t": "ProjectFSM"
+   },
+   {
+    "$content": [
+     {
+      "$content": "ST-::-sort_categories/project/engineering/soldier_equipment.json",
+      "$t": "ar_Template"
+     }
+    ],
+    "$t": "SortCategoriesReference"
+   },
+   {
+    "$content": 294.0,
+    "$t": "SortOrder"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

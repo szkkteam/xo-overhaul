@@ -1,0 +1,62 @@
+# Second half: the saves of 2.4.0 with the abilities of today. At home at once, in a mission only when it is over.
+must load s16_home
+wait strategy 60
+policy dialogs none
+wait 6
+assert dialog? none
+shot note_home
+must cmd man vet seat:1
+must cmd man two seat:2
+assert history? vet xo.medal.GoldenStar == 2
+assert history? vet xo.pick.GoldenStar.quickdraw == 0
+assert history? vet xo.pick.CrimsonHeart.run_for_your_life == 0
+assert history? two xo.pick.DistinguishedServiceMedal.old_hand == 0
+assert history? two xo.awardgot.old_hand_1.accuracy == 1
+cmd soldier vet
+wait 2
+must assert xo_skillbutton? CHOOSE ABILITY
+assert tip? portrait "On Guard"
+shot vet_open
+must cmd xo_skillclick
+until 5 dialog? vet "Steady Hands"
+wait 1
+shot dialog_three_new
+must cmd dialog.pick 1
+wait 2
+shot dialog_next
+must cmd dialog.pick 0
+wait 2
+assert history? vet xo.pick.GoldenStar.steady_hands == 2
+assert history? vet xo.pick.CrimsonHeart.run_for_your_life == 2
+cmd screen GeoscapeMain
+wait 1
+save s16_again
+must load s16_again
+wait strategy 60
+wait 6
+must cmd man vet seat:1
+assert history? vet xo.pick.GoldenStar.steady_hands == 2
+assert history? vet xo.pick.CrimsonHeart.run_for_your_life == 2
+
+section field
+must load s16_field
+wait gc 90
+policy dialogs none
+wait 3
+assert exceptions? == 0
+must cmd nowin off
+cmd endmission won
+wait strategy 240
+wait 6
+shot note_field
+must cmd man vet seat:1
+assert history? vet xo.pick.GoldenStar.quickdraw == 0
+assert history? vet xo.pick.CrimsonHeart.run_for_your_life == 0
+cmd soldier vet
+wait 2
+must assert xo_skillbutton? CHOOSE ABILITY
+cmd screen GeoscapeMain
+wait 1
+assert exceptions? == 0
+assert nofail?
+quit

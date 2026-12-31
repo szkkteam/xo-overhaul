@@ -1,0 +1,198 @@
+# mod options with the whole DLL: tactics, fast alien turns and squad move switched off are not in the next mission, switched on again they are in the one after it
+# Mod: _xo_next with the module options. A FRESH --profile: the choices of the last run stay in its Settings.
+# needs: strategy
+cmd nogameover
+cmd clock stop
+# the harness plays alien turns at x3 itself; the module keeps its hands off then
+policy speed 1
+cmd xo_optreset
+wait 1
+
+# ---------- first mission: as the mod ships it
+cmd daylight day
+must mission terror/terror.tier0 400
+must cmd nowin on
+# nobody dies in the ship while the aliens have their turns
+cmd hp soldier:* 900
+cmd name man soldier:0
+cmd name second soldier:1
+cmd select man
+wait 1
+assert xo_part? tactics on
+assert xo_part? fastturns on
+assert xo_part? squadmove on
+assert xo_parthooks? tactics >= 1
+assert xo_parthooks? squadmove >= 1
+section on: the key and Shift + click choose
+cmd focus man
+wait 1
+cmd xo_sq_key G
+wait 1
+assert xo_sq? chosen >= 2
+assert xo_sq_signs? bar >= 1
+cmd xo_sq_key Escape
+wait 0.5
+assert xo_sq? chosen == 0
+cmd xo_sq_mouse left shift second
+wait 1
+assert xo_sq? chosen == 2
+assert selected? man
+shot on_hands
+cmd xo_sq_key Escape
+wait 0.5
+assert xo_sq? chosen == 0
+cmd xo_fastreset
+endturn 1 600
+assert xo_fast? >= 1
+# switched off in the middle of a mission: this mission keeps what it began with
+policy dialogs none
+cmd xo_optpause
+wait 1
+cmd xo_optopen
+wait 3
+must assert xo_optrows? == 6
+cmd xo_optpick tactics off
+cmd xo_optpick fastturns off
+cmd xo_optpick squadmove off
+cmd xo_optpress apply
+wait 1
+cmd mm.answer accept
+wait 2
+cmd xo_optclose
+wait 2
+policy dialogs accept
+assert xo_option? tactics off
+assert xo_optfile? tactics off
+assert xo_option? fastturns off
+assert xo_optfile? fastturns off
+assert xo_option? squadmove off
+assert xo_optfile? squadmove off
+assert xo_part? tactics on
+assert xo_part? fastturns on
+assert xo_part? squadmove on
+section still on in the running mission
+cmd select man
+cmd xo_sq_key G
+wait 0.5
+assert xo_sq? chosen >= 2
+cmd xo_sq_key Escape
+endturn 1 600
+# the report must not come in the first moment of the turn, the game would then wait for the end of it
+cmd heal
+wait 5
+cmd endmission won
+wait strategy 240
+
+# ---------- second mission: without them
+# the men of the last mission may be wounded; `mission` seats the new ones when the dropship is back
+cmd hire soldier 12
+wait 2
+cmd daylight day
+must mission terror/terror.tier0 400
+must cmd nowin on
+# nobody dies in the ship while the aliens have their turns
+cmd hp soldier:* 900
+cmd name man soldier:0
+cmd name second soldier:1
+cmd select man
+wait 1
+assert xo_part? tactics off
+assert xo_part? fastturns off
+assert xo_part? squadmove off
+assert xo_parthooks? tactics == 0
+assert xo_parthooks? squadmove == 0
+section off: the key and Shift + click do nothing
+cmd focus man
+wait 1
+cmd xo_sq_key G
+wait 0.5
+assert xo_sq_signs? bar == 0
+assert selected? man
+cmd xo_sq_mouse left shift second
+wait 0.5
+assert xo_sq_signs? bar == 0
+assert xo_sq_signs? canvas == 0
+# without the module the game takes Shift + click as any click on one of ours: he is selected, nobody is chosen
+assert selected? second
+cmd select man
+cmd focus man
+wait 1
+shot off_hands
+section off: an alien turn without tactics and without speed
+cmd xo_fastreset
+endturn 2 600
+assert xo_fast? == 0
+assert xo_speed? == 1
+assert exceptions? == 0
+# on again
+policy dialogs none
+cmd xo_optpause
+wait 1
+cmd xo_optopen
+wait 3
+must assert xo_optrows? == 6
+cmd xo_optpick tactics on
+cmd xo_optpick fastturns on
+cmd xo_optpick squadmove on
+cmd xo_optpress apply
+wait 1
+cmd mm.answer accept
+wait 2
+cmd xo_optclose
+wait 2
+policy dialogs accept
+assert xo_option? tactics on
+assert xo_optfile? tactics none
+assert xo_part? tactics off
+assert xo_option? fastturns on
+assert xo_optfile? fastturns none
+assert xo_part? fastturns off
+assert xo_option? squadmove on
+assert xo_optfile? squadmove none
+assert xo_part? squadmove off
+# the report must not come in the first moment of the turn, the game would then wait for the end of it
+cmd heal
+wait 5
+cmd endmission won
+wait strategy 240
+
+# ---------- third mission: with them
+# the men of the last mission may be wounded; `mission` seats the new ones when the dropship is back
+cmd hire soldier 12
+wait 2
+cmd daylight day
+must mission terror/terror.tier0 400
+must cmd nowin on
+# nobody dies in the ship while the aliens have their turns
+cmd hp soldier:* 900
+cmd name man soldier:0
+cmd name second soldier:1
+cmd select man
+wait 1
+assert xo_part? tactics on
+assert xo_part? fastturns on
+assert xo_part? squadmove on
+assert xo_parthooks? tactics >= 1
+assert xo_parthooks? squadmove >= 1
+section on: the key and Shift + click choose
+cmd focus man
+wait 1
+cmd xo_sq_key G
+wait 1
+assert xo_sq? chosen >= 2
+assert xo_sq_signs? bar >= 1
+cmd xo_sq_key Escape
+wait 0.5
+assert xo_sq? chosen == 0
+cmd xo_sq_mouse left shift second
+wait 1
+assert xo_sq? chosen == 2
+assert selected? man
+shot on_hands
+cmd xo_sq_key Escape
+wait 0.5
+assert xo_sq? chosen == 0
+cmd xo_fastreset
+endturn 2 600
+assert xo_fast? >= 1
+assert exceptions? == 0

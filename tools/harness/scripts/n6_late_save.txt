@@ -1,0 +1,52 @@
+# A late mission saved and loaded in the middle: terror 7 with 42 aliens. The bridge of the station is n6_2_bridge.
+# Proves: after loading every unit has the same side, tile, health, time units, armour, gear, rounds, suppression and morale (mm.same? names the lines that differ), three more rounds pass, the mission is won, the result and the campaign go on.
+# Control inside: after the next round mm.same? must say no.
+# Script fault or mod fault: a failed must/need line or "no closed ..", "cannot be pressed", "no window" = the script did not get there. A failed total?, placed?, crew?, lost?, rows?, same? line = the game lost, doubled or misplaced somebody: that is the mod until shown otherwise.
+# Ours have 3000 health while rounds pass (damage is not the subject), the aliens act freely.
+# needs: strategy
+cmd regions.hold
+cmd hire soldier 15
+wait 1
+cmd mm.men
+cmd crewpick wraith
+need mission terror/terror.tier7 400
+assert total? soldier == 16
+assert total? alien == 42
+assert placed? soldier
+assert placed? alien
+cmd hp soldier:* 3000
+endturn 1 600
+cmd tu soldier:0 7
+cmd pin soldier:1 20
+cmd mm.name sleeper wraith.elite
+cmd stun sleeper
+wait 2
+cmd mm.snap
+assert mm.same?
+shot before_save
+save n6_terror
+need load n6_terror
+wait gc 120
+assert mm.same?
+assert total? soldier == 16
+assert total? alien >= 42
+assert placed? soldier
+assert placed? alien
+shot after_load
+endturn 3 600
+assert !mm.same?
+assert placed? soldier
+assert placed? alien
+need cmd mm.finish
+need until 240 mm.see? GroundMissionResultAll
+assert mm.result? won
+assert mm.rows? == 16
+shot result
+need cmd mm.press okButton
+wait strategy 90
+days 1
+assert mm.lost? == 0
+assert mm.away? == 0
+assert exceptions? == 0
+assert nofail?
+quit

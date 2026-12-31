@@ -1,0 +1,273 @@
+# T3: the six painted aircraft, each once: under construction and finished in the hangar window, all in the base, launch, fight and result list. Pictures of every step
+# needs: strategy, mod _xo_next from the build with six entries in planes.json on
+cmd cash 9000000
+cmd clock stop          # else the squadron flies on and the game opens its own interception window
+must cmd hangar 6
+wait 0.1
+cmd give alloys 300
+cmd give alenium 300
+cmd project.force research/xo_air_corsair
+cmd project.force research/xo_air_lancer
+cmd project.force research/xo_air_merlin
+cmd project.force research/xo_air_contrail
+cmd project.force research/xo_air_prototype
+cmd project.force research/xo_air_awacs
+wait 1
+section build_corsair
+need cmd air.construct xo_air_corsair
+wait 1
+need assert air.state? Corsair UnderConstruction
+cmd air.hangar Corsair
+wait 3
+assert air.doll? Corsair xo_corsair_constr
+shot hangar_corsair_construction
+cmd air.map
+wait 1
+cmd air.base
+wait 2
+shot base_construction
+cmd air.map
+wait 1
+cmd air.finish
+wait 1
+assert air.state? Corsair Grounded
+cmd air.ready          # weapons, plating and fuel full
+cmd air.hangar Corsair
+wait 3
+assert air.doll? Corsair xo_corsair
+shot hangar_corsair
+cmd air.map
+wait 1
+section build_lancer
+need cmd air.construct xo_air_lancer
+wait 1
+need assert air.state? Lancer UnderConstruction
+cmd air.hangar Lancer
+wait 3
+assert air.doll? Lancer xo_lancer_constr
+shot hangar_lancer_construction
+cmd air.map
+wait 1
+cmd air.finish
+wait 1
+assert air.state? Lancer Grounded
+cmd air.ready          # weapons, plating and fuel full
+cmd air.hangar Lancer
+wait 3
+assert air.doll? Lancer xo_lancer
+shot hangar_lancer
+cmd air.map
+wait 1
+section build_merlin
+need cmd air.construct xo_air_merlin
+wait 1
+need assert air.state? Merlin UnderConstruction
+cmd air.hangar Merlin
+wait 3
+assert air.doll? Merlin xo_merlin_constr
+shot hangar_merlin_construction
+cmd air.map
+wait 1
+cmd air.finish
+wait 1
+assert air.state? Merlin Grounded
+cmd air.ready          # weapons, plating and fuel full
+cmd air.hangar Merlin
+wait 3
+assert air.doll? Merlin xo_merlin
+shot hangar_merlin
+cmd air.map
+wait 1
+section build_contrail
+need cmd air.construct xo_air_contrail
+wait 1
+need assert air.state? Contrail UnderConstruction
+cmd air.hangar Contrail
+wait 3
+assert air.doll? Contrail xo_contrail_constr
+shot hangar_contrail_construction
+cmd air.map
+wait 1
+cmd air.finish
+wait 1
+assert air.state? Contrail Grounded
+cmd air.ready          # weapons, plating and fuel full
+cmd air.hangar Contrail
+wait 3
+assert air.doll? Contrail xo_contrail
+shot hangar_contrail
+cmd air.map
+wait 1
+section build_z1
+need cmd air.construct xo_air_z1
+wait 1
+need assert air.state? Z-1 UnderConstruction
+cmd air.hangar Z-1
+wait 3
+assert air.doll? Z-1 xo_z1_constr
+shot hangar_z1_construction
+cmd air.map
+wait 1
+cmd air.finish
+wait 1
+assert air.state? Z-1 Grounded
+cmd air.ready          # weapons, plating and fuel full
+cmd air.hangar Z-1
+wait 3
+assert air.doll? Z-1 xo_z1
+shot hangar_z1
+cmd air.map
+wait 1
+section build_awacs
+need cmd air.construct xo_air_awacs
+wait 1
+need assert air.state? AWACS UnderConstruction
+cmd air.hangar AWACS
+wait 3
+assert air.doll? AWACS xo_awacs_constr
+shot hangar_awacs_construction
+cmd air.map
+wait 1
+cmd air.finish
+wait 1
+assert air.state? AWACS Grounded
+cmd air.ready          # weapons, plating and fuel full
+cmd air.hangar AWACS
+wait 3
+assert air.doll? AWACS xo_awacs
+shot hangar_awacs
+cmd air.map
+wait 1
+section base
+cmd air.base
+wait 2
+shot base_all_six
+cmd air.map
+wait 1
+section fight_five
+# whatever failed above: the fight needs the first five
+need cmd air.ufo 3 fighter^psyon fighter^psyon    # no plating
+wait 1
+wait strategy 30        # closes the "UFO detected" window, it opens by itself
+save t3ready
+need cmd air.launch 5 Corsair Lancer Merlin Contrail Z-1   # no window
+wait 1
+wait strategy 30
+assert air.squad? 5
+need cmd air.engage
+need until 60 air.phase? Deploy
+wait 2
+assert air.planes? xenonaut 5
+assert air.look? ac_combatant_xo_corsair
+assert air.health? ac_combatant_xo_corsair^100
+assert air.look? ac_combatant_xo_lancer
+assert air.health? ac_combatant_xo_lancer^100
+assert air.look? ac_combatant_xo_merlin
+assert air.health? ac_combatant_xo_merlin^100
+assert air.look? ac_combatant_xo_contrail
+assert air.health? ac_combatant_xo_contrail^100
+assert air.look? ac_combatant_xo_z1
+assert air.health? ac_combatant_xo_z1^100
+assert air.hud? 5
+shot deploy_five
+cmd air.begin 1
+cmd air.attack spread
+wait 2
+shot fight_five_1
+cmd air.speed 3
+until 60 air.spent? xenonaut > 0
+cmd air.speed 1
+shot fight_five_shooting
+cmd air.over alien
+until 45 air.ui? AirMissionResult
+wait 1
+assert air.rows? 5
+shot result_five
+cmd air.done
+wait 2
+section fight_four
+# the planes with the most weapon rows: air.hud? wants every weapon inside its card and under a click
+need load t3ready
+cmd clock stop
+wait 2
+wait strategy 30
+need cmd air.launch 4 Merlin Contrail Corsair Lancer
+wait 1
+wait strategy 30
+assert air.squad? 4
+need cmd air.engage
+need until 60 air.phase? Deploy
+wait 2
+assert air.hud? 4
+shot deploy_four
+cmd air.begin 1
+wait 1
+cmd air.over alien
+until 45 air.ui? AirMissionResult
+wait 1
+cmd air.done
+wait 2
+section fight_three
+# the planes with the most weapon rows: air.hud? wants every weapon inside its card and under a click
+need load t3ready
+cmd clock stop
+wait 2
+wait strategy 30
+need cmd air.launch 3 Merlin Contrail Corsair
+wait 1
+wait strategy 30
+assert air.squad? 3
+need cmd air.engage
+need until 60 air.phase? Deploy
+wait 2
+assert air.hud? 3
+shot deploy_three
+cmd air.begin 1
+wait 1
+cmd air.over alien
+until 45 air.ui? AirMissionResult
+wait 1
+cmd air.done
+wait 2
+section awacs
+# without a weapon, so a Lancer flies with it
+need load t3ready
+cmd clock stop
+wait 2
+wait strategy 30
+need cmd air.launch 2 AWACS Lancer
+wait 1
+wait strategy 30
+assert air.squad? 2
+need cmd air.engage
+need until 60 air.phase? Deploy
+wait 2
+assert air.look? ac_combatant_xo_awacs
+assert air.health? ac_combatant_xo_awacs^100
+assert air.hud? 2
+shot deploy_awacs
+cmd air.begin 1
+wait 2
+shot fight_awacs
+cmd air.over alien
+until 45 air.ui? AirMissionResult
+wait 1
+assert air.rows? 2
+shot result_awacs
+cmd air.done
+wait 2
+section launch_window
+# last: a fault in it must not block the fights
+need load t3ready
+cmd clock stop
+wait 2
+wait strategy 30
+cmd air.launch
+need until 15 air.ui? AirLaunchControl
+wait 1
+shot launch_window
+cmd air.close
+wait 1
+section end
+assert nofail?
+quit

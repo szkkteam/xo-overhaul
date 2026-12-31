@@ -1,0 +1,88 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-item/ammo/ballistic_grenadelauncher_smoke.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_hevy_smoke_dense",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "HEVY Dense Smoke Rounds",
+    "$t": "Name"
+   },
+   {
+    "$content": "Lays dense smoke at a distance. Targets stay visible, but shots hit less often: x0.6 through one tile, x0.2 through two, x0 through three. Unlike ordinary smoke, it does not stun our own men. A new cloud replaces a weaker one.",
+    "$t": "Description"
+   },
+   {
+    "$content": "GC-::-ui/item/ammo/xo_hevy_smoke_dense.png",
+    "$t": "Portrait"
+   },
+   {
+    "Range": 3.0,
+    "Force": 500.0,
+    "NonDestructive": true,
+    "SpawnOnExplosion": [
+     {
+      "Chance": 100,
+      "Quantity": {
+       "Value": 0,
+       "IsSet": false
+      },
+      "Template": {
+       "$content": "GC-::-blueprints/common/common/simple/effect/environmental/xo_smoke_dense.json",
+       "$t": "ar_Template"
+      },
+      "SpawnStyles": {
+       "Value": [
+        "SpawnAsGas",
+        "CanSpawnOnImpassableWater",
+        "CanSpawnInMidAir"
+       ],
+       "IsSet": true
+      },
+      "AIWorth": 0.0
+     }
+    ],
+    "$t": "DamageVector",
+    "$valuetype": "Xenonauts.GroundCombat.Components.DamageVectorComponent+ExplosionVector"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/ammo/xo_hevy_smoke_dense.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

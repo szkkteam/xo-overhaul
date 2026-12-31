@@ -1,0 +1,164 @@
+# How fast do real soldiers and the aliens die, without plans and with every plan? One save on a cruiser's crash site, late crew (25 aliens), dice 2; twelve rounds each. s10_12_stream3 measures the distances with men who cannot die; this one does not.
+# 16 men with their own health, Warden armour and laser rifles (a squad of the middle of a campaign). They stay where they landed; in their turn everybody who sees an alien shoots once, the time left goes into reaction fire. Nobody is healed.
+# Read "FIGHT" (menleft, aliensleft, seconds per round) and "HITS" (damage on us per round); not to be read with cmp3.py's 3000 health.
+# A failed `need endturn` means the squad is lost: that side is over, no fault of the mod. At one man left or fewer the fight counts as over. Mod: _xo_slice10r or later.
+# needs: strategy
+cmd nogameover
+must cmd xo_module aispeed on
+must cmd xo_module tactics on
+must mission crash_site/crash_site.cruiser 400
+must cmd nowin on
+cmd daylight day
+cmd kill local:*
+cmd arm soldier:0 laser_rifle clip=laser_rifle
+cmd wear soldier:0 warden
+cmd arm soldier:1 laser_rifle clip=laser_rifle
+cmd wear soldier:1 warden
+cmd arm soldier:2 laser_rifle clip=laser_rifle
+cmd wear soldier:2 warden
+cmd arm soldier:3 laser_rifle clip=laser_rifle
+cmd wear soldier:3 warden
+cmd arm soldier:4 laser_rifle clip=laser_rifle
+cmd wear soldier:4 warden
+cmd arm soldier:5 laser_rifle clip=laser_rifle
+cmd wear soldier:5 warden
+cmd arm soldier:6 laser_rifle clip=laser_rifle
+cmd wear soldier:6 warden
+cmd arm soldier:7 laser_rifle clip=laser_rifle
+cmd wear soldier:7 warden
+cmd arm soldier:8 laser_rifle clip=laser_rifle
+cmd wear soldier:8 warden
+cmd arm soldier:9 laser_rifle clip=laser_rifle
+cmd wear soldier:9 warden
+cmd arm soldier:10 laser_rifle clip=laser_rifle
+cmd wear soldier:10 warden
+cmd arm soldier:11 laser_rifle clip=laser_rifle
+cmd wear soldier:11 warden
+cmd arm soldier:12 laser_rifle clip=laser_rifle
+cmd wear soldier:12 warden
+cmd arm soldier:13 laser_rifle clip=laser_rifle
+cmd wear soldier:13 warden
+cmd arm soldier:14 laser_rifle clip=laser_rifle
+cmd wear soldier:14 warden
+cmd arm soldier:15 laser_rifle clip=laser_rifle
+cmd wear soldier:15 warden
+wait 2
+cmd units xenonauts
+must save s10_real2
+section without
+must load s10_real2
+wait gc 60
+must cmd nowin on
+cmd xo_tac_trace on
+cmd hits on
+cmd xo_tac_plans none
+cmd xo_seed 2
+cmd xo_fight crash.real.stand.off.2
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd units xenonauts
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd units xenonauts
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd units xenonauts
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd units xenonauts
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd units xenonauts
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd units xenonauts
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd units xenonauts
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd units xenonauts
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd units xenonauts
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd units xenonauts
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd units xenonauts
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd units xenonauts
+assert xo_tac? vanilla == 0
+section with
+must load s10_real2
+wait gc 60
+must cmd nowin on
+cmd xo_tac_trace on
+cmd hits on
+cmd xo_tac_plans holdquiet poke pinandflank gatherandrush fallback search baitandambush strikerear
+cmd xo_seed 2
+cmd xo_fight crash.real.stand.on.2
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd units xenonauts
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd units xenonauts
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd units xenonauts
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd units xenonauts
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd units xenonauts
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd units xenonauts
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd units xenonauts
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd units xenonauts
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd units xenonauts
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd units xenonauts
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd units xenonauts
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd units xenonauts
+assert xo_tac? vanilla == 0
+quit

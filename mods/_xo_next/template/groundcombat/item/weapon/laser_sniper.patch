@@ -1,0 +1,112 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/weapon/laser_sniper.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/Shots",
+   "value": 1
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/Accuracy",
+   "value": 80
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/PercentageCostTimeUnits",
+   "value": 48.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/1/Shots",
+   "value": 1
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/1/Accuracy",
+   "value": 160
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/1/PercentageCostTimeUnits",
+   "value": 64.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Damage>/_val",
+   "value": 46.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<LocalizableGUID>/$content/1/GUID",
+   "value": "4b0da43a-7817-44d5-b506-868db8532495"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<GCAbilityDefinitions>/$content",
+   "value": [
+    {
+     "FireMode": "aimed",
+     "Trajectory": "Line",
+     "NoMoveAccuracyBonus": {
+      "&v": {
+       "_min": 20.0,
+       "_val": 20.0,
+       "_max": 20.0
+      }
+     },
+     "Ik": true,
+     "ConsumesAmmo": true,
+     "Shots": 1,
+     "ShotsDelay": 0.1,
+     "Name": "Aimed Shot",
+     "AbsoluteCostTimeUnits": 25,
+     "PercentageCostTimeUnits": 0.0,
+     "ImportanceScale": 1.0,
+     "Crosshair": "GC-::-ui/crosshairs/crosshair_aimed",
+     "Accuracy": 80,
+     "Tooltip": false,
+     "$t": "114"
+    },
+    {
+     "FireMode": "scoped",
+     "Trajectory": "Line",
+     "NoMoveAccuracyBonus": {
+      "&v": {
+       "_min": 30.0,
+       "_val": 30.0,
+       "_max": 30.0
+      }
+     },
+     "Ik": true,
+     "ConsumesAmmo": true,
+     "Shots": 1,
+     "ShotsDelay": 0.1,
+     "Name": "Scoped Shot",
+     "AbsoluteCostTimeUnits": 33,
+     "PercentageCostTimeUnits": 0.0,
+     "ImportanceScale": 1.0,
+     "Crosshair": "GC-::-ui/crosshairs/crosshair_scoped",
+     "Accuracy": 160,
+     "Tooltip": false,
+     "$t": "114"
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Damage>/_val",
+   "value": 49.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Description>/$content",
+   "value": "Sniper rifles have a longer range and greater accuracy than standard rifles, and inflict more damage. They also receive an additional Accuracy bonus if the shooter has not moved that turn.\n\nHowever, each shot has a relatively high Time Unit cost. Additionally, Sniper Rifles do not gain hit chance from being closer to the target (unlike other weapons).\n\nLaser weapons are {{_context.tooltips.feature filename:\"weapon_easy_aiming\" text:\"easier to aim\"}} and more effective at destroying terrain than conventional weapons due to inflicting {{_context.tooltips.feature filename:\"weapon_energy\" text:\"Energy\"}} damage."
+  },
+  {
+   "op": "remove",
+   "path": "/_components/<LocalizableGUID>/$content/1"
+  }
+ ]
+}

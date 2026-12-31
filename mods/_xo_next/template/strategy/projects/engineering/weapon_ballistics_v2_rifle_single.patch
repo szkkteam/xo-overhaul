@@ -1,0 +1,19 @@
+{
+ "$version": 1,
+ "target": "template/strategy/projects/engineering/weapon_ballistics_v2_rifle_single.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Prerequisites>/$content/1/Project/$content",
+   "value": "ST-::-projects/research/alien_weapons_magnetic.json"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Prerequisites>/$content/1",
+   "value": {
+    "Variant": "Unlocks",
+    "$t": "BlockPq"
+   }
+  }
+ ]
+}

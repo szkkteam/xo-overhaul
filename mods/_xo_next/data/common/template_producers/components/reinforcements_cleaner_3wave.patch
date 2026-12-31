@@ -1,0 +1,210 @@
+{
+ "$version": 1,
+ "target": "data/common/template_producers/components/reinforcements_cleaner_3wave.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/value/0/Value/species",
+   "value": "cleaner"
+  },
+  {
+   "op": "test",
+   "path": "/value/0/Value/rank",
+   "value": "soldier"
+  },
+  {
+   "op": "test",
+   "path": "/value/0/Value/quantity",
+   "value": {
+    "_min": 2.0,
+    "_val": 2.0,
+    "_max": 2.0
+   }
+  },
+  {
+   "op": "test",
+   "path": "/value/2/Value/species",
+   "value": "cleaner"
+  },
+  {
+   "op": "test",
+   "path": "/value/2/Value/rank",
+   "value": "soldier"
+  },
+  {
+   "op": "test",
+   "path": "/value/2/Value/quantity",
+   "value": {
+    "_min": 2.0,
+    "_val": 2.0,
+    "_max": 2.0
+   }
+  },
+  {
+   "op": "replace",
+   "path": "/value/0/Value/quantity/_min",
+   "value": 3.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/0/Value/quantity/_val",
+   "value": 3.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/0/Value/quantity/_max",
+   "value": 3.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/2/Value/quantity/_min",
+   "value": 3.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/2/Value/quantity/_val",
+   "value": 3.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/2/Value/quantity/_max",
+   "value": 3.0
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "species": "cleaner",
+     "ethnicity": "default",
+     "group": "default",
+     "gender": "default",
+     "rank": "elite",
+     "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+     "actorDataRef": {
+      "Value": null,
+      "IsSet": false
+     },
+     "quantity": {
+      "_min": 1.0,
+      "_val": 1.0,
+      "_max": 1.0
+     },
+     "aiArchetype": {
+      "Value": "aggressive",
+      "IsSet": true
+     },
+     "aiTactics": {
+      "Value": null,
+      "IsSet": false
+     },
+     "spawnRegionTarget": {
+      "Value": "Spawn2",
+      "IsSet": true
+     },
+     "loadout": {
+      "&v": {
+       "Value": {
+        "value": {
+         "$content": "ST-::-loadout/combatant/cleaner^default^elite^xo_role_grenadier_default.json",
+         "$t": "ar_Template"
+        },
+        "$t": "152"
+       },
+       "$t": "1"
+      }
+     },
+     "squadGuids": {
+      "Value": null,
+      "IsSet": false
+     },
+     "squadSpawnStrategy": {
+      "Value": null,
+      "IsSet": false
+     },
+     "squadCombatRole": {
+      "Value": null,
+      "IsSet": false
+     },
+     "backerList": {
+      "Value": null,
+      "IsSet": false
+     },
+     "backerChance": 0,
+     "randomizePortrait": false,
+     "recoverable": false,
+     "$t": "153"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "species": "cleaner",
+     "ethnicity": "default",
+     "group": "default",
+     "gender": "default",
+     "rank": "elite",
+     "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+     "actorDataRef": {
+      "Value": null,
+      "IsSet": false
+     },
+     "quantity": {
+      "_min": 1.0,
+      "_val": 1.0,
+      "_max": 1.0
+     },
+     "aiArchetype": {
+      "Value": "aggressive",
+      "IsSet": true
+     },
+     "aiTactics": {
+      "Value": "goto_enemy_spawnzone",
+      "IsSet": true
+     },
+     "spawnRegionTarget": {
+      "Value": "Spawn1",
+      "IsSet": true
+     },
+     "loadout": {
+      "&v": {
+       "Value": {
+        "value": {
+         "$content": "ST-::-loadout/combatant/cleaner^default^elite^xo_role_flash_default.json",
+         "$t": "ar_Template"
+        },
+        "$t": "152"
+       },
+       "$t": "1"
+      }
+     },
+     "squadGuids": {
+      "Value": null,
+      "IsSet": false
+     },
+     "squadSpawnStrategy": {
+      "Value": null,
+      "IsSet": false
+     },
+     "squadCombatRole": {
+      "Value": null,
+      "IsSet": false
+     },
+     "backerList": {
+      "Value": null,
+      "IsSet": false
+     },
+     "backerChance": 0,
+     "randomizePortrait": false,
+     "recoverable": false,
+     "$t": "153"
+    },
+    "$t": "1"
+   }
+  }
+ ]
+}

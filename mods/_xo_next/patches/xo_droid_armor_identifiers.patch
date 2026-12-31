@@ -1,0 +1,21 @@
+{
+ "$version": 1,
+ "target": "data/groundcombat/enums/armor_identifiers.json",
+ "operations": [
+  {
+   "op": "add",
+   "path": "/$content/-",
+   "value": "xo_droid"
+  },
+  {
+   "op": "add",
+   "path": "/$content/-",
+   "value": "xo_droid_mk3"
+  },
+  {
+   "op": "add",
+   "path": "/$content/-",
+   "value": "xo_droid_mk4"
+  }
+ ]
+}

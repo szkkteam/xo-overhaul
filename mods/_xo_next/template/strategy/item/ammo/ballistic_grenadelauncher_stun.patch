@@ -1,0 +1,14 @@
+{
+ "$version": 1,
+ "target": "template/strategy/item/ammo/ballistic_grenadelauncher_stun.json",
+ "operations": [
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "$content": "ExcludeFromBaseStoresSell,Transferable",
+    "$t": "SItemMeta"
+   }
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "$version": 1,
+ "target": "template/common/xenopedia_entries/xenopedia_dropship_tier2.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Description>/$content",
+   "value": "The X-3 Dragonfly is a tiltrotor dropship that combines the performance of a turboprop aircraft with the functionality of a helicopter. Increased carrying capacity and speed make it a major upgrade over the older X-2 Skyhawk.\r\n\r\nThe most notable feature of the Dragonfly are the twin tiltable rotor assemblies, each of which is auto-stabilised and can be controlled independently. This makes the Dragonfly easy to maneuver in tight spaces - an important consideration given it will frequently be called upon to deploy soldiers into confined urban environments.\r\n\r\nThese rotors are reinforced with Alien Alloys and driven by a pair of ER-2 Alenium reactors that allow the generation of truly monstrous amounts of thrust. When locked in flight position (i.e. tilted forwards), the Dragonfly is easily capable of breaking the sound barrier.\r\n\r\nAlthough smaller than the Skyhawk, the Dragonfly can nonetheless carry a larger squad of ten combatants (including up to two vehicles). This increased carrying capacity is primarily possible due to the removal of the Skyhawk's enormous fuel tanks, which are no longer required due to the aforementioned Alenium reactors.\r\n\r\nUnsurprisingly, constructing a Dragonfly will be expensive and consume large quantities of precious alien materials. Yet I suspect it is a price well worth paying - one does not require an intellect as vast as my own to observe that bringing more soldiers into battle will increase our chances of victory."
+  },
+  {
+   "op": "test",
+   "path": "/_components/<LocalizableGUID>/$content/1/GUID",
+   "value": "1d44c60e-ce13-457f-9372-9fea23355151"
+  },
+  {
+   "op": "remove",
+   "path": "/_components/<LocalizableGUID>/$content/1"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Description>/$content",
+   "value": "The X-3 Dragonfly is a tiltrotor dropship that combines the performance of a turboprop aircraft with the functionality of a helicopter. Increased carrying capacity and speed make it a major upgrade over the older X-2 Skyhawk.\r\n\r\nThe most notable feature of the Dragonfly are the twin tiltable rotor assemblies, each of which is auto-stabilised and can be controlled independently. This makes the Dragonfly easy to maneuver in tight spaces - an important consideration given it will frequently be called upon to deploy soldiers into confined urban environments.\r\n\r\nThese rotors are reinforced with Alien Alloys and driven by a pair of ER-2 Alenium reactors that allow the generation of truly monstrous amounts of thrust. When locked in flight position (i.e. tilted forwards), the Dragonfly is easily capable of breaking the sound barrier.\r\n\r\nAlthough smaller than the Skyhawk, the Dragonfly can nonetheless carry a larger squad of twenty combatants (any number of which may be vehicles). This increased carrying capacity is primarily possible due to the removal of the Skyhawk's enormous fuel tanks, which are no longer required due to the aforementioned Alenium reactors.\r\n\r\nUnsurprisingly, constructing a Dragonfly will be expensive and consume large quantities of precious alien materials. Yet I suspect it is a price well worth paying - one does not require an intellect as vast as my own to observe that bringing more soldiers into battle will increase our chances of victory."
+  }
+ ]
+}

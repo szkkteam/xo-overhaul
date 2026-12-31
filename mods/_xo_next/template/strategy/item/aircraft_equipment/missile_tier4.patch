@@ -1,0 +1,61 @@
+{
+ "$version": 1,
+ "target": "template/strategy/item/aircraft_equipment/missile_tier4.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Name>/$content",
+   "value": "Fusion Missile"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<LocalizableGUID>/$content",
+   "value": [
+    {
+     "GUID": "6ced5c6a-c0a0-4176-8f3e-9f913a84c6f1",
+     "TargetComponent": "Common.Components.NameComponent",
+     "Request": "Translate"
+    },
+    {
+     "GUID": "9072e031-4b3c-4394-b970-881285310967",
+     "TargetComponent": "Common.Components.DescriptionComponent",
+     "Request": "Translate"
+    }
+   ]
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Portrait>/$content",
+   "value": "ST-::-ui/aircraft_weapons/missile_tier4.png"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Portrait>/$content",
+   "value": "ST-::-ui/aircraft_weapons/xo_missile_tier4.png"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Name>/$content",
+   "value": "Heavy Fusion Missile"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<LocalizableGUID>/$content",
+   "value": [
+    {
+     "GUID": "9072e031-4b3c-4394-b970-881285310967",
+     "TargetComponent": "Common.Components.DescriptionComponent",
+     "Request": "Translate"
+    }
+   ]
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "$content": "ST-::-ui/aircombat/weapons/xo_missile_tier4.png",
+    "$t": "ACUIPortrait"
+   }
+  }
+ ]
+}

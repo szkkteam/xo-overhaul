@@ -1,0 +1,93 @@
+# W5: a hunter wing of the mod (air_superiority/xo_hunters_150) finds a patrol of ours by itself, the game opens its own window, and the two sides hurt each other
+# Proves: the mission file starts with three aircraft and the mod's fighters, the wing closes in from 70 units without any command, "squadron intercepted" opens by itself,
+#   and the fight that its button starts does damage on both sides. None of ours is repaired. Control: a Destroyer started at the same 70 units does not hunt the same patrol for two hours.
+# Does not prove: that the calendar of the campaign picks this wing (one chance in four per entry after day 150), the wing from day 241.
+# How to read a failure: need failing = the scene. `aw.run? 1 window AirSquadronIntercepted` failing = the wing does not find or reach us: the mission file. No damage: the weapons.
+# needs: strategy
+cmd cash 50000000
+cmd nogameover
+cmd clock stop
+must cmd hangar 3
+cmd give alloys 900
+cmd give alenium 900
+must cmd project.force research/xo_air_corsair
+wait 1
+must cmd air.construct xo_air_corsair
+wait 1
+cmd air.finish
+wait 1
+must cmd air.construct xo_air_corsair
+wait 1
+cmd air.finish
+wait 1
+must cmd air.construct xo_air_corsair
+wait 1
+cmd air.finish
+wait 1
+must assert air.own? Corsair 3
+wait strategy 30
+must cmd air.ready
+must cmd aw.order at 110
+must until 15 air.ui? AirLaunchControl
+wait 1
+must assert aw.pick? Corsair Corsair Corsair
+must cmd air.go
+must until 90 aw.run? 1 patrol Corsair
+wait strategy 30
+must save airbase
+
+section control
+cmd aw.forget
+need cmd aw.dark 70
+wait 1
+wait strategy 30
+need until 60 aw.run? 1 minutes 120
+assert !aw.opened? AirSquadronIntercepted
+
+section hunt
+cmd air.over alien
+wait 5
+wait strategy 30
+need load airbase
+wait 2
+wait strategy 30
+cmd clock stop
+cmd aw.forget
+need cmd aw.hunters air_superiority/xo_hunters_150 70
+wait 1
+wait strategy 30
+need assert aw.apart? > 40
+need until 90 aw.run? 1 window AirSquadronIntercepted
+assert aw.apart? <= 20
+wait 1
+assert air.filled? 3
+shot hunters_window new
+need cmd air.fight
+need until 20 aw.fight?
+need until 60 air.phase? Deploy
+wait 1
+cmd aw.forget
+assert air.planes? xenonaut 3
+assert air.planes? alien 3
+cmd air.begin 1
+cmd air.attack spread
+wait 3
+shot hunters_fight new
+cmd air.speed 3
+need until 60 air.hurt? xenonaut > 0
+need until 60 air.hurt? alien > 0
+need until 30 aw.fired? "alien/Fighter Missiles II" > 0
+cmd air.speed 1
+cmd aw.tally
+cmd air.report
+cmd air.over alien
+need until 45 air.ui? AirMissionResult
+wait 1
+cmd air.done
+wait 2
+wait strategy 30
+
+section end
+assert exceptions? == 0
+assert nofail?
+quit

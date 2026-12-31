@@ -1,0 +1,37 @@
+# A late mission saved and loaded in the middle: the bridge of the station with a team of 20.
+# Proves: after loading every unit has the same side, tile, health, time units, armour, gear, rounds, suppression and morale (mm.same? names the lines that differ), two more rounds pass, the mission is won, the result and the campaign go on.
+# Control inside: after the next round mm.same? must say no.
+# Does not prove: the bridge won as the story wants it (mainframe and six rounds), there the victory is by command; plans of the alien groups across a save (s10 scripts). Terror 7 is n6_late_save.
+# Script fault or mod fault: a failed must/need line or "no closed ..", "cannot be pressed", "no window" = the script did not get there. A failed total?, placed?, crew?, lost?, rows?, same? line = the game lost, doubled or misplaced somebody: that is the mod until shown otherwise.
+# Ours have 3000 health while rounds pass (damage is not the subject), the aliens act freely.
+# needs: strategy
+cmd regions.hold
+cmd hire soldier 15
+wait 1
+cmd mm.men
+must mission wave_defense/wave_defense.uoo_bridge 400 team
+assert total? soldier == 20
+assert total? alien >= 29
+cmd hp soldier:* 3000
+endturn 1 600
+cmd mm.snap
+save n6_bridge
+must load n6_bridge
+wait gc 120
+assert mm.same?
+assert total? soldier == 20
+assert placed? soldier
+assert placed? alien
+shot bridge_loaded
+endturn 2 600
+assert !mm.same?
+assert total? soldier == 20
+assert placed? soldier
+win
+wait strategy 90
+days 1
+assert mm.lost? == 0
+assert mm.away? == 0
+assert exceptions? == 0
+assert nofail?
+quit

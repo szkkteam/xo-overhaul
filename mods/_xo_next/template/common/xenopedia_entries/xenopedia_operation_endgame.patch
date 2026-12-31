@@ -1,0 +1,25 @@
+{
+ "$version": 1,
+ "target": "template/common/xenopedia_entries/xenopedia_operation_endgame.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Description>/$content",
+   "value": "We have everything we need to launch an assault on the enemy homeworld, Commander. The time has finally come to end this war. \r\n\r\nI have expanded our existing quantum gateway with captured hyperdrive components, creating a device capable of translocating sixteen soldiers directly onto the ground. Intelligence extracted from our captive Eternal has provided the location of our target.\r\n\r\nA subterranean facility situated in a geologically stable region near the equator houses both the High Eternal and a vast quantum beacon constructed over many centuries of careful work. This device is the key to our victory, for all hyperdrive travel throughout the Eternal Empire is reliant on the guidance signal it provides.\r\n\r\nLoss of the beacon would quickly collapse the Empire. The Eternals would be cut off from the worlds they had conquered - a catastrophic outcome, given they have become entirely reliant on the food and resources produced by their enslaved subjects.\r\n\r\nThe first stage of Operation Endgame is to deploy our forces at the target site and secure the surface buildings. We will need to locate and destroy any nearby teleporter gateways, preventing the extraterrestrials from bringing in further reinforcements. \n\nYour surviving soldiers must then proceed into the facility and vanquish the High Eternal. Though the creature will be reborn in the cloning labs in a matter of days, his demise will throw our enemies into utter disarray. This should grant ample time to seize control of the beacon and rig it with explosives.\r\n\r\nThe Eternals will have no choice but to surrender, leaving humanity triumphant.\r\n\r\nMake no mistake - we will only have one attempt at this mission. Our enemies will not leave such a vital target unguarded for a second time, so ensure you are truly ready before we proceed.\r\n\r\nGood luck, Commander. Your planet is counting on you."
+  },
+  {
+   "op": "test",
+   "path": "/_components/<LocalizableGUID>/$content/1/GUID",
+   "value": "95d1bd3f-e448-461d-a904-397c7ffadc82"
+  },
+  {
+   "op": "remove",
+   "path": "/_components/<LocalizableGUID>/$content/1"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Description>/$content",
+   "value": "We have everything we need to launch an assault on the enemy homeworld, Commander. The time has finally come to end this war. \r\n\r\nI have expanded our existing quantum gateway with captured hyperdrive components, creating a device capable of translocating twenty-four soldiers directly onto the ground. Intelligence extracted from our captive Eternal has provided the location of our target.\r\n\r\nA subterranean facility situated in a geologically stable region near the equator houses both the High Eternal and a vast quantum beacon constructed over many centuries of careful work. This device is the key to our victory, for all hyperdrive travel throughout the Eternal Empire is reliant on the guidance signal it provides.\r\n\r\nLoss of the beacon would quickly collapse the Empire. The Eternals would be cut off from the worlds they had conquered - a catastrophic outcome, given they have become entirely reliant on the food and resources produced by their enslaved subjects.\r\n\r\nThe first stage of Operation Endgame is to deploy our forces at the target site and secure the surface buildings. We will need to locate and destroy any nearby teleporter gateways, preventing the extraterrestrials from bringing in further reinforcements. \n\nYour surviving soldiers must then proceed into the facility and vanquish the High Eternal. Though the creature will be reborn in the cloning labs in a matter of days, his demise will throw our enemies into utter disarray. This should grant ample time to seize control of the beacon and rig it with explosives.\r\n\r\nThe Eternals will have no choice but to surrender, leaving humanity triumphant.\r\n\r\nMake no mistake - we will only have one attempt at this mission. Our enemies will not leave such a vital target unguarded for a second time, so ensure you are truly ready before we proceed.\r\n\r\nGood luck, Commander. Your planet is counting on you."
+  }
+ ]
+}

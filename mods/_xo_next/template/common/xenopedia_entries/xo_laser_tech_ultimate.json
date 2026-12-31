@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_laser_tech_ultimate",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Laser Weaponry MK3",
+    "$t": "Name"
+   },
+   {
+    "$content": "Our lasers lose half their strength to heat in the lens. The enemy solved this with a lens that is grown and not ground. With an officer to explain the recipe, we can grow one too, for our laser guns and for the Advanced Laser Lance of our aircraft.\n\nUnlocks: Laser Machinegun, Pistol, Rifle, Shotgun and Sniper Rifle MK3\nUnlocks: Advanced Laser Lance",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_laser_tech_ultimate.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_laser_tech_ultimate.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 212.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_xenonaut_weapons.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

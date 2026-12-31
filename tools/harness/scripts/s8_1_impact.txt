@@ -1,0 +1,132 @@
+# RUN THIS ONE FIRST. Artillery from throw to impact: a countdown that ends in a blast (no vanilla file has one), zone round before the shells, save and load at both steps, both kinds of ending
+# Mod: _xo_next. Then heavy battery (one round longer), mortar item, lance beacon, and "no warning, no strike".
+# needs: strategy
+cmd nogameover
+cmd daylight day
+must mission terror/terror.tier0
+must cmd nowin on
+cmd kill alien:*    # else they shoot the thrower, and walk off the shown tiles
+cmd reveal
+cmd tu alien:* 0
+cmd name one soldier:0
+cmd name two soldier:1
+must cmd lane L one 8
+must cmd put one mark:L.from
+wait 1
+# --- artillery
+need cmd s8.give one xo_marker_artillery 2
+cmd tu one 99
+need cmd throw one xo_marker_artillery mark:L.to
+need until 20 s8.effects? xo_mark_artillery == 1
+assert s8.effects? xo_zone_ == 0
+assert s8.effects? xo_shell_ == 0
+assert s8.rounds? artillery == 2
+assert s8.left? artillery == 3
+cmd focus mark:L.to
+cmd zoom 0
+wait 1
+shot artillery_mark_close
+cmd zoom 2
+cmd focus mark:L.to
+wait 1
+shot artillery_mark
+save s8_mark
+load s8_mark
+wait gc 60
+assert s8.effects? xo_mark_artillery == 1
+assert s8.rounds? artillery == 2
+assert s8.left? artillery == 3
+# the round ends: zone and shells, nothing has gone off
+cmd tu alien:* 0
+endturn 1
+assert s8.effects? xo_mark_artillery == 0
+need assert s8.effects? xo_zone_artillery >= 1
+assert s8.effects? xo_shell_artillery > 2
+assert s8.tiles? xo_zone_artillery > 20
+assert s8.under? artillery
+assert s8.warned?
+assert s8.rounds? artillery == 1
+cmd focus mark:L.to
+cmd zoom 0
+wait 1
+shot artillery_zone_close
+cmd zoom 2
+cmd focus mark:L.to
+wait 1
+shot artillery_zone
+cmd zoom 4
+wait 1
+shot artillery_zone_wide
+cmd zoom 2
+save s8_zone
+load s8_zone
+wait gc 60
+assert s8.effects? xo_zone_artillery >= 1
+cmd zoom 2
+cmd focus mark:L.to
+wait 1
+shot artillery_zone_loaded
+assert s8.warned?
+assert s8.rounds? artillery == 1
+# one of ours on the tile of a shell (he stays, an alien walks off): hurt after the impact, and the zone is gone together with the shells
+need cmd s8.under two xo_shell_artillery
+cmd info two
+wait 1
+endturn 1
+assert s8.effects? xo_shell_ == 0
+assert s8.effects? xo_zone_ == 0
+assert s8.hurt?
+cmd zoom 2
+cmd focus mark:L.to
+wait 1
+shot artillery_after
+section battery
+need cmd s8.give one xo_marker_battery
+cmd tu one 99
+need cmd throw one xo_marker_battery mark:L.to
+need until 20 s8.effects? xo_mark_battery == 1
+assert s8.rounds? battery == 3
+endturn 1
+need assert s8.effects? xo_zone_battery >= 1
+assert s8.under? battery
+assert s8.rounds? battery == 2
+cmd zoom 2
+cmd focus mark:L.to
+wait 1
+shot battery_zone
+cmd put one mark:L.from
+endturn 1
+assert s8.effects? xo_shell_battery > 2
+assert s8.rounds? battery == 1
+endturn 1
+assert s8.effects? xo_shell_ == 0
+assert s8.effects? xo_zone_ == 0
+section beacon
+# thrown by one of ours, which only the test does: shell and violet zone at once, impact at the end of the next round
+need cmd s8.give one alien_beacon
+cmd tu one 99
+need cmd throw one alien_beacon mark:L.to
+need until 20 s8.effects? xo_shell_lance == 1
+wait 1
+assert s8.effects? xo_zone_lance >= 1
+assert s8.under? lance
+assert s8.warned?
+assert s8.rounds? lance == 2
+cmd focus mark:L.to
+cmd zoom 0
+wait 1
+shot beacon_zone_close
+cmd zoom 2
+cmd focus mark:L.to
+wait 1
+shot beacon_zone
+save s8_beacon
+load s8_beacon
+wait gc 60
+assert s8.effects? xo_zone_lance >= 1
+assert s8.rounds? lance == 2
+endturn 1
+assert s8.rounds? lance == 1
+endturn 1
+assert s8.effects? xo_shell_ == 0
+assert s8.effects? xo_zone_ == 0

@@ -1,0 +1,305 @@
+{
+ "$version": 1,
+ "target": "data/common/template_producers/components/reinforcements_uoo_dataraid_back_large.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/value/0/Value/value/0/1/Value/species",
+   "value": "wraith"
+  },
+  {
+   "op": "test",
+   "path": "/value/0/Value/value/0/1/Value/rank",
+   "value": "elite"
+  },
+  {
+   "op": "test",
+   "path": "/value/0/Value/value/0/1/Value/quantity",
+   "value": {
+    "_min": 1.0,
+    "_val": 1.0,
+    "_max": 1.0
+   }
+  },
+  {
+   "op": "test",
+   "path": "/value/1/Value/value/0/1/Value/species",
+   "value": "wraith"
+  },
+  {
+   "op": "test",
+   "path": "/value/1/Value/value/0/1/Value/rank",
+   "value": "elite"
+  },
+  {
+   "op": "test",
+   "path": "/value/1/Value/value/0/1/Value/quantity",
+   "value": {
+    "_min": 1.0,
+    "_val": 1.0,
+    "_max": 1.0
+   }
+  },
+  {
+   "op": "test",
+   "path": "/value/2/Value/species",
+   "value": "wraith"
+  },
+  {
+   "op": "test",
+   "path": "/value/2/Value/rank",
+   "value": "elite"
+  },
+  {
+   "op": "test",
+   "path": "/value/2/Value/quantity",
+   "value": {
+    "_min": 4.0,
+    "_val": 4.0,
+    "_max": 4.0
+   }
+  },
+  {
+   "op": "replace",
+   "path": "/value/0/Value/value/0/1/Value/species",
+   "value": "wraith"
+  },
+  {
+   "op": "replace",
+   "path": "/value/0/Value/value/0/1/Value/rank",
+   "value": "elite"
+  },
+  {
+   "op": "replace",
+   "path": "/value/0/Value/value/0/1/Value/loadout",
+   "value": {
+    "&v": {
+     "Value": {
+      "value": {
+       "$content": "ST-::-loadout/combatant/wraith^default^elite^xo_role_smoke_default.json",
+       "$t": "ar_Template"
+      },
+      "$t": "152"
+     },
+     "$t": "1"
+    }
+   }
+  },
+  {
+   "op": "replace",
+   "path": "/value/0/Value/value/0/1/Value/quantity/_min",
+   "value": 1.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/0/Value/value/0/1/Value/quantity/_val",
+   "value": 1.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/0/Value/value/0/1/Value/quantity/_max",
+   "value": 1.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/1/Value/value/0/1/Value/quantity/_min",
+   "value": 2.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/1/Value/value/0/1/Value/quantity/_val",
+   "value": 2.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/1/Value/value/0/1/Value/quantity/_max",
+   "value": 2.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/2/Value/quantity/_min",
+   "value": 5.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/2/Value/quantity/_val",
+   "value": 5.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/2/Value/quantity/_max",
+   "value": 5.0
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "species": "wraith",
+     "ethnicity": "default",
+     "group": "default",
+     "gender": "default",
+     "rank": "elite",
+     "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+     "actorDataRef": {
+      "Value": null,
+      "IsSet": false
+     },
+     "quantity": {
+      "_min": 1.0,
+      "_val": 1.0,
+      "_max": 1.0
+     },
+     "aiArchetype": {
+      "Value": "aggressive",
+      "IsSet": true
+     },
+     "aiTactics": {
+      "Value": "goto_enemy_spawnzone",
+      "IsSet": true
+     },
+     "spawnRegionTarget": {
+      "Value": "Spawn",
+      "IsSet": true
+     },
+     "loadout": {
+      "&v": {
+       "Value": {
+        "value": {
+         "$content": "ST-::-loadout/combatant/wraith^default^elite^xo_role_grenadier_default.json",
+         "$t": "ar_Template"
+        },
+        "$t": "152"
+       },
+       "$t": "1"
+      }
+     },
+     "squadGuids": {
+      "Value": null,
+      "IsSet": false
+     },
+     "squadSpawnStrategy": {
+      "Value": null,
+      "IsSet": false
+     },
+     "squadCombatRole": {
+      "Value": null,
+      "IsSet": false
+     },
+     "backerList": {
+      "Value": null,
+      "IsSet": false
+     },
+     "backerChance": 0,
+     "randomizePortrait": false,
+     "recoverable": false,
+     "$t": "153"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Excessive",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "wraith",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "elite",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": {
+          "Value": null,
+          "IsSet": false
+         },
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": {
+          "Value": "aggressive",
+          "IsSet": true
+         },
+         "aiTactics": {
+          "Value": "goto_enemy_spawnzone",
+          "IsSet": true
+         },
+         "spawnRegionTarget": {
+          "Value": "Spawn",
+          "IsSet": true
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/wraith^default^elite^xo_role_flash_default.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": {
+          "Value": null,
+          "IsSet": false
+         },
+         "squadSpawnStrategy": {
+          "Value": null,
+          "IsSet": false
+         },
+         "squadCombatRole": {
+          "Value": null,
+          "IsSet": false
+         },
+         "backerList": {
+          "Value": null,
+          "IsSet": false
+         },
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  }
+ ]
+}

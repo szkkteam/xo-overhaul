@@ -1,0 +1,46 @@
+# A new aircraft needs a free hangar: is that all that keeps our aircraft projects from starting, and does honest.stuck? tell it from a dead end?
+# Mod: the release candidate, new campaign, clock stopped, about two minutes
+# Proves: with all hangars full, money and metals in the stores, our five aircraft projects lack a free hangar and nothing else, as the plain game's Angel does; honest.stuck? stays 0.
+#   Control: one project gets a condition that never holds, hidden behind the same kind of delegate; honest.stuck? must report exactly this one.
+#   Then one hangar is built: the Corsair starts through the workshop's own queue, and the next aircraft lacks a hangar again.
+# Does not prove: the toast of the workshop window, the days of building
+# needs: strategy
+cmd clock stop
+cmd cash 9000000
+cmd give alloys 300
+cmd give alenium 300
+must cmd project.force research/xo_air_corsair
+must cmd project.force research/xo_air_awacs
+must cmd project.force research/xo_air_prototype
+must cmd project.force research/xo_hardpoint_airframes
+must cmd project.force research/aircraft_interceptor_tier2
+must cmd project.force research/abstract_ufo_hull_plating
+wait 1
+must assert honest.lacks? engineering/aircraft_interceptor_tier1 ^a.free.hangar$
+assert honest.lacks? engineering/xo_air_corsair ^a.free.hangar$
+assert honest.lacks? engineering/xo_air_awacs ^a.free.hangar$
+assert honest.lacks? engineering/xo_air_z1 ^a.free.hangar$
+assert honest.lacks? engineering/xo_interceptor_tier1_hp4 ^a.free.hangar$
+assert honest.lacks? engineering/xo_interceptor_tier2_hp4 ^a.free.hangar$
+# the reserve is more than we have: the honest player looks at every project, but buys nothing
+cmd honest on minutes=5 ops=0 reserve=99000000
+assert honest.stuck? == 0
+# control: a real dead end is still caught
+must cmd honest.block engineering/xo_air_z1
+assert honest.lacks? engineering/xo_air_z1 BLOCKED
+cmd honest on minutes=5 ops=0 reserve=99000000
+assert honest.stuck? == 1
+cmd honest off
+# the player builds a hangar
+must cmd hangar 1
+wait 0.5
+assert honest.lacks? engineering/xo_air_corsair nothing
+assert honest.lacks? engineering/xo_air_awacs nothing
+assert honest.lacks? engineering/xo_air_z1 BLOCKED
+must cmd project.start engineering/xo_air_corsair
+wait 1
+assert air.state? Corsair UnderConstruction
+assert honest.lacks? engineering/xo_air_awacs ^a.free.hangar$
+assert exceptions? == 0
+assert nofail?
+quit

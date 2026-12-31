@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_trauma_kit",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Field Trauma Kit",
+    "$t": "Name"
+   },
+   {
+    "$content": "Secton wounds close by themselves, and ours do not. An extract from their glands stops a human from bleeding long enough to reach the dropship. The workshop can now build the Field Trauma Kit: small, light and quick to use, though it heals far less than a Medikit.\n\nUnlocks: Field Trauma Kit",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_trauma_kit.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_trauma_kit.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 223.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_xenonaut_weapons.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

@@ -1,0 +1,30 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/items/armour/xenonaut.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_fox",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Fox Armour",
+    "$t": "Name"
+   },
+   {
+    "$content": 10000.0,
+    "$t": "SellPrice"
+   },
+   {
+    "$content": 1106.0,
+    "$t": "SortOrder"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

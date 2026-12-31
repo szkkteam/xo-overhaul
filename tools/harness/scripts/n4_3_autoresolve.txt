@@ -1,0 +1,84 @@
+# A Skyhawk with 16 aboard is shot down, by Autoresolve instead of Commence Attack: the other way into the same result.
+# Proves: all 16 are in the wreck, nobody is lost, all 16 are home after its day. The game disbands a lost Skyhawk (no replacement), which takes the men off a second time: gear could be lost or doubled there.
+# Gear: mm.gear? = stores and men together, so neither lost nor doubled; store? = the stores alone, so the rest is on the men; suit.count? = everything else too (clips, grenades, belts), the log names what differs.
+# Control first, without a crash: all 16 leave the ship and board again, nothing may be missing or doubled; with an empty ship all 8 rifles and 6 grenades lie in the stores.
+# Script fault or mod fault: a failed must/need line or "no closed ..", "cannot be pressed", "no window" = the script did not get there. A failed lost?, away?, wreck? line = the game lost somebody: that is the mod until shown otherwise.
+# needs: strategy
+cmd regions.hold
+cmd cash 9000000
+cmd hire soldier 8
+wait 1
+must cmd mm.fill Skyhawk 16
+must cmd give weapon/laser_rifle(\.|$) 8
+must cmd give weapon/grenade_fusion(\.|$) 6
+wait 0.5
+must cmd mm.dress Skyhawk last:4 primary weapon/laser_rifle(\.|$)
+cmd suit.empty seat:0
+must cmd suit.cell seat:0 weapon/grenade_fusion(\.|$) 0,0
+wait 0.5
+cmd mm.men
+cmd mm.gear weapon/laser_rifle(\.|$)
+cmd mm.gear weapon/grenade_fusion(\.|$)
+cmd suit.count
+assert store? weapon/laser_rifle(\.|$) == 4
+assert store? weapon/grenade_fusion(\.|$) == 5
+# the control
+must cmd unseat 16
+wait 1
+assert mm.aboard? Skyhawk == 0
+assert store? weapon/laser_rifle(\.|$) == 8
+assert store? weapon/grenade_fusion(\.|$) == 6
+assert suit.count?
+must cmd seat 16
+wait 1
+must assert mm.aboard? Skyhawk == 16
+assert mm.gear? weapon/laser_rifle(\.|$) ==
+assert mm.gear? weapon/grenade_fusion(\.|$) ==
+assert suit.count?
+# others may sit there now, so the rifles and the grenade are handed out again
+must cmd mm.dress Skyhawk last:4 primary weapon/laser_rifle(\.|$)
+cmd suit.empty seat:0
+must cmd suit.cell seat:0 weapon/grenade_fusion(\.|$) 0,0
+wait 0.5
+must assert store? weapon/laser_rifle(\.|$) <= 4
+must assert store? weapon/grenade_fusion(\.|$) <= 5
+assert mm.gear? weapon/laser_rifle(\.|$) ==
+assert mm.gear? weapon/grenade_fusion(\.|$) ==
+cmd suit.count
+must cmd mm.new abduction/abduction^tier4
+wait 1
+cmd clock stop
+must cmd mm.fly Skyhawk
+wait 1
+must assert mm.away? == 16
+must cmd air.ufo 3
+wait 1
+wait strategy 30
+must cmd air.meet ufo
+must until 20 mm.see? AirUFOIntercepted
+must cmd air.auto
+must until 60 air.ui? AirMissionResult
+wait 1
+shot shot_down
+must cmd air.done
+wait 2
+wait strategy 60
+assert mm.wreck? == 16
+assert mm.lost? == 0
+assert mm.away? == 16
+assert mm.gear? weapon/laser_rifle(\.|$) ==
+assert mm.gear? weapon/grenade_fusion(\.|$) ==
+assert suit.count?
+assert exceptions? == 0
+days 2
+assert !mm.wreck? >= 0
+assert mm.lost? == 0
+assert mm.away? == 0
+assert mm.gear? weapon/laser_rifle(\.|$) ==
+assert mm.gear? weapon/grenade_fusion(\.|$) ==
+assert store? weapon/laser_rifle(\.|$) == 8
+assert store? weapon/grenade_fusion(\.|$) == 6
+assert suit.count?
+assert exceptions? == 0
+assert nofail?
+quit

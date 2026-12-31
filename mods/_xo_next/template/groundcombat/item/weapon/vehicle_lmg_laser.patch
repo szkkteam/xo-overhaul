@@ -1,0 +1,16 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/weapon/vehicle_lmg_laser.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<SuppressionDamage>/_val",
+   "value": 20.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<SuppressionDamage>/_val",
+   "value": 8.0
+  }
+ ]
+}

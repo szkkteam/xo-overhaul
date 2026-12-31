@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_emp_cloud",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "EMP Rounds",
+    "$t": "Name"
+   },
+   {
+    "$content": "Our EMP Grenade works, but someone has to walk up to the machine first. The workshop can now pack the charge into a HEVY round and into an EMP Rocket Turret for vehicles: the cloud does 10 damage when it lands on a machine and for every tile the machine crosses, and 30 when it ends its turn inside, whatever its armour. Living things feel nothing, but our own vehicles and droids are machines too.\n\nUnlocks: EMP Rocket Turret and HEVY EMP Rounds",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_emp_cloud.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_emp_cloud.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 326.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_xenonaut_weapons.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

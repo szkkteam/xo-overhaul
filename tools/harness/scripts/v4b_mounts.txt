@@ -1,0 +1,313 @@
+# The second mount of the tanks: six autorifles fired after a click on their own button (rounds counted, alien hurt), the rangefinder (+15 accuracy, gone again when it is taken off), and the two cloud rockets:
+# a turn in the EMP cloud hurts the machine and not the living, the chemical cloud the living and not the machine. At the end the mortar, at the ground: nothing breaks and nobody is hurt when the marker lands, a round later the shells hurt the alien under one.
+# Not proven: looks (pictures side_*). `armside` puts the weapon on, the armoury page is tested in v1_armoury.
+# Mod: _xo_slice10q or later. --dll tools/harness/next11/XoAutoTest.dll. About 5 minutes.
+# Script fault, not the mod: a line of `must`/`need`, "no straight free line", "no closed door", "no other floor", "the weapon panels do not show", "no row of".
+# Mod fault: an assert behind a `fire`, a drag or a choice that went through.
+# needs: strategy
+cmd nogameover
+cmd xo_module tactics off
+cmd project.force engineering/xo_tank_scimitar
+wait 2
+must cmd unseat 2
+must cmd seat ^Scimitar-
+wait 0.5
+cmd daylight day
+must mission terror/terror.tier0 400
+must cmd nowin on
+must cmd name tank ^Scimitar-
+# from here on nobody but the units of the script acts
+cmd kill alien:*
+cmd kill local:*
+wait 4
+must cmd lane spot tank 7
+must cmd put tank mark:spot.from
+cmd face tank mark:spot.to
+cmd select tank
+# he has to last: his own rockets burst near by
+cmd hp tank 3000
+need cmd spawn sebillian/default/soldier/default alien mark:spot.to as t loadout=^sebillian.default.soldier.default$
+wait 1
+cmd hp t 3000
+cmd tu t 0
+
+section vehicle_smg_ballistic
+need cmd armside tank vehicle_smg_ballistic clip=vehicle_smg_ballistic
+wait 1
+cmd hp t 3000
+cmd tu tank max
+cmd tu tank max
+need cmd hudgun tank secondary "Short Burst"
+fire tank t "Short Burst"
+assert fired?
+assert ammoused? == 4
+cmd tu tank max
+need cmd hudgun tank secondary "Long Burst"
+fire tank t "Long Burst"
+assert fired?
+assert ammoused? == 8
+assert hand? tank /vehicle_smg_ballistic\.json$
+cmd tu tank max
+fire tank t "Long Burst"
+cmd tu tank max
+fire tank t "Aimed Shot"
+cmd tu tank max
+fire tank t "Aimed Shot"
+cmd tu tank max
+fire tank t "Aimed Shot"
+cmd tu tank max
+fire tank t "Aimed Shot"
+assert hp? t < 3000
+
+section vehicle_smg_laser
+need cmd armside tank vehicle_smg_laser clip=vehicle_smg_laser
+wait 1
+cmd hp t 3000
+cmd tu tank max
+cmd tu tank max
+need cmd hudgun tank secondary "Short Burst"
+fire tank t "Short Burst"
+assert fired?
+assert ammoused? == 3
+cmd tu tank max
+need cmd hudgun tank secondary "Long Burst"
+fire tank t "Long Burst"
+assert fired?
+assert ammoused? == 5
+assert hand? tank /vehicle_smg_laser\.json$
+cmd tu tank max
+fire tank t "Long Burst"
+cmd tu tank max
+fire tank t "Aimed Shot"
+cmd tu tank max
+fire tank t "Aimed Shot"
+cmd tu tank max
+fire tank t "Aimed Shot"
+cmd tu tank max
+fire tank t "Aimed Shot"
+assert hp? t < 3000
+
+section vehicle_smg_gauss
+need cmd armside tank vehicle_smg_gauss clip=vehicle_smg_gauss
+wait 1
+cmd hp t 3000
+cmd tu tank max
+cmd tu tank max
+need cmd hudgun tank secondary "Short Burst"
+fire tank t "Short Burst"
+assert fired?
+assert ammoused? == 4
+cmd tu tank max
+need cmd hudgun tank secondary "Long Burst"
+fire tank t "Long Burst"
+assert fired?
+assert ammoused? == 8
+assert hand? tank /vehicle_smg_gauss\.json$
+cmd tu tank max
+fire tank t "Long Burst"
+cmd tu tank max
+fire tank t "Aimed Shot"
+cmd tu tank max
+fire tank t "Aimed Shot"
+cmd tu tank max
+fire tank t "Aimed Shot"
+cmd tu tank max
+fire tank t "Aimed Shot"
+assert hp? t < 3000
+
+section vehicle_smg_plasma
+need cmd armside tank vehicle_smg_plasma clip=vehicle_smg_plasma
+wait 1
+cmd hp t 3000
+cmd tu tank max
+cmd tu tank max
+need cmd hudgun tank secondary "Short Burst"
+fire tank t "Short Burst"
+assert fired?
+assert ammoused? == 4
+cmd tu tank max
+need cmd hudgun tank secondary "Long Burst"
+fire tank t "Long Burst"
+assert fired?
+assert ammoused? == 8
+assert hand? tank /vehicle_smg_plasma\.json$
+cmd tu tank max
+fire tank t "Long Burst"
+cmd tu tank max
+fire tank t "Aimed Shot"
+cmd tu tank max
+fire tank t "Aimed Shot"
+cmd tu tank max
+fire tank t "Aimed Shot"
+cmd tu tank max
+fire tank t "Aimed Shot"
+assert hp? t < 3000
+
+section xo_vehicle_smg_mag
+need cmd armside tank xo_vehicle_smg_mag clip=xo_vehicle_smg_mag
+wait 1
+cmd hp t 3000
+cmd tu tank max
+cmd tu tank max
+need cmd hudgun tank secondary "Short Burst"
+fire tank t "Short Burst"
+assert fired?
+assert ammoused? == 4
+cmd tu tank max
+need cmd hudgun tank secondary "Long Burst"
+fire tank t "Long Burst"
+assert fired?
+assert ammoused? == 8
+assert hand? tank /xo_vehicle_smg_mag\.json$
+cmd tu tank max
+fire tank t "Long Burst"
+cmd tu tank max
+fire tank t "Aimed Shot"
+cmd tu tank max
+fire tank t "Aimed Shot"
+cmd tu tank max
+fire tank t "Aimed Shot"
+cmd tu tank max
+fire tank t "Aimed Shot"
+assert hp? t < 3000
+
+section xo_vehicle_smg_pulse
+need cmd armside tank xo_vehicle_smg_pulse clip=xo_vehicle_smg_pulse
+wait 1
+cmd hp t 3000
+cmd tu tank max
+cmd tu tank max
+need cmd hudgun tank secondary "Short Burst"
+fire tank t "Short Burst"
+assert fired?
+assert ammoused? == 3
+cmd tu tank max
+need cmd hudgun tank secondary "Long Burst"
+fire tank t "Long Burst"
+assert fired?
+assert ammoused? == 5
+assert hand? tank /xo_vehicle_smg_pulse\.json$
+cmd tu tank max
+fire tank t "Long Burst"
+cmd tu tank max
+fire tank t "Aimed Shot"
+cmd tu tank max
+fire tank t "Aimed Shot"
+cmd tu tank max
+fire tank t "Aimed Shot"
+cmd tu tank max
+fire tank t "Aimed Shot"
+assert hp? t < 3000
+cmd closeup tank
+wait 1
+shot side_smg new
+cmd closeup off
+
+section rangefinder
+cmd aimnote tank
+need cmd armside tank vehicle_rangefinder_advanced none
+wait 1
+assert aimgain? tank == 15
+need cmd armside tank vehicle_smokelauncher clip=vehicle_smokelauncher
+wait 1
+assert aimgain? tank == 0
+cmd kill t
+wait 3
+
+section emp
+need cmd lane emp tank 8
+need cmd put tank mark:emp.from
+need cmd spawn psyon/default/soldier/default alien mark:emp.to as flesh_emp loadout=^psyon.default.soldier.default$
+need cmd spawn andron/default/soldier/default alien free:flesh_emp as robot_emp loadout=^andron.default.soldier.default$
+need cmd arm tank xo_vehicle_rocket_emp clip=xo_vehicle_rocket_emp
+wait 1
+cmd face tank flesh_emp
+cmd tu tank max
+fire tank flesh_emp "Normal Shot"
+assert fired?
+assert ammoused? == 1
+wait 2
+need assert thick? flesh_emp flesh_emp xo_cloud_emp == 1
+need assert thick? robot_emp robot_emp xo_cloud_emp == 1
+cmd hp flesh_emp 3000
+cmd hp robot_emp 3000
+cmd freeze alien:*
+cmd tu soldier:* 0
+cmd focus flesh_emp
+wait 1
+shot cloud_emp new
+endturn 1 400
+assert hp? robot_emp < 3000
+assert hp? flesh_emp == 3000
+cmd kill alien:*
+wait 3
+
+section chem
+need cmd lane chem tank 8
+need cmd put tank mark:chem.from
+need cmd spawn psyon/default/soldier/default alien mark:chem.to as flesh_chem loadout=^psyon.default.soldier.default$
+need cmd spawn andron/default/soldier/default alien free:flesh_chem as robot_chem loadout=^andron.default.soldier.default$
+need cmd arm tank xo_vehicle_rocket_chem clip=xo_vehicle_rocket_chem
+wait 1
+cmd face tank flesh_chem
+cmd tu tank max
+fire tank flesh_chem "Normal Shot"
+assert fired?
+assert ammoused? == 1
+wait 2
+need assert thick? flesh_chem flesh_chem xo_cloud_chem == 1
+need assert thick? robot_chem robot_chem xo_cloud_chem == 1
+cmd hp flesh_chem 3000
+cmd hp robot_chem 3000
+cmd freeze alien:*
+cmd tu soldier:* 0
+cmd focus flesh_chem
+wait 1
+shot cloud_chem new
+endturn 1 400
+assert hp? flesh_chem < 3000
+assert hp? robot_chem == 3000
+cmd kill alien:*
+wait 3
+
+section mortar
+need cmd lane mortar tank 10
+need cmd put tank mark:mortar.from
+# the tank looks away: a new alien seen while it turns stops the shot, a rule of the plain game for every gun (nothing is paid); the next click fires
+cmd turnoff tank mark:mortar.to 180
+need cmd spawn sebillian/default/soldier/default alien mark:mortar.to as zone loadout=^sebillian.default.soldier.default$
+need cmd armside tank xo_vehicle_mortar clip=xo_vehicle_mortar
+wait 1
+cmd hp zone 3000
+cmd freeze zone
+cmd select tank
+wait 0.5
+cmd tu tank max
+need cmd hudgun tank secondary "Aimed Shot"
+need cmd notewalls mark:mortar.to 5
+need cmd shootground tank mark:mortar.to
+wait 3
+# only for the log: 4 = the first click was stopped, 3 = it fired
+cmd ammo? tank == 4
+cmd tu tank max
+need cmd shootground tank mark:mortar.to
+need until 20 s8.effects? xo_mark_mortar >= 1
+assert ammo? tank < 4
+assert wallslost? == 0
+assert hp? zone == 3000
+cmd tu soldier:* 0
+endturn 1 400
+assert s8.effects? xo_zone_mortar >= 1
+need assert s8.effects? xo_shell_mortar >= 1
+cmd focus mark:mortar.to
+wait 1
+shot zone new
+# the tiles of the shells are chance: he goes under one
+need cmd s8.under zone xo_shell_mortar
+cmd tu soldier:* 0
+endturn 1 400
+assert s8.effects? xo_shell_mortar == 0
+assert hp? zone < 3000
+section end
+assert nofail?
+quit

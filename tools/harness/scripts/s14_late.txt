@@ -1,0 +1,45 @@
+# A late crew (terror tier 4) with its new roles: do they throw flashes, smoke and grenades, and when? Lines "[xo] tactics: # throws". Eight rounds against a squad that holds out.
+# needs: strategy
+cmd nogameover
+must cmd xo_more 1
+must mission terror/terror.tier4 400
+must cmd nowin on
+cmd daylight day
+wait 3
+cmd units alien
+cmd hits on
+need cmd xo_fight late.roles
+cmd hp soldier:* 3000
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 900
+cmd hp soldier:* 3000
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 900
+cmd hp soldier:* 3000
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 900
+cmd hp soldier:* 3000
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 900
+cmd hp soldier:* 3000
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 900
+cmd hp soldier:* 3000
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 900
+cmd hp soldier:* 3000
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 900
+cmd hp soldier:* 3000
+cmd xo_hunt
+until 300 xo_silent?
+need endturn 1 900
+shot late
+cmd xo_fight? late.roles shots >= 0

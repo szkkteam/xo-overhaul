@@ -1,0 +1,22 @@
+{
+  "_doc": "Mutations: a serum from the workshop changes one soldier for good. drawbacks false = pure upgrades: no drawback and no rejection for every serum injected from then on; soldiers who already paid one keep it. rejection: from the from-th mutation of a soldier on, each costs him this much Bravery. healthAfter = health in percent after the injection; below 50 he goes to the infirmary. surgerySuite: once this research project is finished, its healthAfter counts, and one site may carry perSite mutations. Effect and drawback: timeUnits, hitPoints, accuracy, strength, reflexes, bravery, defence, kineticResistance (these are written into the soldier once), vision (tiles), regenerate (health at the end of each own turn), regenerateStart (the same at its start) and mindImmunity (1 = no mind control) (these are read in every mission). hitPointsPercent: drawback only, percent of his full health at the injection. One mutation per site. Never rename an id: it is in the save and in the name of the item item/xo_serum_<id>.",
+  "schema": 1,
+  "drawbacks": true,
+  "rejection": { "from": 3, "bravery": -5 },
+  "healthAfter": 45,
+  "surgerySuite": { "project": "xo_surgery_suite", "healthAfter": 70, "perSite": 2 },
+  "mutations": [
+    { "id": "dense_nerves", "name": "Dense Nerves", "species": "Secton", "site": "Brain", "effect": { "reflexes": 8 }, "drawback": { "bravery": -5 } },
+    { "id": "regeneration", "name": "Regeneration", "species": "Secton", "site": "Chest", "effect": { "regenerate": 5 }, "drawback": { "strength": -5 } },
+    { "id": "thick_skin", "name": "Thick Skin", "species": "Sebillian", "site": "Skin", "effect": { "kineticResistance": 15 }, "drawback": { "reflexes": -4 } },
+    { "id": "second_heart", "name": "Second Heart", "species": "Sebillian", "site": "Chest", "effect": { "hitPoints": 15 }, "drawback": { "timeUnits": -5 } },
+    { "id": "night_eyes", "name": "Night Eyes", "species": "Wraith", "site": "Eyes", "effect": { "vision": 3 }, "drawback": { "accuracy": -5 } },
+    { "id": "blurred_outline", "name": "Blurred Outline", "species": "Wraith", "site": "Skin", "effect": { "defence": 10 }, "drawback": { "hitPoints": -10 } },
+    { "id": "calm_mind", "name": "Calm Mind", "species": "Psyon", "site": "Brain", "effect": { "bravery": 10 }, "drawback": { "reflexes": -4 } },
+    { "id": "closed_mind", "name": "Closed Mind", "species": "Psyon", "site": "Brain", "effect": { "mindImmunity": 1 }, "drawback": { "accuracy": -5 } },
+    { "id": "spring_legs", "name": "Spring Legs", "species": "Mantid", "site": "Legs", "effect": { "timeUnits": 4 }, "drawback": { "strength": -5 } },
+    { "id": "compound_eyes", "name": "Compound Eyes", "species": "Mantid", "site": "Eyes", "effect": { "vision": 2, "reflexes": 6 }, "drawback": { "accuracy": -6 } },
+    { "id": "iron_will", "name": "Iron Will", "species": "Praetor", "site": "Brain", "effect": { "bravery": 15 }, "drawback": { "timeUnits": -3 } },
+    { "id": "eternal_flesh", "name": "Eternal Flesh", "species": "Eternal", "site": "Chest", "effect": { "regenerateStart": 10 }, "drawback": { "hitPointsPercent": -10 } }
+  ]
+}

@@ -1,0 +1,433 @@
+
+Hunter Scout Tank, day 73
+
+Enemy                             Most in a crew  HP / armour  falls after  to                      kills the hull alone after  with
+wraith.soldier xo_lance           1               72 / 0       0.4          vehicle_rocket_alenium  1.7                         alien_lance
+mantid.soldier xo_lance           1               55 / 0       0.3          vehicle_rocket_alenium  1.8                         alien_lance
+psyon.soldier xo_lance            1               72 / 10      0.4          vehicle_rocket_alenium  1.8                         alien_lance
+mentarch.mentarch                 1               60 / 25      0.5          vehicle_rocket_alenium  3.3                         alien_mentarch_cannon
+sebillian.soldier                 5               90 / 0       0.4          vehicle_rocket_alenium  5.5                         alien_magnetic_lmg
+mantid.soldier magnetic           5               55 / 0       0.3          vehicle_rocket_alenium  5.6                         alien_magnetic_rifle
+wraith.soldier                    5               72 / 0       0.4          vehicle_rocket_alenium  5.7                         alien_magnetic_rifle
+brute.soldier                     1               160 / 12     0.9          vehicle_rocket_alenium  6.0                         alien_magnetic_lmg
+sebillian.soldier magnetic_rifle  2               90 / 0       0.4          vehicle_rocket_alenium  6.1                         alien_magnetic_rifle
+psyon.soldier                     9               72 / 10      0.4          vehicle_rocket_alenium  6.8                         alien_magnetic_rifle
+cleaner.soldier ballistic         7               60 / 0       0.3          vehicle_rocket_alenium  10.2                        ballistic_rifle_local
+cleaner.noncom rifle              11              40 / 0       0.2          vehicle_rocket_alenium  10.5                        ballistic_rifle_local
+mantid.soldier                    6               55 / 0       0.3          vehicle_rocket_alenium  15.2                        alien_biter_launcher
+cleaner.noncom bodyarmour_smg     3               40 / 15      0.3          vehicle_rocket_alenium  16.5                        ballistic_smg_local
+cleaner.noncom                    4               40 / 0       0.2          vehicle_rocket_alenium  16.5                        ballistic_smg_local
+drone.drone                       4               40 / 10      0.2          vehicle_rocket_alenium  never                       xo_swarm_arc
+mantid.noncom                     7               55 / 0       0.3          vehicle_rocket_alenium  never                       -
+sebillian.noncom                  3               70 / 0       0.3          vehicle_rocket_alenium  never                       -
+secton.guard                      1               80 / 10      0.4          vehicle_rocket_alenium  never                       -
+secton.noncom                     7               42 / 0       0.2          vehicle_rocket_alenium  never                       -
+secton.soldier                    8               55 / 5       0.3          vehicle_rocket_alenium  never                       -
+
+Scimitar Support Tank, day 145
+
+Enemy                               Most in a crew  HP / armour  falls after  to                     kills the hull alone after  with
+psyon.warrior xo_lance              1               120 / 20     0.5          xo_vehicle_cannon_mag  2.8                         alien_lance
+wraith.soldier xo_lance             1               72 / 0       0.3          vehicle_lmg_laser      2.8                         alien_lance
+wraith.warrior xo_lance             1               120 / 0      0.5          vehicle_lmg_laser      2.8                         alien_lance
+sebillian.warrior xo_lance          1               135 / 0      0.6          xo_vehicle_cannon_mag  3.0                         alien_lance
+mantid.soldier xo_lance             1               55 / 0       0.2          vehicle_lmg_laser      3.1                         alien_lance
+mantid.warrior xo_lance             1               80 / 0       0.3          vehicle_lmg_laser      3.1                         alien_lance
+psyon.soldier xo_lance              1               72 / 10      0.3          xo_vehicle_cannon_mag  3.1                         alien_lance
+andron.soldier xo_lance             1               50 / 30      0.4          xo_vehicle_cannon_mag  3.3                         alien_lance
+wraith.alpha xo_beacon_wave         1               120 / 0      0.5          vehicle_lmg_laser      3.6                         alien_wave_rifle
+wraith.warrior xo_wave_rifle        5               120 / 0      0.5          vehicle_lmg_laser      3.6                         alien_wave_rifle
+wraith.soldier xo_wave_rifle        6               72 / 0       0.3          vehicle_lmg_laser      3.8                         alien_wave_rifle
+mantid.warrior xo_wave_rifle        6               80 / 0       0.3          vehicle_lmg_laser      3.9                         alien_wave_rifle
+drone.cyberdrone                    3               150 / 15     0.7          xo_vehicle_cannon_mag  4.0                         alien_cyberbeam
+sebillian.alpha xo_beacon_wave      1               135 / 0      0.6          xo_vehicle_cannon_mag  4.0                         alien_wave_rifle
+sebillian.warrior xo_wave_rifle     8               135 / 0      0.6          xo_vehicle_cannon_mag  4.0                         alien_wave_rifle
+sebillian.soldier xo_wave_rifle     8               90 / 0       0.4          xo_vehicle_cannon_mag  4.2                         alien_wave_rifle
+psyon.alpha xo_beacon_wave          1               120 / 20     0.5          xo_vehicle_cannon_mag  4.5                         alien_wave_rifle
+psyon.warrior xo_wave_rifle         7               120 / 20     0.5          xo_vehicle_cannon_mag  4.5                         alien_wave_rifle
+psyon.soldier xo_wave_rifle         4               72 / 10      0.3          xo_vehicle_cannon_mag  4.8                         alien_wave_rifle
+wraith.warrior xo_plasma_shotgun    1               120 / 0      0.5          vehicle_lmg_laser      4.9                         alien_plasma_shotgun
+psyon.warrior xo_plasma_shotgun     2               120 / 20     0.5          xo_vehicle_cannon_mag  5.5                         alien_plasma_shotgun
+wraith.soldier xo_plasma_shotgun    1               72 / 0       0.3          vehicle_lmg_laser      5.5                         alien_plasma_shotgun
+wraith.guard                        1               100 / 0      0.4          vehicle_lmg_laser      5.8                         alien_wave_pistol
+sebillian.officer                   3               150 / 0      0.7          xo_vehicle_cannon_mag  6.1                         alien_plasma_lmg
+sebillian.officer plasma            1               150 / 0      0.7          xo_vehicle_cannon_mag  6.1                         alien_plasma_lmg
+wraith.officer                      1               100 / 0      0.4          vehicle_lmg_laser      6.1                         alien_plasma_rifle
+wraith.officer plasma               1               100 / 0      0.4          vehicle_lmg_laser      6.1                         alien_plasma_rifle
+sebillian.soldier plasma            4               90 / 0       0.4          xo_vehicle_cannon_mag  6.8                         alien_plasma_lmg
+wraith.soldier plasma               9               72 / 0       0.3          vehicle_lmg_laser      6.9                         alien_plasma_rifle
+mantid.warrior plasma               2               80 / 0       0.3          vehicle_lmg_laser      7.0                         alien_plasma_rifle
+brute.officer plasma                1               200 / 12     0.9          xo_vehicle_cannon_mag  7.2                         alien_plasma_lmg
+brute.soldier xo_plasma             2               160 / 12     0.7          xo_vehicle_cannon_mag  7.5                         alien_plasma_lmg
+sebillian.soldier plasma_rifle      2               90 / 0       0.4          xo_vehicle_cannon_mag  7.6                         alien_plasma_rifle
+psyon.officer                       2               110 / 30     0.5          xo_vehicle_cannon_mag  8.0                         alien_plasma_rifle
+psyon.officer plasma                2               110 / 30     0.5          xo_vehicle_cannon_mag  8.0                         alien_plasma_rifle
+psyon.soldier plasma                6               72 / 10      0.3          xo_vehicle_cannon_mag  8.6                         alien_plasma_rifle
+psyon.warrior xo_plasma_sniper      2               120 / 20     0.5          xo_vehicle_cannon_mag  8.6                         alien_plasma_sniper
+sebillian.warrior xo_plasma_sniper  1               135 / 0      0.6          xo_vehicle_cannon_mag  8.6                         alien_plasma_sniper
+wraith.warrior xo_plasma_sniper     2               120 / 0      0.5          vehicle_lmg_laser      8.6                         alien_plasma_sniper
+andron.soldier plasma               4               50 / 30      0.4          xo_vehicle_cannon_mag  9.0                         alien_plasma_rifle
+andron.warrior                      6               60 / 35      0.5          xo_vehicle_cannon_mag  9.0                         alien_plasma_rifle
+andron.warrior plasma               1               60 / 35      0.5          xo_vehicle_cannon_mag  9.0                         alien_plasma_rifle
+brute.guard                         1               140 / 12     0.6          xo_vehicle_cannon_mag  9.0                         alien_wave_pistol
+mantid.noncom plasma                1               55 / 0       0.2          vehicle_lmg_laser      9.6                         alien_plasma_pistol
+andron.guard                        1               80 / 35      0.6          xo_vehicle_cannon_mag  9.9                         alien_matergy_lmg
+wraith.noncom plasma                4               72 / 0       0.3          vehicle_lmg_laser      10.4                        alien_plasma_pistol
+brute.soldier                       1               160 / 12     0.7          xo_vehicle_cannon_mag  11.2                        alien_magnetic_lmg
+wraith.soldier magnetic             10              72 / 0       0.3          vehicle_lmg_laser      11.2                        alien_magnetic_rifle
+sebillian.noncom plasma             2               70 / 0       0.3          xo_vehicle_cannon_mag  12.4                        alien_plasma_pistol
+secton.warrior plasma               6               85 / 10      0.4          xo_vehicle_cannon_mag  13.5                        alien_plasma_pistol
+wraith.soldier xo_magnetic_sniper   1               72 / 0       0.3          vehicle_lmg_laser      13.5                        alien_magnetic_sniper
+psyon.engineer                      1               90 / 10      0.4          xo_vehicle_cannon_mag  14.0                        alien_plasma_pistol
+psyon.noncom plasma                 1               72 / 0       0.3          vehicle_lmg_laser      14.0                        alien_plasma_pistol
+secton.noncom plasma                2               42 / 0       0.2          vehicle_lmg_laser      14.8                        alien_plasma_pistol
+secton.soldier plasma               8               55 / 5       0.2          vehicle_lmg_laser      14.8                        alien_plasma_pistol
+cleaner.soldier                     7               60 / 0       0.2          vehicle_lmg_laser      17.2                        ballistic_rifle_cleanermag
+mantid.noncom biter                 3               55 / 0       0.2          vehicle_lmg_laser      28.5                        alien_biter_launcher
+mantid.soldier                      7               55 / 0       0.2          vehicle_lmg_laser      28.5                        alien_biter_launcher
+mantid.warrior                      4               80 / 0       0.3          vehicle_lmg_laser      28.5                        alien_biter_launcher
+drone.gundrone                      1               110 / 15     0.5          xo_vehicle_cannon_mag  never                       xo_gundrone_twin
+mentarch.mentarch                   1               60 / 25      0.3          xo_vehicle_cannon_mag  never                       alien_mentarch_cannon
+reaper.reaper                       8               100 / 0      0.4          vehicle_lmg_laser      never                       -
+servitor.servitor                   4               60 / 20      0.3          xo_vehicle_cannon_mag  never                       alien_servitor_cannon
+
+Siege Heavy Tank, day 215
+
+Enemy                               Most in a crew  HP / armour  falls after  to                     kills the hull alone after  with
+drone.gundrone_heavy                1               380 / 50     5.7          vehicle_cannon_gauss   4.9                         xo_goliath_cannon
+psyon.warrior xo_lance              1               120 / 20     0.3          vehicle_rocket_fusion  6.1                         alien_lance
+wraith.warrior xo_lance             1               120 / 0      0.2          vehicle_rocket_fusion  6.1                         alien_lance
+sebillian.warrior xo_lance          1               135 / 0      0.3          vehicle_rocket_fusion  6.5                         alien_lance
+mantid.warrior xo_lance             1               80 / 0       0.1          vehicle_rocket_fusion  6.7                         alien_lance
+andron.warrior xo_lance             1               60 / 35      0.2          vehicle_rocket_fusion  7.2                         alien_lance
+wraith.alpha xo_beacon_wave         1               120 / 0      0.2          vehicle_rocket_fusion  9.0                         alien_wave_rifle
+wraith.warrior xo_smoke_wave        1               120 / 0      0.2          vehicle_rocket_fusion  9.0                         alien_wave_rifle
+wraith.warrior xo_wave_rifle        12              120 / 0      0.2          vehicle_rocket_fusion  9.0                         alien_wave_rifle
+sebillian.alpha xo_beacon_wave      1               135 / 0      0.3          vehicle_rocket_fusion  9.9                         alien_wave_rifle
+sebillian.warrior xo_acid_wave      1               135 / 0      0.3          vehicle_rocket_fusion  9.9                         alien_wave_rifle
+sebillian.warrior xo_wave_rifle     8               135 / 0      0.3          vehicle_rocket_fusion  9.9                         alien_wave_rifle
+psyon.alpha xo_beacon_wave          1               120 / 20     0.3          vehicle_rocket_fusion  11.0                        alien_wave_rifle
+psyon.warrior xo_blood_wave         1               120 / 20     0.3          vehicle_rocket_fusion  11.0                        alien_wave_rifle
+psyon.warrior xo_wave_rifle         8               120 / 20     0.3          vehicle_rocket_fusion  11.0                        alien_wave_rifle
+wraith.guard                        1               100 / 0      0.2          vehicle_rocket_fusion  14.7                        alien_wave_pistol
+sebillian.leader fusion             2               275 / 0      0.5          vehicle_rocket_fusion  15.1                        alien_fusion_lmg
+sebillian.alpha xo_beacon_fusion    1               135 / 0      0.3          vehicle_rocket_fusion  16.1                        alien_fusion_lmg
+sebillian.warrior fusion            7               135 / 0      0.3          vehicle_rocket_fusion  16.1                        alien_fusion_lmg
+sebillian.warrior xo_acid_fusion    1               135 / 0      0.3          vehicle_rocket_fusion  16.1                        alien_fusion_lmg
+wraith.officer fusion               2               100 / 0      0.2          vehicle_rocket_fusion  16.7                        alien_fusion_rifle
+wraith.warrior xo_plasma_shotgun    2               120 / 0      0.2          vehicle_rocket_fusion  16.9                        alien_plasma_shotgun
+wraith.alpha xo_beacon_fusion       1               120 / 0      0.2          vehicle_rocket_fusion  17.9                        alien_fusion_rifle
+wraith.warrior fusion               9               120 / 0      0.2          vehicle_rocket_fusion  17.9                        alien_fusion_rifle
+wraith.warrior xo_smoke_fusion      1               120 / 0      0.2          vehicle_rocket_fusion  17.9                        alien_fusion_rifle
+mantid.warrior fusion               1               80 / 0       0.1          vehicle_rocket_fusion  18.1                        alien_fusion_rifle
+sebillian.warrior fusion_rifle      5               135 / 0      0.3          vehicle_rocket_fusion  18.3                        alien_fusion_rifle
+psyon.warrior xo_plasma_shotgun     1               120 / 20     0.3          vehicle_rocket_fusion  18.8                        alien_plasma_shotgun
+psyon.alpha xo_beacon_fusion        1               120 / 20     0.3          vehicle_rocket_fusion  19.7                        alien_fusion_rifle
+psyon.warrior fusion                5               120 / 20     0.3          vehicle_rocket_fusion  19.7                        alien_fusion_rifle
+psyon.warrior xo_blood_fusion       1               120 / 20     0.3          vehicle_rocket_fusion  19.7                        alien_fusion_rifle
+sebillian.officer                   4               150 / 0      0.3          vehicle_rocket_fusion  21.0                        alien_plasma_lmg
+wraith.officer                      1               100 / 0      0.2          vehicle_rocket_fusion  21.1                        alien_plasma_rifle
+wraith.officer plasma               1               100 / 0      0.2          vehicle_rocket_fusion  21.1                        alien_plasma_rifle
+wraith.warrior plasma               6               120 / 0      0.2          vehicle_rocket_fusion  22.4                        alien_plasma_rifle
+andron.warrior fusion               3               60 / 35      0.2          vehicle_rocket_fusion  23.0                        alien_fusion_rifle
+brute.guard                         1               140 / 12     0.3          vehicle_rocket_fusion  23.6                        alien_wave_pistol
+mantid.warrior plasma               2               80 / 0       0.1          vehicle_rocket_fusion  23.9                        alien_plasma_rifle
+sebillian.warrior plasma_rifle      2               135 / 0      0.3          vehicle_rocket_fusion  24.7                        alien_plasma_rifle
+brute.officer plasma                1               200 / 12     0.4          vehicle_rocket_fusion  24.8                        alien_plasma_lmg
+brute.soldier xo_plasma             1               160 / 12     0.3          vehicle_rocket_fusion  25.6                        alien_plasma_lmg
+psyon.officer                       4               110 / 30     0.3          vehicle_rocket_fusion  27.5                        alien_plasma_rifle
+psyon.warrior                       4               120 / 20     0.3          vehicle_rocket_fusion  27.5                        alien_plasma_rifle
+andron.warrior plasma               5               60 / 35      0.2          vehicle_rocket_fusion  30.9                        alien_plasma_rifle
+andron.guard                        1               80 / 35      0.2          vehicle_rocket_fusion  31.3                        alien_matergy_lmg
+psyon.warrior xo_plasma_sniper      3               120 / 20     0.3          vehicle_rocket_fusion  32.4                        alien_plasma_sniper
+sebillian.warrior xo_plasma_sniper  2               135 / 0      0.3          vehicle_rocket_fusion  32.4                        alien_plasma_sniper
+wraith.warrior xo_plasma_sniper     3               120 / 0      0.2          vehicle_rocket_fusion  32.4                        alien_plasma_sniper
+mantid.noncom plasma                1               55 / 0       0.1          vehicle_rocket_fusion  33.0                        alien_plasma_pistol
+wraith.noncom plasma                2               72 / 0       0.1          vehicle_rocket_fusion  36.8                        alien_plasma_pistol
+sebillian.noncom plasma             1               70 / 0       0.1          vehicle_rocket_fusion  43.4                        alien_plasma_pistol
+secton.warrior fusion               8               85 / 10      0.2          vehicle_rocket_fusion  46.4                        alien_fusion_pistol
+secton.warrior plasma               5               85 / 10      0.2          vehicle_rocket_fusion  47.2                        alien_plasma_pistol
+psyon.engineer                      1               90 / 10      0.2          vehicle_rocket_fusion  49.1                        alien_plasma_pistol
+psyon.noncom plasma                 1               72 / 0       0.1          vehicle_rocket_fusion  49.1                        alien_plasma_pistol
+secton.noncom plasma                1               42 / 0       0.1          vehicle_rocket_fusion  51.8                        alien_plasma_pistol
+mantid.warrior                      6               80 / 0       0.1          vehicle_rocket_fusion  83.6                        alien_biter_launcher
+drone.cyberdrone                    2               150 / 15     0.3          vehicle_rocket_fusion  never                       alien_cyberbeam
+drone.gundrone                      2               110 / 15     0.2          vehicle_rocket_fusion  never                       xo_gundrone_twin
+mentarch.mentarch_heavy             1               120 / 35     0.3          vehicle_rocket_fusion  never                       alien_mentarch_heavycannon
+reaper.reaper                       10              100 / 0      0.2          vehicle_rocket_fusion  never                       -
+servitor.servitor                   7               60 / 20      0.1          vehicle_rocket_fusion  never                       alien_servitor_cannon
+
+Spiritwolf Mech, day 145
+
+Enemy                               Most in a crew  HP / armour  falls after  to                  kills the hull alone after  with
+psyon.warrior xo_lance              1               120 / 20     0.3          xo_mech_gun_mag     3.5                         alien_lance
+wraith.soldier xo_lance             1               72 / 0       0.2          xo_mech_gun_mag     3.5                         alien_lance
+wraith.warrior xo_lance             1               120 / 0      0.3          xo_mech_gun_mag     3.5                         alien_lance
+sebillian.warrior xo_lance          1               135 / 0      0.4          xo_mech_gun_mag     3.7                         alien_lance
+mantid.soldier xo_lance             1               55 / 0       0.1          xo_mech_gun_mag     3.8                         alien_lance
+mantid.warrior xo_lance             1               80 / 0       0.2          xo_mech_gun_mag     3.8                         alien_lance
+psyon.soldier xo_lance              1               72 / 10      0.2          xo_mech_gun_mag     3.8                         alien_lance
+wraith.alpha xo_beacon_wave         1               120 / 0      0.3          xo_mech_gun_mag     4.0                         alien_wave_rifle
+wraith.warrior xo_wave_rifle        5               120 / 0      0.3          xo_mech_gun_mag     4.0                         alien_wave_rifle
+andron.soldier xo_lance             1               50 / 30      0.2          xo_mech_cannon_mag  4.1                         alien_lance
+mantid.warrior xo_wave_rifle        6               80 / 0       0.2          xo_mech_gun_mag     4.3                         alien_wave_rifle
+wraith.soldier xo_wave_rifle        6               72 / 0       0.2          xo_mech_gun_mag     4.3                         alien_wave_rifle
+drone.cyberdrone                    3               150 / 15     0.4          xo_mech_gun_mag     4.4                         alien_cyberbeam
+sebillian.alpha xo_beacon_wave      1               135 / 0      0.4          xo_mech_gun_mag     4.4                         alien_wave_rifle
+sebillian.warrior xo_wave_rifle     8               135 / 0      0.4          xo_mech_gun_mag     4.4                         alien_wave_rifle
+sebillian.soldier xo_wave_rifle     8               90 / 0       0.2          xo_mech_gun_mag     4.7                         alien_wave_rifle
+psyon.alpha xo_beacon_wave          1               120 / 20     0.3          xo_mech_gun_mag     4.9                         alien_wave_rifle
+psyon.warrior xo_wave_rifle         7               120 / 20     0.3          xo_mech_gun_mag     4.9                         alien_wave_rifle
+wraith.warrior xo_plasma_shotgun    1               120 / 0      0.3          xo_mech_gun_mag     5.2                         alien_plasma_shotgun
+psyon.soldier xo_wave_rifle         4               72 / 10      0.2          xo_mech_gun_mag     5.3                         alien_wave_rifle
+psyon.warrior xo_plasma_shotgun     2               120 / 20     0.3          xo_mech_gun_mag     5.7                         alien_plasma_shotgun
+wraith.soldier xo_plasma_shotgun    1               72 / 0       0.2          xo_mech_gun_mag     5.7                         alien_plasma_shotgun
+sebillian.officer                   3               150 / 0      0.4          xo_mech_gun_mag     6.3                         alien_plasma_lmg
+sebillian.officer plasma            1               150 / 0      0.4          xo_mech_gun_mag     6.3                         alien_plasma_lmg
+wraith.guard                        1               100 / 0      0.3          xo_mech_gun_mag     6.3                         alien_wave_pistol
+wraith.officer                      1               100 / 0      0.3          xo_mech_gun_mag     6.4                         alien_plasma_rifle
+wraith.officer plasma               1               100 / 0      0.3          xo_mech_gun_mag     6.4                         alien_plasma_rifle
+sebillian.soldier plasma            4               90 / 0       0.2          xo_mech_gun_mag     7.0                         alien_plasma_lmg
+mantid.warrior plasma               2               80 / 0       0.2          xo_mech_gun_mag     7.2                         alien_plasma_rifle
+wraith.soldier plasma               9               72 / 0       0.2          xo_mech_gun_mag     7.2                         alien_plasma_rifle
+brute.officer plasma                1               200 / 12     0.5          xo_mech_gun_mag     7.5                         alien_plasma_lmg
+brute.soldier xo_plasma             2               160 / 12     0.4          xo_mech_gun_mag     7.7                         alien_plasma_lmg
+sebillian.soldier plasma_rifle      2               90 / 0       0.2          xo_mech_gun_mag     7.8                         alien_plasma_rifle
+psyon.officer                       2               110 / 30     0.3          xo_mech_cannon_mag  8.3                         alien_plasma_rifle
+psyon.officer plasma                2               110 / 30     0.3          xo_mech_cannon_mag  8.3                         alien_plasma_rifle
+psyon.soldier plasma                6               72 / 10      0.2          xo_mech_gun_mag     8.9                         alien_plasma_rifle
+psyon.warrior xo_plasma_sniper      2               120 / 20     0.3          xo_mech_gun_mag     9.1                         alien_plasma_sniper
+sebillian.warrior xo_plasma_sniper  1               135 / 0      0.4          xo_mech_gun_mag     9.1                         alien_plasma_sniper
+wraith.warrior xo_plasma_sniper     2               120 / 0      0.3          xo_mech_gun_mag     9.1                         alien_plasma_sniper
+andron.soldier plasma               4               50 / 30      0.2          xo_mech_cannon_mag  9.3                         alien_plasma_rifle
+andron.warrior                      6               60 / 35      0.3          xo_mech_cannon_mag  9.3                         alien_plasma_rifle
+andron.warrior plasma               1               60 / 35      0.3          xo_mech_cannon_mag  9.3                         alien_plasma_rifle
+andron.guard                        1               80 / 35      0.4          xo_mech_cannon_mag  9.9                         alien_matergy_lmg
+brute.guard                         1               140 / 12     0.4          xo_mech_gun_mag     10.0                        alien_wave_pistol
+mantid.noncom plasma                1               55 / 0       0.1          xo_mech_gun_mag     10.0                        alien_plasma_pistol
+wraith.noncom plasma                4               72 / 0       0.2          xo_mech_gun_mag     10.9                        alien_plasma_pistol
+brute.soldier                       1               160 / 12     0.4          xo_mech_gun_mag     11.2                        alien_magnetic_lmg
+wraith.soldier magnetic             10              72 / 0       0.2          xo_mech_gun_mag     11.3                        alien_magnetic_rifle
+sebillian.noncom plasma             2               70 / 0       0.2          xo_mech_gun_mag     12.9                        alien_plasma_pistol
+wraith.soldier xo_magnetic_sniper   1               72 / 0       0.2          xo_mech_gun_mag     13.3                        alien_magnetic_sniper
+secton.warrior plasma               6               85 / 10      0.2          xo_mech_gun_mag     14.1                        alien_plasma_pistol
+psyon.engineer                      1               90 / 10      0.2          xo_mech_gun_mag     14.6                        alien_plasma_pistol
+psyon.noncom plasma                 1               72 / 0       0.2          xo_mech_gun_mag     14.6                        alien_plasma_pistol
+secton.noncom plasma                2               42 / 0       0.1          xo_mech_gun_mag     15.4                        alien_plasma_pistol
+secton.soldier plasma               8               55 / 5       0.1          xo_mech_gun_mag     15.4                        alien_plasma_pistol
+cleaner.soldier                     7               60 / 0       0.2          xo_mech_gun_mag     16.5                        ballistic_rifle_cleanermag
+mantid.noncom biter                 3               55 / 0       0.1          xo_mech_gun_mag     28.2                        alien_biter_launcher
+mantid.soldier                      7               55 / 0       0.1          xo_mech_gun_mag     28.2                        alien_biter_launcher
+mantid.warrior                      4               80 / 0       0.2          xo_mech_gun_mag     28.2                        alien_biter_launcher
+drone.gundrone                      1               110 / 15     0.3          xo_mech_gun_mag     never                       xo_gundrone_twin
+mentarch.mentarch                   1               60 / 25      0.2          xo_mech_gun_mag     never                       alien_mentarch_cannon
+reaper.reaper                       8               100 / 0      0.3          xo_mech_gun_mag     never                       -
+servitor.servitor                   4               60 / 20      0.2          xo_mech_gun_mag     never                       alien_servitor_cannon
+
+Timberwolf Mech, day 194
+
+Enemy                               Most in a crew  HP / armour  falls after  to                  kills the hull alone after  with
+drone.gundrone_heavy                1               380 / 50     1.9          xo_mech_cannon_mag  3.9                         xo_goliath_cannon
+psyon.warrior xo_lance              1               120 / 20     0.2          xo_mech_cannon_mag  5.5                         alien_lance
+wraith.warrior xo_lance             1               120 / 0      0.2          xo_mech_cannon_mag  5.5                         alien_lance
+sebillian.warrior xo_lance          1               135 / 0      0.3          xo_mech_cannon_mag  5.9                         alien_lance
+mantid.warrior xo_lance             1               80 / 0       0.2          xo_mech_cannon_mag  6.0                         alien_lance
+andron.warrior xo_lance             1               60 / 35      0.2          xo_mech_cannon_mag  6.5                         alien_lance
+wraith.alpha xo_beacon_wave         1               120 / 0      0.2          xo_mech_cannon_mag  6.8                         alien_wave_rifle
+wraith.warrior xo_smoke_wave        1               120 / 0      0.2          xo_mech_cannon_mag  6.8                         alien_wave_rifle
+wraith.warrior xo_wave_rifle        12              120 / 0      0.2          xo_mech_cannon_mag  6.8                         alien_wave_rifle
+drone.cyberdrone                    2               150 / 15     0.3          xo_mech_cannon_mag  6.9                         alien_cyberbeam
+mantid.warrior xo_wave_rifle        1               80 / 0       0.2          xo_mech_cannon_mag  7.2                         alien_wave_rifle
+sebillian.alpha xo_beacon_wave      1               135 / 0      0.3          xo_mech_cannon_mag  7.5                         alien_wave_rifle
+sebillian.warrior xo_acid_wave      1               135 / 0      0.3          xo_mech_cannon_mag  7.5                         alien_wave_rifle
+sebillian.warrior xo_wave_rifle     8               135 / 0      0.3          xo_mech_cannon_mag  7.5                         alien_wave_rifle
+psyon.alpha xo_beacon_wave          1               120 / 20     0.2          xo_mech_cannon_mag  8.3                         alien_wave_rifle
+psyon.warrior xo_blood_wave         1               120 / 20     0.2          xo_mech_cannon_mag  8.3                         alien_wave_rifle
+psyon.warrior xo_wave_rifle         8               120 / 20     0.2          xo_mech_cannon_mag  8.3                         alien_wave_rifle
+sebillian.alpha xo_beacon_fusion    1               135 / 0      0.3          xo_mech_cannon_mag  8.5                         alien_fusion_lmg
+sebillian.warrior fusion            1               135 / 0      0.3          xo_mech_cannon_mag  8.5                         alien_fusion_lmg
+sebillian.warrior xo_acid_fusion    1               135 / 0      0.3          xo_mech_cannon_mag  8.5                         alien_fusion_lmg
+wraith.warrior xo_plasma_shotgun    2               120 / 0      0.2          xo_mech_cannon_mag  9.2                         alien_plasma_shotgun
+wraith.alpha xo_beacon_fusion       1               120 / 0      0.2          xo_mech_cannon_mag  9.3                         alien_fusion_rifle
+wraith.warrior fusion               5               120 / 0      0.2          xo_mech_cannon_mag  9.3                         alien_fusion_rifle
+mantid.warrior fusion               1               80 / 0       0.2          xo_mech_cannon_mag  9.4                         alien_fusion_rifle
+sebillian.warrior fusion_rifle      1               135 / 0      0.3          xo_mech_cannon_mag  9.6                         alien_fusion_rifle
+psyon.warrior xo_plasma_shotgun     1               120 / 20     0.2          xo_mech_cannon_mag  10.2                        alien_plasma_shotgun
+psyon.alpha xo_beacon_fusion        1               120 / 20     0.2          xo_mech_cannon_mag  10.4                        alien_fusion_rifle
+psyon.warrior fusion                3               120 / 20     0.2          xo_mech_cannon_mag  10.4                        alien_fusion_rifle
+psyon.warrior xo_blood_fusion       1               120 / 20     0.2          xo_mech_cannon_mag  10.4                        alien_fusion_rifle
+wraith.guard                        1               100 / 0      0.2          xo_mech_cannon_mag  10.7                        alien_wave_pistol
+sebillian.officer                   4               150 / 0      0.3          xo_mech_cannon_mag  11.4                        alien_plasma_lmg
+wraith.officer                      1               100 / 0      0.2          xo_mech_cannon_mag  11.4                        alien_plasma_rifle
+wraith.officer plasma               1               100 / 0      0.2          xo_mech_cannon_mag  11.4                        alien_plasma_rifle
+andron.warrior fusion               3               60 / 35      0.2          xo_mech_cannon_mag  12.1                        alien_fusion_rifle
+wraith.warrior plasma               6               120 / 0      0.2          xo_mech_cannon_mag  12.2                        alien_plasma_rifle
+mantid.warrior plasma               2               80 / 0       0.2          xo_mech_cannon_mag  13.0                        alien_plasma_rifle
+brute.officer plasma                1               200 / 12     0.4          xo_mech_cannon_mag  13.4                        alien_plasma_lmg
+sebillian.warrior plasma_rifle      2               135 / 0      0.3          xo_mech_cannon_mag  13.4                        alien_plasma_rifle
+brute.soldier xo_plasma             1               160 / 12     0.3          xo_mech_cannon_mag  13.9                        alien_plasma_lmg
+psyon.officer                       4               110 / 30     0.2          xo_mech_cannon_mag  14.9                        alien_plasma_rifle
+andron.warrior                      6               60 / 35      0.2          xo_mech_cannon_mag  16.7                        alien_plasma_rifle
+andron.warrior plasma               5               60 / 35      0.2          xo_mech_cannon_mag  16.7                        alien_plasma_rifle
+psyon.warrior xo_plasma_sniper      3               120 / 20     0.2          xo_mech_cannon_mag  16.8                        alien_plasma_sniper
+sebillian.warrior xo_plasma_sniper  2               135 / 0      0.3          xo_mech_cannon_mag  16.8                        alien_plasma_sniper
+wraith.warrior xo_plasma_sniper     3               120 / 0      0.2          xo_mech_cannon_mag  16.8                        alien_plasma_sniper
+brute.guard                         1               140 / 12     0.3          xo_mech_cannon_mag  17.1                        alien_wave_pistol
+andron.guard                        1               80 / 35      0.2          xo_mech_cannon_mag  17.9                        alien_matergy_lmg
+mantid.noncom plasma                1               55 / 0       0.1          xo_mech_cannon_mag  17.9                        alien_plasma_pistol
+wraith.noncom plasma                4               72 / 0       0.1          xo_mech_cannon_mag  19.8                        alien_plasma_pistol
+sebillian.noncom plasma             1               70 / 0       0.1          xo_mech_cannon_mag  23.4                        alien_plasma_pistol
+secton.warrior fusion               4               85 / 10      0.2          xo_mech_cannon_mag  24.4                        alien_fusion_pistol
+secton.warrior plasma               5               85 / 10      0.2          xo_mech_cannon_mag  25.5                        alien_plasma_pistol
+psyon.engineer                      1               90 / 10      0.2          xo_mech_cannon_mag  26.4                        alien_plasma_pistol
+psyon.noncom plasma                 1               72 / 0       0.1          xo_mech_cannon_mag  26.4                        alien_plasma_pistol
+secton.noncom plasma                2               42 / 0       0.1          xo_mech_cannon_mag  27.9                        alien_plasma_pistol
+mantid.noncom biter                 3               55 / 0       0.1          xo_mech_cannon_mag  49.1                        alien_biter_launcher
+mantid.warrior                      6               80 / 0       0.2          xo_mech_cannon_mag  49.1                        alien_biter_launcher
+drone.gundrone                      2               110 / 15     0.2          xo_mech_cannon_mag  never                       xo_gundrone_twin
+mentarch.mentarch_heavy             1               120 / 35     0.2          xo_mech_cannon_mag  never                       alien_mentarch_heavycannon
+reaper.reaper                       10              100 / 0      0.2          xo_mech_cannon_mag  never                       -
+servitor.servitor                   4               60 / 20      0.1          xo_mech_cannon_mag  never                       alien_servitor_cannon
+
+URSA Assault Mech, day 274
+
+Enemy                             Most in a crew  HP / armour  falls after  to                       kills the hull alone after  with
+drone.gundrone_heavy              1               380 / 50     0.9          xo_mech_cannon_ion       7.1                         xo_goliath_cannon
+andron.sniper                     1               300 / 45     0.6          xo_mech_cannon_ion       7.5                         xo_walker_cannon
+mantid.elite xo_lance             2               120 / 0      0.1          xo_mech_gun_singularity  9.3                         alien_lance
+psyon.elite xo_lance              2               175 / 30     0.2          xo_mech_gun_singularity  9.3                         alien_lance
+sebillian.elite xo_lance          1               240 / 0      0.4          xo_mech_gun_singularity  9.3                         alien_lance
+wraith.elite xo_lance             2               175 / 0      0.2          xo_mech_gun_singularity  9.3                         alien_lance
+andron.elite xo_lance             1               120 / 45     0.1          xo_mech_cannon_ion       9.9                         alien_lance
+mantid.elite xo_ion               2               120 / 0      0.1          xo_mech_gun_singularity  10.2                        alien_ion_rifle
+wraith.elite xo_ion               2               175 / 0      0.2          xo_mech_gun_singularity  10.9                        alien_ion_rifle
+psyon.elite xo_ion                1               175 / 30     0.2          xo_mech_gun_singularity  11.8                        alien_ion_rifle
+andron.elite xo_ion               2               120 / 45     0.1          xo_mech_cannon_ion       13.1                        alien_ion_rifle
+sebillian.elite xo_dark_lmg       1               240 / 0      0.4          xo_mech_gun_singularity  14.9                        alien_dark_lmg
+wraith.elite xo_dark_rifle        1               175 / 0      0.2          xo_mech_gun_singularity  16.9                        alien_dark_rifle
+sebillian.elite xo_acid_mass      1               240 / 0      0.4          xo_mech_gun_singularity  17.2                        alien_mass_lmg
+sebillian.elite xo_mass_lmg       7               240 / 0      0.4          xo_mech_gun_singularity  17.2                        alien_mass_lmg
+wraith.elite xo_mass_lmg          8               175 / 0      0.2          xo_mech_gun_singularity  17.7                        alien_mass_lmg
+wraith.elite xo_smoke_mass        1               175 / 0      0.2          xo_mech_gun_singularity  17.7                        alien_mass_lmg
+sebillian.praetorian fusion       1               320 / 0      0.5          xo_mech_gun_singularity  17.9                        alien_fusion_lmg
+sebillian.alpha xo_beacon_mass    2               135 / 0      0.2          xo_mech_gun_singularity  18.0                        alien_mass_lmg
+sebillian.leader                  2               275 / 0      0.5          xo_mech_gun_singularity  18.1                        alien_fusion_lmg
+sebillian.leader fusion           2               275 / 0      0.5          xo_mech_gun_singularity  18.1                        alien_fusion_lmg
+wraith.alpha xo_beacon_mass       2               120 / 0      0.1          xo_mech_gun_singularity  18.3                        alien_mass_lmg
+sebillian.elite                   1               240 / 0      0.4          xo_mech_gun_singularity  18.4                        alien_fusion_lmg
+sebillian.elite fusion            1               240 / 0      0.4          xo_mech_gun_singularity  18.4                        alien_fusion_lmg
+psyon.elite xo_dark_rifle         1               175 / 30     0.2          xo_mech_gun_singularity  18.6                        alien_dark_rifle
+psyon.elite xo_blood_mass         1               175 / 30     0.2          xo_mech_gun_singularity  18.8                        alien_mass_lmg
+psyon.elite xo_mass_lmg           8               175 / 30     0.2          xo_mech_gun_singularity  18.8                        alien_mass_lmg
+psyon.alpha xo_beacon_mass        2               120 / 30     0.1          xo_mech_gun_singularity  19.2                        alien_mass_lmg
+wraith.elite xo_mass_rifle        3               175 / 0      0.2          xo_mech_gun_singularity  19.5                        alien_mass_rifle
+secton.elite xo_ion_pistol        5               135 / 15     0.1          xo_mech_gun_singularity  19.8                        alien_ion_pistol
+brute.elite xo_mass_lmg           1               265 / 12     0.4          xo_mech_gun_singularity  19.9                        alien_mass_lmg
+mantid.elite fusion               5               120 / 0      0.1          xo_mech_gun_singularity  19.9                        alien_fusion_rifle
+wraith.officer fusion             1               100 / 0      0.1          xo_mech_gun_singularity  20.1                        alien_fusion_rifle
+andron.elite xo_mass_lmg          3               120 / 45     0.1          xo_mech_cannon_ion       20.2                        alien_mass_lmg
+sebillian.elite fusion_rifle      2               240 / 0      0.4          xo_mech_gun_singularity  20.2                        alien_fusion_rifle
+wraith.leader                     2               150 / 0      0.2          xo_mech_gun_singularity  20.4                        alien_fusion_rifle
+wraith.elite                      1               175 / 0      0.2          xo_mech_gun_singularity  20.8                        alien_fusion_rifle
+wraith.elite fusion               1               175 / 0      0.2          xo_mech_gun_singularity  20.8                        alien_fusion_rifle
+brute.general                     1               320 / 25     0.5          xo_mech_gun_singularity  21.3                        alien_fusion_lmg
+psyon.elite xo_mass_rifle         4               175 / 30     0.2          xo_mech_gun_singularity  21.5                        alien_mass_rifle
+andron.elite xo_fusion_lmg        4               120 / 45     0.1          xo_mech_cannon_ion       21.6                        alien_fusion_lmg
+psyon.elite fusion                4               175 / 30     0.2          xo_mech_gun_singularity  22.9                        alien_fusion_rifle
+psyon.leader                      2               160 / 40     0.2          xo_mech_gun_singularity  22.9                        alien_fusion_rifle
+sebillian.noncom xo_fusion_rifle  1               70 / 0       0.1          xo_mech_gun_singularity  24.0                        alien_fusion_rifle
+wraith.elite plasma               4               175 / 0      0.2          xo_mech_gun_singularity  25.7                        alien_plasma_rifle
+mantid.elite                      3               120 / 0      0.1          xo_mech_gun_singularity  26.9                        alien_biter_launcher_v2
+mantid.noncom fusion              3               55 / 0       0.1          xo_mech_gun_singularity  33.7                        alien_fusion_pistol
+andron.elite plasma               3               120 / 45     0.1          xo_mech_cannon_ion       34.2                        alien_plasma_rifle
+psyon.elite xo_plasma_sniper      1               175 / 30     0.2          xo_mech_gun_singularity  38.6                        alien_plasma_sniper
+wraith.elite xo_plasma_sniper     1               175 / 0      0.2          xo_mech_gun_singularity  38.6                        alien_plasma_sniper
+mantid.noncom plasma              2               55 / 0       0.1          xo_mech_gun_singularity  38.9                        alien_plasma_pistol
+wraith.noncom fusion              4               72 / 0       0.1          xo_mech_gun_singularity  42.8                        alien_fusion_pistol
+wraith.noncom plasma              2               72 / 0       0.1          xo_mech_gun_singularity  43.3                        alien_plasma_pistol
+psyon.noncom fusion               1               72 / 0       0.1          xo_mech_gun_singularity  46.8                        alien_fusion_pistol
+sebillian.noncom fusion           1               70 / 0       0.1          xo_mech_gun_singularity  50.6                        alien_fusion_pistol
+secton.elite                      3               135 / 15     0.1          xo_mech_gun_singularity  50.6                        alien_fusion_pistol
+secton.elite plasma               2               135 / 15     0.1          xo_mech_gun_singularity  51.2                        alien_plasma_pistol
+psyon.noncom plasma               1               72 / 0       0.1          xo_mech_gun_singularity  57.9                        alien_plasma_pistol
+secton.noncom fusion              2               42 / 0       0.0          xo_mech_gun_singularity  60.2                        alien_fusion_pistol
+secton.noncom plasma              2               42 / 0       0.0          xo_mech_gun_singularity  61.0                        alien_plasma_pistol
+drone.cyberdrone                  2               150 / 15     0.2          xo_mech_cannon_ion       never                       alien_cyberbeam
+drone.cyberdrone_heavy            3               250 / 25     0.3          xo_mech_cannon_ion       never                       alien_cyberbeam_heavy
+drone.gundrone                    1               110 / 15     0.1          xo_mech_cannon_ion       never                       xo_gundrone_twin
+drone.gundrone xo_mass_twin       2               110 / 15     0.1          xo_mech_cannon_ion       never                       xo_gundrone_twin_mass
+mentarch.mentarch_heavy           2               120 / 35     0.1          xo_mech_gun_singularity  never                       alien_mentarch_heavycannon
+reaper.alpha                      9               200 / 0      0.2          xo_mech_gun_singularity  never                       -
+reaper.reaper                     7               100 / 0      0.1          xo_mech_gun_singularity  never                       -
+servitor.elite                    3               45 / 10      0.0          xo_mech_cannon_ion       never                       xo_scuttler_gun
+servitor.servitor_heavy           5               120 / 35     0.1          xo_mech_cannon_ion       never                       alien_servitor_cannon_heavy
+
+Mastiff APC, day 130
+
+Enemy                               Most in a crew  HP / armour  falls after  to                    kills the hull alone after  with
+psyon.warrior xo_lance              1               120 / 20     0.9          vehicle_lmg_laser     4.9                         alien_lance
+wraith.soldier xo_lance             1               72 / 0       0.3          vehicle_lmg_laser     4.9                         alien_lance
+wraith.warrior xo_lance             1               120 / 0      0.6          vehicle_lmg_laser     4.9                         alien_lance
+mantid.soldier xo_lance             1               55 / 0       0.3          vehicle_lmg_laser     5.3                         alien_lance
+mantid.warrior xo_lance             1               80 / 0       0.4          vehicle_lmg_laser     5.3                         alien_lance
+psyon.soldier xo_lance              1               72 / 10      0.4          vehicle_lmg_laser     5.3                         alien_lance
+andron.soldier xo_lance             1               50 / 30      0.6          vehicle_lmg_laser     5.7                         alien_lance
+sebillian.soldier xo_lance          1               90 / 0       0.6          vehicle_lmg_laser     5.7                         alien_lance
+wraith.alpha xo_beacon_wave         1               120 / 0      0.6          vehicle_lmg_laser     6.8                         alien_wave_rifle
+wraith.warrior xo_wave_rifle        5               120 / 0      0.6          vehicle_lmg_laser     6.8                         alien_wave_rifle
+mantid.warrior xo_wave_rifle        6               80 / 0       0.4          vehicle_lmg_laser     7.2                         alien_wave_rifle
+wraith.soldier xo_wave_rifle        6               72 / 0       0.3          vehicle_lmg_laser     7.2                         alien_wave_rifle
+sebillian.alpha xo_beacon_wave      1               135 / 0      1.0          vehicle_lmg_laser     7.5                         alien_wave_rifle
+sebillian.warrior xo_wave_rifle     8               135 / 0      1.0          vehicle_lmg_laser     7.5                         alien_wave_rifle
+sebillian.soldier xo_wave_rifle     8               90 / 0       0.6          vehicle_lmg_laser     7.9                         alien_wave_rifle
+psyon.alpha xo_beacon_wave          1               120 / 20     0.9          vehicle_lmg_laser     8.3                         alien_wave_rifle
+psyon.warrior xo_wave_rifle         7               120 / 20     0.9          vehicle_lmg_laser     8.3                         alien_wave_rifle
+psyon.soldier xo_wave_rifle         4               72 / 10      0.4          vehicle_lmg_laser     8.9                         alien_wave_rifle
+wraith.guard                        1               100 / 0      0.5          vehicle_lmg_laser     10.9                        alien_wave_pistol
+wraith.warrior xo_plasma_shotgun    1               120 / 0      0.6          vehicle_lmg_laser     10.9                        alien_plasma_shotgun
+wraith.soldier xo_plasma_shotgun    1               72 / 0       0.3          vehicle_lmg_laser     12.0                        alien_plasma_shotgun
+psyon.warrior xo_plasma_shotgun     2               120 / 20     0.9          vehicle_lmg_laser     12.1                        alien_plasma_shotgun
+sebillian.officer                   2               150 / 0      1.1          vehicle_lmg_laser     13.6                        alien_plasma_lmg
+sebillian.officer plasma            1               150 / 0      1.1          vehicle_lmg_laser     13.6                        alien_plasma_lmg
+wraith.officer                      1               100 / 0      0.5          vehicle_lmg_laser     13.7                        alien_plasma_rifle
+wraith.officer plasma               1               100 / 0      0.5          vehicle_lmg_laser     13.7                        alien_plasma_rifle
+sebillian.soldier plasma            5               90 / 0       0.6          vehicle_lmg_laser     15.1                        alien_plasma_lmg
+wraith.soldier plasma               9               72 / 0       0.3          vehicle_lmg_laser     15.4                        alien_plasma_rifle
+mantid.soldier plasma               3               55 / 0       0.3          vehicle_lmg_laser     15.5                        alien_plasma_rifle
+mantid.warrior plasma               2               80 / 0       0.4          vehicle_lmg_laser     15.5                        alien_plasma_rifle
+brute.officer plasma                1               200 / 12     1.7          vehicle_lmg_laser     16.1                        alien_plasma_lmg
+brute.soldier xo_plasma             2               160 / 12     1.4          vehicle_lmg_laser     16.6                        alien_plasma_lmg
+sebillian.soldier plasma_rifle      3               90 / 0       0.6          vehicle_lmg_laser     16.8                        alien_plasma_rifle
+brute.guard                         1               140 / 12     1.3          vehicle_lmg_laser     17.4                        alien_wave_pistol
+psyon.officer                       2               110 / 30     1.1          vehicle_lmg_laser     17.8                        alien_plasma_rifle
+psyon.officer plasma                2               110 / 30     1.1          vehicle_lmg_laser     17.8                        alien_plasma_rifle
+psyon.soldier plasma                9               72 / 10      0.4          vehicle_lmg_laser     19.1                        alien_plasma_rifle
+andron.soldier plasma               4               50 / 30      0.6          vehicle_lmg_laser     20.0                        alien_plasma_rifle
+andron.warrior plasma               1               60 / 35      0.8          vehicle_cannon_laser  20.0                        alien_plasma_rifle
+psyon.warrior xo_plasma_sniper      2               120 / 20     0.9          vehicle_lmg_laser     20.6                        alien_plasma_sniper
+sebillian.warrior xo_plasma_sniper  1               135 / 0      1.0          vehicle_lmg_laser     20.6                        alien_plasma_sniper
+wraith.warrior xo_plasma_sniper     2               120 / 0      0.6          vehicle_lmg_laser     20.6                        alien_plasma_sniper
+mantid.noncom plasma                3               55 / 0       0.3          vehicle_lmg_laser     21.3                        alien_plasma_pistol
+andron.guard                        1               80 / 35      1.0          vehicle_cannon_laser  22.4                        alien_matergy_lmg
+wraith.noncom plasma                1               72 / 0       0.3          vehicle_lmg_laser     23.6                        alien_plasma_pistol
+brute.officer                       1               200 / 12     1.7          vehicle_lmg_laser     23.7                        alien_magnetic_lmg
+brute.soldier                       1               160 / 12     1.4          vehicle_lmg_laser     24.4                        alien_magnetic_lmg
+wraith.soldier                      7               72 / 0       0.3          vehicle_lmg_laser     25.3                        alien_magnetic_rifle
+wraith.soldier magnetic             10              72 / 0       0.3          vehicle_lmg_laser     25.3                        alien_magnetic_rifle
+sebillian.noncom plasma             5               70 / 0       0.5          vehicle_lmg_laser     27.9                        alien_plasma_pistol
+secton.warrior plasma               6               85 / 10      0.5          vehicle_lmg_laser     30.4                        alien_plasma_pistol
+psyon.engineer                      1               90 / 10      0.5          vehicle_lmg_laser     31.5                        alien_plasma_pistol
+wraith.soldier xo_magnetic_sniper   1               72 / 0       0.3          vehicle_lmg_laser     32.6                        alien_magnetic_sniper
+secton.noncom plasma                6               42 / 0       0.2          vehicle_lmg_laser     33.3                        alien_plasma_pistol
+secton.soldier plasma               8               55 / 5       0.3          vehicle_lmg_laser     33.3                        alien_plasma_pistol
+cleaner.soldier                     7               60 / 0       0.3          vehicle_lmg_laser     36.3                        ballistic_rifle_cleanermag
+mantid.soldier                      7               55 / 0       0.3          vehicle_lmg_laser     61.1                        alien_biter_launcher
+mantid.warrior                      4               80 / 0       0.4          vehicle_lmg_laser     61.1                        alien_biter_launcher
+drone.cyberdrone                    3               150 / 15     0.9          vehicle_lmg_laser     never                       alien_cyberbeam
+drone.drone                         4               40 / 10      0.2          vehicle_lmg_laser     never                       xo_swarm_arc
+drone.gundrone                      1               110 / 15     0.7          vehicle_lmg_laser     never                       xo_gundrone_twin
+mantid.noncom                       2               55 / 0       0.3          vehicle_lmg_laser     never                       -
+mentarch.mentarch                   1               60 / 25      0.6          vehicle_lmg_laser     never                       alien_mentarch_cannon
+reaper.reaper                       7               100 / 0      0.5          vehicle_lmg_laser     never                       -
+servitor.servitor                   7               60 / 20      0.5          vehicle_lmg_laser     never                       alien_servitor_cannon
+wraith.noncom                       1               72 / 0       0.3          vehicle_lmg_laser     never                       -

@@ -1,0 +1,76 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/weapon/vehicle_cannon_laser.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/Shots",
+   "value": 1
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/Accuracy",
+   "value": 100
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/PercentageCostTimeUnits",
+   "value": 44.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/1/Shots",
+   "value": 1
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/1/Accuracy",
+   "value": 130
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/1/PercentageCostTimeUnits",
+   "value": 54.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<GCAbilityDefinitions>/$content",
+   "value": [
+    {
+     "FireMode": "normal",
+     "Trajectory": "Line",
+     "NoMoveAccuracyBonus": false,
+     "Ik": true,
+     "ConsumesAmmo": true,
+     "Shots": 1,
+     "ShotsDelay": 0.0,
+     "Name": "Normal Shot",
+     "AbsoluteCostTimeUnits": 23,
+     "PercentageCostTimeUnits": 0.0,
+     "ImportanceScale": 1.0,
+     "Crosshair": "GC-::-ui/crosshairs/crosshair_normal",
+     "Accuracy": 100,
+     "Tooltip": false,
+     "$t": "114"
+    },
+    {
+     "FireMode": "aimed",
+     "Trajectory": "Line",
+     "NoMoveAccuracyBonus": false,
+     "Ik": true,
+     "ConsumesAmmo": true,
+     "Shots": 1,
+     "ShotsDelay": 0.0,
+     "Name": "Aimed Shot",
+     "AbsoluteCostTimeUnits": 28,
+     "PercentageCostTimeUnits": 0.0,
+     "ImportanceScale": 1.0,
+     "Crosshair": "GC-::-ui/crosshairs/crosshair_aimed",
+     "Accuracy": 130,
+     "Tooltip": false,
+     "$t": "114"
+    }
+   ]
+  }
+ ]
+}

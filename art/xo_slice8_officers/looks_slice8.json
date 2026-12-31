@@ -1,0 +1,70 @@
+{
+  "material": [
+    {
+      "template": "item/armour/xo_field_officer_psyon",
+      "scale": 1.12,
+      "textures": {
+        "psyon_large_mediumarmour_purple": {
+          "_MainTex": "actor/combatant/psyon/xo_field_officer/xo_field_officer_clr.png"
+        },
+        "psyon_large_armoured_helmet_purple": {
+          "_MainTex": "actor/combatant/psyon/xo_field_officer/xo_field_officer_clr.png"
+        }
+      }
+    },
+    {
+      "template": "item/armour/xo_field_officer_psyon_late",
+      "scale": 1.12,
+      "textures": {
+        "psyon_large_mediumarmour_purple": {
+          "_MainTex": "actor/combatant/psyon/xo_field_officer/xo_field_officer_clr.png"
+        },
+        "psyon_large_armoured_helmet_purple": {
+          "_MainTex": "actor/combatant/psyon/xo_field_officer/xo_field_officer_clr.png"
+        }
+      }
+    },
+    {
+      "template": "item/armour/xo_field_officer_sebillian",
+      "scale": 1.12,
+      "textures": {
+        "alb_armour": {
+          "_MainTex": "actor/combatant/sebillian/xo_field_officer/xo_field_officer_clr.png"
+        },
+        "alb_helmet": {
+          "_MainTex": "actor/combatant/sebillian/xo_field_officer/xo_field_officer_helmet_clr.png"
+        }
+      }
+    },
+    {
+      "template": "item/armour/xo_field_officer_sebillian_late",
+      "scale": 1.12,
+      "textures": {
+        "alb_armour": {
+          "_MainTex": "actor/combatant/sebillian/xo_field_officer/xo_field_officer_clr.png"
+        },
+        "alb_helmet": {
+          "_MainTex": "actor/combatant/sebillian/xo_field_officer/xo_field_officer_helmet_clr.png"
+        }
+      }
+    },
+    {
+      "template": "item/armour/xo_field_officer_wraith",
+      "scale": 1.12,
+      "textures": {
+        "wraith_light_mat": {
+          "_MainTex": "actor/combatant/wraith/xo_field_officer/xo_field_officer_clr.png"
+        }
+      }
+    },
+    {
+      "template": "item/armour/xo_field_officer_wraith_late",
+      "scale": 1.12,
+      "textures": {
+        "wraith_light_mat": {
+          "_MainTex": "actor/combatant/wraith/xo_field_officer/xo_field_officer_clr.png"
+        }
+      }
+    }
+  ]
+}

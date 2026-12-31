@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_smoke_ladder",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Dense Smoke",
+    "$t": "Name"
+   },
+   {
+    "$content": "A little alien residue turns our smoke black and heavy. The workshop can now build it as a grenade and as a round for the HEVY launcher: we still see through it, but shots hit far less often (x0.6 through one tile, x0.2 through two, x0 through three), and it does not stun our own people. Thermal Smoke is as thick and stuns whoever it lands on, walks through it or stays inside.\n\nUnlocks: Dense Smoke Grenades, HEVY Dense Smoke Rounds and Thermal Smoke Grenades",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_smoke_ladder.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_smoke_ladder.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 324.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_xenonaut_weapons.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

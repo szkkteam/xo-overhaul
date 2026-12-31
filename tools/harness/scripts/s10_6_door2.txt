@@ -1,0 +1,93 @@
+# Slice 10, step 3, the second door: who has to move first passes up a poor shot, but never one that kills. Same save every time. Read the lines "[xo] test:" and "[xo] tactics" (passes up a shot, keeps a shot that kills).
+# Mod: _xo_next alone, code 1.16.2.
+# needs: strategy
+cmd nogameover
+must cmd xo_module tactics on
+must mission terror/terror.tier0 400
+must cmd nowin on
+cmd daylight day
+cmd kill local:*
+cmd kill alien:*
+wait 3
+cmd name man soldier:0
+cmd mark arena free:man:5
+cmd put man mark:arena
+must cmd spawn psyon/default/soldier/default alien far:man:7 as a1 loadout=^psyon.default.soldier.default$
+must cmd spawn psyon/default/soldier/default alien free:a1:2 as a2 loadout=^psyon.default.soldier.default$
+must cmd spawn psyon/default/warrior/default alien free:a1:3 as a3 loadout=^psyon.default.warrior.default$
+must cmd spawn sebillian/default/soldier/default alien free:a1:3 as a4 loadout=^sebillian.default.soldier.default$
+cmd face a1 man
+cmd face a2 man
+cmd face a3 man
+cmd face a4 man
+# nobody shoots back: the runs differ only by what we do
+cmd tu soldier:* 0
+wait 2
+save s10_door2
+cmd xo_tac_trace on
+cmd xo_tac_plans none
+cmd xo_tac_run plain
+must endturn 1 400
+assert xo_tac? passed == 0
+assert xo_tac_order? plain vanilla
+
+# ---- mood attack, a tile with as good a shot: the game's own rule lets him go
+must load s10_door2
+wait gc 60
+cmd xo_tac_push attack near
+cmd xo_tac_run near
+must endturn 1 400
+assert xo_tac_pushed?
+assert xo_tac_went? plain near other
+assert xo_tac? passed == 0
+
+# ---- a flanker, a tile with half the shot at most: the game alone would keep him. Only a sure kill may hold him here
+must load s10_door2
+wait gc 60
+cmd xo_tac_keep 0.95
+cmd xo_tac_push attack flank
+cmd xo_tac_run flank
+must endturn 1 400
+assert xo_tac_pushed?
+assert xo_tac? passed > 0
+
+# ---- the same, but one hit takes the man out: he does not take a step before that shot ("stays for a shot that kills")
+must load s10_door2
+wait gc 60
+cmd xo_tac_keep 0.6
+cmd hp man 1
+cmd xo_tac_push attack flank
+cmd xo_tac_run kill
+must endturn 1 400
+assert xo_tac_stayed?
+assert xo_tac? passed == 0
+
+# ---- a real group: pinners first, the flanker last, and one man they agree on
+must load s10_door2
+wait gc 60
+cmd xo_tac_push off
+cmd xo_tac_plans pinandflank
+cmd xo_tac_run group
+must endturn 1 400
+assert xo_tac_order? group planned
+assert xo_tac? planned >= 70
+assert xo_tac? changed >= 40
+assert xo_tac? shared > 0
+assert xo_tac? own < 5
+# ---- two of them: one goes round while the other has the man before him
+must load s10_door2
+wait gc 60
+cmd kill a3
+cmd kill a4
+cmd xo_tac_push off
+cmd xo_tac_plans pinandflank
+cmd xo_tac_run pair
+must endturn 1 400
+assert xo_tac_roles? flanker == 1
+assert xo_tac_roles? pinner == 1
+# no turn may have run without plans because of time or an error
+assert xo_tac? vanilla == 0
+cmd nowin off
+win
+wait strategy 240
+assert nofail?

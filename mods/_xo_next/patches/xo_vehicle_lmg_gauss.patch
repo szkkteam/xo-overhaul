@@ -1,0 +1,34 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/weapon/vehicle_lmg_gauss.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Hands>/$content",
+   "value": "TwoHanded"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<DisableReactionFire>/$content",
+   "value": true
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Hands>/$content",
+   "value": "MainHand"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<DisableReactionFire>/$content",
+   "value": false
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "$content": "A heavy gauss machinegun for the main mount. It pins whole groups like the laser version and its slugs punch through better armour. It can fire on reaction.",
+    "$t": "Description"
+   }
+  }
+ ]
+}

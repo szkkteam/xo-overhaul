@@ -1,0 +1,4 @@
+mk3_idle|andron/default/andron_tier3^default^default|human_fusion_lmg|-|andron^2h^default^default|idle1|150|bake=mk3_idle1 mats
+mk3_shoot|andron/default/andron_tier3^default^default|human_fusion_lmg|-|andron^2h^default^default|shoot|150|bake=mk3_shoot
+mk4_idle|andron/default/andron_tier2_large^default^default|human_fusion_lmg|-|andron^2h^default^default|idle1|150|bake=mk4_idle1 mats
+mk4_shoot|andron/default/andron_tier2_large^default^default|human_fusion_lmg|-|andron^2h^default^default|shoot|150|bake=mk4_shoot

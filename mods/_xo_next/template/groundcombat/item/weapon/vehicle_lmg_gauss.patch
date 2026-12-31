@@ -1,0 +1,91 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/weapon/vehicle_lmg_gauss.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/Shots",
+   "value": 5
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/Accuracy",
+   "value": 45
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/PercentageCostTimeUnits",
+   "value": 55.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<SuppressionDamage>/_val",
+   "value": 20.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Damage>/_val",
+   "value": 75.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<GCAbilityDefinitions>/$content",
+   "value": [
+    {
+     "FireMode": "burst",
+     "Trajectory": "Straight",
+     "NoMoveAccuracyBonus": false,
+     "Ik": true,
+     "ConsumesAmmo": true,
+     "Shots": 10,
+     "ShotsDelay": 0.05,
+     "Name": "Burst Fire",
+     "AbsoluteCostTimeUnits": 26,
+     "PercentageCostTimeUnits": 0.0,
+     "ImportanceScale": 1.0,
+     "Crosshair": "GC-::-ui/crosshairs/crosshair_burst",
+     "Accuracy": 35,
+     "Tooltip": false,
+     "$t": "114"
+    },
+    {
+     "FireMode": "burst10",
+     "Trajectory": "Straight",
+     "NoMoveAccuracyBonus": false,
+     "Ik": true,
+     "ConsumesAmmo": true,
+     "Shots": 20,
+     "ShotsDelay": 0.05,
+     "Name": "Long Burst",
+     "AbsoluteCostTimeUnits": 31,
+     "PercentageCostTimeUnits": 0.0,
+     "ImportanceScale": 0.58,
+     "Crosshair": "GC-::-ui/crosshairs/crosshair_burst10.prefab",
+     "Accuracy": 28,
+     "Tooltip": false,
+     "$t": "114"
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<SuppressionDamage>/_val",
+   "value": 8.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Damage>/_val",
+   "value": 42.0
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "_min": 0.0,
+    "_val": 10.0,
+    "_max": 100.0,
+    "$t": "ArmourPenetration"
+   }
+  }
+ ]
+}

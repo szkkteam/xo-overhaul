@@ -1,0 +1,279 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-masters/item/armour/armour_xenonaut.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_devastator",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Devastator Battlesuit",
+    "$t": "Name"
+   },
+   {
+    "$content": "The Devastator is a walking wall of dark ultradense plate with red trim. It has more Armour than any other suit, and it cancels all the Armour Penetration of the aliens' Dark weapons. It keeps the strength and the limits of the Colossus: a limited selection of weapons, no Jetpack, no belt armour, and reduced Vision Range and Reflexes. Like the Colossus it is Suppression Immune. It accepts the Automed module and carries a heavy kit.",
+    "$t": "Description"
+   },
+   {
+    "$content": "colossus",
+    "$t": "ArmorID"
+   },
+   {
+    "_min": 0.0,
+    "_val": 95.0,
+    "_max": 95.0,
+    "$t": "HitPoints"
+   },
+   {
+    "_min": 0.0,
+    "_val": 60.0,
+    "_max": 100.0,
+    "$t": "ArmourPenetrationReduction"
+   },
+   {
+    "_min": 0.0,
+    "_val": 60.0,
+    "_max": 60.0,
+    "$t": "Weight"
+   },
+   {
+    "$content": [
+     {
+      "Target": "Xenonauts.Common.Stats.Strength",
+      "Type": "Replace",
+      "DeltaMinimum": 0.0,
+      "DeltaValue": 100.0,
+      "DeltaMaximum": 100.0,
+      "MinimumRounding": "None",
+      "ValueRounding": "None",
+      "MaximumRounding": "None",
+      "Precedence": 0,
+      "UniqueKey": false,
+      "$t": "36"
+     },
+     {
+      "Target": "Xenonauts.GroundCombat.Components.GCCombatantMetaComponent",
+      "Value": {
+       "$content": "Crushing",
+       "$t": "100"
+      },
+      "Type": "Add",
+      "Precedence": 0,
+      "UniqueKey": false,
+      "$t": "31"
+     },
+     {
+      "Target": "Xenonauts.GroundCombat.Components.GCCombatantMetaComponent",
+      "Value": {
+       "$content": "VaultAscending,VaultEqual,ClimbAscending,Suppressable",
+       "$t": "100"
+      },
+      "Type": "Remove",
+      "Precedence": 0,
+      "UniqueKey": false,
+      "$t": "31"
+     },
+     {
+      "Target": "Common.Components.VisionRange",
+      "Type": "Additive",
+      "DeltaMinimum": 0.0,
+      "DeltaValue": -3.0,
+      "DeltaMaximum": 0.0,
+      "MinimumRounding": "None",
+      "ValueRounding": "None",
+      "MaximumRounding": "None",
+      "Precedence": 0,
+      "UniqueKey": false,
+      "$t": "36"
+     },
+     {
+      "Target": "Xenonauts.Common.Stats.Reflexes",
+      "Type": "Multiplication",
+      "DeltaMinimum": 1.0,
+      "DeltaValue": 0.5,
+      "DeltaMaximum": 1.0,
+      "MinimumRounding": "None",
+      "ValueRounding": "None",
+      "MaximumRounding": "None",
+      "Precedence": 0,
+      "UniqueKey": false,
+      "$t": "36"
+     },
+     {
+      "Precedence": 0,
+      "UniqueKey": false,
+      "_modificationType": "Common.Components.ModifiersComponent",
+      "Added": [
+       {
+        "WrappedModifier": {
+         "OperationType": "Multiplication",
+         "Value": 0.8,
+         "Rounding": "Round",
+         "TargetType": null,
+         "TargetProperty": null,
+         "Precedence": 0,
+         "UniqueKey": false,
+         "$t": "189"
+        },
+        "Pattern": "TUCost.Firearm.lmg.*",
+        "$t": "190"
+       }
+      ],
+      "$t": "35"
+     }
+    ],
+    "$t": "Modifiers"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/armour/human/xenonaut/xo_devastator.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   },
+   {
+    "$content": "metal",
+    "$t": "MaterialID"
+   },
+   {
+    "kinetic": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "shock": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "chemical": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "default": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "thermal": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "gas": {
+     "_min": 0.0,
+     "_val": 100.0,
+     "_max": 100.0
+    },
+    "psionic": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "suppression": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "alien_atmosphere": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "energy": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "fall": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "heal": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "$t": "Resistances"
+   },
+   {
+    "Portrait": [
+     {
+      "Filename": null,
+      "armor": "colossus",
+      "modules": [
+       "extra_armour"
+      ],
+      "gender": "default",
+      "images": [
+       "ST-::-ui/portraits/torso/xo_devastator_extra_armour^default^helmet.png"
+      ]
+     },
+     {
+      "Filename": null,
+      "armor": "colossus",
+      "modules": [],
+      "gender": "default",
+      "images": [
+       "ST-::-ui/portraits/torso/xo_devastator^default^helmet.png"
+      ]
+     }
+    ],
+    "Paperdoll": [
+     {
+      "Filename": null,
+      "armor": "colossus",
+      "modules": [
+       "extra_armour"
+      ],
+      "gender": "default",
+      "images": [
+       "ST-::-ui/paperdoll/armour/xo_devastator_extra_armour^default^bodysuit.png"
+      ]
+     },
+     {
+      "Filename": null,
+      "armor": "colossus",
+      "modules": [],
+      "gender": "default",
+      "images": [
+       "ST-::-ui/paperdoll/armour/xo_devastator^default^bodysuit.png"
+      ]
+     }
+    ],
+    "$t": "PortraitAndPaperdollLayers"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

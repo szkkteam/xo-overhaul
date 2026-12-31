@@ -1,0 +1,110 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-item/armour/mechanical/xenonaut/xo_droid.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_droid_mk2",
+  "_components": [
+   {
+    "$content": "Droid Alloy Shell",
+    "$t": "Name"
+   },
+   {
+    "$content": "The outer shell of a Combat Droid. It turns aside 68% of the damage of solid shot and 65% of the damage of plasma and other energy weapons. Fire, explosives and EMP still do full damage.",
+    "$t": "Description"
+   },
+   {
+    "_min": 0.0,
+    "_val": 25.0,
+    "_max": 25.0,
+    "$t": "HitPoints"
+   },
+   {
+    "kinetic": {
+     "_min": 0.0,
+     "_val": 68.0,
+     "_max": 100.0
+    },
+    "shock": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "chemical": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "default": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "thermal": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "gas": {
+     "_min": 0.0,
+     "_val": 100.0,
+     "_max": 100.0
+    },
+    "psionic": {
+     "_min": 0.0,
+     "_val": 100.0,
+     "_max": 100.0
+    },
+    "suppression": {
+     "_min": 0.0,
+     "_val": 100.0,
+     "_max": 100.0
+    },
+    "alien_atmosphere": {
+     "_min": 0.0,
+     "_val": 100.0,
+     "_max": 100.0
+    },
+    "energy": {
+     "_min": 0.0,
+     "_val": 65.0,
+     "_max": 100.0
+    },
+    "$t": "Resistances"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/armour/mechanical/xenonaut/xo_droid_mk2.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

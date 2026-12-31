@@ -1,0 +1,87 @@
+{
+ "$version": 1,
+ "target": "data/common/template_producers/mission_crews/plot/uoobridge_reinforcements_spawner4.json",
+ "operations": [
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Reduced",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "sebillian",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "elite",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": false,
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "Spawner4"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/sebillian^default^elite^xo_dark_lmg.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": false,
+         "squadSpawnStrategy": false,
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  }
+ ]
+}

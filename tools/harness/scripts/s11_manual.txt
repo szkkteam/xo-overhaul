@@ -1,0 +1,47 @@
+# The Field Manual in a new campaign: eight pages open after the first step of the clock, without a window, still there after a load, and in a mission nothing breaks. Look at every picture.
+# Mod: from _xo_slice11c on
+# needs: strategy
+cmd nogameover
+days 0.1
+assert exceptions? == 0
+must cmd screen XenopediaBrowser
+wait 3
+shot manual_list
+assert pages.open? xo_manual_ == 8
+cmd page xo_manual_squad
+wait 1
+shot manual_squad
+cmd page xo_manual_log
+wait 1
+shot manual_log
+cmd page xo_manual_skills
+wait 1
+shot manual_skills
+cmd page xo_manual_medals
+wait 1
+shot manual_medals
+cmd page xo_manual_kit
+wait 1
+shot manual_kit
+cmd page xo_manual_mutations
+wait 1
+shot manual_mutations
+cmd page xo_manual_machines
+wait 1
+shot manual_machines
+cmd page xo_manual_strikes
+wait 1
+shot manual_strikes
+cmd screen GeoscapeMain
+wait 2
+save manual_a
+must load manual_a
+wait strategy 60
+assert exceptions? == 0
+must cmd screen XenopediaBrowser
+wait 3
+assert pages.open? xo_manual_ == 8
+cmd screen GeoscapeMain
+wait 2
+assert nofail?
+quit

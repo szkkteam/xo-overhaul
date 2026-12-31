@@ -1,0 +1,74 @@
+# T2: five aircraft in the launch, squadron and interception windows, and the two gates
+# needs: strategy, mod _xo_next from 1.10.0 on
+cmd cash 9000000
+cmd clock stop          # else the squadron flies on and the game opens its own interception window
+cmd hangar 5
+wait 0.1
+must cmd air.build 5
+wait 1
+must assert air.ready? >= 5
+must cmd air.ready     # weapons, plating and fuel full
+must cmd air.ufo 5
+wait 1
+wait strategy 30        # closes the "UFO detected" window, it opens by itself
+must assert air.wing? 5
+
+assert air.gate? 5
+must cmd air.launch
+must until 15 air.ui? AirLaunchControl
+wait 1
+assert air.cards? 5
+assert air.fits?
+shot launch_empty
+must cmd air.pick 5
+wait 0.5
+assert air.filled? 5
+assert air.fits?
+shot launch_five
+must cmd air.go
+wait 1
+wait strategy 30
+must assert air.squad? 5
+cmd air.info
+wait 2
+assert air.ui? AirSquadronInfo
+assert air.filled? 5
+assert air.fits?
+shot squadron_five
+cmd air.close
+wait 1
+cmd air.meet ufo
+wait 2
+assert air.ui? AirUFOIntercepted
+assert air.filled? 5
+assert air.fits?
+shot interception_five
+cmd air.close
+wait 1
+cmd air.meet hunted
+wait 2
+assert air.ui? AirSquadronIntercepted
+assert air.filled? 5
+assert air.fits?
+shot hunted_five
+cmd air.close
+wait 1
+cmd air.meet retaliation
+wait 2
+assert air.ui? AirUFORetaliationIntercepted
+assert air.filled? 5
+assert air.fits?
+shot retaliation_five
+cmd air.close
+wait 1
+wait strategy 30
+save t2five
+load t2five
+wait 2
+assert air.squad? 5
+cmd air.info
+wait 2
+assert air.filled? 5
+shot squadron_five_loaded
+assert nofail?
+quit

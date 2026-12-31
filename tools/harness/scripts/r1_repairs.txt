@@ -1,0 +1,207 @@
+# Repairs of 2026-12-23 in one mission: mine under smoke, gun destroyed on the ground, fall of a Praetor beside our mind-controlled man, violet Wraith Field Officer
+# Mod: _xo_slice10r (or later). DLL next_repairs or later. About 8 minutes.
+# Each repair has a line marked FAILS ON 10q (the fault) and a control that passes on both copies.
+# needs: strategy
+cmd nogameover
+cmd daylight day
+must mission terror/terror.tier0
+must cmd nowin on
+cmd kill local:*
+cmd kill alien:*
+wait 3
+cmd reveal
+cmd calm soldier:*
+must cmd name one soldier:0
+must cmd name two soldier:1
+must cmd name three soldier:2
+must cmd name man soldier:3
+cmd hp soldier:* 3000
+
+# ---- 1. two mines, 8 tiles apart. Smoke comes over the first one after it is armed
+section mines
+need cmd lane L one 8
+need cmd put one mark:L.from
+need cmd s8.give one grenade_proximity
+cmd tu one 99
+need cmd throw one grenade_proximity mark:L.to
+wait 4
+need cmd put one mark:L.to
+need cmd s8.give one grenade_proximity
+cmd tu one 99
+need cmd throw one grenade_proximity mark:L.from
+wait 4
+need cmd put one far:mark:L.to:20
+endturn 1 300
+cmd tu soldier:* 0
+need cmd mines M
+assert mines? == 2
+need cmd smoke mark:M1 3
+wait 1
+assert clouded? mark:M1
+assert !clouded? mark:M2
+# FAILS ON 10q: the smoke has taken the mine away
+assert mines? == 2
+need cmd spawn sebillian/default/soldier/default alien free:mark:M1 as covered
+wait 1
+cmd hp covered 1
+cmd tu covered max
+assert alive? covered
+move covered mark:M1
+wait 3
+# FAILS ON 10q
+assert !alive? covered
+# control: the other mine still lies there and works
+assert mines? == 1
+need cmd spawn sebillian/default/soldier/default alien free:mark:M2 as open
+wait 1
+cmd hp open 1
+cmd tu open max
+assert alive? open
+move open mark:M2
+wait 3
+assert !alive? open
+assert mines? == 0
+
+# ---- 2. a gun of ours is destroyed on the ground; the next one of its type
+# Only guns of the aliens have paint of ours (looks.json) and no human may hold them, so the owners are Wraiths of our own crews, spawned with their kit as in a mission (loaded, in hand)
+section guns
+cmd kill alien:*
+need cmd spawn wraith/default/elite/default alien free:three:3 as first loadout=^wraith.default.elite.xo_mass_rifle$
+wait 2
+# control: painted before
+assert xo_painted? first
+cmd kill first
+wait 2
+need assert lies? alien_mass_rifle >= 1
+need cmd wreck alien_mass_rifle
+wait 1
+assert lies? alien_mass_rifle == 0
+assert wrecked? alien_mass_rifle >= 1
+need cmd spawn wraith/default/elite/default alien free:three:3 as second loadout=^wraith.default.elite.xo_mass_rifle$
+wait 2
+# FAILS ON 10q
+assert xo_painted? second
+cmd focus second
+wait 1
+shot second_gun
+# control: another type
+need cmd spawn wraith/default/elite/default alien free:three:3 as third loadout=^wraith.default.elite.xo_mass_lmg$
+wait 2
+assert xo_painted? third
+
+# ---- 3. the Praetor falls: his own lose heart, our man under mind control does not
+section praetor
+cmd kill alien:*
+need cmd mark arena free:man:5
+need cmd put man mark:arena
+need cmd spawn brute/default/general/default alien mark:arena+2,0 as praetor loadout=^brute.default.xo_praetor.default$
+need cmd spawn psyon/default/general/default alien free:praetor as master loadout=^psyon.default.general.default$
+need cmd spawn psyon/default/soldier/default alien free:praetor as crewman loadout=^psyon.default.soldier.default$
+cmd calm man off
+cmd mindcontrol master man
+wait 5
+need assert side? man alien
+cmd s8.morale man 90
+cmd s8.morale crewman 90
+assert s8.morale? man >= 85
+assert s8.morale? crewman >= 85
+cmd kill praetor
+wait 2
+assert side? man alien
+# control: 40 points less for an alien
+assert s8.morale? crewman <= 55
+# FAILS ON 10q
+assert s8.morale? man >= 85
+
+# ---- 4. the Wraith Field Officer against a common Wraith beside him. By the game's own data (masters/actor/combatant/wraith/wraith.json: on AnyDamage, off MyTurnStart or AnyDamage)
+# a Wraith walks visible, a wound switches his cloak on, the next wound or the start of his own turn switches it off. The paint has to be there before, and again every time it ends.
+section wraith
+cmd kill alien:*
+need cmd name eye soldier:0
+need cmd mark plain free:eye:5
+need cmd put eye mark:plain
+need cmd spawn wraith/default/alpha/default alien mark:plain+2,0 as officer loadout=^wraith.default.alpha.xo_beacon_fusion$
+need cmd spawn wraith/default/soldier/default alien free:officer as plainone loadout=^wraith.default.soldier.default$
+cmd tu soldier:* 0
+cmd tu alien:* 0
+cmd freeze alien:*
+wait 4
+assert !cloaked? officer
+assert !cloaked? plainone
+assert xo_size? officer == 1.12
+assert coat? officer
+# control: a common Wraith has no paint of ours
+assert !coat? plainone
+cmd face eye officer
+cmd face officer eye
+cmd focus officer
+wait 1
+assert visible? officer
+shot officer_1_before
+log first wound: cloak on
+need cmd wound officer 10
+need cmd wound plainone 10
+wait 4
+assert cloaked? officer
+assert cloaked? plainone
+assert xo_size? officer == 1.12
+# FAILS ON 10q
+assert coat.kept? officer
+shot officer_2_cloaked
+log a save with the cloak on
+need save r1_wraith
+need load r1_wraith
+wait gc 60
+must cmd nowin on
+cmd calm soldier:*
+cmd freeze alien:*
+wait 4
+assert cloaked? officer
+assert cloaked? plainone
+assert xo_size? officer == 1.12
+# FAILS ON 10q
+assert coat.kept? officer
+log second wound: cloak off
+need cmd wound officer 10
+need cmd wound plainone 10
+wait 4
+assert !cloaked? officer
+assert !cloaked? plainone
+assert xo_size? officer == 1.12
+# FAILS ON 10q: this is the repair, he is violet again
+assert coat? officer
+assert !coat? plainone
+cmd focus officer
+wait 1
+assert visible? officer
+shot officer_3_after_cloak
+log third wound: cloak on, and off at the start of his own turn
+need cmd wound officer 10
+need cmd wound plainone 10
+wait 4
+assert cloaked? officer
+assert cloaked? plainone
+cmd tu soldier:* 0
+endturn 1 300
+wait 4
+assert !cloaked? officer
+assert !cloaked? plainone
+# FAILS ON 10q
+assert coat? officer
+assert !coat? plainone
+log a save after the cloak
+need save r1_wraith2
+need load r1_wraith2
+wait gc 60
+must cmd nowin on
+cmd freeze alien:*
+wait 4
+assert !cloaked? officer
+assert !cloaked? plainone
+assert xo_size? officer == 1.12
+assert coat? officer
+assert !coat? plainone
+section end
+assert exceptions? == 0
+assert nofail?
+quit

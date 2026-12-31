@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_air_antimissile",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Point Defence and Mines",
+    "$t": "Name"
+   },
+   {
+    "$content": "Alien missiles are clever, so we give them something to be clever about. Point Defence takes a weapon slot and shoots at incoming missiles until its twelve rounds are gone. Aerial Mines hang where we drop them and wait for whoever follows.\n\nUnlocks: Aerial Mines and Point Defence",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_air_antimissile.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_air_antimissile.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 320.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_xenonaut_aircraft_equipment.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

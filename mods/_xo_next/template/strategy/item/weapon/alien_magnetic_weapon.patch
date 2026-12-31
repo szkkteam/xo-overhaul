@@ -1,0 +1,16 @@
+{
+ "$version": 1,
+ "target": "template/strategy/item/weapon/alien_magnetic_weapon.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<SItemMeta>/$content",
+   "value": "ExcludeFromArmory,ShowAmmoInArmory,Transferable,Sellable,Junk"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<SItemMeta>/$content",
+   "value": "ExcludeFromArmory,ShowAmmoInArmory,Transferable,Sellable"
+  }
+ ]
+}

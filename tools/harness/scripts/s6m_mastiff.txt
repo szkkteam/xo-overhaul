@@ -1,0 +1,116 @@
+# The real Mastiff of the campaign data: body, model, seats, and getting in and out with the buttons of the screen, also after loading; lost with somebody inside. Mod: _xo_next alone (code 1.9.2)
+# needs: strategy
+assert items.art? xo_(mastiff|ursa)
+assert projects.art? xo_(apc_mastiff|mech_ursa|mastiff|ursa)
+cmd daylight day
+must mission terror/terror.tier0
+must cmd nowin on
+cmd reveal
+cmd tu alien:* 0
+cmd name one soldier:0
+cmd name two soldier:1
+cmd name three soldier:2
+must cmd mark spot free:one:5
+must cmd spawn mechanical^xenonaut^default^xo_apc_mastiff soldier mark:spot as apc
+wait 1
+assert xo_tiles? apc == 9
+assert xo_machine? apc mastiff
+assert xo_seats? apc == 0
+cmd select apc
+wait 0.5
+assert xo_button? out off
+assert xo_button? in no
+cmd focus apc
+wait 1
+assert visible? apc
+shot empty
+# his nine tiles are seen whichever way he looks: a full circle in eight turns
+assert xo_lit? apc
+cmd xo_turn apc 45
+wait 2
+assert xo_lit? apc
+cmd xo_turn apc 45
+wait 2
+assert xo_lit? apc
+cmd xo_turn apc 45
+wait 2
+assert xo_lit? apc
+cmd xo_turn apc 45
+wait 2
+assert xo_lit? apc
+cmd xo_turn apc 45
+wait 2
+assert xo_lit? apc
+cmd xo_turn apc 45
+wait 2
+assert xo_lit? apc
+cmd xo_turn apc 45
+wait 2
+assert xo_lit? apc
+cmd xo_turn apc 45
+wait 2
+assert xo_lit? apc
+# in
+cmd xo_beside one apc
+wait 1
+assert xo_button? in on
+shot beside
+cmd xo_press in
+wait 1
+assert xo_seats? apc == 1
+assert selected? apc
+assert xo_button? out on
+assert xo_button? one on
+cmd xo_beside two apc
+wait 1
+cmd xo_press in
+cmd xo_beside three apc
+cmd tu three 5
+wait 1
+assert xo_button? in off
+cmd tu three max
+wait 1
+cmd xo_press in
+wait 1
+assert xo_seats? apc == 3
+cmd focus apc
+wait 1
+shot three_inside
+save s6m_mastiff
+load s6m_mastiff
+wait 2
+assert xo_machine? apc mastiff
+assert xo_seats? apc == 3
+cmd select apc
+wait 1
+shot after_loading
+assert xo_lit? apc
+# one out, then the others
+cmd xo_press one
+wait 1
+assert xo_seats? apc == 2
+shot one_out
+cmd xo_press out
+wait 1
+assert xo_seats? apc == 0
+assert xo_button? out off
+# both guns, then lost with one inside
+cmd spawn ^sebillian.default.leader.default$ alien far:apc:2 as t
+cmd tu t 0
+cmd tu apc max
+fire apc t
+assert fired?
+cmd focus apc
+wait 1
+shot fires
+cmd xo_beside one apc
+wait 1
+cmd xo_press in
+wait 1
+cmd hp apc 0
+wait 5
+assert conscious? one
+assert onboard? one
+shot wreck
+assert nofail?
+quit

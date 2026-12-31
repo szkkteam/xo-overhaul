@@ -1,0 +1,43 @@
+# The large alien base with the biggest of its three crews at once (27 + 16 + 13 = 56): the most aliens any mission of ours places. Tiles, three rounds, victory, result, base gone from the map.
+# Does not prove: strikes underground (s8_9_underground), the way there (the mission starts without the flight, n5_rescue flies), the supply reinforcement.
+# Script fault or mod fault: a failed must/need line or "no closed ..", "cannot be pressed", "no window" = the script did not get there. A failed total?, placed?, crew?, lost?, rows?, same? line = the game lost, doubled or misplaced somebody: that is the mod until shown otherwise.
+# Ours have 3000 health while rounds pass (damage is not the subject), the aliens act freely.
+# needs: strategy
+cmd regions.hold
+cmd hire soldier 8
+wait 1
+cmd mm.men
+cmd crewpick primary.wraith|secondary.psyon|tertiary.reaper
+must mission alien_base/alien_base.large 500
+assert total? soldier == 16
+assert total? alien == 56
+assert crew? alien "brute.general=1,drone.cyberdrone=2,drone.gundrone_heavy=1,eternal.commander=1,servitor.servitor=2,wraith.elite=13,wraith.noncom=3,wraith.officer=2,wraith.praetorian=2,psyon.elite=8,psyon.noncom=3,secton.elite=3,secton.noncom=2,reaper.alpha=13"
+assert placed? soldier
+assert placed? alien
+cmd units alien
+cmd focus soldier:0
+cmd zoom 4
+wait 1
+shot start
+cmd hp soldier:* 3000
+endturn 3 600
+assert turn? >= 4
+assert total? soldier == 16
+assert placed? soldier
+assert placed? alien
+shot turn_4
+must cmd mm.finish
+must until 240 mm.see? GroundMissionResultAll
+assert mm.result? won
+assert mm.rows? == 16
+assert mm.field? unitsKilledText "^0 / 16$"
+shot result
+must cmd mm.press okButton
+wait strategy 90
+days 2
+assert mm.map? alien_base == 0
+assert mm.lost? == 0
+assert mm.away? == 0
+assert exceptions? == 0
+assert nofail?
+quit

@@ -1,0 +1,39 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia_starting.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_manual_squad",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Moving as a Squad",
+    "$t": "Name"
+   },
+   {
+    "$content": "Several soldiers can go with one order. It costs each of them exactly the Time Units he would pay alone.\n\n<b>CHOOSING</b>\n- Shift + click on soldiers or on their portraits adds them or takes them out again.\n- G takes everybody within 8 tiles of the selected soldier. The key can be changed in the game's key settings.\n\n<b>GOING</b>\n- The first click on the ground shows a place for each of them, with the number of his portrait.\n- Green ring: he gets there this turn.\n- Orange corners and an arrow behind the number: only a part of the way this turn.\n- Gold: the leader, who is the soldier you had selected.\n- The second click on the same tile sends them, one after the other.\n- Right click drops the plan. Esc drops the choice, or stops a squad that is on its way.\n\n<b>THEY STOP BY THEMSELVES</b>\nwhen a new alien comes into view, when somebody is shot at or hurt, when somebody panics or loses his mind to an alien, and when you open a menu or an inventory. Who has not left yet keeps his Time Units.\n\nGroups of four to six are easiest to lead. Sixteen soldiers in one place are one good target.",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_manual_squad.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": 1.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/xo_category_manual.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

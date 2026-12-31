@@ -1,0 +1,188 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/projects/research/research_duration0.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_hack_armoury",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Data Hack: Armoury",
+    "$t": "Name"
+   },
+   {
+    "$content": "The armoury index of an alien ship is longer than our phone book. Each entry gives a weapon, its limits and the reason for them. Our engineers call it the best stolen book in history, and it makes all research 5% faster.\n\nResearch speed: +5%",
+    "$t": "Description"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 6000.0,
+    "$t": "ProgressPoints"
+   },
+   {
+    "$content": [
+     {
+      "Operator": "Any",
+      "Number": 0,
+      "selector": {
+       "Player": "xenonauts",
+       "$t": "PlayerSe"
+      },
+      "prerequisites": [
+       {
+        "Selector": {
+         "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+         "$t": "GEntitySe"
+        },
+        "Quantity": 0,
+        "Item": {
+         "$content": "ST-::-item/datacore_alienbase.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": false,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Unlocks",
+        "$t": "AggregateItemsPq"
+       },
+       {
+        "Selector": {
+         "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+         "$t": "GEntitySe"
+        },
+        "Quantity": 0,
+        "Item": {
+         "$content": "ST-::-item/datacore_cruiser.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": false,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Unlocks",
+        "$t": "AggregateItemsPq"
+       },
+       {
+        "Selector": {
+         "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+         "$t": "GEntitySe"
+        },
+        "Quantity": 0,
+        "Item": {
+         "$content": "ST-::-item/datacore_abductor.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": false,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Unlocks",
+        "$t": "AggregateItemsPq"
+       }
+      ],
+      "Variant": "Unlocks",
+      "$t": "ADelegatePq"
+     },
+     {
+      "Operator": "Any",
+      "Number": 0,
+      "Children": [
+       {
+        "Project": {
+         "$content": "ST-::-projects/research/xo_int_officer_psyon.json",
+         "$t": "ar_Template"
+        },
+        "Status": "Finished",
+        "Variant": "Unlocks",
+        "$t": "ProjectPq"
+       },
+       {
+        "Project": {
+         "$content": "ST-::-projects/research/xo_int_officer_sebillian.json",
+         "$t": "ar_Template"
+        },
+        "Status": "Finished",
+        "Variant": "Unlocks",
+        "$t": "ProjectPq"
+       },
+       {
+        "Project": {
+         "$content": "ST-::-projects/research/xo_int_officer_wraith.json",
+         "$t": "ar_Template"
+        },
+        "Status": "Finished",
+        "Variant": "Unlocks",
+        "$t": "ProjectPq"
+       }
+      ],
+      "Variant": "Unlocks",
+      "$t": "LogicPq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_hack_navigation.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "TriggerEffects": {},
+    "EntryEffects": {
+     "Finished": [
+      {
+       "selector": {
+        "Target": {
+         "$content": "NL-::-global_variables/research_point_generation_multiplier.json",
+         "$t": "ar_Template"
+        },
+        "$t": "GlobalVariableEntitySe"
+       },
+       "effects": [
+        {
+         "SourceSelector": {
+          "$t": "IdentitySe"
+         },
+         "TargetSelector": {
+          "$t": "IdentitySe"
+         },
+         "UniqueKeyOverride": false,
+         "Modifier": {
+          "ComponentType": "Artitas.Components.FloatComponent",
+          "OperationType": "Additive",
+          "Value": 0.05,
+          "Precedence": 0,
+          "UniqueKey": false,
+          "$t": "32"
+         },
+         "$t": "EntityModifierEffect"
+        }
+       ],
+       "$t": "ADelegateEffect"
+      }
+     ]
+    },
+    "ExitEffects": {},
+    "Prerequisites": {},
+    "State": "Setup",
+    "$t": "ProjectFSM"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

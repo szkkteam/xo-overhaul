@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_sonic_tech",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Sonic Weaponry",
+    "$t": "Name"
+   },
+   {
+    "$content": "Matter shaken at the right pitch forgets how to be solid. The alien emitter does this quietly, and ours does not. The workshop can now build eight Sonic weapons, which pin whole groups down and tear through light armour, but struggle against heavy plates.\n\nUnlocks: Sonic Cannon, Machinegun, Minigun, Pistol, Rifle, SMG, Shotgun and Sniper Rifle MK1\nUnlimited supply: the ammunition for these weapons",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_sonic_tech.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_sonic_tech.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 265.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_xenonaut_weapons.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

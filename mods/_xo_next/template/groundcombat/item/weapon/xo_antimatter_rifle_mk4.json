@@ -1,0 +1,208 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-item/weapon/plasma_rifle.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_antimatter_rifle_mk4",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "AntiMatter Rifle MK4",
+    "$t": "Name"
+   },
+   {
+    "$content": "AntiMatter weapons shoot straight through any armour, but they are slow. Use them where nothing else gets through. A rifle for single, heavy shots and short bursts. Its sealed core never runs dry: it needs no reload, no cells and no spare cores.",
+    "$t": "Description"
+   },
+   {
+    "_min": 0.0,
+    "_val": 122.0,
+    "_max": 3.402823e+38,
+    "$t": "Damage"
+   },
+   {
+    "_min": 0.0,
+    "_val": 90.0,
+    "_max": 100.0,
+    "$t": "ArmourPenetration"
+   },
+   {
+    "_min": 0.0,
+    "_val": 14.0,
+    "_max": 3.402823e+38,
+    "$t": "SuppressionDamage"
+   },
+   {
+    "_min": 0.0,
+    "_val": 18.0,
+    "_max": 3.402823e+38,
+    "$t": "ReloadCost"
+   },
+   {
+    "_min": 0.0,
+    "_val": 14.0,
+    "_max": 14.0,
+    "$t": "Weight"
+   },
+   {
+    "$content": [
+     "xo_antimatter_core_rifle"
+    ],
+    "$t": "CompatibleAmmo"
+   },
+   {
+    "$content": [
+     {
+      "FireMode": "snap",
+      "Trajectory": "Straight",
+      "NoMoveAccuracyBonus": false,
+      "Ik": true,
+      "ConsumesAmmo": true,
+      "Shots": 1,
+      "ShotsDelay": 0.1,
+      "Name": "Snap Shot",
+      "AbsoluteCostTimeUnits": 15,
+      "PercentageCostTimeUnits": 0.0,
+      "ImportanceScale": 1.0,
+      "Crosshair": "GC-::-ui/crosshairs/crosshair_snap",
+      "Accuracy": 58,
+      "Tooltip": false,
+      "$t": "114"
+     },
+     {
+      "FireMode": "aimed",
+      "Trajectory": "Straight",
+      "NoMoveAccuracyBonus": false,
+      "Ik": true,
+      "ConsumesAmmo": true,
+      "Shots": 1,
+      "ShotsDelay": 0.1,
+      "Name": "Aimed Shot",
+      "AbsoluteCostTimeUnits": 29,
+      "PercentageCostTimeUnits": 0.0,
+      "ImportanceScale": 1.0,
+      "Crosshair": "GC-::-ui/crosshairs/crosshair_aimed",
+      "Accuracy": 135,
+      "Tooltip": false,
+      "$t": "114"
+     },
+     {
+      "FireMode": "burst",
+      "Trajectory": "Straight",
+      "NoMoveAccuracyBonus": false,
+      "Ik": true,
+      "ConsumesAmmo": true,
+      "Shots": 2,
+      "ShotsDelay": 0.05,
+      "Name": "Short Burst",
+      "AbsoluteCostTimeUnits": 31,
+      "PercentageCostTimeUnits": 0.0,
+      "ImportanceScale": 1.0,
+      "Crosshair": "GC-::-ui/crosshairs/crosshair_burst",
+      "Accuracy": 55,
+      "Tooltip": false,
+      "$t": "114"
+     },
+     {
+      "FireMode": "burst10",
+      "Trajectory": "Straight",
+      "NoMoveAccuracyBonus": false,
+      "Ik": true,
+      "ConsumesAmmo": true,
+      "Shots": 7,
+      "ShotsDelay": 0.05,
+      "Name": "Long Burst",
+      "AbsoluteCostTimeUnits": 37,
+      "PercentageCostTimeUnits": 0.0,
+      "ImportanceScale": 0.4,
+      "Crosshair": "GC-::-ui/crosshairs/crosshair_burst10.prefab",
+      "Accuracy": 33,
+      "Tooltip": false,
+      "$t": "114"
+     }
+    ],
+    "$t": "GCAbilityDefinitions"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.1,
+    "_max": 1.0,
+    "$t": "Recoil"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/xo_antimatter_rifle_mk4.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/xo_antimatter_rifle_mk4_mask.png",
+    "$t": "Silhouette"
+   },
+   {
+    "value": "GC-::-item/weapon/human_xo_antimatter_rifle_mk4.prefab",
+    "addColliders": false,
+    "dontInstantiate": true,
+    "pool": false,
+    "$t": "Prototype"
+   },
+   {
+    "single": [
+     "GC-::-sfx/weapon/fire/fire_plasma_rifle_single_0.ogg",
+     "GC-::-sfx/weapon/fire/fire_plasma_rifle_single_1.ogg"
+    ],
+    "burst": [
+     "GC-::-sfx/weapon/fire/fire_plasma_rifle_burst_0.ogg",
+     "GC-::-sfx/weapon/fire/fire_plasma_rifle_burst_1.ogg"
+    ],
+    "empty": [
+     "GC-::-sfx/weapon/empty/empty_default.ogg"
+    ],
+    "reload": [
+     "GC-::-sfx/weapon/reload/reload_plasma_rifle_1.ogg"
+    ],
+    "meleeHit": [],
+    "meleeMiss": [],
+    "$t": "FireSounds"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/weapon/xo_antimatter_rifle_mk4.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   },
+   {
+    "$content": "HideAmmoSlot",
+    "$t": "GCItemMeta"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

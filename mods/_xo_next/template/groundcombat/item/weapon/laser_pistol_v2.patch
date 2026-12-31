@@ -1,0 +1,25 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/weapon/laser_pistol_v2.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Damage>/_val",
+   "value": 38.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<LocalizableGUID>/$content/1/GUID",
+   "value": "729f2a10-1bdd-41ac-bad8-910c8cc0b36e"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Damage>/_val",
+   "value": 44.0
+  },
+  {
+   "op": "remove",
+   "path": "/_components/<LocalizableGUID>/$content/1"
+  }
+ ]
+}

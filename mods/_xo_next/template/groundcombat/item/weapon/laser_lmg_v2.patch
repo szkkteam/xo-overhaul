@@ -1,0 +1,25 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/weapon/laser_lmg_v2.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Damage>/_val",
+   "value": 46.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<LocalizableGUID>/$content/1/GUID",
+   "value": "f1c2eec3-a633-4650-a87c-a2c6d34f6bbf"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Damage>/_val",
+   "value": 47.0
+  },
+  {
+   "op": "remove",
+   "path": "/_components/<LocalizableGUID>/$content/1"
+  }
+ ]
+}

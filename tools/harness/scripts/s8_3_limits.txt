@@ -1,0 +1,62 @@
+# Four artillery strikes and one battery per mission: the fifth is refused, also after loading; the next mission starts anew
+# Mod: _xo_next.
+# needs: strategy
+cmd nogameover
+cmd daylight day
+must mission terror/terror.tier0
+must cmd nowin on
+cmd kill alien:*    # else they shoot the thrower, and walk off the shown tiles
+cmd tu alien:* 0
+cmd name one soldier:0
+must cmd lane L one 8
+must cmd put one mark:L.from
+wait 1
+must cmd s8.give one xo_marker_artillery 3
+must cmd s8.give one xo_marker_battery 1
+cmd tu one 99
+must cmd throw one xo_marker_artillery mark:L.to
+wait 5
+cmd tu one 99
+must cmd throw one xo_marker_artillery mark:L.to
+wait 5
+cmd tu one 99
+must cmd throw one xo_marker_artillery mark:L.to
+wait 5
+assert s8.left? artillery == 1
+cmd s8.give one xo_marker_artillery 2
+cmd select one
+wait 1
+shot marker_buttons
+save s8_three
+load s8_three
+wait gc 60
+assert s8.left? artillery == 1
+assert s8.left? battery == 1
+cmd tu one 99
+cmd throw one xo_marker_artillery mark:L.to
+wait 5
+assert s8.left? artillery == 0
+cmd tu one 99
+cmd trythrow one xo_marker_artillery mark:L.to
+assert refused?
+wait 1
+assert s8.has? ours xo_marker_artillery == 1
+cmd select one
+wait 1
+shot marker_none_left
+save s8_none
+load s8_none
+wait gc 60
+cmd tu one 99
+cmd trythrow one xo_marker_artillery mark:L.to
+assert refused?
+# the other kind has its own number
+cmd throw one xo_marker_battery mark:L.to
+wait 5
+assert s8.left? battery == 0
+cmd nowin off
+win
+cmd daylight day
+must mission terror/terror.tier0
+assert s8.left? artillery == 4
+assert s8.left? battery == 1

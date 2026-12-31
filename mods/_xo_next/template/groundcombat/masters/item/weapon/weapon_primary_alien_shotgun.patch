@@ -1,0 +1,88 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/masters/item/weapon/weapon_primary_alien_shotgun.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/Shots",
+   "value": 1
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/Accuracy",
+   "value": 37
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/PercentageCostTimeUnits",
+   "value": 28.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/1/Shots",
+   "value": 1
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/1/Accuracy",
+   "value": 70
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/1/PercentageCostTimeUnits",
+   "value": 40.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<GCAbilityDefinitions>/$content",
+   "value": [
+    {
+     "FireMode": "snap",
+     "Trajectory": "Straight",
+     "NoMoveAccuracyBonus": {
+      "Value": null,
+      "IsSet": false
+     },
+     "Ik": true,
+     "ConsumesAmmo": true,
+     "Shots": 1,
+     "ShotsDelay": 0.1,
+     "Name": "Snap Shot",
+     "AbsoluteCostTimeUnits": 17,
+     "PercentageCostTimeUnits": 0.0,
+     "ImportanceScale": 1.0,
+     "Crosshair": "GC-::-ui/crosshairs/crosshair_snap",
+     "Accuracy": 37,
+     "Tooltip": {
+      "Value": null,
+      "IsSet": false
+     },
+     "$t": "114"
+    },
+    {
+     "FireMode": "normal",
+     "Trajectory": "Straight",
+     "NoMoveAccuracyBonus": {
+      "Value": null,
+      "IsSet": false
+     },
+     "Ik": true,
+     "ConsumesAmmo": true,
+     "Shots": 1,
+     "ShotsDelay": 0.1,
+     "Name": "Normal Shot",
+     "AbsoluteCostTimeUnits": 24,
+     "PercentageCostTimeUnits": 0.0,
+     "ImportanceScale": 1.0,
+     "Crosshair": "GC-::-ui/crosshairs/crosshair_normal",
+     "Accuracy": 70,
+     "Tooltip": {
+      "Value": null,
+      "IsSet": false
+     },
+     "$t": "114"
+    }
+   ]
+  }
+ ]
+}

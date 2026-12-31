@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_vehicle_plates",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Composite Vehicle Plates",
+    "$t": "Name"
+   },
+   {
+    "$content": "The alien Lance eats armour, so the workshop can now build Composite Plates for each of our new war machines, which add armour and shed much more heat. They are still thickest at the front, with three quarters of the armour at the sides and half at the back, as on every machine of either side. So show the enemy your front, and attack his machines from behind.\n\nUnlocks: Hunter, Mastiff, Scimitar, Siege, Spiritwolf, Timberwolf and URSA Composite Plates",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_vehicle_plates.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_vehicle_plates.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 309.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_xenonaut_vehicles.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

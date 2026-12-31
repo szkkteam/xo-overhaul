@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_caller_study",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Psyon Caller Study",
+    "$t": "Name"
+   },
+   {
+    "$content": "Reinforcements arrive because one Psyon asks for them, and he spends a whole turn asking. Kill him or pin him down with heavy fire before he finishes, and nobody comes. We now do 10% more damage to Psyons, and the workshop can build the Mind Shield. It blocks psionic damage and adds 20 Bravery, but it does not stop mind control. That takes the Mind Shield MK2.\n\nUnlocks: Mind Shield\nDamage against Psyons: +10%",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_caller_study.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_caller_study.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 246.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_alien_lifeforms.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

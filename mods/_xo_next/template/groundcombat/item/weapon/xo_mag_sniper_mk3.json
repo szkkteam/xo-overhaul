@@ -1,0 +1,172 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-item/weapon/gauss_sniper.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_mag_sniper_mk3",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "MAG Sniper Rifle MK3",
+    "$t": "Name"
+   },
+   {
+    "$content": "MAG weapons throw a solid slug with magnetic coils. Armour hardly slows it down. Use them on Sebillians and Brutes, who shrug off energy weapons. A long-range precision rifle.",
+    "$t": "Description"
+   },
+   {
+    "_min": 0.0,
+    "_val": 75.0,
+    "_max": 3.402823e+38,
+    "$t": "Damage"
+   },
+   {
+    "_min": 0.0,
+    "_val": 34.0,
+    "_max": 100.0,
+    "$t": "ArmourPenetration"
+   },
+   {
+    "_min": 0.0,
+    "_val": 33.0,
+    "_max": 3.402823e+38,
+    "$t": "SuppressionDamage"
+   },
+   {
+    "_min": 0.0,
+    "_val": 32.0,
+    "_max": 3.402823e+38,
+    "$t": "ReloadCost"
+   },
+   {
+    "_min": 0.0,
+    "_val": 14.0,
+    "_max": 14.0,
+    "$t": "Weight"
+   },
+   {
+    "$content": [
+     "xo_mag_sniper_mk3_clip"
+    ],
+    "$t": "CompatibleAmmo"
+   },
+   {
+    "$content": [
+     {
+      "FireMode": "aimed",
+      "Trajectory": "Straight",
+      "NoMoveAccuracyBonus": {
+       "&v": {
+        "_min": 20.0,
+        "_val": 20.0,
+        "_max": 20.0
+       }
+      },
+      "Ik": true,
+      "ConsumesAmmo": true,
+      "Shots": 1,
+      "ShotsDelay": 0.1,
+      "Name": "Aimed Shot",
+      "AbsoluteCostTimeUnits": 23,
+      "PercentageCostTimeUnits": 0.0,
+      "ImportanceScale": 1.0,
+      "Crosshair": "GC-::-ui/crosshairs/crosshair_aimed",
+      "Accuracy": 85,
+      "Tooltip": false,
+      "$t": "114"
+     },
+     {
+      "FireMode": "scoped",
+      "Trajectory": "Straight",
+      "NoMoveAccuracyBonus": {
+       "&v": {
+        "_min": 30.0,
+        "_val": 30.0,
+        "_max": 30.0
+       }
+      },
+      "Ik": true,
+      "ConsumesAmmo": true,
+      "Shots": 1,
+      "ShotsDelay": 0.1,
+      "Name": "Scoped Shot",
+      "AbsoluteCostTimeUnits": 31,
+      "PercentageCostTimeUnits": 0.0,
+      "ImportanceScale": 1.0,
+      "Crosshair": "GC-::-ui/crosshairs/crosshair_scoped",
+      "Accuracy": 165,
+      "Tooltip": false,
+      "$t": "114"
+     }
+    ],
+    "$t": "GCAbilityDefinitions"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/xo_mag_sniper_mk3.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/xo_mag_sniper_mk3_mask.png",
+    "$t": "Silhouette"
+   },
+   {
+    "value": "GC-::-item/weapon/human_gauss_sniper.prefab",
+    "addColliders": false,
+    "dontInstantiate": true,
+    "pool": false,
+    "$t": "Prototype"
+   },
+   {
+    "single": [
+     "GC-::-sfx/weapon/fire/fire_mag_sniper.ogg"
+    ],
+    "burst": [],
+    "empty": [
+     "GC-::-sfx/weapon/empty/empty_default.ogg"
+    ],
+    "reload": [
+     "GC-::-sfx/weapon/reload/reload_mag_precision_1.ogg"
+    ],
+    "meleeHit": [],
+    "meleeMiss": [],
+    "$t": "FireSounds"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/weapon/xo_mag_sniper_mk3.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

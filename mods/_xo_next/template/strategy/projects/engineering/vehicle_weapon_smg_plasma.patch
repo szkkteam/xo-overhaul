@@ -1,0 +1,71 @@
+{
+ "$version": 1,
+ "target": "template/strategy/projects/engineering/vehicle_weapon_smg_plasma.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<ProjectFSM>/EntryEffects/Finished/0/effects/0/To/$content",
+   "value": "ST-::-item/weapon/vehicle_smg_plasma.json"
+  },
+  {
+   "op": "add",
+   "path": "/_components/<ProjectFSM>/EntryEffects/Finished/0/effects/-",
+   "value": {
+    "From": {
+     "$content": "ST-::-item/weapon/xo_vehicle_smg_mag.json",
+     "$t": "ar_Template"
+    },
+    "To": {
+     "$content": "ST-::-item/weapon/vehicle_smg_plasma.json",
+     "$t": "ar_Template"
+    },
+    "$t": "UpgradeItemsEffect"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/_components/<ProjectFSM>/EntryEffects/Finished/0/effects/-",
+   "value": {
+    "From": {
+     "$content": "ST-::-item/ammo/xo_vehicle_smg_mag.json",
+     "$t": "ar_Template"
+    },
+    "To": {
+     "$content": "ST-::-item/ammo/vehicle_smg_plasma.json",
+     "$t": "ar_Template"
+    },
+    "$t": "UpgradeItemsEffect"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/_components/<ProjectFSM>/EntryEffects/Finished/0/effects/-",
+   "value": {
+    "From": {
+     "$content": "ST-::-item/weapon/xo_vehicle_smg_pulse.json",
+     "$t": "ar_Template"
+    },
+    "To": {
+     "$content": "ST-::-item/weapon/vehicle_smg_plasma.json",
+     "$t": "ar_Template"
+    },
+    "$t": "UpgradeItemsEffect"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/_components/<ProjectFSM>/EntryEffects/Finished/0/effects/-",
+   "value": {
+    "From": {
+     "$content": "ST-::-item/ammo/xo_vehicle_smg_pulse.json",
+     "$t": "ar_Template"
+    },
+    "To": {
+     "$content": "ST-::-item/ammo/vehicle_smg_plasma.json",
+     "$t": "ar_Template"
+    },
+    "$t": "UpgradeItemsEffect"
+   }
+  }
+ ]
+}

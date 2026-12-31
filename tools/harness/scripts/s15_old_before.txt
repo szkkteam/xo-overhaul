@@ -1,0 +1,29 @@
+# First half of the test of an older campaign: with mod _xo_slice13a (2.3.0). Then s15_old_after with the new one: --before _xo_slice13a:s15_old_before.txt
+# needs: strategy
+policy dialogs none
+wait 3
+cmd dialog.clear
+wait 3
+must cmd seat *
+cmd stats *
+must cmd man vet seat:1
+must cmd man two seat:2
+must cmd man three seat:3
+must cmd skill vet belt_fed
+must cmd skill two quick_pin
+must cmd skill three quickdraw_recon
+wait 1
+must cmd medal vet AwardForValor
+must cmd medal vet CruxSolaris
+must cmd award vet clear_mind
+must cmd medal two CrimsonHeart
+wait 1
+assert history? vet xo.medal.AwardForValor == 1
+assert gained? vet accuracy >= 4
+assert gained? vet hitPoints >= 3
+assert gained? vet timeUnits >= 0
+assert gained? two hitPoints >= 5
+assert gained? three timeUnits >= 3
+# prints the values once more
+save s15_old
+quit

@@ -1,0 +1,156 @@
+{
+ "idle": {
+  "frames": 40,
+  "min_z": {
+   "ArmsArmor": 0.836,
+   "BackArmor": 0.878,
+   "Body": 0.053,
+   "ChestShell": 0.843,
+   "Helmet": 1.265,
+   "LegsArmor": -0.017
+  },
+  "suit_edge_stretch_max": 1.962,
+  "suit_edge_compress_min": 0.135,
+  "worst_stretch": {
+   "frame": 18,
+   "rest_pos": [
+    0.328,
+    0.051,
+    0.978
+   ]
+  },
+  "foot_xy_drift_max_m": 0.002
+ },
+ "run": {
+  "frames": 16,
+  "min_z": {
+   "ArmsArmor": 0.719,
+   "BackArmor": 0.895,
+   "Body": 0.046,
+   "ChestShell": 0.783,
+   "Helmet": 1.199,
+   "LegsArmor": -0.048
+  },
+  "suit_edge_stretch_max": 1.98,
+  "suit_edge_compress_min": 0.05,
+  "worst_stretch": {
+   "frame": 11,
+   "rest_pos": [
+    0.327,
+    0.04,
+    0.985
+   ]
+  },
+  "foot_xy_drift_max_m": 0.429
+ },
+ "fire": {
+  "frames": 48,
+  "min_z": {
+   "ArmsArmor": 0.81,
+   "BackArmor": 0.878,
+   "Body": 0.053,
+   "ChestShell": 0.843,
+   "Helmet": 1.265,
+   "LegsArmor": -0.017
+  },
+  "suit_edge_stretch_max": 1.962,
+  "suit_edge_compress_min": 0.102,
+  "worst_stretch": {
+   "frame": 46,
+   "rest_pos": [
+    0.328,
+    0.051,
+    0.978
+   ]
+  },
+  "foot_xy_drift_max_m": 0.002
+ },
+ "crouch_fire": {
+  "frames": 90,
+  "min_z": {
+   "ArmsArmor": 0.428,
+   "BackArmor": 0.541,
+   "Body": 0.028,
+   "ChestShell": 0.454,
+   "Helmet": 0.889,
+   "LegsArmor": -0.034
+  },
+  "suit_edge_stretch_max": 1.961,
+  "suit_edge_compress_min": 0.085,
+  "worst_stretch": {
+   "frame": 89,
+   "rest_pos": [
+    0.328,
+    0.051,
+    0.978
+   ]
+  },
+  "foot_xy_drift_max_m": 0.074
+ },
+ "hit": {
+  "frames": 33,
+  "min_z": {
+   "ArmsArmor": 0.57,
+   "BackArmor": 0.825,
+   "Body": 0.053,
+   "ChestShell": 0.712,
+   "Helmet": 1.074,
+   "LegsArmor": -0.017
+  },
+  "suit_edge_stretch_max": 1.963,
+  "suit_edge_compress_min": 0.027,
+  "worst_stretch": {
+   "frame": 19,
+   "rest_pos": [
+    0.328,
+    0.051,
+    0.978
+   ]
+  },
+  "foot_xy_drift_max_m": 0.003
+ },
+ "death": {
+  "frames": 47,
+  "min_z": {
+   "ArmsArmor": -0.089,
+   "BackArmor": -0.459,
+   "Body": -0.114,
+   "ChestShell": -0.152,
+   "Helmet": -0.096,
+   "LegsArmor": -0.108
+  },
+  "suit_edge_stretch_max": 2.044,
+  "suit_edge_compress_min": 0.039,
+  "worst_stretch": {
+   "frame": 24,
+   "rest_pos": [
+    -0.0,
+    0.107,
+    0.967
+   ]
+  },
+  "foot_xy_drift_max_m": 0.666
+ },
+ "grenade": {
+  "frames": 43,
+  "min_z": {
+   "ArmsArmor": 0.549,
+   "BackArmor": 0.878,
+   "Body": 0.053,
+   "ChestShell": 0.787,
+   "Helmet": 1.145,
+   "LegsArmor": -0.017
+  },
+  "suit_edge_stretch_max": 2.176,
+  "suit_edge_compress_min": 0.067,
+  "worst_stretch": {
+   "frame": 21,
+   "rest_pos": [
+    0.163,
+    0.016,
+    1.103
+   ]
+  },
+  "foot_xy_drift_max_m": 0.356
+ }
+}

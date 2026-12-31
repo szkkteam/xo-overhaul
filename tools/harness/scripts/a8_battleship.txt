@@ -1,0 +1,60 @@
+# A8: how long does the alien turn take with the biggest crew (44, about a quarter of them dead from the crash), quiet and in a fight, at normal speed? Also A3 for the Battleship: whole crew, everybody on a tile of his own.
+# Mod: _xo_next alone. Lines with crew?, placed?, crewpick, turntime? need docs/live-tests.md, "Commands wanted", block A3-A8. Without turntime? the seconds are still in the log: "turn N after Xs".
+# crew? lines: python tools/xo_crews.py expect _xo_next <regex>  (Soldier difficulty, the harness default)
+# The limits below only catch a hang; whether 60 s quiet and 120 s in a fight hold is read from the log lines of turnwait? (needs next8). More would need a word with the user.
+# needs: strategy
+cmd hire soldier 8
+cmd crewpick sebillian
+cmd daylight day
+must mission crash_site/crash_site.battleship 400
+# why do 26 of 38 stay in the ship (live 18:50)? "tactics" lines, one per alien
+cmd xo_tac_trace on
+assert tactical?
+assert count? soldier == 16
+# a crash kills each alien with a chance of 25% (vanilla, UFOCrashSystem.KillAlienOnCrashLanding; not Mentarchs and Eternals): total? is the crew, count? the living
+assert total? alien >= 42
+assert total? alien <= 44
+assert count? alien >= 20
+assert crew? alien "andron.sniper=1,drone.cyberdrone_heavy=3,drone.gundrone=1,drone.gundrone_heavy=1,eternal.commander=1,mentarch.mentarch_heavy=2,psyon.alpha=2,psyon.elite=15,psyon.general=1,psyon.leader=1,psyon.noncom=1,psyon.praetorian=1,secton.elite=6,secton.noncom=4,secton.praetorian=2" "andron.sniper=1,brute.general=1,drone.gundrone_heavy=1,eternal.commander=1,mantid.elite=9,mantid.noncom=3,mentarch.mentarch_heavy=2,reaper.alpha=6,reaper.elite=1,sebillian.alpha=2,sebillian.elite=14,sebillian.leader=1,sebillian.noncom=1,sebillian.praetorian=1" "andron.alpha=1,andron.elite=6,andron.praetorian=1,andron.sniper=1,brute.general=1,drone.gundrone_heavy=1,eternal.commander=1,mentarch.mentarch_heavy=2,servitor.elite=3,servitor.servitor_heavy=6,wraith.alpha=2,wraith.elite=13,wraith.leader=1,wraith.noncom=4,wraith.praetorian=1"
+assert placed? soldier
+assert placed? alien
+cmd units alien
+cmd focus soldier:0
+wait 1
+assert visible? soldier:0
+shot start
+# nobody of ours may fall: the lines below count on soldier:0 to soldier:2
+cmd hp soldier:* 3000
+log quiet turn
+cmd tu soldier:* 0
+endturn 1 600
+assert turn? >= 2
+# all sides at normal speed (2026-12-23: 244 s, 79 of them local soldiers); turnwait? = what the player waits for the aliens (56 s then, aim 60)
+assert turntime? <= 400
+assert turnwait? alien <= 90
+assert crew? alien "andron.sniper=1,brute.general=1,drone.gundrone_heavy=1,eternal.commander=1,mantid.elite=9,mantid.noncom=3,mentarch.mentarch_heavy=2,reaper.alpha=6,reaper.elite=1,sebillian.alpha=2,sebillian.elite=14,sebillian.leader=1,sebillian.noncom=1,sebillian.praetorian=1" "andron.sniper=1,biter.biter=1,brute.general=1,drone.gundrone_heavy=1,eternal.commander=1,mantid.elite=9,mantid.noncom=3,mentarch.mentarch_heavy=2,reaper.alpha=6,reaper.elite=1,sebillian.alpha=2,sebillian.elite=14,sebillian.leader=1,sebillian.noncom=1,sebillian.praetorian=1" "andron.sniper=1,biter.biter=2,brute.general=1,drone.gundrone_heavy=1,eternal.commander=1,mantid.elite=9,mantid.noncom=3,mentarch.mentarch_heavy=2,reaper.alpha=6,reaper.elite=1,sebillian.alpha=2,sebillian.elite=14,sebillian.leader=1,sebillian.noncom=1,sebillian.praetorian=1" "andron.sniper=1,biter.biter=3,brute.general=1,drone.gundrone_heavy=1,eternal.commander=1,mantid.elite=9,mantid.noncom=3,mentarch.mentarch_heavy=2,reaper.alpha=6,reaper.elite=1,sebillian.alpha=2,sebillian.elite=14,sebillian.leader=1,sebillian.noncom=1,sebillian.praetorian=1" "andron.sniper=1,biter.biter=4,brute.general=1,drone.gundrone_heavy=1,eternal.commander=1,mantid.elite=9,mantid.noncom=3,mentarch.mentarch_heavy=2,reaper.alpha=6,reaper.elite=1,sebillian.alpha=2,sebillian.elite=14,sebillian.leader=1,sebillian.noncom=1,sebillian.praetorian=1" "andron.sniper=1,biter.biter=5,brute.general=1,drone.gundrone_heavy=1,eternal.commander=1,mantid.elite=9,mantid.noncom=3,mentarch.mentarch_heavy=2,reaper.alpha=6,reaper.elite=1,sebillian.alpha=2,sebillian.elite=14,sebillian.leader=1,sebillian.noncom=1,sebillian.praetorian=1" "andron.sniper=1,biter.biter=6,brute.general=1,drone.gundrone_heavy=1,eternal.commander=1,mantid.elite=9,mantid.noncom=3,mentarch.mentarch_heavy=2,reaper.alpha=6,reaper.elite=1,sebillian.alpha=2,sebillian.elite=14,sebillian.leader=1,sebillian.noncom=1,sebillian.praetorian=1" "andron.sniper=1,biter.biter=7,brute.general=1,drone.gundrone_heavy=1,eternal.commander=1,mantid.elite=9,mantid.noncom=3,mentarch.mentarch_heavy=2,reaper.alpha=6,reaper.elite=1,sebillian.alpha=2,sebillian.elite=14,sebillian.leader=1,sebillian.noncom=1,sebillian.praetorian=1" "andron.sniper=1,biter.biter=8,brute.general=1,drone.gundrone_heavy=1,eternal.commander=1,mantid.elite=9,mantid.noncom=3,mentarch.mentarch_heavy=2,reaper.alpha=6,reaper.elite=1,sebillian.alpha=2,sebillian.elite=14,sebillian.leader=1,sebillian.noncom=1,sebillian.praetorian=1" "andron.sniper=1,biter.biter=9,brute.general=1,drone.gundrone_heavy=1,eternal.commander=1,mantid.elite=9,mantid.noncom=3,mentarch.mentarch_heavy=2,reaper.alpha=6,reaper.elite=1,sebillian.alpha=2,sebillian.elite=14,sebillian.leader=1,sebillian.noncom=1,sebillian.praetorian=1" "andron.sniper=1,biter.biter=10,brute.general=1,drone.gundrone_heavy=1,eternal.commander=1,mantid.elite=9,mantid.noncom=3,mentarch.mentarch_heavy=2,reaper.alpha=6,reaper.elite=1,sebillian.alpha=2,sebillian.elite=14,sebillian.leader=1,sebillian.noncom=1,sebillian.praetorian=1" "andron.sniper=1,biter.biter=11,brute.general=1,drone.gundrone_heavy=1,eternal.commander=1,mantid.elite=9,mantid.noncom=3,mentarch.mentarch_heavy=2,reaper.alpha=6,reaper.elite=1,sebillian.alpha=2,sebillian.elite=14,sebillian.leader=1,sebillian.noncom=1,sebillian.praetorian=1" "andron.sniper=1,biter.biter=12,brute.general=1,drone.gundrone_heavy=1,eternal.commander=1,mantid.elite=9,mantid.noncom=3,mentarch.mentarch_heavy=2,reaper.alpha=6,reaper.elite=1,sebillian.alpha=2,sebillian.elite=14,sebillian.leader=1,sebillian.noncom=1,sebillian.praetorian=1" "andron.sniper=1,biter.biter=13,brute.general=1,drone.gundrone_heavy=1,eternal.commander=1,mantid.elite=9,mantid.noncom=3,mentarch.mentarch_heavy=2,reaper.alpha=6,reaper.elite=1,sebillian.alpha=2,sebillian.elite=14,sebillian.leader=1,sebillian.noncom=1,sebillian.praetorian=1" "andron.sniper=1,biter.biter=14,brute.general=1,drone.gundrone_heavy=1,eternal.commander=1,mantid.elite=9,mantid.noncom=3,mentarch.mentarch_heavy=2,reaper.alpha=6,reaper.elite=1,sebillian.alpha=2,sebillian.elite=14,sebillian.leader=1,sebillian.noncom=1,sebillian.praetorian=1" "andron.sniper=1,biter.biter=15,brute.general=1,drone.gundrone_heavy=1,eternal.commander=1,mantid.elite=9,mantid.noncom=3,mentarch.mentarch_heavy=2,reaper.alpha=6,reaper.elite=1,sebillian.alpha=2,sebillian.elite=14,sebillian.leader=1,sebillian.noncom=1,sebillian.praetorian=1" "andron.sniper=1,biter.biter=16,brute.general=1,drone.gundrone_heavy=1,eternal.commander=1,mantid.elite=9,mantid.noncom=3,mentarch.mentarch_heavy=2,reaper.alpha=6,reaper.elite=1,sebillian.alpha=2,sebillian.elite=14,sebillian.leader=1,sebillian.noncom=1,sebillian.praetorian=1" "andron.sniper=1,drone.cyberdrone_heavy=3,drone.gundrone=1,drone.gundrone_heavy=1,eternal.commander=1,mentarch.mentarch_heavy=2,psyon.alpha=2,psyon.elite=15,psyon.general=1,psyon.leader=1,psyon.noncom=1,psyon.praetorian=1,secton.elite=6,secton.noncom=4,secton.praetorian=2" "andron.alpha=1,andron.elite=6,andron.praetorian=1,andron.sniper=1,brute.general=1,drone.gundrone_heavy=1,eternal.commander=1,mentarch.mentarch_heavy=2,servitor.elite=3,servitor.servitor_heavy=6,wraith.alpha=2,wraith.elite=13,wraith.leader=1,wraith.noncom=4,wraith.praetorian=1"
+assert placed? alien
+# a fight: three soldiers next to three different parts of the crew
+log fight, turn 1
+cmd put soldier:0 free:alien:5
+cmd put soldier:1 free:alien:15
+cmd put soldier:2 free:alien:25
+cmd heal
+cmd tu soldier:* 0
+endturn 1 600
+assert turntime? <= 400
+assert turnwait? alien <= 180
+log fight, turn 2, with our reaction fire
+cmd put soldier:0 free:alien:5
+cmd put soldier:1 free:alien:12
+cmd put soldier:2 free:alien:18
+cmd heal
+endturn 1 600
+assert turntime? <= 400
+# aim 120, measured 93 and 129 on 2026-12-23
+assert turnwait? alien <= 180
+assert turn? >= 4
+assert placed? alien
+shot after_fight
+assert nofail?
+quit

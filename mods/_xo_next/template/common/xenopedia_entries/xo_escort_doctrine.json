@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_escort_doctrine",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Escort Doctrine",
+    "$t": "Name"
+   },
+   {
+    "$content": "Alien fighters do not hunt us, they guard something. Whoever wants to catch what they are guarding has to get past them first. This study is the groundwork for our next aircraft: the Corsair, a dogfighter, the AWACS, a flying radar, and the Z-1 prototype.\n\nGroundwork for: Corsair Dogfighter, AWACS and Prototype Z-1",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_escort_doctrine.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_escort_doctrine.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 256.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_alien_technology.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

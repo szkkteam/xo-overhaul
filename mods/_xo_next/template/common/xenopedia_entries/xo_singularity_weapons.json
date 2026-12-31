@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_singularity_weapons",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Singularity Weapons",
+    "$t": "Name"
+   },
+   {
+    "$content": "A shell that falls into itself does not need to hit anything in particular. The workshop can now build the Singularity Mech Gun, the heaviest gun we have for a mech, and the Singularity Torpedo for our aircraft, and each of them takes a Singularity Core. Only an URSA at full power can carry the gun.\n\nUnlocks: Singularity Mech Gun\nUnlocks: Singularity Torpedoes",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_singularity_weapons.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_singularity_weapons.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 331.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_xenonaut_vehicles.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

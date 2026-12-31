@@ -1,0 +1,152 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/projects/research/research_duration0.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_cleaner_arsenal",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Cleaner Arsenal",
+    "$t": "Name"
+   },
+   {
+    "$content": "The Cleaners who held the ATLAS base carried short automatic weapons with the serial numbers ground off. Stripping a few of them down tells us how to build a compact submachine gun of our own. Close-quarters teams will finally have something better than a pistol.\n\nYou get: Ballistic Sub-Machine Gun, unlimited supply",
+    "$t": "Description"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 8000.0,
+    "$t": "ProgressPoints"
+   },
+   {
+    "$content": [
+     {
+      "Operator": "Any",
+      "Number": 0,
+      "selector": {
+       "Player": "xenonauts",
+       "$t": "PlayerSe"
+      },
+      "prerequisites": [
+       {
+        "Selector": {
+         "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+         "$t": "GEntitySe"
+        },
+        "Quantity": 0,
+        "Item": {
+         "$content": "ST-::-item/corpse/corpse_cleaner_agent.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": false,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Unlocks",
+        "$t": "AggregateItemsPq"
+       },
+       {
+        "Selector": {
+         "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+         "$t": "GEntitySe"
+        },
+        "Quantity": 0,
+        "Item": {
+         "$content": "ST-::-item/corpse/captured_cleaner_agent.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": false,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Unlocks",
+        "$t": "AggregateItemsPq"
+       }
+      ],
+      "Variant": "Unlocks",
+      "$t": "ADelegatePq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/cleaner_2.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 5.0,
+    "$t": "SortOrder"
+   },
+   {
+    "TriggerEffects": {},
+    "EntryEffects": {
+     "Finished": [
+      {
+       "selector": {
+        "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+        "$t": "GEntitySe"
+       },
+       "effects": [
+        {
+         "Quantity": Infinity,
+         "Rounding": "None",
+         "Item": {
+          "$content": "ST-::-item/weapon/ballistic_smg.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "DeltaItemEffect"
+        }
+       ],
+       "$t": "AManyDelegateEffect"
+      },
+      {
+       "selector": {
+        "Tag": "Xenonauts.Common.CampaignTag",
+        "$t": "TaggedEntitySe"
+       },
+       "effects": [
+        {
+         "Quantity": Infinity,
+         "Item": {
+          "$content": "ST-::-item/weapon/ballistic_smg.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "AddItemToGeoBaseRequisitionEffect"
+        }
+       ],
+       "$t": "ADelegateEffect"
+      }
+     ]
+    },
+    "ExitEffects": {},
+    "Prerequisites": {},
+    "State": "Setup",
+    "$t": "ProjectFSM"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

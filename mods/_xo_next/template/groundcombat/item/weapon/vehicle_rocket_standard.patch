@@ -1,0 +1,76 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/weapon/vehicle_rocket_standard.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/Shots",
+   "value": 1
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/Accuracy",
+   "value": 120
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/PercentageCostTimeUnits",
+   "value": 50.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/1/Shots",
+   "value": 3
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/1/Accuracy",
+   "value": 120
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/1/PercentageCostTimeUnits",
+   "value": 60.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<GCAbilityDefinitions>/$content",
+   "value": [
+    {
+     "FireMode": "normal",
+     "Trajectory": "Straight",
+     "NoMoveAccuracyBonus": false,
+     "Ik": true,
+     "ConsumesAmmo": true,
+     "Shots": 1,
+     "ShotsDelay": 0.1,
+     "Name": "Normal Shot",
+     "AbsoluteCostTimeUnits": 26,
+     "PercentageCostTimeUnits": 0.0,
+     "ImportanceScale": 1.0,
+     "Crosshair": "GC-::-ui/crosshairs/crosshair_normal",
+     "Accuracy": 120,
+     "Tooltip": false,
+     "$t": "114"
+    },
+    {
+     "FireMode": "burst3",
+     "Trajectory": "Straight",
+     "NoMoveAccuracyBonus": false,
+     "Ik": true,
+     "ConsumesAmmo": true,
+     "Shots": 3,
+     "ShotsDelay": 0.1,
+     "Name": "Salvo Fire",
+     "AbsoluteCostTimeUnits": 31,
+     "PercentageCostTimeUnits": 0.0,
+     "ImportanceScale": 0.84,
+     "Crosshair": "GC-::-ui/crosshairs/crosshair_burst3.prefab",
+     "Accuracy": 120,
+     "Tooltip": false,
+     "$t": "114"
+    }
+   ]
+  }
+ ]
+}

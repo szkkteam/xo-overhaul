@@ -1,0 +1,139 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/projects/engineering/engineering_duration1.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_armour_fox",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 75.0,
+    "$t": "ProgressPoints"
+   },
+   {
+    "$content": "Fox Armour",
+    "$t": "Name"
+   },
+   {
+    "$content": "Produces one suit of Fox Armour, a light sealed suit that protects a soldier from gas, heat and, to a degree, energy weapons.",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/engineering/soldier_armour_xo_fox.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Operator": "All",
+      "Number": 0,
+      "selector": {
+       "Player": "xenonauts",
+       "$t": "PlayerSe"
+      },
+      "prerequisites": [
+       {
+        "value": 20000.0,
+        "Variant": "Cost",
+        "$t": "CashPq"
+       }
+      ],
+      "Variant": "Cost",
+      "$t": "ADelegatePq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_armour_fox.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     },
+     {
+      "Operator": "All",
+      "Number": 0,
+      "selector": {
+       "Target": null,
+       "$t": "MyGeoBaseSe"
+      },
+      "prerequisites": [
+       {
+        "Quantity": 4,
+        "Item": {
+         "$content": "ST-::-item/alloys.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": true,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Cost",
+        "$t": "ItemsPq"
+       }
+      ],
+      "Variant": "Cost",
+      "$t": "ADelegatePq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "TriggerEffects": {},
+    "EntryEffects": {
+     "Finished": [
+      {
+       "selector": {
+        "Target": null,
+        "$t": "MyGeoBaseSe"
+       },
+       "effects": [
+        {
+         "Quantity": 1.0,
+         "Rounding": "None",
+         "Item": {
+          "$content": "ST-::-item/armour/human/xenonaut/xo_fox.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "DeltaItemEffect"
+        }
+       ],
+       "$t": "ADelegateEffect"
+      }
+     ]
+    },
+    "ExitEffects": {},
+    "Prerequisites": {},
+    "State": "Setup",
+    "$t": "ProjectFSM"
+   },
+   {
+    "$content": [
+     {
+      "$content": "ST-::-sort_categories/project/engineering/soldier_armour.json",
+      "$t": "ar_Template"
+     }
+    ],
+    "$t": "SortCategoriesReference"
+   },
+   {
+    "$content": 269.0,
+    "$t": "SortOrder"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

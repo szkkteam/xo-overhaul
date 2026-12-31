@@ -1,0 +1,90 @@
+# What belongs in git: the mod itself, our own sources (code, scripts, models, painted textures, balance tables) and
+# the docs. Not: the game's data, builds, copies, and pictures that a script here draws again.
+
+# the game's own data (docs/tools.md says how to get it again)
+reference/vanilla/
+reference/decompiled/
+reference/assets/
+reference/asset-index.tsv
+art/_reference/
+
+# copies of the mod: the release is made from mods/_xo_next by tools/xo_release.py
+mods/xo_overhaul/
+mods/_*/
+!mods/_xo_next/
+mods/*/.deploy.json
+
+# builds. The mod's DLL and asset bundles stay in git: the game loads them
+mods/**/obj/
+mods/**/bin/
+*.pdb
+__pycache__/
+unity/X2ModKit/Library/
+unity/X2ModKit/Temp/
+unity/X2ModKit/Logs/
+unity/X2ModKit/Build/
+unity/X2ModKit/UserSettings/
+unity/X2ModKit/obj/
+*.csproj
+*.sln
+# project files of our code mods are sources
+!mods/**/*.csproj
+art/*/bundle/
+
+# test harness: its DLL is a copy of mods/xo_autotest, the rest is what a run writes
+tools/harness/next*/
+tools/harness/xo_*/
+tools/harness/player_*.log
+tools/harness/results/
+tools/harness/shots/
+tools/harness/backup/
+tools/harness/*.out
+tools/harness/display_dirty.json
+tools/harness/guard.log
+
+# review pictures, animations and scratch of the art scripts
+art/**/renders/
+art/**/tmp/
+art/**/*.gif
+*.blend1
+art/*/raw/
+art/xo_slice7_air/*.png
+
+# finished pictures the art scripts draw; what ships is in mods/_xo_next/texture
+art/*/icons/*.png
+art/xo_enemies/corpses/icons/
+art/xo_slice4_items/icons/hangar_portraits/
+art/xo_slice4_units/pictures/
+art/xo_slice4_units/textures/
+art/xo_slice5_armour/textures/
+art/xo_slice5_units/pictures/
+art/xo_slice5_units/textures/
+art/xo_slice6_units/textures/*
+!art/xo_slice6_units/textures/timberwolf_armour/
+art/xo_slice7_air/*/export/
+art/xo_slice7_air/tier4/out/
+art/xo_slice8_officers/textures/
+art/xo_weapons_division/cores/*.png
+art/xo_weapons_division/textures/alien/
+art/xo_xenopedia/hangar/
+art/xo_xenopedia/pages/
+
+# the game's skeleton and body, taken out by art/xo_slice6_units/src/rig.py
+art/xo_slice6_units/armour/ref/body.*
+
+# other people's work: stays on this disk, never in this public repository
+docs/xdivision/csv/
+art/xo_enemies/harridan/rig/psyon_officer_anim.json
+art/xo_enemies/harridan/rig/prop/alien_plasma_rifle_diffuse_fusion.png
+art/xo_enemies/harridan/rig/prop/polySurface*.obj
+art/xo_enemies/harridan/ref/psyon_textures_2048_preview.png
+art/xo_enemies/harridan/ref/psyon_x2_reference_sheet.png
+art/xo_enemies/harridan/ref/psyon_prefab_dump.txt
+art/xo_slice4_units/gun/ref/alien_magnetic_lmg.png
+art/xo_slice6_units/armour/ref/body_views.png
+
+# this machine only
+.claude/settings.local.json
+.codex/skills
+.codex/agents
+.agents/

@@ -1,0 +1,184 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/projects/research/research_duration0.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_terror_afteraction",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "After-Action: Terror",
+    "$t": "Name"
+   },
+   {
+    "$content": "The first attack on a city taught us more than a year of staff papers. Civilians run towards soldiers, soldiers stop to help them, and the enemy counts on both. New drills keep our people moving, and the regions are grateful to see them.\n\nFunding: +$5,000 from every region we hold\nTraining: our soldiers improve faster",
+    "$t": "Description"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 8000.0,
+    "$t": "ProgressPoints"
+   },
+   {
+    "$content": [
+     {
+      "Operator": "Any",
+      "Number": 0,
+      "selector": {
+       "Player": "xenonauts",
+       "$t": "PlayerSe"
+      },
+      "prerequisites": [
+       {
+        "Selector": {
+         "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+         "$t": "GEntitySe"
+        },
+        "Quantity": 0,
+        "Item": {
+         "$content": "ST-::-item/corpse/corpse_reaper.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": false,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Unlocks",
+        "$t": "AggregateItemsPq"
+       },
+       {
+        "Selector": {
+         "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+         "$t": "GEntitySe"
+        },
+        "Quantity": 0,
+        "Item": {
+         "$content": "ST-::-item/corpse/captured_reaper.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": false,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Unlocks",
+        "$t": "AggregateItemsPq"
+       },
+       {
+        "Selector": {
+         "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+         "$t": "GEntitySe"
+        },
+        "Quantity": 0,
+        "Item": {
+         "$content": "ST-::-item/corpse/corpse_cyberdrone.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": false,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Unlocks",
+        "$t": "AggregateItemsPq"
+       }
+      ],
+      "Variant": "Unlocks",
+      "$t": "ADelegatePq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_suppression_study.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_ballistics_lab.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 5.0,
+    "$t": "SortOrder"
+   },
+   {
+    "TriggerEffects": {},
+    "EntryEffects": {
+     "Finished": [
+      {
+       "selector": {
+        "Player": "xenonauts",
+        "$t": "PlayerSe"
+       },
+       "effects": [
+        {
+         "ComponentType": "Xenonauts.Strategy.Components.TrainingPointProduction",
+         "OperationType": "Additive",
+         "Minimum": 0.0,
+         "MinimumRounding": "None",
+         "Value": 0.25,
+         "ValueRounding": "None",
+         "Maximum": 0.0,
+         "MaximumRounding": "None",
+         "$t": "DeltaRangeEffect"
+        }
+       ],
+       "$t": "ADelegateEffect"
+      },
+      {
+       "selector": {
+        "Targets": [
+         "NorthAmerica",
+         "WesternEurope",
+         "Africa",
+         "LatinAmerica",
+         "SovietUnion",
+         "AsiaPacific"
+        ],
+        "IncludeLostRegions": false,
+        "$t": "RegionsSe"
+       },
+       "effects": [
+        {
+         "ComponentType": "Xenonauts.Strategy.Components.FlatRelationsFunding",
+         "OperationType": "Additive",
+         "Minimum": 0.0,
+         "MinimumRounding": "None",
+         "Value": 5000.0,
+         "ValueRounding": "None",
+         "Maximum": 0.0,
+         "MaximumRounding": "None",
+         "$t": "DeltaRangeEffect"
+        }
+       ],
+       "$t": "AManyDelegateEffect"
+      }
+     ]
+    },
+    "ExitEffects": {},
+    "Prerequisites": {},
+    "State": "Setup",
+    "$t": "ProjectFSM"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

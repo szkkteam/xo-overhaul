@@ -1,0 +1,38 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/items/grenade.json",
+   "$t": "ar_Template"
+  },
+  "Name": "alien_beacon",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Lance Beacon",
+    "$t": "Name"
+   },
+   {
+    "$content": 103.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "ExcludeFromArmory,Transferable,Sellable",
+    "$t": "SItemMeta"
+   },
+   {
+    "$content": "Calls an alien lance down on the marked tiles: they glow violet, and we have one turn to leave them. We cannot use a captured one, but our scientists can learn from it how to build markers of our own.",
+    "$t": "Description"
+   },
+   {
+    "$content": 5000.0,
+    "$t": "SellPrice"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

@@ -1,0 +1,7 @@
+{
+  "_doc": "What the module 'aispeed' (modules.json) computes faster than the game, with the same values. false = the game computes that itself. sight: how far each tile can see. distance: steps from each tile to the nearest enemy, friend and to the unit itself. hazardPath: ways through fire, gas and smoke. noHazard: no search for such ways where none of it is within reach. After an error a part leaves its work to the game until the next start.",
+  "sight": true,
+  "distance": true,
+  "hazardPath": true,
+  "noHazard": true
+}

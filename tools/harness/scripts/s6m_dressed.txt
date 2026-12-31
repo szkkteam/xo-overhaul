@@ -1,0 +1,124 @@
+# The player's way to both machines: finished in the workshop, dressed from the stores as in the armoury, flown to a mission. There: name, portrait, chosen weapon, magazine, plates, health. Hurt, won, home. Mod: from _xo_slice10b (code 1.14.1): older ones crash at the plates of the URSA
+# Run with --timeout 700. New commands of the harness: dress, wears?, hud?
+# needs: strategy
+cmd nogameover
+cmd xo_module tactics off
+cmd cash 9000000
+cmd hire engineer 5
+cmd project.force research/xo_apc_mastiff
+cmd project.force research/xo_mech_ursa
+cmd project.force research/xo_mech_guns_rail
+cmd project.force research/xo_vehicle_plates
+cmd give alloys 60
+cmd give alenium 60
+cmd give alloys_ultradense 4
+cmd give corpse_xo_goliath 1
+cmd give corpse_xo_andron_elite 2
+wait 0.5
+# 1. both built: price, queue, delivery
+must cmd project.start engineering/xo_apc_mastiff
+must cmd project.start engineering/xo_mech_ursa
+wait 0.5
+cmd research
+wait 2
+cmd research
+wait 2
+must assert own? xo_apc_mastiff == 1
+must assert own? xo_mech_ursa == 1
+assert homehp? ^Mastiff == 250
+assert homehp? ^URSA == 480
+# 2. plates for both and the rotary gun for the mech, out of the stores
+cmd give xo_mastiff_composite 1
+cmd give xo_ursa_composite 1
+cmd give xo_mech_gun_rail 1
+# the project gives two cells with the gun
+cmd give xo_mech_cell_rail 2
+wait 0.5
+section dress
+cmd dress ^Mastiff armour xo_mastiff_composite
+wait 1
+cmd dress ^URSA armour xo_ursa_composite
+wait 1
+cmd dress ^URSA primary xo_mech_gun_rail
+wait 0.5
+section flight
+cmd unseat 3
+wait 0.5
+must cmd seat ^Mastiff
+must cmd seat ^URSA
+wait 0.5
+must assert aboard? ^Mastiff == 1
+must assert aboard? ^URSA == 1
+must cmd note soldiers
+must mission terror/terror.tier0
+must cmd nowin on
+cmd reveal
+cmd tu alien:* 0
+must assert exists? ^Mastiff
+must assert exists? ^URSA
+cmd name apc ^Mastiff
+cmd name ursa ^URSA
+wait 1
+section mastiff
+assert xo_machine? apc mastiff
+assert hp? apc == 250
+assert armour? apc == 55
+assert wears? apc xo_mastiff_composite
+assert hand? apc .
+assert ammo? apc > 0
+cmd info apc
+cmd select apc
+cmd focus apc
+wait 1
+assert selected? apc
+assert hud? name Mastiff-
+# the portrait: look at the picture, a loose PNG has no name in the game
+shot mastiff_selected
+section ursa
+assert xo_machine? ursa ursa
+assert hp? ursa == 480
+assert armour? ursa == 60
+assert wears? ursa xo_ursa_composite
+assert hand? ursa xo_mech_gun_rail
+assert ammo? ursa > 0
+cmd info ursa
+cmd select ursa
+cmd focus ursa
+wait 1
+assert selected? ursa
+assert hud? name URSA-
+shot ursa_selected
+# and the gun fires
+cmd spawn ^sebillian.default.leader.default$ alien far:ursa:3 as t
+cmd tu t 0
+cmd tu ursa max
+fire ursa t
+assert fired?
+assert ammoused? >= 20
+shot rotary
+cmd kill t
+wait 2
+section home
+cmd hp apc 150
+cmd hp ursa 300
+wait 1
+assert hp? apc == 150
+assert hp? ursa == 300
+cmd note apc
+cmd note ursa
+win
+assert won? == 1
+# before the landing the damage is still there, after it the game heals machines completely (StrikeTeamSystem.ReturnStrikeTeam, FullRecover)
+assert homehp? apc == 150
+assert homehp? ursa == 300
+days 1
+assert own? xo_apc_mastiff == 1
+assert own? xo_mech_ursa == 1
+assert aboard? apc == 1
+assert aboard? ursa == 1
+assert homehp? apc == 250
+assert homehp? ursa == 480
+assert kept? apc
+assert kept? ursa
+assert nofail?
+quit

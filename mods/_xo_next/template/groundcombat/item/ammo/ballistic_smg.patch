@@ -1,0 +1,16 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/ammo/ballistic_smg.json",
+ "operations": [
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "_min": 0.0,
+    "_val": 30.0,
+    "_max": 30.0,
+    "$t": "Shots"
+   }
+  }
+ ]
+}

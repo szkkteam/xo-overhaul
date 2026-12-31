@@ -1,0 +1,131 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/projects/research/research_duration0.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_salvage_protocol",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Field Salvage Protocol",
+    "$t": "Name"
+   },
+   {
+    "$content": "Alien weapons fall apart when their owners die, and until now we swept the pieces into a bin. A proper recovery drill lets us sort usable alloy from slag before it leaves the site. The first sweep of our own stores already pays for the work.\n\nYou get: 12 Alien Alloys for every base",
+    "$t": "Description"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 8000.0,
+    "$t": "ProgressPoints"
+   },
+   {
+    "$content": [
+     {
+      "Operator": "Any",
+      "Number": 0,
+      "selector": {
+       "Player": "xenonauts",
+       "$t": "PlayerSe"
+      },
+      "prerequisites": [
+       {
+        "Selector": {
+         "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+         "$t": "GEntitySe"
+        },
+        "Quantity": 0,
+        "Item": {
+         "$content": "ST-::-item/weapon/alien_magnetic_weapon.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": false,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Unlocks",
+        "$t": "AggregateItemsPq"
+       },
+       {
+        "Selector": {
+         "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+         "$t": "GEntitySe"
+        },
+        "Quantity": 0,
+        "Item": {
+         "$content": "ST-::-item/datacore_mimic.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": false,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Unlocks",
+        "$t": "AggregateItemsPq"
+       }
+      ],
+      "Variant": "Unlocks",
+      "$t": "ADelegatePq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/resource_alien_alloys.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 5.0,
+    "$t": "SortOrder"
+   },
+   {
+    "TriggerEffects": {},
+    "EntryEffects": {
+     "Finished": [
+      {
+       "selector": {
+        "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+        "$t": "GEntitySe"
+       },
+       "effects": [
+        {
+         "Quantity": 12.0,
+         "Rounding": "None",
+         "Item": {
+          "$content": "ST-::-item/alloys.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "DeltaItemEffect"
+        }
+       ],
+       "$t": "AManyDelegateEffect"
+      }
+     ]
+    },
+    "ExitEffects": {},
+    "Prerequisites": {},
+    "State": "Setup",
+    "$t": "ProjectFSM"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

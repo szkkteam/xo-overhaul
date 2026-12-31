@@ -1,0 +1,170 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/projects/research/research_duration0.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_singularity_harness",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Singularity Harness",
+    "$t": "Name"
+   },
+   {
+    "$content": "A Singularity Core is a hole that somebody taught to sit still, and the harness is what does the teaching. The workshop can now build a Plasma Reactor for the Phantom H4 and Gemini H4 (20% more fuel, 7 more power, faster armour repair), and all research is 5% faster. The cores come from Battleships and twelve different builds need one each, so do not sell them.\n\nYou can then build: Plasma Reactor\nResearch speed: +5%",
+    "$t": "Description"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 6000.0,
+    "$t": "ProgressPoints"
+   },
+   {
+    "$content": [
+     {
+      "Operator": "Any",
+      "Number": 0,
+      "selector": {
+       "Player": "xenonauts",
+       "$t": "PlayerSe"
+      },
+      "prerequisites": [
+       {
+        "Selector": {
+         "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+         "$t": "GEntitySe"
+        },
+        "Quantity": 0,
+        "Item": {
+         "$content": "ST-::-item/alien_singularity_core.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": false,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Unlocks",
+        "$t": "AggregateItemsPq"
+       },
+       {
+        "Selector": {
+         "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+         "$t": "GEntitySe"
+        },
+        "Quantity": 0,
+        "Item": {
+         "$content": "ST-::-item/datacore_battleship.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": false,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Unlocks",
+        "$t": "AggregateItemsPq"
+       }
+      ],
+      "Variant": "Unlocks",
+      "$t": "ADelegatePq"
+     },
+     {
+      "Operator": "Any",
+      "Number": 0,
+      "Children": [
+       {
+        "Project": {
+         "$content": "ST-::-projects/research/xo_int_leader_sebillian.json",
+         "$t": "ar_Template"
+        },
+        "Status": "Finished",
+        "Variant": "Unlocks",
+        "$t": "ProjectPq"
+       },
+       {
+        "Project": {
+         "$content": "ST-::-projects/research/xo_int_leader_wraith.json",
+         "$t": "ar_Template"
+        },
+        "Status": "Finished",
+        "Variant": "Unlocks",
+        "$t": "ProjectPq"
+       },
+       {
+        "Project": {
+         "$content": "ST-::-projects/research/xo_int_leader_psyon.json",
+         "$t": "ar_Template"
+        },
+        "Status": "Finished",
+        "Variant": "Unlocks",
+        "$t": "ProjectPq"
+       }
+      ],
+      "Variant": "Unlocks",
+      "$t": "LogicPq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_fusion_reactor.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "TriggerEffects": {},
+    "EntryEffects": {
+     "Finished": [
+      {
+       "selector": {
+        "Target": {
+         "$content": "NL-::-global_variables/research_point_generation_multiplier.json",
+         "$t": "ar_Template"
+        },
+        "$t": "GlobalVariableEntitySe"
+       },
+       "effects": [
+        {
+         "SourceSelector": {
+          "$t": "IdentitySe"
+         },
+         "TargetSelector": {
+          "$t": "IdentitySe"
+         },
+         "UniqueKeyOverride": false,
+         "Modifier": {
+          "ComponentType": "Artitas.Components.FloatComponent",
+          "OperationType": "Additive",
+          "Value": 0.05,
+          "Precedence": 0,
+          "UniqueKey": false,
+          "$t": "32"
+         },
+         "$t": "EntityModifierEffect"
+        }
+       ],
+       "$t": "ADelegateEffect"
+      }
+     ]
+    },
+    "ExitEffects": {},
+    "Prerequisites": {},
+    "State": "Setup",
+    "$t": "ProjectFSM"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

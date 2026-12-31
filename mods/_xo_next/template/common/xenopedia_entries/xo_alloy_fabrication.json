@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_alloy_fabrication",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Alloy Fabrication",
+    "$t": "Name"
+   },
+   {
+    "$content": "We have been cutting parts out of wreckage like scavengers. An enemy officer has now described the furnace that makes the metal in the first place. Our copy pours 30 Alien Alloys in its first run, and with better tools on every bench all research goes a little faster.\n\nDelivered to every base: 30 Alien Alloys\nResearch speed: +5%",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/research_nanofabrication.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_alloy_fabrication.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 226.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_alien_technology.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

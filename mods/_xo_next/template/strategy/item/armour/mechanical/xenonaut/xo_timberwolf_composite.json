@@ -1,0 +1,30 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/items/armour/xenonaut.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_timberwolf_composite",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Timberwolf Composite Plates",
+    "$t": "Name"
+   },
+   {
+    "$content": "ExcludeFromBaseStoresSell,Transferable",
+    "$t": "SItemMeta"
+   },
+   {
+    "$content": [],
+    "$t": "InventorySlotAddEffects"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

@@ -1,0 +1,38 @@
+{
+  "version": "0.1.0",
+  "asset": {
+    "Parent": {
+      "$content": "ST-::-masters/items/corpse.json",
+      "$t": "ar_Template"
+    },
+    "Name": "corpse_xo_broodling",
+    "_components": [
+      {
+        "$content": [],
+        "$t": "LocalizableGUID"
+      },
+      {
+        "$content": "Broodling Corpse",
+        "$t": "Name"
+      },
+      {
+        "$content": "GC-::-ui/item/corpse/biter^default^xo_broodling^dead^default^default.png",
+        "$t": "Portrait"
+      },
+      {
+        "$content": 2000.0,
+        "$t": "SellPrice"
+      },
+      {
+        "$content": 100.0,
+        "$t": "SellPriceTransactionDelta"
+      },
+      {
+        "$content": 1005.5,
+        "$t": "SortOrder"
+      }
+    ],
+    "$t": "4"
+  },
+  "$t": "15"
+}

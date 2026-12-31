@@ -1,0 +1,7 @@
+id,name,side,first_day,built_from,radius,accuracy,enter_direct,end_direct,enter_stun,end_stun,enter_suppression,end_suppression,enter_emp,end_emp,enter_armour,end_armour,type,dissipate,per_mission,notes
+xo_smoke_dense,Dense Smoke,both,170,smoke_heavy_1x1,3,40,0,0,0,0,0,0,0,0,0,0,gas,40,4,"accuracy is per tile on the line of fire and adds up: three tiles stop every shot, the free smoke needs five; replaces the stun of the gas master with 0"
+xo_smoke_thermal,Thermal Smoke,ours,170,xo_smoke_dense,3,40,0,0,5,22,0,0,0,0,0,0,gas,40,4,dense smoke that puts to sleep whoever stays inside; the free smoke stuns 3 / 15
+xo_cloud_chem,Chemical Cloud,ours,170,poison_1x1,2,10,10,20,0,0,0,0,0,0,0,0,gas,33,2,"poison_1x1, type gas as in vanilla: filters and the Fox help, machines are immune (EMP is for those)"
+xo_cloud_emp,EMP Cloud,both,170,gas master,2,0,0,0,0,0,0,0,10,30,0,0,shock,50,3,only what is EMPVulnerable is hurt; armour and resistance do not count
+alien_cloud_acid,Acid Cloud,alien,170,poison_1x1,2,10,3,5,0,0,0,0,0,0,3,8,chemical,33,1,eats suits and plates; little health
+alien_cloud_blood,Blood Gas,alien,170,gas master,2,10,0,0,0,0,25,60,0,0,0,0,gas,33,1,"suppression, because the morale field of a damage block is never applied (scouts.md 4)"

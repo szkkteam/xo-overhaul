@@ -1,0 +1,134 @@
+# W2b: Salvo Rack and Aerial Mines against three and two Fighters, fired by a Lancer that no volley can shoot down
+# Why: in w2 the Lancer (120 health) was dead after the first volley of two Fighters (range 12, up to 283 damage); mines drop at range 2.5, so nothing was learned.
+# Proves: the rack spreads (8 or more rounds fired while two or more enemies were in reach; all on one by chance is then below 1 in 100, each shot is in the log with target and choice);
+#   mines are dropped at the plane we attack, an enemy flies into one and is hurt, none of ours is. Does not prove: whether a plane with normal health lives long enough, balance, auto fights.
+# The aliens fly in a column, one far ahead (picture w7 campaign_fight): racks that fire at once are empty before the second is in reach. So they hold their fire, as by the switch on the card, until two are.
+# How to read a failure: a `need` line before the first aw. check = the scene. aw.reached? or aw.choice? running out = the enemies never were in reach together. Mines fired, no hit = look at the picture, run once more.
+# needs: strategy
+cmd cash 50000000
+cmd nogameover
+cmd clock stop
+must cmd hangar 1
+cmd give alloys 900
+cmd give alenium 900
+must cmd project.force research/xo_air_lancer
+wait 1
+must cmd air.construct xo_air_lancer
+wait 1
+cmd air.finish
+wait 1
+must assert air.state? Lancer Grounded
+must assert air.ready? >= 2
+must cmd give aircraft_equipment/xo_air_salvo 3
+must cmd give aircraft_equipment/xo_air_mines 5
+wait 1
+wait strategy 30
+must save airbase
+
+section salvo
+cmd air.over alien
+wait 5
+wait strategy 30
+need load airbase
+wait 2
+wait strategy 30
+cmd clock stop
+need cmd air.hangar Lancer
+wait 3
+need cmd aw.mount xo_air_salvo 3
+shot salvo_mounted new
+cmd air.map
+wait 1
+need cmd air.ready
+need cmd air.ufo 3 fighter^psyon
+wait 1
+wait strategy 30
+need cmd air.launch
+need until 15 air.ui? AirLaunchControl
+wait 1
+need cmd air.pick 1 Lancer
+need cmd air.go
+wait 1
+wait strategy 30
+cmd aw.forget
+need cmd air.engage
+need until 60 air.phase? Deploy
+wait 1
+need cmd aw.tough 1 5000
+need cmd aw.guns off
+cmd air.begin 1
+cmd air.attack
+cmd air.speed 3
+need until 60 aw.reached? "Salvo Rack" >= 2
+need cmd aw.guns on
+need until 60 aw.fired? "ours/Salvo Rack" > 0
+need until 60 aw.choice? "ours/Salvo Rack" >= 8
+need until 15 aw.victims? "ours/Salvo Rack" >= 2
+assert aw.harm? "ours/Salvo Rack" > 0
+assert aw.own? "ours/Salvo Rack" == 0
+shot salvo_hit new
+cmd air.speed 1
+cmd aw.tally
+cmd air.report
+cmd air.over alien
+need until 45 air.ui? AirMissionResult
+wait 1
+cmd air.done
+wait 2
+wait strategy 30
+
+section mines
+cmd air.over alien
+wait 5
+wait strategy 30
+need load airbase
+wait 2
+wait strategy 30
+cmd clock stop
+need cmd air.hangar Lancer
+wait 3
+need cmd aw.mount xo_air_mines 5
+shot mines_mounted new
+cmd air.map
+wait 1
+need cmd air.ready
+need cmd air.ufo 2 fighter^psyon
+wait 1
+wait strategy 30
+need cmd air.launch
+need until 15 air.ui? AirLaunchControl
+wait 1
+need cmd air.pick 1 Lancer
+need cmd air.go
+wait 1
+wait strategy 30
+cmd aw.forget
+need cmd air.engage
+need until 60 air.phase? Deploy
+wait 1
+need cmd aw.tough 1 5000
+cmd air.begin 1
+cmd air.attack
+cmd air.speed 3
+need until 60 aw.fired? "ours/Aerial Mines" > 0
+cmd air.speed 1
+shot mines_dropped new
+cmd air.attack
+cmd air.speed 3
+need until 60 aw.hits? "ours/Aerial Mines" > 0
+assert aw.harm? "ours/Aerial Mines" >= 20
+assert aw.own? "ours/Aerial Mines" == 0
+cmd air.speed 1
+cmd aw.tally
+cmd air.report
+cmd air.over alien
+need until 45 air.ui? AirMissionResult
+wait 1
+cmd air.done
+wait 2
+wait strategy 30
+
+section end
+assert exceptions? == 0
+assert nofail?
+quit

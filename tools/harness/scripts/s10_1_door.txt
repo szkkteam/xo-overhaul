@@ -1,0 +1,70 @@
+# Slice 10, the way in: does a value added to the finished tile values send one alien somewhere else, in both moods? Does a new order of GetUnits decide who acts first? Same save every time.
+# Mod: _xo_next alone, code 1.13.0. The module tactics changes nothing; the two hooks under test are set by the commands xo_tac_*.
+# needs: strategy
+cmd nogameover
+must cmd xo_module tactics on
+must mission terror/terror.tier0 400
+must cmd nowin on
+cmd daylight day
+cmd kill local:*
+cmd kill alien:*
+wait 3
+cmd name man soldier:0
+cmd mark arena free:man:5
+cmd put man mark:arena
+must cmd spawn psyon/default/soldier/default alien far:man:9 as a1 loadout=^psyon.default.soldier.default$
+must cmd spawn psyon/default/soldier/default alien far:man:10 as a2 loadout=^psyon.default.soldier.default$
+must cmd spawn psyon/default/warrior/default alien far:man:11 as a3 loadout=^psyon.default.warrior.default$
+must cmd spawn sebillian/default/soldier/default alien far:man:12 as a4 loadout=^sebillian.default.soldier.default$
+cmd face a1 man
+cmd face a2 man
+cmd face a3 man
+cmd face a4 man
+# nobody shoots back: the runs differ only by what we do
+cmd tu soldier:* 0
+wait 2
+save s10_door
+cmd xo_tac_trace on
+cmd xo_tac_run plain
+must endturn 1 400
+assert xo_tac_order? plain vanilla
+
+# ---- mood attack
+must load s10_door
+wait gc 60
+cmd xo_tac_push attack
+cmd xo_tac_run pushed
+must endturn 1 400
+assert xo_tac_pushed?
+assert xo_tac_went? plain pushed other
+
+# ---- the control: without the push he does the same again
+must load s10_door
+wait gc 60
+cmd xo_tac_push off
+cmd xo_tac_run again
+must endturn 1 400
+assert xo_tac_went? plain again same
+assert xo_tac_alike? plain again
+
+# ---- mood retreat: the way back into cover after the shot
+must load s10_door
+wait gc 60
+cmd xo_tac_push retreat
+cmd xo_tac_run back
+must endturn 1 400
+assert xo_tac_pushed?
+assert xo_tac_went? plain back other
+
+# ---- the order
+must load s10_door
+wait gc 60
+cmd xo_tac_push off
+cmd xo_tac_reverse on
+cmd xo_tac_run turned
+must endturn 1 400
+assert xo_tac_order? turned reversed
+cmd xo_tac_reverse off
+cmd nowin off
+win
+wait strategy 240

@@ -1,0 +1,31 @@
+{
+ "$version": 1,
+ "target": "template/strategy/projects/research/cleaner_2.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<LocalizableGUID>/$content/1/GUID",
+   "value": "9929cdfd-a319-476b-b61e-b886b3f4ba0e"
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "$content": "Interrogation of The General may help explain why he betrayed our organisation.\n\nTake the next Cleaner leader or alien officer alive as well: Stun Batons are in the stores. Better weapons and armour need what such a prisoner knows.",
+    "$t": "Description"
+   }
+  },
+  {
+   "op": "remove",
+   "path": "/_components/<LocalizableGUID>/$content/1"
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "$content": 5.0,
+    "$t": "SortOrder"
+   }
+  }
+ ]
+}

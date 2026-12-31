@@ -1,0 +1,25 @@
+{
+ "$version": 1,
+ "target": "template/common/tooltips/concepts/ac_hardpoints.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Description>/$content",
+   "value": "Each interceptor only has sufficient hardpoints to carry a maximum of four weapons, with larger types of weapon (e.g. Cannons) filling two hardpoints."
+  },
+  {
+   "op": "test",
+   "path": "/_components/<LocalizableGUID>/$content/1/GUID",
+   "value": "d8866211-2058-4b89-84d5-21810da99950"
+  },
+  {
+   "op": "remove",
+   "path": "/_components/<LocalizableGUID>/$content/1"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Description>/$content",
+   "value": "The number and type of hardpoints decide how many weapons an interceptor can carry. On the Angel, Phantom and Gemini larger types of weapon (e.g. Cannons) fill two hardpoints; the H4 versions and our later aircraft have a separate hardpoint for each weapon."
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/items/weapon_primary.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_sonic_sniper_mk2",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Sonic Sniper Rifle MK2",
+    "$t": "Name"
+   },
+   {
+    "$content": 1164.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": 160000.0,
+    "$t": "SellPrice"
+   },
+   {
+    "$content": 20000.0,
+    "$t": "SellPriceTransactionDelta"
+   },
+   {
+    "$content": "ST-::-item/ammo/xo_sonic_sniper_mk2_clip.json",
+    "$valuetypekey": "ar_Template",
+    "$t": "DefaultAmmo"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

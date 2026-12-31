@@ -1,0 +1,57 @@
+# Slice 10: do groups make plans, and does it show? planned = percent of group turns near a known enemy with a plan, grouped = aliens there who are in a group, changed = unit turns under a plan that came out differently from the game's own choice (tile, no patrol, order, shot passed up).
+# Read "[xo] tactics ... CHANGED" (per plan) and, unit by unit, PLAN = our points, "the game alone" = where it would have gone.
+# Mod: _xo_next alone, code 1.16.1.
+# needs: strategy
+cmd nogameover
+must cmd xo_module tactics on
+# a crash site: no civilians, so nobody is known at first
+must mission crash_site/crash_site.cruiser 400
+must cmd nowin on
+cmd kill local:*
+cmd xo_tac_trace on
+# ---- nobody near: some groups wait instead of patrolling
+cmd xo_tac_plans holdquiet
+cmd hp soldier:* 3000
+endturn 2 900
+assert xo_tac_ever? watcher > 0
+assert xo_tac? changed >= 50
+assert xo_tac? own < 5
+# ---- in contact, everything released: nearly every group near the squad has a plan, and it shows
+cmd name man soldier:0
+cmd name other soldier:1
+cmd put man far:alien:0:12
+cmd put other far:alien:1:12
+wait 2
+save s10_plans
+cmd xo_tac_plans holdquiet poke pinandflank gatherandrush fallback search
+cmd hp soldier:* 3000
+endturn 4 1500
+assert xo_tac? planned >= 70
+assert xo_tac? grouped >= 50
+assert xo_tac? changed >= 40
+assert xo_tac? own < 5
+# ---- a loaded game chooses again, nothing is kept. Poke alone: it changes least, but not nothing
+must load s10_plans
+wait gc 60
+must cmd nowin on
+cmd xo_tac_plans poke
+cmd hp soldier:* 3000
+endturn 2 900
+assert xo_tac? planned >= 70
+assert xo_tac? changed > 0
+assert xo_tac? vanilla == 0
+# ---- without plans it is the game's own AI
+must load s10_plans
+wait gc 60
+must cmd nowin on
+cmd xo_tac_plans none
+cmd hp soldier:* 3000
+endturn 1 600
+assert xo_tac? steered == 0
+assert xo_tac? kept == 0
+assert xo_tac? planned == 0
+assert xo_tac? changed == 0
+cmd nowin off
+win
+wait strategy 240
+assert nofail?

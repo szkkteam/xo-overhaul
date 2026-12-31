@@ -1,0 +1,45 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/items/default.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_serum_calm_mind",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Serum: Calm Mind",
+    "$t": "Name"
+   },
+   {
+    "$content": "Effect: +10 Bravery.\nDrawback: -4 Reflexes.\nChanges one soldier for good. Site: Brain.",
+    "$t": "Description"
+   },
+   {
+    "$content": 95.6,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "ExcludeFromArmory,ExcludeFromBaseStoresSell,Transferable",
+    "$t": "SItemMeta"
+   },
+   {
+    "_min": 0.1,
+    "_val": 0.1,
+    "_max": 0.1,
+    "$t": "Weight"
+   },
+   {
+    "$content": "NL-::-ui/tooltip/concept/tooltip_concept.prefab",
+    "$valuetypekey": "ar_GameObject",
+    "$t": "TooltipReference"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

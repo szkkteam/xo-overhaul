@@ -1,0 +1,35 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/weapon/vehicle_rangefinder_advanced.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Modifiers>/$content/0/DeltaValue",
+   "value": 20.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Modifiers>/$content/0/DeltaValue",
+   "value": 15.0
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "value": "GC-::-item/weapon/vehicle_smg.prefab",
+    "addColliders": false,
+    "dontInstantiate": true,
+    "pool": false,
+    "$t": "Prototype"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "$content": "A better sight for the secondary mount of a vehicle. It adds 15 Accuracy, but it takes the place of the second gun.",
+    "$t": "Description"
+   }
+  }
+ ]
+}

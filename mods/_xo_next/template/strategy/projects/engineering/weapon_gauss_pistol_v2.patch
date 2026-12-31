@@ -1,0 +1,51 @@
+{
+ "$version": 1,
+ "target": "template/strategy/projects/engineering/weapon_gauss_pistol_v2.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/Parent/$content",
+   "value": "ST-::-projects/engineering/weapon_gauss_pistol.json"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Prerequisites>/$content/2/prerequisites/0/value",
+   "value": 50000.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Prerequisites>/$content/3/prerequisites/0/Quantity",
+   "value": 6
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Prerequisites>/$content/3/prerequisites/1/Quantity",
+   "value": 6
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 230.0,
+    "$t": "ProgressPoints"
+   }
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Prerequisites>/$content/2/prerequisites/0/value",
+   "value": 27500.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Prerequisites>/$content/3/prerequisites/0/Quantity",
+   "value": 5
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Prerequisites>/$content/3/prerequisites/1/Quantity",
+   "value": 5
+  }
+ ]
+}

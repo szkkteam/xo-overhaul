@@ -1,0 +1,232 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/projects/research/research_duration2.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_alien_reactor",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Alien Reactor",
+    "$t": "Name"
+   },
+   {
+    "$content": "The reactor of a downed UFO is still warm weeks after the crash. An officer's advice on what never to touch let us switch one on and, more to the point, off. It has given us 20 Alenium already, and the power it feeds our laboratories makes all research a little faster.\n\nYou get: 20 Alenium for every base\nResearch speed: +5%",
+    "$t": "Description"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 14500.0,
+    "$t": "ProgressPoints"
+   },
+   {
+    "$content": [
+     {
+      "Operator": "Any",
+      "Number": 0,
+      "selector": {
+       "Player": "xenonauts",
+       "$t": "PlayerSe"
+      },
+      "prerequisites": [
+       {
+        "Selector": {
+         "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+         "$t": "GEntitySe"
+        },
+        "Quantity": 0,
+        "Item": {
+         "$content": "ST-::-item/alien_hyperdrive.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": false,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Unlocks",
+        "$t": "AggregateItemsPq"
+       },
+       {
+        "Selector": {
+         "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+         "$t": "GEntitySe"
+        },
+        "Quantity": 0,
+        "Item": {
+         "$content": "ST-::-item/datacore_observer.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": false,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Unlocks",
+        "$t": "AggregateItemsPq"
+       },
+       {
+        "Selector": {
+         "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+         "$t": "GEntitySe"
+        },
+        "Quantity": 0,
+        "Item": {
+         "$content": "ST-::-item/datacore_destroyer.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": false,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Unlocks",
+        "$t": "AggregateItemsPq"
+       }
+      ],
+      "Variant": "Unlocks",
+      "$t": "ADelegatePq"
+     },
+     {
+      "Operator": "Any",
+      "Number": 0,
+      "Children": [
+       {
+        "Project": {
+         "$content": "ST-::-projects/research/xo_int_officer_psyon.json",
+         "$t": "ar_Template"
+        },
+        "Status": "Finished",
+        "Variant": "Unlocks",
+        "$t": "ProjectPq"
+       },
+       {
+        "Project": {
+         "$content": "ST-::-projects/research/xo_int_officer_sebillian.json",
+         "$t": "ar_Template"
+        },
+        "Status": "Finished",
+        "Variant": "Unlocks",
+        "$t": "ProjectPq"
+       },
+       {
+        "Project": {
+         "$content": "ST-::-projects/research/xo_int_officer_wraith.json",
+         "$t": "ar_Template"
+        },
+        "Status": "Finished",
+        "Variant": "Unlocks",
+        "$t": "ProjectPq"
+       }
+      ],
+      "Variant": "Unlocks",
+      "$t": "LogicPq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/building_alenium_generator.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_alenium_handling.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_alloy_fabrication.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 5.0,
+    "$t": "SortOrder"
+   },
+   {
+    "TriggerEffects": {},
+    "EntryEffects": {
+     "Finished": [
+      {
+       "selector": {
+        "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+        "$t": "GEntitySe"
+       },
+       "effects": [
+        {
+         "Quantity": 20.0,
+         "Rounding": "None",
+         "Item": {
+          "$content": "ST-::-item/alenium.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "DeltaItemEffect"
+        }
+       ],
+       "$t": "AManyDelegateEffect"
+      },
+      {
+       "selector": {
+        "Target": {
+         "$content": "NL-::-global_variables/research_point_generation_multiplier.json",
+         "$t": "ar_Template"
+        },
+        "$t": "GlobalVariableEntitySe"
+       },
+       "effects": [
+        {
+         "SourceSelector": {
+          "$t": "IdentitySe"
+         },
+         "TargetSelector": {
+          "$t": "IdentitySe"
+         },
+         "UniqueKeyOverride": false,
+         "Modifier": {
+          "ComponentType": "Artitas.Components.FloatComponent",
+          "OperationType": "Additive",
+          "Value": 0.05,
+          "Precedence": 0,
+          "UniqueKey": false,
+          "$t": "32"
+         },
+         "$t": "EntityModifierEffect"
+        }
+       ],
+       "$t": "ADelegateEffect"
+      }
+     ]
+    },
+    "ExitEffects": {},
+    "Prerequisites": {},
+    "State": "Setup",
+    "$t": "ProjectFSM"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

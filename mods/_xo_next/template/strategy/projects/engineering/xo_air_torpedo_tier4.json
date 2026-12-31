@@ -1,0 +1,172 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/projects/engineering/engineering_duration4.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_air_torpedo_tier4",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 300.0,
+    "$t": "ProgressPoints"
+   },
+   {
+    "$content": "Heavy Fusion Torpedoes",
+    "$t": "Name"
+   },
+   {
+    "$content": "Upgrades every torpedo on our interceptors to a Heavy Fusion Torpedo, for all bases. Each one does 125 to 155 damage instead of 82 to 100, and armour stops less of it.",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/engineering/xo_air_torpedo_tier4.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_air_plasma_weapons.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/engineering/aircraft_missiles_all_tier3.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Cost",
+      "$t": "ProjectPq"
+     },
+     {
+      "Operator": "All",
+      "Number": 0,
+      "selector": {
+       "Player": "xenonauts",
+       "$t": "PlayerSe"
+      },
+      "prerequisites": [
+       {
+        "value": 700000.0,
+        "Variant": "Cost",
+        "$t": "CashPq"
+       }
+      ],
+      "Variant": "Cost",
+      "$t": "ADelegatePq"
+     },
+     {
+      "Operator": "All",
+      "Number": 0,
+      "selector": {
+       "Target": null,
+       "$t": "MyGeoBaseSe"
+      },
+      "prerequisites": [
+       {
+        "Quantity": 80,
+        "Item": {
+         "$content": "ST-::-item/alenium.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": true,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Cost",
+        "$t": "ItemsPq"
+       }
+      ],
+      "Variant": "Cost",
+      "$t": "ADelegatePq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "TriggerEffects": {},
+    "EntryEffects": {
+     "Finished": [
+      {
+       "selector": {
+        "Player": "xenonauts",
+        "$t": "PlayerSe"
+       },
+       "effects": [
+        {
+         "From": {
+          "$content": "ST-::-item/aircraft_equipment/torpedo_tier3.json",
+          "$t": "ar_Template"
+         },
+         "To": {
+          "$content": "ST-::-item/aircraft_equipment/torpedo_tier4.json",
+          "$t": "ar_Template"
+         },
+         "$t": "UpgradeItemsEffect"
+        },
+        {
+         "From": {
+          "$content": "ST-::-item/aircraft_equipment/torpedo_tier2.json",
+          "$t": "ar_Template"
+         },
+         "To": {
+          "$content": "ST-::-item/aircraft_equipment/torpedo_tier4.json",
+          "$t": "ar_Template"
+         },
+         "$t": "UpgradeItemsEffect"
+        },
+        {
+         "From": {
+          "$content": "ST-::-item/aircraft_equipment/torpedo_tier1.json",
+          "$t": "ar_Template"
+         },
+         "To": {
+          "$content": "ST-::-item/aircraft_equipment/torpedo_tier4.json",
+          "$t": "ar_Template"
+         },
+         "$t": "UpgradeItemsEffect"
+        }
+       ],
+       "$t": "ADelegateEffect"
+      }
+     ]
+    },
+    "ExitEffects": {},
+    "Prerequisites": {},
+    "State": "Setup",
+    "$t": "ProjectFSM"
+   },
+   {
+    "$content": [
+     {
+      "$content": "ST-::-sort_categories/project/engineering/aircraft_equipment.json",
+      "$t": "ar_Template"
+     }
+    ],
+    "$t": "SortCategoriesReference"
+   },
+   {
+    "$content": 482.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "Cancellable,CompleteNotification,AvailableNotification",
+    "$t": "ProjectMeta"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

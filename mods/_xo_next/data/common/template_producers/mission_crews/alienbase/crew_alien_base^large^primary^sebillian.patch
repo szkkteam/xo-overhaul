@@ -1,0 +1,1165 @@
+{
+ "$version": 1,
+ "target": "data/common/template_producers/mission_crews/alienbase/crew_alien_base^large^primary^sebillian.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/value/2/Value/value/0/1/Value/species",
+   "value": "sebillian"
+  },
+  {
+   "op": "test",
+   "path": "/value/2/Value/value/0/1/Value/rank",
+   "value": "praetorian"
+  },
+  {
+   "op": "test",
+   "path": "/value/2/Value/value/0/1/Value/quantity",
+   "value": {
+    "_min": 2.0,
+    "_val": 2.0,
+    "_max": 2.0
+   }
+  },
+  {
+   "op": "test",
+   "path": "/value/3/Value/value/0/1/Value/species",
+   "value": "sebillian"
+  },
+  {
+   "op": "test",
+   "path": "/value/3/Value/value/0/1/Value/rank",
+   "value": "elite"
+  },
+  {
+   "op": "test",
+   "path": "/value/3/Value/value/0/1/Value/quantity",
+   "value": {
+    "_min": 1.0,
+    "_val": 1.0,
+    "_max": 1.0
+   }
+  },
+  {
+   "op": "test",
+   "path": "/value/5/Value/value/0/1/Value/species",
+   "value": "sebillian"
+  },
+  {
+   "op": "test",
+   "path": "/value/5/Value/value/0/1/Value/rank",
+   "value": "noncom"
+  },
+  {
+   "op": "test",
+   "path": "/value/5/Value/value/0/1/Value/quantity",
+   "value": {
+    "_min": 2.0,
+    "_val": 2.0,
+    "_max": 2.0
+   }
+  },
+  {
+   "op": "test",
+   "path": "/value/6/Value/value/0/1/Value/species",
+   "value": "sebillian"
+  },
+  {
+   "op": "test",
+   "path": "/value/6/Value/value/0/1/Value/rank",
+   "value": "officer"
+  },
+  {
+   "op": "test",
+   "path": "/value/6/Value/value/0/1/Value/quantity",
+   "value": {
+    "_min": 1.0,
+    "_val": 1.0,
+    "_max": 1.0
+   }
+  },
+  {
+   "op": "test",
+   "path": "/value/7/Value/value/0/1/Value/species",
+   "value": "sebillian"
+  },
+  {
+   "op": "test",
+   "path": "/value/7/Value/value/0/1/Value/rank",
+   "value": "elite"
+  },
+  {
+   "op": "test",
+   "path": "/value/7/Value/value/0/1/Value/quantity",
+   "value": {
+    "_min": 2.0,
+    "_val": 2.0,
+    "_max": 2.0
+   }
+  },
+  {
+   "op": "test",
+   "path": "/value/8/Value/value/0/1/Value/species",
+   "value": "sebillian"
+  },
+  {
+   "op": "test",
+   "path": "/value/8/Value/value/0/1/Value/rank",
+   "value": "elite"
+  },
+  {
+   "op": "test",
+   "path": "/value/8/Value/value/0/1/Value/quantity",
+   "value": {
+    "_min": 3.0,
+    "_val": 3.0,
+    "_max": 3.0
+   }
+  },
+  {
+   "op": "replace",
+   "path": "/value/2/Value/value/0/1/Value/quantity/_min",
+   "value": 1.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/2/Value/value/0/1/Value/quantity/_val",
+   "value": 1.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/2/Value/value/0/1/Value/quantity/_max",
+   "value": 1.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/3/Value/value/0/1/Value/loadout",
+   "value": {
+    "&v": {
+     "Value": {
+      "value": {
+       "$content": "ST-::-loadout/combatant/sebillian^default^elite^xo_mass_lmg.json",
+       "$t": "ar_Template"
+      },
+      "$t": "152"
+     },
+     "$t": "1"
+    }
+   }
+  },
+  {
+   "op": "replace",
+   "path": "/value/3/Value/value/0/1/Value/quantity/_min",
+   "value": 1.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/3/Value/value/0/1/Value/quantity/_val",
+   "value": 1.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/3/Value/value/0/1/Value/quantity/_max",
+   "value": 1.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/5/Value/value/0/1/Value/loadout",
+   "value": {
+    "&v": {
+     "Value": {
+      "value": {
+       "$content": "ST-::-loadout/combatant/sebillian^default^noncom^xo_fusion_rifle.json",
+       "$t": "ar_Template"
+      },
+      "$t": "152"
+     },
+     "$t": "1"
+    }
+   }
+  },
+  {
+   "op": "replace",
+   "path": "/value/5/Value/value/0/1/Value/quantity/_min",
+   "value": 2.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/5/Value/value/0/1/Value/quantity/_val",
+   "value": 2.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/5/Value/value/0/1/Value/quantity/_max",
+   "value": 2.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/6/Value/value/0/1/Value/quantity/_min",
+   "value": 2.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/6/Value/value/0/1/Value/quantity/_val",
+   "value": 2.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/6/Value/value/0/1/Value/quantity/_max",
+   "value": 2.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/7/Value/value/0/1/Value/loadout",
+   "value": {
+    "&v": {
+     "Value": {
+      "value": {
+       "$content": "ST-::-loadout/combatant/sebillian^default^elite^xo_mass_lmg.json",
+       "$t": "ar_Template"
+      },
+      "$t": "152"
+     },
+     "$t": "1"
+    }
+   }
+  },
+  {
+   "op": "replace",
+   "path": "/value/7/Value/value/0/1/Value/quantity/_min",
+   "value": 1.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/7/Value/value/0/1/Value/quantity/_val",
+   "value": 1.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/7/Value/value/0/1/Value/quantity/_max",
+   "value": 1.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/8/Value/value/0/1/Value/loadout",
+   "value": {
+    "&v": {
+     "Value": {
+      "value": {
+       "$content": "ST-::-loadout/combatant/sebillian^default^elite^xo_mass_lmg.json",
+       "$t": "ar_Template"
+      },
+      "$t": "152"
+     },
+     "$t": "1"
+    }
+   }
+  },
+  {
+   "op": "replace",
+   "path": "/value/8/Value/value/0/1/Value/quantity/_min",
+   "value": 1.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/8/Value/value/0/1/Value/quantity/_val",
+   "value": 1.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/8/Value/value/0/1/Value/quantity/_max",
+   "value": 1.0
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Reduced",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "brute",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "general",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": false,
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "CommanderGuard"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/brute^default^xo_praetor^default.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": false,
+         "squadSpawnStrategy": false,
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Reduced",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "drone",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "gundrone_heavy",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": false,
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/drone^default^gundrone_heavy^default.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": false,
+         "squadSpawnStrategy": false,
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Reduced",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "sebillian",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "elite",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": false,
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/sebillian^default^elite^xo_lance.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": false,
+         "squadSpawnStrategy": false,
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Reduced",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "sebillian",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "elite",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 2.0,
+          "_val": 2.0,
+          "_max": 2.0
+         },
+         "aiArchetype": false,
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/sebillian^default^elite^xo_mass_lmg.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": false,
+         "squadSpawnStrategy": false,
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Reduced",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "sebillian",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "elite",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": false,
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/sebillian^default^elite^xo_lance.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": false,
+         "squadSpawnStrategy": false,
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Reduced",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "sebillian",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "elite",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": false,
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/sebillian^default^elite^xo_role_grenadier_xo_mass_lmg.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": false,
+         "squadSpawnStrategy": false,
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Reduced",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "sebillian",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "elite",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": false,
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/sebillian^default^elite^xo_role_flash_xo_mass_lmg.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": false,
+         "squadSpawnStrategy": false,
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Reduced",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "sebillian",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "praetorian",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": false,
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "CommanderGuard"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/sebillian^default^praetorian^xo_role_smoke_fusion.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": false,
+         "squadSpawnStrategy": false,
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Reduced",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "sebillian",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "elite",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": false,
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/sebillian^default^elite^xo_role_grenadier_xo_mass_lmg.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": false,
+         "squadSpawnStrategy": false,
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Reduced",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "sebillian",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "elite",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": false,
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/sebillian^default^elite^xo_role_mixed_xo_mass_lmg.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": false,
+         "squadSpawnStrategy": false,
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Reduced",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "sebillian",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "praetorian",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": false,
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "CommanderGuard"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/sebillian^default^praetorian^xo_role_grenadier_fusion.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": false,
+         "squadSpawnStrategy": false,
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/items/weapon_primary.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_sonic_cannon_mk2",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Sonic Cannon MK2",
+    "$t": "Name"
+   },
+   {
+    "$content": 1167.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": 177000.0,
+    "$t": "SellPrice"
+   },
+   {
+    "$content": 22125.0,
+    "$t": "SellPriceTransactionDelta"
+   },
+   {
+    "$content": "ST-::-item/ammo/xo_sonic_cannon_mk2_clip.json",
+    "$valuetypekey": "ar_Template",
+    "$t": "DefaultAmmo"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

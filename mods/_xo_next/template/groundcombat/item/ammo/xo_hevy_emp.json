@@ -1,0 +1,88 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-item/ammo/ballistic_grenadelauncher_smoke.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_hevy_emp",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "HEVY EMP Rounds",
+    "$t": "Name"
+   },
+   {
+    "$content": "Leaves a charged cloud. It burns out machines, whatever their armour. Damage: 10 for every tile walked through it and 30 for ending the turn inside. Living things feel nothing. Our own vehicles and droids are machines too. A new cloud replaces a weaker one.",
+    "$t": "Description"
+   },
+   {
+    "$content": "GC-::-ui/item/ammo/xo_hevy_emp.png",
+    "$t": "Portrait"
+   },
+   {
+    "Range": 2.0,
+    "Force": 500.0,
+    "NonDestructive": true,
+    "SpawnOnExplosion": [
+     {
+      "Chance": 100,
+      "Quantity": {
+       "Value": 0,
+       "IsSet": false
+      },
+      "Template": {
+       "$content": "GC-::-blueprints/common/common/simple/effect/environmental/xo_cloud_emp.json",
+       "$t": "ar_Template"
+      },
+      "SpawnStyles": {
+       "Value": [
+        "SpawnAsGas",
+        "CanSpawnOnImpassableWater",
+        "CanSpawnInMidAir"
+       ],
+       "IsSet": true
+      },
+      "AIWorth": 0.0
+     }
+    ],
+    "$t": "DamageVector",
+    "$valuetype": "Xenonauts.GroundCombat.Components.DamageVectorComponent+ExplosionVector"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/ammo/xo_hevy_emp.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

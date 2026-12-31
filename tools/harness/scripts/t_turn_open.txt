@@ -1,0 +1,52 @@
+# The slow case of t_turn: the whole squad stands in the middle of the aliens with 900 health, so nearly everything they do is on screen. Two turns at normal speed
+# Uses no command of the overhaul, so it also runs on vanilla (run.py without --mod)
+# needs: strategy
+cmd nogameover
+cmd daylight day
+must mission terror/terror.tier0 400
+must cmd nowin on
+policy speed 1
+section open_1
+cmd mark P1 alien:1+5,3
+cmd put soldier:1 free:mark:P1
+cmd mark P2 alien:1+-5,-3
+cmd put soldier:2 free:mark:P2
+cmd mark P3 alien:2+5,3
+cmd put soldier:3 free:mark:P3
+cmd mark P4 alien:2+-5,-3
+cmd put soldier:4 free:mark:P4
+cmd mark P5 alien:3+5,3
+cmd put soldier:5 free:mark:P5
+cmd mark P6 alien:3+-5,-3
+cmd put soldier:6 free:mark:P6
+cmd mark P7 alien:4+5,3
+cmd put soldier:7 free:mark:P7
+cmd mark P8 alien:4+-5,-3
+cmd put soldier:8 free:mark:P8
+cmd hp soldier:* 900
+wait 1
+endturn 1 700
+shot open_1
+section open_2
+cmd mark P1 alien:1+5,3
+cmd put soldier:1 free:mark:P1
+cmd mark P2 alien:1+-5,-3
+cmd put soldier:2 free:mark:P2
+cmd mark P3 alien:2+5,3
+cmd put soldier:3 free:mark:P3
+cmd mark P4 alien:2+-5,-3
+cmd put soldier:4 free:mark:P4
+cmd mark P5 alien:3+5,3
+cmd put soldier:5 free:mark:P5
+cmd mark P6 alien:3+-5,-3
+cmd put soldier:6 free:mark:P6
+cmd mark P7 alien:4+5,3
+cmd put soldier:7 free:mark:P7
+cmd mark P8 alien:4+-5,-3
+cmd put soldier:8 free:mark:P8
+cmd hp soldier:* 900
+wait 1
+endturn 1 700
+shot open_2
+save t_open_end
+quit

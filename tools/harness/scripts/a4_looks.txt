@@ -1,0 +1,76 @@
+# A4, looks only: do Caller, Psion Master, Secton Warden, Gundrone and Swarm Drone have a body the player can see? In a4_enemies_1 of 2026-12-22 the man on arena looked away and the fog hid them.
+# "BODY MISSING" or "NO BODY" in a failure = seen by a soldier, but nothing is drawn: a fault of ours. "fog of war" = the test set it up wrongly. No turns.
+# Mod: _xo_next alone.
+# needs: strategy
+must mission terror/terror.tier0
+must cmd nowin on
+cmd kill local:*
+cmd kill alien:*
+wait 3
+must cmd mark arena free:soldier:0:5
+must cmd mark post mark:arena+2,0
+must cmd name man soldier:0
+must cmd put man mark:arena
+
+# ---- Psyon Caller
+cmd spawn psyon/default/engineer/default alien mark:post as caller loadout=^psyon.default.xo_caller.default$
+cmd face man caller
+cmd face caller man
+cmd focus caller
+wait 1.5
+assert seen? caller
+assert visible? caller
+shot caller
+cmd kill caller
+wait 1
+
+# ---- Psion Master
+cmd spawn psyon/default/general/default alien mark:post as master loadout=^psyon.default.general.default$
+cmd face man master
+cmd face master man
+cmd focus master
+wait 1.5
+assert seen? master
+assert visible? master
+shot master
+cmd kill master
+wait 1
+
+# ---- Secton Warden
+cmd spawn secton/default/guard/default alien mark:post as warden loadout=^secton.default.xo_warden.default$
+cmd face man warden
+cmd face warden man
+cmd focus warden
+wait 1.5
+assert seen? warden
+assert visible? warden
+shot warden
+cmd kill warden
+wait 1
+
+# ---- Gundrone
+cmd spawn drone/default/gundrone/default alien mark:post as gundrone loadout=^drone.default.gundrone.default$
+cmd face man gundrone
+cmd face gundrone man
+cmd focus gundrone
+wait 1.5
+assert seen? gundrone
+assert visible? gundrone
+shot gundrone
+cmd kill gundrone
+wait 1
+
+# ---- Swarm Drone
+cmd spawn drone/default/drone/default alien mark:post as swarm loadout=^drone.default.drone.default$
+cmd face man swarm
+cmd face swarm man
+cmd focus swarm
+wait 1.5
+assert seen? swarm
+assert visible? swarm
+shot swarm
+cmd kill swarm
+wait 1
+
+assert nofail?
+quit

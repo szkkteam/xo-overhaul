@@ -1,0 +1,210 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-item/weapon/ballistic_smg.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_rail_smg_mk2",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Rail SMG MK2",
+    "$t": "Name"
+   },
+   {
+    "$content": "Rail weapons drive thin slugs through almost any armour. The heavier the plates, the more they gain on other guns. Use them on the best armoured targets. A compact automatic weapon that sprays bullets at close range.",
+    "$t": "Description"
+   },
+   {
+    "_min": 0.0,
+    "_val": 51.0,
+    "_max": 3.402823e+38,
+    "$t": "Damage"
+   },
+   {
+    "_min": 0.0,
+    "_val": 32.0,
+    "_max": 100.0,
+    "$t": "ArmourPenetration"
+   },
+   {
+    "_min": 0.0,
+    "_val": 6.0,
+    "_max": 3.402823e+38,
+    "$t": "SuppressionDamage"
+   },
+   {
+    "_min": 0.0,
+    "_val": 15.0,
+    "_max": 3.402823e+38,
+    "$t": "ReloadCost"
+   },
+   {
+    "_min": 0.0,
+    "_val": 8.0,
+    "_max": 8.0,
+    "$t": "Weight"
+   },
+   {
+    "$content": [
+     "xo_rail_smg_mk2_clip"
+    ],
+    "$t": "CompatibleAmmo"
+   },
+   {
+    "$content": [
+     {
+      "FireMode": "snap",
+      "Trajectory": "Straight",
+      "NoMoveAccuracyBonus": false,
+      "Ik": true,
+      "ConsumesAmmo": true,
+      "Shots": 1,
+      "ShotsDelay": 0.1,
+      "Name": "Snap Shot",
+      "AbsoluteCostTimeUnits": 12,
+      "PercentageCostTimeUnits": 0.0,
+      "ImportanceScale": 1.0,
+      "Crosshair": "GC-::-ui/crosshairs/crosshair_snap",
+      "Accuracy": 38,
+      "Tooltip": false,
+      "$t": "114"
+     },
+     {
+      "FireMode": "aimed",
+      "Trajectory": "Straight",
+      "NoMoveAccuracyBonus": false,
+      "Ik": true,
+      "ConsumesAmmo": true,
+      "Shots": 1,
+      "ShotsDelay": 0.1,
+      "Name": "Aimed Shot",
+      "AbsoluteCostTimeUnits": 24,
+      "PercentageCostTimeUnits": 0.0,
+      "ImportanceScale": 1.0,
+      "Crosshair": "GC-::-ui/crosshairs/crosshair_aimed",
+      "Accuracy": 90,
+      "Tooltip": false,
+      "$t": "114"
+     },
+     {
+      "FireMode": "burst",
+      "Trajectory": "Straight",
+      "NoMoveAccuracyBonus": false,
+      "Ik": true,
+      "ConsumesAmmo": true,
+      "Shots": 4,
+      "ShotsDelay": 0.05,
+      "Name": "Short Burst",
+      "AbsoluteCostTimeUnits": 25,
+      "PercentageCostTimeUnits": 0.0,
+      "ImportanceScale": 0.57,
+      "Crosshair": "GC-::-ui/crosshairs/crosshair_burst",
+      "Accuracy": 34,
+      "Tooltip": false,
+      "$t": "114"
+     },
+     {
+      "FireMode": "burst10",
+      "Trajectory": "Straight",
+      "NoMoveAccuracyBonus": false,
+      "Ik": true,
+      "ConsumesAmmo": true,
+      "Shots": 12,
+      "ShotsDelay": 0.05,
+      "Name": "Long Burst",
+      "AbsoluteCostTimeUnits": 30,
+      "PercentageCostTimeUnits": 0.0,
+      "ImportanceScale": 0.33,
+      "Crosshair": "GC-::-ui/crosshairs/crosshair_burst10.prefab",
+      "Accuracy": 15,
+      "Tooltip": false,
+      "$t": "114"
+     }
+    ],
+    "$t": "GCAbilityDefinitions"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.1,
+    "_max": 1.0,
+    "$t": "Recoil"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/xo_rail_smg_mk2.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/xo_rail_smg_mk2_mask.png",
+    "$t": "Silhouette"
+   },
+   {
+    "value": "GC-::-item/weapon/human_gauss_shotgun.prefab",
+    "addColliders": false,
+    "dontInstantiate": true,
+    "pool": false,
+    "$t": "Prototype"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/weapon/xo_rail_smg_mk2.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   },
+   {
+    "_min": 0.0,
+    "_val": 4.0,
+    "_max": 100.0,
+    "$t": "ArmourDestruction"
+   },
+   {
+    "$content": "gauss",
+    "$t": "WeaponID"
+   },
+   {
+    "single": [
+     "GC-::-sfx/weapon/fire/fire_mag_rifle.ogg"
+    ],
+    "burst": [],
+    "empty": [
+     "GC-::-sfx/weapon/empty/empty_default.ogg"
+    ],
+    "reload": [
+     "GC-::-sfx/weapon/reload/reload_mag_precision_1.ogg"
+    ],
+    "meleeHit": [],
+    "meleeMiss": [],
+    "$t": "FireSounds"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

@@ -1,0 +1,57 @@
+{
+  "name": "AntiMatter Heavy MK-2",
+  "units": "metres",
+  "objects": [
+    "antimatter_heavy_mk2",
+    "antimatter_heavy_mk2_mag"
+  ],
+  "triangles": {
+    "antimatter_heavy_mk2": 5240,
+    "antimatter_heavy_mk2_mag": 208
+  },
+  "dimensions_m": {
+    "length": 1.063,
+    "width": 0.104,
+    "height": 0.367
+  },
+  "origin": "grip",
+  "blender_axes": "-Y forward, +Z up",
+  "uv": {
+    "size_px": [
+      1024,
+      1024
+    ],
+    "overlap_pairs": 0,
+    "coverage_percent": 55.33
+  },
+  "sockets_blender_m": {
+    "muzzle": [
+      0,
+      -0.788,
+      0.135
+    ],
+    "left_handler": [
+      0,
+      -0.285,
+      0.05
+    ]
+  },
+  "sockets_unity_local_m": {
+    "muzzle": [
+      0,
+      0.135,
+      0.788
+    ],
+    "left_handler": [
+      0,
+      0.05,
+      0.285
+    ]
+  },
+  "textures": [
+    "../textures/antimatter_heavy_mk2_v2_d.png",
+    "../textures/antimatter_heavy_mk2_v2_e.png"
+  ],
+  "material": "m_antimatter_heavy_mk2_v2",
+  "reference": "../refs/xo_antimatter_heavy_mk2_x3.png"
+}

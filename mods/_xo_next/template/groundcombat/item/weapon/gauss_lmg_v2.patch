@@ -1,0 +1,15 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/weapon/gauss_lmg_v2.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<LocalizableGUID>/$content/1/GUID",
+   "value": "61de7b03-91eb-4454-9fe7-c3c9266a8aa1"
+  },
+  {
+   "op": "remove",
+   "path": "/_components/<LocalizableGUID>/$content/1"
+  }
+ ]
+}

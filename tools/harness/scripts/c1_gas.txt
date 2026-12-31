@@ -1,0 +1,178 @@
+# Clouds that hurt: our Chemical Grenade, the acid grenade and the blood gas of the aliens, each thrown by hand, with everybody measured hit by hit
+# Proves: chem 10 on landing, 10 for one step, 20 for the end of the turn, exactly (after his own gas resistance); a sealed suit and a gas filter take nothing, a man without either beside them does;
+#   machines nothing; an alien is hurt too; a man two tiles off is not. Acid eats armour 3 and 8 and health 3 and 5, sealed suit or not. Blood gas suppresses, a sealed suit stops it.
+# Does not prove: that the AI throws them by itself (the aliens throw on our order), nor what the clouds look like.
+# Mod fault: a number differs in `dealt` (the DEALT lines name file, falloff, resistance and armour). Script fault: `need`/`must` lines, or times == 0 for somebody who was `covered`.
+# needs: strategy, DLL next_clouds. About 7 minutes, --timeout 700.
+cmd nogameover
+cmd daylight day
+must mission terror/terror.tier0
+must cmd nowin on
+cmd kill alien:*
+cmd reveal
+cmd calm soldier:*
+cmd freeze local:*
+cmd name one soldier:0
+cmd name bare soldier:1
+cmd name sealed soldier:2
+cmd name filter soldier:3
+cmd name walker soldier:4
+cmd name out soldier:5
+must cmd lane L one 8
+# three by three tiles around C are free by the lane's own rule
+must cmd along C L 7 0
+must cmd along P1 L 8 0
+must cmd along P2 L 8 1
+must cmd along P3 L 8 -1
+must cmd along P4 L 7 1
+must cmd along OUT L 5 1
+must cmd put one mark:L.from
+must cmd put bare mark:C
+must cmd put sealed mark:P1
+must cmd put filter mark:P2
+must cmd put out mark:OUT
+must cmd spawn mechanical^xenonaut^default^mars soldier mark:P3 as tank
+must cmd spawn sebillian/default/soldier/default alien mark:P4 as foe
+cmd freeze foe
+cmd tu foe 0
+# no shields: they soak acid
+must cmd arm bare ballistic_rifle clip=ballistic_rifle
+must cmd arm sealed ballistic_rifle clip=ballistic_rifle
+must cmd arm filter ballistic_rifle clip=ballistic_rifle
+must cmd wear bare guardian
+must cmd wear filter guardian
+must cmd wear walker guardian
+must cmd wear sealed xo_ripper
+must cmd s8.give filter xo_gas_filter
+wait 1
+cmd hp bare 300
+cmd hp sealed 300
+cmd hp filter 300
+cmd hp walker 300
+cmd hp foe 300
+must assert resist? bare gas < 50
+must assert resist? sealed gas >= 100
+must assert resist? filter gas >= 100
+cmd dealt on
+section chem
+need cmd s8.give one xo_grenade_chem
+cmd tu one max
+need cmd dealt on
+need cmd throw one xo_grenade_chem mark:C
+need until 20 s8.effects? xo_cloud_chem >= 1
+wait 1
+need assert s8.covers? xo_cloud_chem bare
+need assert s8.covers? xo_cloud_chem sealed
+need assert s8.covers? xo_cloud_chem filter
+need assert s8.covers? xo_cloud_chem tank
+need assert s8.covers? xo_cloud_chem foe
+assert !s8.covers? xo_cloud_chem out
+cmd focus mark:C
+wait 1
+shot chem_cloud new
+# it lands on them: once the amount of one tile
+assert dealt? bare xo_cloud_chem times == 1
+assert dealt.as? bare xo_cloud_chem 10 999
+assert dealt? bare xo_cloud_chem hp >= 5
+assert dealt? foe xo_cloud_chem hp == 10
+assert dealt? sealed xo_cloud_chem hp == 0
+assert dealt? filter xo_cloud_chem hp == 0
+assert dealt? tank xo_cloud_chem hp == 0
+assert dealt? out xo_cloud_chem times == 0
+section chem_step
+# one step into it, on foot
+need assert s8.effects? xo_cloud_chem >= 1
+need cmd cloudedge E xo_cloud_chem
+need cmd put walker mark:E.out
+cmd dealt clear
+cmd tu walker max
+move walker mark:E.in
+need assert arrived?
+assert dealt? walker xo_cloud_chem times == 1
+assert dealt.as? walker xo_cloud_chem 10 999
+section chem_end
+need assert s8.effects? xo_cloud_chem >= 1
+need cmd cloud CHEM xo_cloud_chem
+cmd dealt clear
+endturn 1
+assert dealt? bare xo_cloud_chem times == 1
+assert dealt.as? bare xo_cloud_chem 20 999
+assert dealt? bare xo_cloud_chem hp >= 10
+assert dealt.as? walker xo_cloud_chem 20 999
+assert dealt? foe xo_cloud_chem hp == 20
+assert dealt? sealed xo_cloud_chem times == 1
+assert dealt? sealed xo_cloud_chem hp == 0
+assert dealt? filter xo_cloud_chem times == 1
+assert dealt? filter xo_cloud_chem hp == 0
+assert dealt? tank xo_cloud_chem hp == 0
+assert dealt? out xo_cloud_chem times == 0
+# a third of it goes every round
+assert cloud? CHEM > 0
+endturn 2
+assert cloud? CHEM < 100
+section acid
+need cmd put one free:mark:L.side
+need cmd put walker free:one
+need cmd put bare mark:C
+need cmd put sealed mark:P1
+need cmd put tank mark:P3
+need cmd put foe mark:P4
+need cmd spawn ^sebillian.default.elite.xo_acid_mass$ alien mark:L.from as acid
+cmd freeze acid
+# his loadout gives the grenade only to 3 of 10 (Chance 0.3): the log line of `sure` tells whether he had one
+need cmd sure acid alien_grenade_acid
+need assert s8.has? others alien_grenade_acid >= 1
+need assert armour? bare >= 12
+need assert armour? sealed >= 12
+cmd tu acid max
+cmd dealt clear
+need cmd throw acid alien_grenade_acid mark:C
+need until 20 s8.effects? alien_cloud_acid >= 1
+wait 1
+cmd tu acid 0
+need assert s8.covers? alien_cloud_acid bare
+need assert s8.covers? alien_cloud_acid sealed
+assert dealt? bare alien_cloud_acid armour == 3
+assert dealt? sealed alien_cloud_acid armour == 3
+assert dealt.as? bare alien_cloud_acid 3 999
+assert dealt.as? sealed alien_cloud_acid 3 999
+assert dealt? out alien_cloud_acid times == 0
+shot acid_cloud new
+cmd dealt clear
+endturn 1
+assert dealt? bare alien_cloud_acid armour == 8
+assert dealt? sealed alien_cloud_acid armour == 8
+assert dealt.as? bare alien_cloud_acid 5 999
+assert dealt.as? sealed alien_cloud_acid 5 999
+assert dealt? out alien_cloud_acid times == 0
+section blood
+cmd kill acid
+need cmd put bare mark:C
+need cmd put sealed mark:P1
+need cmd spawn ^psyon.default.warrior.xo_blood_fusion$ alien mark:L.from as blood
+cmd freeze blood
+need assert s8.has? others alien_grenade_blood >= 1
+cmd pin bare off
+cmd pin sealed off
+cmd tu blood max
+cmd dealt clear
+need cmd throw blood alien_grenade_blood mark:C
+need until 20 s8.effects? alien_cloud_blood >= 1
+wait 1
+cmd tu blood 0
+need assert s8.covers? alien_cloud_blood bare
+need assert s8.covers? alien_cloud_blood sealed
+# 25 on landing and 60 at the end, each times a roll from 0.5 to 1.5, less his own gas resistance (below 50)
+assert dealt? bare alien_cloud_blood sup >= 6
+assert dealt? bare alien_cloud_blood sup <= 38
+assert dealt? bare alien_cloud_blood hp == 0
+assert dealt? sealed alien_cloud_blood sup == 0
+assert dealt? out alien_cloud_blood times == 0
+cmd pin bare off
+cmd dealt clear
+endturn 1
+assert dealt? bare alien_cloud_blood sup >= 15
+assert dealt? sealed alien_cloud_blood times == 1
+assert dealt? sealed alien_cloud_blood sup == 0
+assert nofail?
+quit

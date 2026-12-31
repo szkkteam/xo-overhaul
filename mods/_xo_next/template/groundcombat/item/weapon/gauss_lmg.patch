@@ -1,0 +1,25 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/weapon/gauss_lmg.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<SuppressionDamage>/_val",
+   "value": 40.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<LocalizableGUID>/$content/1/GUID",
+   "value": "61de7b03-91eb-4454-9fe7-c3c9266a8aa1"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<SuppressionDamage>/_val",
+   "value": 27.0
+  },
+  {
+   "op": "remove",
+   "path": "/_components/<LocalizableGUID>/$content/1"
+  }
+ ]
+}

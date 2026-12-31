@@ -1,0 +1,86 @@
+# W4b: the edge of the airstrike's reach (26 as shipped): the patrol stands first, then the site appears 20 or 29 beyond it
+# Why: w4 placed the waypoint 5 before the site and expected the patrol to stop short of it; a patrol stops 0 to 13 before its waypoint, by the length of the clock's steps, and that one flew to the end.
+# Proves: 20 from the site = one marker (with the old reach 13 there was none), 29 = no marker. aw.reach is needed because the mod's own test reset (@reset s8, StrikeCommands.cs) sets 13 before every script.
+# Does not prove: the click on the map. How to read a failure: only the lines with s8.has? judge the mod.
+# needs: strategy
+cmd cash 50000000
+cmd nogameover
+cmd clock stop
+must cmd hangar 1
+cmd give alloys 900
+cmd give alenium 900
+must cmd project.force research/xo_air_corsair
+wait 1
+must cmd air.construct xo_air_corsair
+wait 1
+cmd air.finish
+wait 1
+must assert air.state? Corsair Grounded
+must cmd project.force research/xo_fs_airstrike
+wait 1
+wait strategy 30
+must cmd air.ready
+must save airbase
+
+section inside
+cmd air.over alien
+wait 5
+wait strategy 30
+need load airbase
+wait 2
+wait strategy 30
+cmd clock stop
+need cmd aw.order at 100
+need until 15 air.ui? AirLaunchControl
+wait 1
+need assert aw.pick? Corsair
+need cmd air.go
+need until 90 aw.run? 1 patrol Corsair
+wait strategy 30
+need cmd aw.trip Corsair
+need cmd aw.site +20
+wait 1
+wait strategy 30
+need assert aw.off? Corsair > 13.2
+need assert aw.off? Corsair <= 25.9
+shot inside_patrol new
+need cmd aw.reach
+need mission TerrorMission
+assert s8.has? ours xo_marker_strafe == 1
+assert s8.has? ours xo_marker_bomb == 0
+win
+wait strategy 60
+
+section outside
+cmd air.over alien
+wait 5
+wait strategy 30
+need load airbase
+wait 2
+wait strategy 30
+cmd clock stop
+need cmd aw.order at 100
+need until 15 air.ui? AirLaunchControl
+wait 1
+need assert aw.pick? Corsair
+need cmd air.go
+need until 90 aw.run? 1 patrol Corsair
+wait strategy 30
+need cmd aw.trip Corsair
+need cmd aw.site +29
+wait 1
+wait strategy 30
+need assert aw.off? Corsair > 26.1
+need assert aw.off? Corsair <= 40
+shot outside_patrol new
+need cmd aw.reach
+need mission TerrorMission
+assert s8.has? ours xo_marker_strafe == 0
+assert s8.has? ours xo_marker_bomb == 0
+win
+wait strategy 60
+
+section end
+assert exceptions? == 0
+assert nofail?
+quit

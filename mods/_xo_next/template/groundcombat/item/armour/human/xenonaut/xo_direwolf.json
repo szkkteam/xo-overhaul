@@ -1,0 +1,145 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-masters/item/armour/armour_xenonaut.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_direwolf",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Direwolf Armour",
+    "$t": "Name"
+   },
+   {
+    "$content": "The Direwolf is a line suit of poured alloy plate, shaped so that the frame and not the soldier bears the load. It adds 15 Strength, enough for an average soldier to wear Heavy Armour over a full kit without losing Time Units. The plate itself is almost as good as the best Guardian. It carries a medium kit.",
+    "$t": "Description"
+   },
+   {
+    "$content": "guardian",
+    "$t": "ArmorID"
+   },
+   {
+    "_min": 0.0,
+    "_val": 24.0,
+    "_max": 24.0,
+    "$t": "HitPoints"
+   },
+   {
+    "_min": 0.0,
+    "_val": 12.0,
+    "_max": 100.0,
+    "$t": "ArmourPenetrationReduction"
+   },
+   {
+    "_min": 0.0,
+    "_val": 8.0,
+    "_max": 8.0,
+    "$t": "Weight"
+   },
+   {
+    "$content": [
+     {
+      "Target": "Xenonauts.Common.Stats.Strength",
+      "Type": "Additive",
+      "DeltaMinimum": 0.0,
+      "DeltaValue": 15.0,
+      "DeltaMaximum": 0.0,
+      "MinimumRounding": "None",
+      "ValueRounding": "None",
+      "MaximumRounding": "None",
+      "Precedence": 0,
+      "UniqueKey": false,
+      "$t": "36"
+     }
+    ],
+    "$t": "Modifiers"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/armour/human/xenonaut/xo_direwolf.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   },
+   {
+    "Portrait": [
+     {
+      "Filename": null,
+      "armor": "guardian",
+      "modules": [
+       "extra_armour"
+      ],
+      "gender": "default",
+      "images": [
+       "ST-::-ui/portraits/torso/xo_direwolf_extra_armour^default^collar.png",
+       "ST-::-ui/portraits/torso/xo_direwolf_extra_armour^default^torso.png"
+      ]
+     },
+     {
+      "Filename": null,
+      "armor": "guardian",
+      "modules": [],
+      "gender": "default",
+      "images": [
+       "ST-::-ui/portraits/torso/xo_direwolf^default^collar.png",
+       "ST-::-ui/portraits/torso/xo_direwolf^default^torso.png"
+      ]
+     }
+    ],
+    "Paperdoll": [
+     {
+      "Filename": null,
+      "armor": "guardian",
+      "modules": [
+       "extra_armour"
+      ],
+      "gender": "default",
+      "images": [
+       "ST-::-ui/paperdoll/armour/xo_direwolf_extra_armour^default^armour.png",
+       "ST-::-ui/paperdoll/armour/xo_direwolf_extra_armour^default^helmet.png"
+      ]
+     },
+     {
+      "Filename": null,
+      "armor": "guardian",
+      "modules": [],
+      "gender": "default",
+      "images": [
+       "ST-::-ui/paperdoll/armour/xo_direwolf^default^armour.png"
+      ]
+     }
+    ],
+    "$t": "PortraitAndPaperdollLayers"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

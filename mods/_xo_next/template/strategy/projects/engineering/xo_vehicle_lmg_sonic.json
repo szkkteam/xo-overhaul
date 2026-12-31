@@ -1,0 +1,210 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/projects/engineering/engineering_duration2.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_vehicle_lmg_sonic",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 165.0,
+    "$t": "ProgressPoints"
+   },
+   {
+    "$content": "Sonic Heavy Machinegun (Vehicles)",
+    "$t": "Name"
+   },
+   {
+    "$content": "Produces one Sonic Heavy Machinegun. A sonic emitter for the main mount. Its long bursts pin whole groups and tear through light armour, but heavy plates stop most of it.",
+    "$t": "Description"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/vehicle/xo_vehicle_lmg_sonic.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Operator": "All",
+      "Number": 0,
+      "selector": {
+       "Player": "xenonauts",
+       "$t": "PlayerSe"
+      },
+      "prerequisites": [
+       {
+        "value": 140000.0,
+        "Variant": "Cost",
+        "$t": "CashPq"
+       }
+      ],
+      "Variant": "Cost",
+      "$t": "ADelegatePq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_ares_weapons.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     },
+     {
+      "Operator": "All",
+      "Number": 0,
+      "selector": {
+       "Target": null,
+       "$t": "MyGeoBaseSe"
+      },
+      "prerequisites": [
+       {
+        "Quantity": 10,
+        "Item": {
+         "$content": "ST-::-item/alloys.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": true,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Cost",
+        "$t": "ItemsPq"
+       },
+       {
+        "Quantity": 14,
+        "Item": {
+         "$content": "ST-::-item/alenium.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": true,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Cost",
+        "$t": "ItemsPq"
+       },
+       {
+        "Quantity": 1,
+        "Item": {
+         "$content": "ST-::-item/xo_core_energy.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": true,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Cost",
+        "$t": "ItemsPq"
+       }
+      ],
+      "Variant": "Cost",
+      "$t": "ADelegatePq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "TriggerEffects": {},
+    "EntryEffects": {
+     "Finished": [
+      {
+       "selector": {
+        "Target": null,
+        "$t": "MyGeoBaseSe"
+       },
+       "effects": [
+        {
+         "Quantity": 1.0,
+         "Rounding": "None",
+         "Item": {
+          "$content": "ST-::-item/weapon/xo_vehicle_lmg_sonic.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "DeltaItemEffect"
+        }
+       ],
+       "$t": "ADelegateEffect"
+      },
+      {
+       "selector": {
+        "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+        "$t": "GEntitySe"
+       },
+       "effects": [
+        {
+         "Quantity": Infinity,
+         "Rounding": "None",
+         "Item": {
+          "$content": "ST-::-item/ammo/xo_vehicle_lmg_sonic.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "DeltaItemEffect"
+        }
+       ],
+       "$t": "AManyDelegateEffect"
+      },
+      {
+       "selector": {
+        "Tag": "Xenonauts.Common.CampaignTag",
+        "$t": "TaggedEntitySe"
+       },
+       "effects": [
+        {
+         "Quantity": Infinity,
+         "Item": {
+          "$content": "ST-::-item/ammo/xo_vehicle_lmg_sonic.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "AddItemToGeoBaseRequisitionEffect"
+        }
+       ],
+       "$t": "ADelegateEffect"
+      }
+     ]
+    },
+    "ExitEffects": {},
+    "Prerequisites": {},
+    "State": "Setup",
+    "$t": "ProjectFSM"
+   },
+   {
+    "$content": [
+     {
+      "$content": "ST-::-sort_categories/project/engineering/vehicles.json",
+      "$t": "ar_Template"
+     }
+    ],
+    "$t": "SortCategoriesReference"
+   },
+   {
+    "$content": 378.4,
+    "$t": "SortOrder"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

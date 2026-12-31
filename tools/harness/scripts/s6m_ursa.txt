@@ -1,0 +1,83 @@
+# The real URSA of the campaign data: body, model, no seats, cannon and rotary gun each from its own barrel. Mod: _xo_next alone (code 1.9.2)
+# needs: strategy
+cmd daylight day
+must mission terror/terror.tier0
+must cmd nowin on
+cmd reveal
+cmd tu alien:* 0
+cmd name one soldier:0
+must cmd mark spot free:one:5
+must cmd spawn mechanical^xenonaut^default^xo_mech_ursa soldier mark:spot as ursa
+wait 1
+assert xo_tiles? ursa == 9
+assert xo_machine? ursa ursa
+assert hand? ursa xo_mech_cannon_rail
+cmd select ursa
+wait 0.5
+assert xo_button? out no
+cmd xo_beside one ursa
+wait 1
+assert xo_button? in no
+cmd focus ursa
+wait 1
+assert visible? ursa
+shot stands
+# his nine tiles are seen whichever way he looks: a full circle in eight turns
+assert xo_lit? ursa
+cmd xo_turn ursa 45
+wait 2
+assert xo_lit? ursa
+cmd xo_turn ursa 45
+wait 2
+assert xo_lit? ursa
+cmd xo_turn ursa 45
+wait 2
+assert xo_lit? ursa
+cmd xo_turn ursa 45
+wait 2
+assert xo_lit? ursa
+cmd xo_turn ursa 45
+wait 2
+assert xo_lit? ursa
+cmd xo_turn ursa 45
+wait 2
+assert xo_lit? ursa
+cmd xo_turn ursa 45
+wait 2
+assert xo_lit? ursa
+cmd xo_turn ursa 45
+wait 2
+assert xo_lit? ursa
+cmd focus ursa
+wait 1
+shot after_the_circle
+cmd spawn ^sebillian.default.leader.default$ alien far:ursa:2 as t
+cmd tu t 0
+cmd mark aim t
+# who touches him from behind is noticed, one tile farther is not
+cmd xo_behind t ursa 1
+wait 1
+assert xo_sees? ursa t
+cmd xo_behind t ursa 2
+wait 1
+assert !xo_sees? ursa t
+cmd put t mark:aim
+wait 1
+cmd tu ursa max
+fire ursa t
+assert fired?
+shot cannon
+cmd arm ursa xo_mech_gun_rail clip=xo_mech_cell_rail
+wait 1
+assert xo_machine? ursa ursa
+cmd hp t 100
+cmd tu ursa max
+fire ursa t
+assert fired?
+assert ammoused? >= 20
+shot rotary
+cmd hp ursa 0
+wait 5
+shot wreck
+assert nofail?
+quit

@@ -1,0 +1,24 @@
+# A wounded soldier of a save with the old tracks: the points go, the Health he has stays. Home only: he leaves the dropship.
+# Mod: from code 1.22.0 on. Needs --dll tools/harness/next11/XoAutoTest.dll (home.hp). About 2 minutes.
+# needs: strategy
+policy dialogs none
+wait 3
+must cmd seat *
+cmd stats *
+must cmd man hurt next
+
+# ---- wounded at home: points go, the Health he has stays
+section wounded
+cmd clock stop
+cmd home.hp hurt 20
+cmd history hurt xo.track 1
+cmd history hurt xo.got.x.hitPoints 10
+cmd clock go
+days 0.05
+assert history? hurt xo.track == 0
+assert gained? hurt hitPoints == -10
+assert home.hp? hurt >= 20
+assert home.hp? hurt <= 22
+assert exceptions? == 0
+assert nofail?
+quit

@@ -1,0 +1,16 @@
+{
+ "$version": 1,
+ "target": "data/groundcombat/enums/armor_identifiers.json",
+ "operations": [
+  {
+   "op": "add",
+   "path": "/$content/-",
+   "value": "large_powerarmor_helmet"
+  },
+  {
+   "op": "add",
+   "path": "/$content/-",
+   "value": "psyon_jumpsuit_purple"
+  }
+ ]
+}

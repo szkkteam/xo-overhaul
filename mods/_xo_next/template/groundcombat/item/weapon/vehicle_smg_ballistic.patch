@@ -1,0 +1,150 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/weapon/vehicle_smg_ballistic.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/Shots",
+   "value": 1
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/Accuracy",
+   "value": 45
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/PercentageCostTimeUnits",
+   "value": 24.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/1/Shots",
+   "value": 1
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/1/Accuracy",
+   "value": 80
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/1/PercentageCostTimeUnits",
+   "value": 36.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/2/Shots",
+   "value": 1
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/2/Accuracy",
+   "value": 120
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/2/PercentageCostTimeUnits",
+   "value": 48.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/3/Shots",
+   "value": 3
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/3/Accuracy",
+   "value": 40
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/3/PercentageCostTimeUnits",
+   "value": 50.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<SuppressionDamage>/_val",
+   "value": 20.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<GCAbilityDefinitions>/$content",
+   "value": [
+    {
+     "FireMode": "snap",
+     "Trajectory": "Straight",
+     "NoMoveAccuracyBonus": false,
+     "Ik": true,
+     "ConsumesAmmo": true,
+     "Shots": 1,
+     "ShotsDelay": 0.1,
+     "Name": "Snap Shot",
+     "AbsoluteCostTimeUnits": 12,
+     "PercentageCostTimeUnits": 0.0,
+     "ImportanceScale": 1.0,
+     "Crosshair": "GC-::-ui/crosshairs/crosshair_snap",
+     "Accuracy": 45,
+     "Tooltip": false,
+     "$t": "114"
+    },
+    {
+     "FireMode": "aimed",
+     "Trajectory": "Straight",
+     "NoMoveAccuracyBonus": false,
+     "Ik": true,
+     "ConsumesAmmo": true,
+     "Shots": 1,
+     "ShotsDelay": 0.1,
+     "Name": "Aimed Shot",
+     "AbsoluteCostTimeUnits": 25,
+     "PercentageCostTimeUnits": 0.0,
+     "ImportanceScale": 1.0,
+     "Crosshair": "GC-::-ui/crosshairs/crosshair_aimed",
+     "Accuracy": 120,
+     "Tooltip": false,
+     "$t": "114"
+    },
+    {
+     "FireMode": "burst",
+     "Trajectory": "Straight",
+     "NoMoveAccuracyBonus": false,
+     "Ik": true,
+     "ConsumesAmmo": true,
+     "Shots": 4,
+     "ShotsDelay": 0.05,
+     "Name": "Short Burst",
+     "AbsoluteCostTimeUnits": 31,
+     "PercentageCostTimeUnits": 0.0,
+     "ImportanceScale": 0.61,
+     "Crosshair": "GC-::-ui/crosshairs/crosshair_burst",
+     "Accuracy": 40,
+     "Tooltip": false,
+     "$t": "114"
+    },
+    {
+     "FireMode": "burst10",
+     "Trajectory": "Straight",
+     "NoMoveAccuracyBonus": false,
+     "Ik": true,
+     "ConsumesAmmo": true,
+     "Shots": 8,
+     "ShotsDelay": 0.05,
+     "Name": "Long Burst",
+     "AbsoluteCostTimeUnits": 40,
+     "PercentageCostTimeUnits": 0.0,
+     "ImportanceScale": 0.35,
+     "Crosshair": "GC-::-ui/crosshairs/crosshair_burst10.prefab",
+     "Accuracy": 32,
+     "Tooltip": false,
+     "$t": "114"
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<SuppressionDamage>/_val",
+   "value": 9.0
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "$version": 1,
+ "target": "template/strategy/actor/combatant/mechanical/xenonauts/mars.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<SellPrice>/$content",
+   "value": 125000.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<SellPrice>/$content",
+   "value": 75000.0
+  }
+ ]
+}

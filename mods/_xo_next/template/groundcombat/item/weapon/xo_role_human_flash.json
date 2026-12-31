@@ -1,0 +1,30 @@
+{
+  "version": "0.1.0",
+  "asset": {
+    "Parent": {
+      "$content": "GC-::-item/weapon/grenade_flashbang.json",
+      "$t": "ar_Template"
+    },
+    "Name": "xo_role_human_flash",
+    "_components": [
+      {
+        "$content": [],
+        "$t": "LocalizableGUID"
+      },
+      {
+        "$content": "Flashbang Grenade",
+        "$t": "Name"
+      },
+      {
+        "$content": [
+          {
+            "Elements": []
+          }
+        ],
+        "$t": "RecoveredItems"
+      }
+    ],
+    "$t": "4"
+  },
+  "$t": "15"
+}

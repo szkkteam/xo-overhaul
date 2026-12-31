@@ -1,0 +1,611 @@
+# The armoury page of every machine and droid of ours (11), opened the player's way. On the open page the script chooses another plate in the armour list and back, and drags two guns from the
+# list onto the slot (the game's own list, drag and drop code, no `dress`). Proven by what the page SHOWS afterwards and by the stores: the new one gone, the old one back; a cannon and a mortar come with a
+# magazine. All machines sit in the dropship for that: for anybody WITHOUT a seat the page only plans ("PLANNED LOADOUT", vanilla) and the stores change when he gets a seat. That rule is tested first, with a
+# man's rifle and with the Hunter: planned = nothing leaves the stores, seat = exactly one leaves, and with a seat the drag itself takes it. Control: guns and plates of
+# other machines are not offered; the Singularity gun only to the URSA. At the end a cannon upgrade of the workshop changes the gun on the page of the Siege, and not that of the Hunter.
+# Not proven: that the page looks right (look at the 11 pictures page_*: name, body, gun, plates, nothing over the edge), and that the change arrives in a mission (v3_tanks).
+# Mod: _xo_slice10q or later. --dll tools/harness/next11/XoAutoTest.dll. About 10 minutes.
+# Script fault: "no armoury page is open", "no row of", "is grey" on a line of `need`. Mod fault: a crash window here, a wrong name, plate, gun or number in the stores behind a choice that went through.
+# needs: strategy
+cmd nogameover
+cmd project.force engineering/xo_droid_mk4
+cmd project.force engineering/xo_droid_mk1
+cmd project.force engineering/xo_droid_mk2
+cmd project.force engineering/xo_droid_mk3
+cmd project.force engineering/xo_tank_hunter
+cmd project.force engineering/xo_tank_scimitar
+cmd project.force engineering/xo_tank_siege
+cmd project.force engineering/xo_mech_spiritwolf
+cmd project.force engineering/xo_mech_timberwolf
+cmd project.force engineering/xo_mech_ursa
+cmd project.force engineering/xo_apc_mastiff
+wait 2
+must assert own? xo_droid_mk4 == 1
+must assert own? xo_droid_mk1 == 1
+must assert own? xo_droid_mk2 == 1
+must assert own? xo_droid_mk3 == 1
+must assert own? xo_tank_hunter == 1
+must assert own? xo_tank_scimitar == 1
+must assert own? xo_tank_siege == 1
+must assert own? xo_mech_spiritwolf == 1
+must assert own? xo_mech_timberwolf == 1
+must assert own? xo_mech_ursa == 1
+must assert own? xo_apc_mastiff == 1
+cmd clock stop
+cmd give xo_droid_mk4 1
+cmd give xo_droid 1
+cmd give xo_droid_mk2 1
+cmd give xo_droid_mk3 1
+cmd give xo_hunter 1
+cmd give xo_scimitar 1
+cmd give xo_siege 1
+cmd give xo_spiritwolf 1
+cmd give xo_timberwolf 1
+cmd give xo_ursa 1
+cmd give xo_mastiff 1
+cmd give xo_hunter_composite 1
+cmd give xo_scimitar_composite 1
+cmd give xo_siege_composite 1
+cmd give xo_spiritwolf_composite 1
+cmd give xo_timberwolf_composite 1
+cmd give xo_ursa_composite 1
+cmd give xo_mastiff_composite 1
+cmd give item/weapon/xo_droid_lmg_laser(\.|$) 1
+cmd give item/weapon/xo_droid_lmg_ballistic(\.|$) 5
+cmd give item/weapon/vehicle_cannon_gauss(\.|$) 1
+cmd give item/weapon/vehicle_lmg_laser(\.|$) 5
+cmd give item/weapon/xo_mech_gun_gauss(\.|$) 1
+cmd give item/weapon/xo_mech_cannon_mag(\.|$) 5
+cmd give item/weapon/xo_mech_gun_singularity(\.|$) 1
+cmd give item/weapon/xo_vehicle_mortar(\.|$) 1
+cmd give item/weapon/xo_vehicle_smg_mag(\.|$) 1
+cmd give item/ammo/vehicle_cannon_gauss(\.|$) 9
+cmd give item/ammo/xo_vehicle_mortar(\.|$) 2
+cmd give weapon/laser_rifle(\.|$) 1
+wait 1
+# ---- the rule for everybody: without a seat it is a plan, with a seat it is taken at once. First a man
+section man_planned
+must cmd unseat .
+must assert aboard? . == 0
+need assert store? weapon/laser_rifle(\.|$) == 1
+need cmd soldier a_man
+wait 2.5
+need cmd page.gun ^laser_rifle$ primary
+wait 1
+assert page.shows? primary ^laser_rifle$
+assert store? weapon/laser_rifle(\.|$) == 1
+cmd screen GeoscapeMain
+wait 1
+must cmd seat *
+wait 1
+assert store? weapon/laser_rifle(\.|$) == 0
+section man_seated
+need cmd soldier a_man
+wait 2.5
+need cmd page.gun ^ballistic_(rifle|carbine|smg|shotgun)$ primary
+wait 1
+assert page.shows? primary ^ballistic_
+assert store? weapon/laser_rifle(\.|$) == 1
+need cmd page.gun ^laser_rifle$ primary
+wait 1
+assert store? weapon/laser_rifle(\.|$) == 0
+# ---- the same with a machine
+section hunter_planned
+cmd screen GeoscapeMain
+wait 1
+must cmd unseat .
+wait 0.5
+# his own hull lies in the stores while he has no seat, and one more
+assert store? xo_hunter == 2
+need cmd soldier ^Hunter-
+wait 2.5
+need cmd page.plate ^xo_hunter_composite$
+wait 1
+assert page.shows? plate "^Hunter Composite Plates"
+assert store? xo_hunter_composite == 1
+cmd screen GeoscapeMain
+wait 1
+must cmd seat ^Hunter-
+wait 1
+assert store? xo_hunter_composite == 0
+assert store? xo_hunter == 2
+need cmd soldier ^Hunter-
+wait 2.5
+need cmd page.plate ^xo_hunter$
+wait 1
+assert store? xo_hunter_composite == 1
+assert store? xo_hunter == 1
+section seats
+cmd screen GeoscapeMain
+wait 1
+must cmd seat ^Droid\sMK4-
+must cmd seat ^Droid\sMK1-
+must cmd seat ^Droid\sMK2-
+must cmd seat ^Droid\sMK3-
+must cmd seat ^Scimitar-
+must cmd seat ^Siege-
+must cmd seat ^Spiritwolf-
+must cmd seat ^Timberwolf-
+must cmd seat ^URSA-
+must cmd seat ^Mastiff-
+wait 1
+
+# ---- Droid\sMK4
+section droid_mk4
+cmd screen GeoscapeMain
+wait 1
+need cmd soldier ^Droid\sMK4-
+wait 2.5
+need assert page.shows? name ^Droid\sMK4
+cmd page.shows? plate .
+cmd page.shows? armour .
+cmd page.shows? primary .
+assert page.offers? plate ^xo_droid_mk4$ == 1
+assert page.offers? plate ^xo_droid$ == 1
+assert page.offers? plate ^(?!xo_droid) == 0
+assert page.offers? gun ^xo_droid_lmg_laser$ == 1
+assert page.offers? gun ^(?!xo_droid) == 0
+assert page.offers? gun ^xo_mech_gun_singularity$ == 0
+assert store? xo_droid_mk4 == 1
+assert store? xo_droid == 1
+need cmd page.plate ^xo_droid$
+wait 1
+assert page.shows? plate "^Droid Steel Shell"
+cmd page.shows? armour .
+assert store? xo_droid == 0
+assert store? xo_droid_mk4 == 2
+shot page_droid_mk4 new
+need cmd page.plate ^xo_droid_mk4$
+wait 1
+assert page.shows? plate "^Droid Command Shell"
+assert store? xo_droid == 1
+assert store? xo_droid_mk4 == 1
+need cmd page.gun ^xo_droid_lmg_laser$ primary
+wait 1
+assert page.shows? primary ^xo_droid_lmg_laser$
+assert store? item/weapon/xo_droid_lmg_laser(\.|$) == 0
+shot gun_droid_mk4 new
+need cmd page.gun ^xo_droid_lmg_ballistic$ primary
+wait 1
+assert page.shows? primary ^xo_droid_lmg_ballistic$
+assert store? item/weapon/xo_droid_lmg_laser(\.|$) == 1
+
+# ---- Droid\sMK1
+section droid_mk1
+cmd screen GeoscapeMain
+wait 1
+need cmd soldier ^Droid\sMK1-
+wait 2.5
+need assert page.shows? name ^Droid\sMK1
+cmd page.shows? plate .
+cmd page.shows? armour .
+cmd page.shows? primary .
+assert page.offers? plate ^xo_droid$ == 1
+assert page.offers? plate ^xo_droid_mk4$ == 1
+assert page.offers? plate ^(?!xo_droid) == 0
+assert page.offers? gun ^xo_droid_lmg_laser$ == 1
+assert page.offers? gun ^(?!xo_droid) == 0
+assert page.offers? gun ^xo_mech_gun_singularity$ == 0
+assert store? xo_droid == 1
+assert store? xo_droid_mk4 == 1
+need cmd page.plate ^xo_droid_mk4$
+wait 1
+assert page.shows? plate "^Droid Command Shell"
+cmd page.shows? armour .
+assert store? xo_droid_mk4 == 0
+assert store? xo_droid == 2
+shot page_droid_mk1 new
+need cmd page.plate ^xo_droid$
+wait 1
+assert page.shows? plate "^Droid Steel Shell"
+assert store? xo_droid_mk4 == 1
+assert store? xo_droid == 1
+need cmd page.gun ^xo_droid_lmg_laser$ primary
+wait 1
+assert page.shows? primary ^xo_droid_lmg_laser$
+assert store? item/weapon/xo_droid_lmg_laser(\.|$) == 0
+shot gun_droid_mk1 new
+need cmd page.gun ^xo_droid_lmg_ballistic$ primary
+wait 1
+assert page.shows? primary ^xo_droid_lmg_ballistic$
+assert store? item/weapon/xo_droid_lmg_laser(\.|$) == 1
+
+# ---- Droid\sMK2
+section droid_mk2
+cmd screen GeoscapeMain
+wait 1
+need cmd soldier ^Droid\sMK2-
+wait 2.5
+need assert page.shows? name ^Droid\sMK2
+cmd page.shows? plate .
+cmd page.shows? armour .
+cmd page.shows? primary .
+assert page.offers? plate ^xo_droid_mk2$ == 1
+assert page.offers? plate ^xo_droid_mk4$ == 1
+assert page.offers? plate ^(?!xo_droid) == 0
+assert page.offers? gun ^xo_droid_lmg_laser$ == 1
+assert page.offers? gun ^(?!xo_droid) == 0
+assert page.offers? gun ^xo_mech_gun_singularity$ == 0
+assert store? xo_droid_mk2 == 1
+assert store? xo_droid_mk4 == 1
+need cmd page.plate ^xo_droid_mk4$
+wait 1
+assert page.shows? plate "^Droid Command Shell"
+cmd page.shows? armour .
+assert store? xo_droid_mk4 == 0
+assert store? xo_droid_mk2 == 2
+shot page_droid_mk2 new
+need cmd page.plate ^xo_droid_mk2$
+wait 1
+assert page.shows? plate "^Droid Alloy Shell"
+assert store? xo_droid_mk4 == 1
+assert store? xo_droid_mk2 == 1
+need cmd page.gun ^xo_droid_lmg_laser$ primary
+wait 1
+assert page.shows? primary ^xo_droid_lmg_laser$
+assert store? item/weapon/xo_droid_lmg_laser(\.|$) == 0
+shot gun_droid_mk2 new
+need cmd page.gun ^xo_droid_lmg_ballistic$ primary
+wait 1
+assert page.shows? primary ^xo_droid_lmg_ballistic$
+assert store? item/weapon/xo_droid_lmg_laser(\.|$) == 1
+
+# ---- Droid\sMK3
+section droid_mk3
+cmd screen GeoscapeMain
+wait 1
+need cmd soldier ^Droid\sMK3-
+wait 2.5
+need assert page.shows? name ^Droid\sMK3
+cmd page.shows? plate .
+cmd page.shows? armour .
+cmd page.shows? primary .
+assert page.offers? plate ^xo_droid_mk3$ == 1
+assert page.offers? plate ^xo_droid_mk4$ == 1
+assert page.offers? plate ^(?!xo_droid) == 0
+assert page.offers? gun ^xo_droid_lmg_laser$ == 1
+assert page.offers? gun ^(?!xo_droid) == 0
+assert page.offers? gun ^xo_mech_gun_singularity$ == 0
+assert store? xo_droid_mk3 == 1
+assert store? xo_droid_mk4 == 1
+need cmd page.plate ^xo_droid_mk4$
+wait 1
+assert page.shows? plate "^Droid Command Shell"
+cmd page.shows? armour .
+assert store? xo_droid_mk4 == 0
+assert store? xo_droid_mk3 == 2
+shot page_droid_mk3 new
+need cmd page.plate ^xo_droid_mk3$
+wait 1
+assert page.shows? plate "^Droid Heavy Shell"
+assert store? xo_droid_mk4 == 1
+assert store? xo_droid_mk3 == 1
+need cmd page.gun ^xo_droid_lmg_laser$ primary
+wait 1
+assert page.shows? primary ^xo_droid_lmg_laser$
+assert store? item/weapon/xo_droid_lmg_laser(\.|$) == 0
+shot gun_droid_mk3 new
+need cmd page.gun ^xo_droid_lmg_ballistic$ primary
+wait 1
+assert page.shows? primary ^xo_droid_lmg_ballistic$
+assert store? item/weapon/xo_droid_lmg_laser(\.|$) == 1
+
+# ---- Hunter
+section hunter
+cmd screen GeoscapeMain
+wait 1
+need cmd soldier ^Hunter-
+wait 2.5
+need assert page.shows? name ^Hunter
+cmd page.shows? plate .
+cmd page.shows? armour .
+cmd page.shows? primary .
+assert page.offers? plate ^xo_hunter$ == 1
+assert page.offers? plate ^xo_hunter_composite$ == 1
+assert page.offers? plate ^(?!xo_hunter) == 0
+assert page.offers? gun ^vehicle_cannon_gauss$ == 1
+assert page.offers? gun ^(?!(xo_)?vehicle|xo_hunter(_composite)?$) == 0
+assert page.offers? gun ^xo_mech_gun_singularity$ == 0
+assert store? xo_hunter == 1
+assert store? xo_hunter_composite == 1
+need cmd page.plate ^xo_hunter_composite$
+wait 1
+assert page.shows? plate "^Hunter Composite Plates"
+cmd page.shows? armour .
+assert store? xo_hunter_composite == 0
+assert store? xo_hunter == 2
+shot page_hunter new
+need cmd page.plate ^xo_hunter$
+wait 1
+assert page.shows? plate "^Hunter Hull Armour"
+assert store? xo_hunter_composite == 1
+assert store? xo_hunter == 1
+need cmd page.gun ^vehicle_cannon_gauss$ primary
+wait 1
+assert page.shows? primary ^vehicle_cannon_gauss$
+assert store? item/weapon/vehicle_cannon_gauss(\.|$) == 0
+assert mag? ^Hunter- primary == 1
+shot gun_hunter new
+need cmd page.gun ^vehicle_lmg_laser$ primary
+wait 1
+assert page.shows? primary ^vehicle_lmg_laser$
+assert store? item/weapon/vehicle_cannon_gauss(\.|$) == 1
+
+# ---- Scimitar
+section scimitar
+cmd screen GeoscapeMain
+wait 1
+need cmd soldier ^Scimitar-
+wait 2.5
+need assert page.shows? name ^Scimitar
+cmd page.shows? plate .
+cmd page.shows? armour .
+cmd page.shows? primary .
+assert page.offers? plate ^xo_scimitar$ == 1
+assert page.offers? plate ^xo_scimitar_composite$ == 1
+assert page.offers? plate ^(?!xo_scimitar) == 0
+assert page.offers? gun ^vehicle_cannon_gauss$ == 1
+assert page.offers? gun ^(?!(xo_)?vehicle|xo_scimitar(_composite)?$) == 0
+assert page.offers? gun ^xo_mech_gun_singularity$ == 0
+assert store? xo_scimitar == 1
+assert store? xo_scimitar_composite == 1
+need cmd page.plate ^xo_scimitar_composite$
+wait 1
+assert page.shows? plate "^Scimitar Composite Plates"
+cmd page.shows? armour .
+assert store? xo_scimitar_composite == 0
+assert store? xo_scimitar == 2
+shot page_scimitar new
+need cmd page.plate ^xo_scimitar$
+wait 1
+assert page.shows? plate "^Scimitar Hull Armour"
+assert store? xo_scimitar_composite == 1
+assert store? xo_scimitar == 1
+need cmd page.gun ^vehicle_cannon_gauss$ primary
+wait 1
+assert page.shows? primary ^vehicle_cannon_gauss$
+assert store? item/weapon/vehicle_cannon_gauss(\.|$) == 0
+assert mag? ^Scimitar- primary == 1
+shot gun_scimitar new
+need cmd page.gun ^vehicle_lmg_laser$ primary
+wait 1
+assert page.shows? primary ^vehicle_lmg_laser$
+assert store? item/weapon/vehicle_cannon_gauss(\.|$) == 1
+need cmd page.gun ^xo_vehicle_mortar$ secondary
+wait 1
+assert page.shows? secondary ^xo_vehicle_mortar$
+assert store? item/weapon/xo_vehicle_mortar(\.|$) == 0
+assert mag? ^Scimitar- secondary == 1
+
+# ---- Siege
+section siege
+cmd screen GeoscapeMain
+wait 1
+need cmd soldier ^Siege-
+wait 2.5
+need assert page.shows? name ^Siege
+cmd page.shows? plate .
+cmd page.shows? armour .
+cmd page.shows? primary .
+assert page.offers? plate ^xo_siege$ == 1
+assert page.offers? plate ^xo_siege_composite$ == 1
+assert page.offers? plate ^(?!xo_siege) == 0
+assert page.offers? gun ^vehicle_cannon_gauss$ == 1
+assert page.offers? gun ^(?!(xo_)?vehicle|xo_siege(_composite)?$) == 0
+assert page.offers? gun ^xo_mech_gun_singularity$ == 0
+assert store? xo_siege == 1
+assert store? xo_siege_composite == 1
+need cmd page.plate ^xo_siege_composite$
+wait 1
+assert page.shows? plate "^Siege Composite Plates"
+cmd page.shows? armour .
+assert store? xo_siege_composite == 0
+assert store? xo_siege == 2
+shot page_siege new
+need cmd page.plate ^xo_siege$
+wait 1
+assert page.shows? plate "^Siege Hull Armour"
+assert store? xo_siege_composite == 1
+assert store? xo_siege == 1
+need cmd page.gun ^vehicle_cannon_gauss$ primary
+wait 1
+assert page.shows? primary ^vehicle_cannon_gauss$
+assert store? item/weapon/vehicle_cannon_gauss(\.|$) == 0
+assert mag? ^Siege- primary == 1
+shot gun_siege new
+need cmd page.gun ^vehicle_lmg_laser$ primary
+wait 1
+assert page.shows? primary ^vehicle_lmg_laser$
+assert store? item/weapon/vehicle_cannon_gauss(\.|$) == 1
+
+# ---- Spiritwolf
+section spiritwolf
+cmd screen GeoscapeMain
+wait 1
+need cmd soldier ^Spiritwolf-
+wait 2.5
+need assert page.shows? name ^Spiritwolf
+cmd page.shows? plate .
+cmd page.shows? armour .
+cmd page.shows? primary .
+assert page.offers? plate ^xo_spiritwolf$ == 1
+assert page.offers? plate ^xo_spiritwolf_composite$ == 1
+assert page.offers? plate ^(?!xo_spiritwolf) == 0
+assert page.offers? gun ^xo_mech_gun_gauss$ == 1
+assert page.offers? gun ^(?!xo_mech|xo_spiritwolf(_composite)?$) == 0
+assert page.offers? gun ^xo_mech_gun_singularity$ == 0
+assert store? xo_spiritwolf == 1
+assert store? xo_spiritwolf_composite == 1
+need cmd page.plate ^xo_spiritwolf_composite$
+wait 1
+assert page.shows? plate "^Spiritwolf Composite Plates"
+cmd page.shows? armour .
+assert store? xo_spiritwolf_composite == 0
+assert store? xo_spiritwolf == 2
+shot page_spiritwolf new
+need cmd page.plate ^xo_spiritwolf$
+wait 1
+assert page.shows? plate "^Spiritwolf Hull Armour"
+assert store? xo_spiritwolf_composite == 1
+assert store? xo_spiritwolf == 1
+need cmd page.gun ^xo_mech_gun_gauss$ primary
+wait 1
+assert page.shows? primary ^xo_mech_gun_gauss$
+assert store? item/weapon/xo_mech_gun_gauss(\.|$) == 0
+shot gun_spiritwolf new
+need cmd page.gun ^xo_mech_cannon_mag$ primary
+wait 1
+assert page.shows? primary ^xo_mech_cannon_mag$
+assert store? item/weapon/xo_mech_gun_gauss(\.|$) == 1
+
+# ---- Timberwolf
+section timberwolf
+cmd screen GeoscapeMain
+wait 1
+need cmd soldier ^Timberwolf-
+wait 2.5
+need assert page.shows? name ^Timberwolf
+cmd page.shows? plate .
+cmd page.shows? armour .
+cmd page.shows? primary .
+assert page.offers? plate ^xo_timberwolf$ == 1
+assert page.offers? plate ^xo_timberwolf_composite$ == 1
+assert page.offers? plate ^(?!xo_timberwolf) == 0
+assert page.offers? gun ^xo_mech_gun_gauss$ == 1
+assert page.offers? gun ^(?!xo_mech|xo_timberwolf(_composite)?$) == 0
+assert page.offers? gun ^xo_mech_gun_singularity$ == 0
+assert store? xo_timberwolf == 1
+assert store? xo_timberwolf_composite == 1
+need cmd page.plate ^xo_timberwolf_composite$
+wait 1
+assert page.shows? plate "^Timberwolf Composite Plates"
+cmd page.shows? armour .
+assert store? xo_timberwolf_composite == 0
+assert store? xo_timberwolf == 2
+shot page_timberwolf new
+need cmd page.plate ^xo_timberwolf$
+wait 1
+assert page.shows? plate "^Timberwolf Hull Armour"
+assert store? xo_timberwolf_composite == 1
+assert store? xo_timberwolf == 1
+need cmd page.gun ^xo_mech_gun_gauss$ primary
+wait 1
+assert page.shows? primary ^xo_mech_gun_gauss$
+assert store? item/weapon/xo_mech_gun_gauss(\.|$) == 0
+shot gun_timberwolf new
+need cmd page.gun ^xo_mech_cannon_mag$ primary
+wait 1
+assert page.shows? primary ^xo_mech_cannon_mag$
+assert store? item/weapon/xo_mech_gun_gauss(\.|$) == 1
+
+# ---- URSA
+section ursa
+cmd screen GeoscapeMain
+wait 1
+need cmd soldier ^URSA-
+wait 2.5
+need assert page.shows? name ^URSA
+cmd page.shows? plate .
+cmd page.shows? armour .
+cmd page.shows? primary .
+assert page.offers? plate ^xo_ursa$ == 1
+assert page.offers? plate ^xo_ursa_composite$ == 1
+assert page.offers? plate ^(?!xo_ursa) == 0
+assert page.offers? gun ^xo_mech_gun_gauss$ == 1
+assert page.offers? gun ^(?!xo_mech|xo_ursa(_composite)?$) == 0
+assert page.offers? gun ^xo_mech_gun_singularity$ == 1
+assert store? xo_ursa == 1
+assert store? xo_ursa_composite == 1
+need cmd page.plate ^xo_ursa_composite$
+wait 1
+assert page.shows? plate "^URSA Composite Plates"
+cmd page.shows? armour .
+assert store? xo_ursa_composite == 0
+assert store? xo_ursa == 2
+shot page_ursa new
+need cmd page.plate ^xo_ursa$
+wait 1
+assert page.shows? plate "^URSA Hull Armour"
+assert store? xo_ursa_composite == 1
+assert store? xo_ursa == 1
+need cmd page.gun ^xo_mech_gun_gauss$ primary
+wait 1
+assert page.shows? primary ^xo_mech_gun_gauss$
+assert store? item/weapon/xo_mech_gun_gauss(\.|$) == 0
+shot gun_ursa new
+need cmd page.gun ^xo_mech_cannon_mag$ primary
+wait 1
+assert page.shows? primary ^xo_mech_cannon_mag$
+assert store? item/weapon/xo_mech_gun_gauss(\.|$) == 1
+
+# ---- Mastiff
+section mastiff
+cmd screen GeoscapeMain
+wait 1
+need cmd soldier ^Mastiff-
+wait 2.5
+need assert page.shows? name ^Mastiff
+cmd page.shows? plate .
+cmd page.shows? armour .
+cmd page.shows? primary .
+assert page.offers? plate ^xo_mastiff$ == 1
+assert page.offers? plate ^xo_mastiff_composite$ == 1
+assert page.offers? plate ^(?!xo_mastiff) == 0
+assert page.offers? gun ^vehicle_cannon_gauss$ == 1
+assert page.offers? gun ^(?!(xo_)?vehicle|xo_mastiff(_composite)?$) == 0
+assert page.offers? gun ^xo_mech_gun_singularity$ == 0
+assert store? xo_mastiff == 1
+assert store? xo_mastiff_composite == 1
+need cmd page.plate ^xo_mastiff_composite$
+wait 1
+assert page.shows? plate "^Mastiff Composite Plates"
+cmd page.shows? armour .
+assert store? xo_mastiff_composite == 0
+assert store? xo_mastiff == 2
+shot page_mastiff new
+need cmd page.plate ^xo_mastiff$
+wait 1
+assert page.shows? plate "^Mastiff Hull Armour"
+assert store? xo_mastiff_composite == 1
+assert store? xo_mastiff == 1
+need cmd page.gun ^vehicle_cannon_gauss$ primary
+wait 1
+assert page.shows? primary ^vehicle_cannon_gauss$
+assert store? item/weapon/vehicle_cannon_gauss(\.|$) == 0
+assert mag? ^Mastiff- primary == 1
+shot gun_mastiff new
+need cmd page.gun ^vehicle_lmg_laser$ primary
+wait 1
+assert page.shows? primary ^vehicle_lmg_laser$
+assert store? item/weapon/vehicle_cannon_gauss(\.|$) == 1
+need cmd page.gun ^xo_vehicle_smg_mag$ secondary
+wait 1
+assert page.shows? secondary ^xo_vehicle_smg_mag$
+assert store? item/weapon/xo_vehicle_smg_mag(\.|$) == 0
+
+# ---- the workshop's cannon upgrade reaches the gun a tank wears
+section upgrade
+cmd give item/weapon/vehicle_cannon_ballistic(\.|$) 1
+cmd screen GeoscapeMain
+wait 1
+need cmd soldier ^Siege-
+wait 2.5
+need cmd page.gun ^vehicle_cannon_ballistic$ primary
+wait 1
+need assert page.shows? primary ^vehicle_cannon_ballistic$
+cmd screen GeoscapeMain
+wait 1
+cmd project.force engineering/vehicle_weapon_cannon_laser
+wait 1
+need cmd soldier ^Siege-
+wait 2.5
+assert page.shows? primary ^vehicle_cannon_laser$
+shot siege_upgraded new
+cmd screen GeoscapeMain
+wait 1
+need cmd soldier ^Hunter-
+wait 2.5
+assert page.shows? primary ^vehicle_lmg_laser$
+section end
+assert nofail?
+quit

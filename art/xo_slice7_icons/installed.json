@@ -1,0 +1,22 @@
+[
+ "strategy/ui/aircombat/weapons/xo_air_focus.png",
+ "strategy/ui/aircombat/weapons/xo_air_mines.png",
+ "strategy/ui/aircombat/weapons/xo_air_pointdefence.png",
+ "strategy/ui/aircombat/weapons/xo_air_salvo.png",
+ "strategy/ui/aircraft/equipment/lance_tier2^default^default.png",
+ "strategy/ui/aircraft/equipment/xo_air_focus^default^default.png",
+ "strategy/ui/aircraft/equipment/xo_air_mines^default^default.png",
+ "strategy/ui/aircraft/equipment/xo_air_pointdefence^default^default.png",
+ "strategy/ui/aircraft/equipment/xo_air_salvo^default^default.png",
+ "strategy/ui/aircraft_weapons/xo_air_focus.png",
+ "strategy/ui/aircraft_weapons/xo_air_mines.png",
+ "strategy/ui/aircraft_weapons/xo_air_pointdefence.png",
+ "strategy/ui/aircraft_weapons/xo_air_salvo.png",
+ "strategy/ui/engineering/xo_air_focus.png",
+ "strategy/ui/engineering/xo_air_mines.png",
+ "strategy/ui/engineering/xo_air_pointdefence.png",
+ "strategy/ui/engineering/xo_air_salvo.png",
+ "strategy/ui/research/xo_air_antimissile.png",
+ "strategy/ui/research/xo_air_focus.png",
+ "strategy/ui/research/xo_air_salvo.png"
+]

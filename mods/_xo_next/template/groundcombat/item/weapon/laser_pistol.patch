@@ -1,0 +1,100 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/weapon/laser_pistol.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/Shots",
+   "value": 1
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/Accuracy",
+   "value": 55
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/PercentageCostTimeUnits",
+   "value": 20.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/1/Shots",
+   "value": 1
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/1/Accuracy",
+   "value": 95
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/1/PercentageCostTimeUnits",
+   "value": 30.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Damage>/_val",
+   "value": 33.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<LocalizableGUID>/$content/1/GUID",
+   "value": "729f2a10-1bdd-41ac-bad8-910c8cc0b36e"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<GCAbilityDefinitions>/$content",
+   "value": [
+    {
+     "FireMode": "snap",
+     "Trajectory": "Line",
+     "NoMoveAccuracyBonus": false,
+     "Ik": true,
+     "ConsumesAmmo": true,
+     "Shots": 1,
+     "ShotsDelay": 0.1,
+     "Name": "Snap Shot",
+     "AbsoluteCostTimeUnits": 10,
+     "PercentageCostTimeUnits": 0.0,
+     "ImportanceScale": 1.0,
+     "Crosshair": "GC-::-ui/crosshairs/crosshair_snap",
+     "Accuracy": 55,
+     "Tooltip": false,
+     "$t": "114"
+    },
+    {
+     "FireMode": "normal",
+     "Trajectory": "Line",
+     "NoMoveAccuracyBonus": false,
+     "Ik": true,
+     "ConsumesAmmo": true,
+     "Shots": 1,
+     "ShotsDelay": 0.1,
+     "Name": "Normal Shot",
+     "AbsoluteCostTimeUnits": 16,
+     "PercentageCostTimeUnits": 0.0,
+     "ImportanceScale": 1.0,
+     "Crosshair": "GC-::-ui/crosshairs/crosshair_normal",
+     "Accuracy": 95,
+     "Tooltip": false,
+     "$t": "114"
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Damage>/_val",
+   "value": 38.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Description>/$content",
+   "value": "Pistols are short-ranged single-handed weapons that require relatively few Time Units to fire, but inflict less damage per shot than other weapons. \n\nThey are primarily useful as a sidearm for units equipped with Sniper Rifles or heavy weapons, or when a unit has only one hand free (e.g. if they are carrying a Combat Shield in the other hand).\n\nLaser weapons are {{_context.tooltips.feature filename:\"weapon_easy_aiming\" text:\"easier to aim\"}} and more effective at destroying terrain than conventional weapons due to inflicting {{_context.tooltips.feature filename:\"weapon_energy\" text:\"Energy\"}} damage. However, a Laser Pistol cell holds only 8 shots, about half as many as a Ballistic Pistol magazine."
+  },
+  {
+   "op": "remove",
+   "path": "/_components/<LocalizableGUID>/$content/1"
+  }
+ ]
+}

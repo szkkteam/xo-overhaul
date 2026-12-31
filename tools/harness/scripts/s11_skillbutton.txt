@@ -1,0 +1,94 @@
+# The button on the soldier's page: there while a rank has no skill, asks rank after rank, gone afterwards; "Later" leaves it there; nobody else is asked
+# Mod: from code 1.18.1 on, alone. Needs --dll tools/harness/next11/XoAutoTest.dll
+# needs: strategy
+policy dialogs none
+wait 3
+cmd dialog.clear
+wait 3
+cmd dialog.clear
+wait 3
+assert dialog? none
+must cmd seat *
+must cmd man plain next
+must cmd man rookie next
+must assert rank? rookie private
+cmd clock stop
+# a private has nothing to choose
+cmd soldier rookie
+wait 2
+assert xo_skillbutton? none
+shot no_button
+cmd screen GeoscapeMain
+wait 1
+# two ranks at once, put off on the map
+cmd stats rookie
+cmd promote rookie 17
+assert rank? rookie sergeant
+until 15 dialog? rookie "ready for a track"
+wait 1
+must cmd dialog.pick later
+wait 4
+assert dialog? none
+# the button is there
+cmd soldier rookie
+wait 2
+must assert xo_skillbutton? CHOOSE TRACK
+assert xo_skillfits?
+assert tip? portrait "Click the button"
+shot button_track
+# Later leaves everything as it was
+must cmd xo_skillclick
+until 5 dialog? rookie "ready for a track"
+wait 1
+shot button_dialog
+must cmd dialog.pick later
+wait 3
+assert dialog? none
+assert xo_skillbutton? CHOOSE TRACK
+assert history? rookie xo.track == 0
+# track, then the skill of the second rank by itself
+must cmd xo_skillclick
+until 5 dialog? rookie "ready for a track"
+wait 1
+must cmd dialog.pick 0
+until 8 dialog? rookie "choose the skill for the rank of"
+wait 1
+shot button_second
+must cmd dialog.pick later
+wait 3
+assert history? rookie xo.track > 0
+assert xo_skillbutton? CHOOSE SKILL
+assert xo_skillfits?
+shot button_skill
+# saved and loaded: still there
+save s11_button
+must load s11_button
+wait strategy 60
+policy dialogs none
+wait 4
+cmd dialog.clear
+wait 4
+cmd soldier rookie
+wait 2
+must assert xo_skillbutton? CHOOSE SKILL
+must cmd xo_skillclick
+until 5 dialog? rookie "choose the skill for the rank of"
+wait 1
+must cmd dialog.pick 0
+wait 3
+assert dialog? none
+assert xo_skillbutton? none
+assert promised? rookie
+shot button_gone
+# another soldier without an open rank on the same page
+cmd soldier plain
+wait 2
+assert xo_skillbutton? none
+# the clock was paused and released the same number of times
+cmd screen GeoscapeMain
+wait 2
+cmd clock go
+days 0.1
+assert exceptions? == 0
+assert nofail?
+quit

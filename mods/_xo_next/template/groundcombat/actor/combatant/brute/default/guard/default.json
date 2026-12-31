@@ -1,0 +1,53 @@
+{
+  "version": "0.1.0",
+  "asset": {
+    "Parent": {
+      "$content": "GC-::-masters/actor/combatant/brute/brute.json",
+      "$t": "ar_Template"
+    },
+    "Name": "default",
+    "_components": [
+      {
+        "$content": [],
+        "$t": "LocalizableGUID"
+      },
+      {
+        "$content": "Brute Shield-bearer",
+        "$t": "Name"
+      },
+      {
+        "$content": "guard",
+        "$t": "Rank"
+      },
+      {
+        "_min": 0.0,
+        "_val": 140.0,
+        "_max": 140.0,
+        "$t": "HitPoints"
+      },
+      {
+        "$content": "Move,Turn,Crouch,Interact,Suppressable,Stunnable,Bleedable,Healable",
+        "$t": "GCCombatantMeta"
+      },
+      {
+        "Dead": {
+          "$content": "GC-::-item/corpse/corpse_xo_shieldbearer.json",
+          "$t": "ar_Template"
+        },
+        "$t": "RecoveredBody",
+        "Unconscious": {
+          "$content": "GC-::-item/corpse/captured_sebillian_large.json",
+          "$t": "ar_Template"
+        }
+      },
+      {
+        "$content": [
+          "Common.Validation.TemplateValidators.PrototypeComponentValidator"
+        ],
+        "$t": "IgnoredValidators"
+      }
+    ],
+    "$t": "4"
+  },
+  "$t": "15"
+}

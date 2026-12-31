@@ -1,0 +1,43 @@
+# Slice 10, the observer: what an alien turn costs, unit by unit and layer by layer, and what the best tiles score. Read the lines "[xo] tactics" in the log.
+# Mod: _xo_next alone, code 1.13.0. First at speed 1, then the same save at x3: deciding must stay as long, moving and shooting must shrink. Last the same save with the module off: the turn must take as long.
+# needs: strategy
+cmd nogameover
+must cmd xo_module tactics on
+must mission terror/terror.tier3 400
+must cmd nowin on
+policy speed 1
+# they must live: with nobody left the rounds run on by themselves and endturn never comes back
+cmd hp soldier:* 3000
+cmd xo_tac_trace on
+# two rounds without contact, then a fight
+endturn 2 600
+assert xo_tac? units > 0
+assert xo_tac? groups > 0
+assert xo_tac? own < 5
+cmd mark arena free:alien:0:3
+cmd name man soldier:0
+cmd name other soldier:1
+cmd put man far:alien:0:12
+cmd put other far:alien:1:12
+wait 2
+cmd hp soldier:* 3000
+wait 1
+save s10_trace
+endturn 2 900
+assert xo_tac? decisions > 0
+assert xo_tac? own < 5
+must load s10_trace
+wait gc 60
+policy speed 3
+endturn 2 900
+assert xo_tac? decisions > 0
+# off: takes effect with the next world, so before loading
+must cmd xo_module tactics off
+must load s10_trace
+wait gc 60
+policy speed 1
+endturn 2 900
+cmd nowin off
+win
+wait strategy 240
+assert nofail?

@@ -1,0 +1,84 @@
+# W4: the airstrike marker with the reach the mod ships (no s8.near): a Corsair is ordered on patrol as a player does, then the squad lands
+# Case far : ordered to a point far from the site: no marker.
+# Case site: ordered to the site itself, stopping as far out as the game lets it (up to 13): one marker, on every copy.
+# Points beside the site: w4b_strike_edge.
+# Does not prove: the flight of the dropship (the mission starts at once), what the marker does (s8 scripts), how long a patrol lasts, bombs, the click on the map itself.
+# How to read a failure: a need line, above all `aw.off?`, failing = the patrol does not stand where this case needs it: the script. Only the lines with s8.has? judge the mod.
+# The first flight measures where a patrol from this base at this hour stops; the later sites are placed by it, from the same save, so the flights are alike.
+# needs: strategy
+cmd cash 50000000
+cmd nogameover
+cmd clock stop
+must cmd hangar 1
+cmd give alloys 900
+cmd give alenium 900
+must cmd project.force research/xo_air_corsair
+wait 1
+must cmd air.construct xo_air_corsair
+wait 1
+cmd air.finish
+wait 1
+must assert air.state? Corsair Grounded
+must cmd project.force research/xo_fs_airstrike
+wait 1
+wait strategy 30
+must cmd air.ready
+must save airbase
+
+section far
+cmd air.over alien
+wait 5
+wait strategy 30
+need load airbase
+wait 2
+wait strategy 30
+cmd clock stop
+need cmd aw.site 160
+wait 1
+wait strategy 30
+need cmd aw.order at 100
+need until 15 air.ui? AirLaunchControl
+wait 1
+need assert aw.pick? Corsair
+need cmd air.go
+need until 90 aw.run? 1 patrol Corsair
+wait strategy 30
+must cmd aw.trip Corsair
+need assert aw.off? Corsair > 40
+shot far_patrol new
+need mission TerrorMission
+assert s8.has? ours xo_marker_strafe == 0
+assert s8.has? ours xo_marker_bomb == 0
+win
+wait strategy 60
+
+section site
+cmd air.over alien
+wait 5
+wait strategy 30
+need load airbase
+wait 2
+wait strategy 30
+cmd clock stop
+need cmd aw.site +11
+wait 1
+wait strategy 30
+need cmd aw.order site
+need until 15 air.ui? AirLaunchControl
+wait 1
+need assert aw.pick? Corsair
+need cmd air.go
+need until 90 aw.run? 1 patrol Corsair
+wait strategy 30
+need assert aw.off? Corsair <= 13
+shot site_patrol new
+need mission TerrorMission
+assert s8.has? ours xo_marker_strafe == 1
+assert s8.has? ours xo_marker_bomb == 0
+win
+wait strategy 60
+
+section end
+assert exceptions? == 0
+assert nofail?
+quit

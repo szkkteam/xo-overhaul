@@ -1,0 +1,29 @@
+# A3: does the UOO bridge start with 25 units and 4 gateways, everybody on a tile of his own, and does one full turn pass? Our side comes from the dropship: the teleporter team is not tested.
+# Mod: _xo_next alone. Lines with crew?, placed?, crewpick need docs/live-tests.md, "Commands wanted", block A3-A8.
+# crew? lines: python tools/xo_crews.py expect _xo_next <regex>  (Soldier difficulty, the harness default)
+# needs: strategy
+cmd hire soldier 8
+# one crew only, no crewpick
+must mission wave_defense/wave_defense.uoo_bridge 400
+assert tactical?
+assert count? soldier == 16
+assert count? alien >= 29
+assert count? alien <= 29
+assert crew? alien "andron.alpha=1,andron.elite=1,andron.sniper=1,eternal.commander=1,psyon.general=1,psyon.noncom=2,psyon.praetorian=1,sebillian.elite=4,sebillian.noncom=3,secton.noncom=7,servitor.servitor_heavy=1,spawner.spawner4=1,spawner.spawner5=1,spawner.spawner6=1,spawner.spawner7=1,wraith.praetorian=2"
+assert placed? soldier
+assert placed? alien
+cmd units alien
+cmd focus soldier:0
+wait 1
+assert visible? soldier:0
+shot start
+# one full turn; nobody of ours can react, so the crew acts freely
+cmd tu soldier:* 0
+endturn 1 400
+assert turn? >= 2
+assert count? soldier >= 1
+assert crew? alien "andron.alpha=1,andron.elite=1,andron.sniper=1,eternal.commander=1,psyon.general=1,psyon.noncom=2,psyon.praetorian=1,sebillian.elite=4,sebillian.noncom=3,secton.noncom=7,servitor.servitor_heavy=1,spawner.spawner4=1,spawner.spawner5=1,spawner.spawner6=1,spawner.spawner7=1,wraith.praetorian=2"
+assert placed? alien
+shot turn_2
+assert nofail?
+quit

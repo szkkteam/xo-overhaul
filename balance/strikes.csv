@@ -1,0 +1,7 @@
+id,name,side,first_day,shape,area,shells,delay,blast,zone,damage,penetration,type,suppression,armour,emp,walls,per_mission,cost,items,notes
+xo_marker_artillery,Artillery Marker,ours,130,disc,3,6,1,1.4,4,55,10,kinetic,40,4,0,,4,25000,item/alenium:2,six shells of about one grenade each; per_mission is what the damage gate allows
+xo_marker_battery,Heavy Battery Marker,ours,170,disc,4,8,2,2,6,85,20,energy,60,10,0,yes,1,75000,item/alenium:6;item/alloys:4,impact one round later than the others; breaks walls and roofs
+xo_marker_strafe,Strafing Run Marker,ours,130,line,9,9,1,0.5,,45,15,kinetic,80,3,0,,1,0,,"one shell on every tile of a line of nine; no blast, pins what it does not kill; handed out by a fighter on station"
+xo_marker_bomb,Bomb Run Marker,ours,130,disc,2,3,1,2,4,80,20,kinetic,60,8,0,,1,0,,handed out by a missile hunter on station
+xo_vehicle_mortar,Vehicle Mortar,ours,170,disc,2,3,1,1.4,3,40,10,kinetic,40,3,0,,4,120000,item/alloys:10;item/alenium:4,a turret with four rounds
+alien_beacon,Lance Beacon,alien,130,disc,0,1,1,1.4,1,96,60,kinetic,0,0,0,,1,,,"one blast on exactly five tiles: the man in the middle dies, his neighbours are wounded; two beacons in a crew from day 241"

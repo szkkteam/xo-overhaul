@@ -1,0 +1,2321 @@
+{
+ "$version": 1,
+ "target": "data/common/template_producers/mission_crews/terror/crew_terror^tier_7^wraith.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/value/0/Value/value/0/1/Value/species",
+   "value": "wraith"
+  },
+  {
+   "op": "test",
+   "path": "/value/0/Value/value/0/1/Value/rank",
+   "value": "elite"
+  },
+  {
+   "op": "test",
+   "path": "/value/0/Value/value/0/1/Value/quantity",
+   "value": {
+    "_min": 5.0,
+    "_val": 5.0,
+    "_max": 5.0
+   }
+  },
+  {
+   "op": "test",
+   "path": "/value/1/Value/value/0/1/Value/species",
+   "value": "wraith"
+  },
+  {
+   "op": "test",
+   "path": "/value/1/Value/value/0/1/Value/rank",
+   "value": "elite"
+  },
+  {
+   "op": "test",
+   "path": "/value/1/Value/value/0/1/Value/quantity",
+   "value": {
+    "_min": 3.0,
+    "_val": 3.0,
+    "_max": 3.0
+   }
+  },
+  {
+   "op": "test",
+   "path": "/value/4/Value/value/0/1/Value/species",
+   "value": "servitor"
+  },
+  {
+   "op": "test",
+   "path": "/value/4/Value/value/0/1/Value/rank",
+   "value": "servitor_heavy"
+  },
+  {
+   "op": "test",
+   "path": "/value/4/Value/value/0/1/Value/quantity",
+   "value": {
+    "_min": 3.0,
+    "_val": 3.0,
+    "_max": 3.0
+   }
+  },
+  {
+   "op": "test",
+   "path": "/value/5/Value/value/0/1/Value/species",
+   "value": "wraith"
+  },
+  {
+   "op": "test",
+   "path": "/value/5/Value/value/0/1/Value/rank",
+   "value": "elite"
+  },
+  {
+   "op": "test",
+   "path": "/value/5/Value/value/0/1/Value/quantity",
+   "value": {
+    "_min": 4.0,
+    "_val": 4.0,
+    "_max": 4.0
+   }
+  },
+  {
+   "op": "test",
+   "path": "/value/8/Value/value/0/1/Value/species",
+   "value": "wraith"
+  },
+  {
+   "op": "test",
+   "path": "/value/8/Value/value/0/1/Value/rank",
+   "value": "elite"
+  },
+  {
+   "op": "test",
+   "path": "/value/8/Value/value/0/1/Value/quantity",
+   "value": {
+    "_min": 4.0,
+    "_val": 4.0,
+    "_max": 4.0
+   }
+  },
+  {
+   "op": "test",
+   "path": "/value/9/Value/value/0/1/Value/species",
+   "value": "andron"
+  },
+  {
+   "op": "test",
+   "path": "/value/9/Value/value/0/1/Value/rank",
+   "value": "elite"
+  },
+  {
+   "op": "test",
+   "path": "/value/9/Value/value/0/1/Value/quantity",
+   "value": {
+    "_min": 5.0,
+    "_val": 5.0,
+    "_max": 5.0
+   }
+  },
+  {
+   "op": "test",
+   "path": "/value/10/Value/value/0/1/Value/species",
+   "value": "andron"
+  },
+  {
+   "op": "test",
+   "path": "/value/10/Value/value/0/1/Value/rank",
+   "value": "elite"
+  },
+  {
+   "op": "test",
+   "path": "/value/10/Value/value/0/1/Value/quantity",
+   "value": {
+    "_min": 2.0,
+    "_val": 2.0,
+    "_max": 2.0
+   }
+  },
+  {
+   "op": "test",
+   "path": "/value/11/Value/value/0/1/Value/species",
+   "value": "andron"
+  },
+  {
+   "op": "test",
+   "path": "/value/11/Value/value/0/1/Value/rank",
+   "value": "elite"
+  },
+  {
+   "op": "test",
+   "path": "/value/11/Value/value/0/1/Value/quantity",
+   "value": {
+    "_min": 4.0,
+    "_val": 4.0,
+    "_max": 4.0
+   }
+  },
+  {
+   "op": "test",
+   "path": "/value/12/Value/value/0/1/Value/species",
+   "value": "andron"
+  },
+  {
+   "op": "test",
+   "path": "/value/12/Value/value/0/1/Value/rank",
+   "value": "elite"
+  },
+  {
+   "op": "test",
+   "path": "/value/12/Value/value/0/1/Value/quantity",
+   "value": {
+    "_min": 3.0,
+    "_val": 3.0,
+    "_max": 3.0
+   }
+  },
+  {
+   "op": "replace",
+   "path": "/value/0/Value/value/0/1/Value/loadout",
+   "value": {
+    "&v": {
+     "Value": {
+      "value": {
+       "$content": "ST-::-loadout/combatant/wraith^default^elite^xo_mass_lmg.json",
+       "$t": "ar_Template"
+      },
+      "$t": "152"
+     },
+     "$t": "1"
+    }
+   }
+  },
+  {
+   "op": "replace",
+   "path": "/value/0/Value/value/0/1/Value/quantity/_min",
+   "value": 2.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/0/Value/value/0/1/Value/quantity/_val",
+   "value": 2.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/0/Value/value/0/1/Value/quantity/_max",
+   "value": 2.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/1/Value/value/0/1/Value/loadout",
+   "value": {
+    "&v": {
+     "Value": {
+      "value": {
+       "$content": "ST-::-loadout/combatant/wraith^default^elite^xo_mass_lmg.json",
+       "$t": "ar_Template"
+      },
+      "$t": "152"
+     },
+     "$t": "1"
+    }
+   }
+  },
+  {
+   "op": "replace",
+   "path": "/value/1/Value/value/0/1/Value/quantity/_min",
+   "value": 2.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/1/Value/value/0/1/Value/quantity/_val",
+   "value": 2.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/1/Value/value/0/1/Value/quantity/_max",
+   "value": 2.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/4/Value/value/0/1/Value/quantity/_min",
+   "value": 2.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/4/Value/value/0/1/Value/quantity/_val",
+   "value": 2.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/4/Value/value/0/1/Value/quantity/_max",
+   "value": 2.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/5/Value/value/0/1/Value/loadout",
+   "value": {
+    "&v": {
+     "Value": {
+      "value": {
+       "$content": "ST-::-loadout/combatant/wraith^default^elite^xo_mass_lmg.json",
+       "$t": "ar_Template"
+      },
+      "$t": "152"
+     },
+     "$t": "1"
+    }
+   }
+  },
+  {
+   "op": "replace",
+   "path": "/value/5/Value/value/0/1/Value/quantity/_min",
+   "value": 4.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/5/Value/value/0/1/Value/quantity/_val",
+   "value": 4.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/5/Value/value/0/1/Value/quantity/_max",
+   "value": 4.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/8/Value/value/0/1/Value/loadout",
+   "value": {
+    "&v": {
+     "Value": {
+      "value": {
+       "$content": "ST-::-loadout/combatant/wraith^default^elite^xo_dark_rifle.json",
+       "$t": "ar_Template"
+      },
+      "$t": "152"
+     },
+     "$t": "1"
+    }
+   }
+  },
+  {
+   "op": "replace",
+   "path": "/value/8/Value/value/0/1/Value/quantity/_min",
+   "value": 6.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/8/Value/value/0/1/Value/quantity/_val",
+   "value": 6.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/8/Value/value/0/1/Value/quantity/_max",
+   "value": 6.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/9/Value/value/0/1/Value/loadout",
+   "value": {
+    "&v": {
+     "Value": {
+      "value": {
+       "$content": "ST-::-loadout/combatant/andron^default^elite^xo_mass_lmg.json",
+       "$t": "ar_Template"
+      },
+      "$t": "152"
+     },
+     "$t": "1"
+    }
+   }
+  },
+  {
+   "op": "replace",
+   "path": "/value/9/Value/value/0/1/Value/quantity/_min",
+   "value": 6.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/9/Value/value/0/1/Value/quantity/_val",
+   "value": 6.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/9/Value/value/0/1/Value/quantity/_max",
+   "value": 6.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/10/Value/value/0/1/Value/loadout",
+   "value": {
+    "&v": {
+     "Value": {
+      "value": {
+       "$content": "ST-::-loadout/combatant/andron^default^elite^xo_mass_lmg.json",
+       "$t": "ar_Template"
+      },
+      "$t": "152"
+     },
+     "$t": "1"
+    }
+   }
+  },
+  {
+   "op": "replace",
+   "path": "/value/10/Value/value/0/1/Value/quantity/_min",
+   "value": 3.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/10/Value/value/0/1/Value/quantity/_val",
+   "value": 3.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/10/Value/value/0/1/Value/quantity/_max",
+   "value": 3.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/11/Value/value/0/1/Value/loadout",
+   "value": {
+    "&v": {
+     "Value": {
+      "value": {
+       "$content": "ST-::-loadout/combatant/andron^default^elite^xo_mass_lmg.json",
+       "$t": "ar_Template"
+      },
+      "$t": "152"
+     },
+     "$t": "1"
+    }
+   }
+  },
+  {
+   "op": "replace",
+   "path": "/value/11/Value/value/0/1/Value/quantity/_min",
+   "value": 6.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/11/Value/value/0/1/Value/quantity/_val",
+   "value": 6.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/11/Value/value/0/1/Value/quantity/_max",
+   "value": 6.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/12/Value/value/0/1/Value/loadout",
+   "value": {
+    "&v": {
+     "Value": {
+      "value": {
+       "$content": "ST-::-loadout/combatant/andron^default^elite^xo_mass_lmg.json",
+       "$t": "ar_Template"
+      },
+      "$t": "152"
+     },
+     "$t": "1"
+    }
+   }
+  },
+  {
+   "op": "replace",
+   "path": "/value/12/Value/value/0/1/Value/quantity/_min",
+   "value": 6.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/12/Value/value/0/1/Value/quantity/_val",
+   "value": 6.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/12/Value/value/0/1/Value/quantity/_max",
+   "value": 6.0
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Reduced",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "wraith",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "elite",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": false,
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/wraith^default^elite^xo_dark_rifle.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": false,
+         "squadSpawnStrategy": false,
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Reduced",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "servitor",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "elite",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 3.0,
+          "_val": 3.0,
+          "_max": 3.0
+         },
+         "aiArchetype": false,
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/servitor^default^elite^default.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": false,
+         "squadSpawnStrategy": false,
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Increased",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "servitor",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "elite",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": false,
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/servitor^default^elite^default.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": false,
+         "squadSpawnStrategy": false,
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Normal",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "andron",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "alpha",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": false,
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/andron^default^alpha^default.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": false,
+         "squadSpawnStrategy": false,
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Reduced",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "wraith",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "elite",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": false,
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/wraith^default^elite^xo_mass_lmg.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": false,
+         "squadSpawnStrategy": false,
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Reduced",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "drone",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "gundrone_heavy",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": false,
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/drone^default^gundrone_heavy^default.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": false,
+         "squadSpawnStrategy": false,
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Reduced",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "andron",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "elite",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": false,
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/andron^default^elite^xo_lance.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": false,
+         "squadSpawnStrategy": false,
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Increased",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "andron",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "elite",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": false,
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/andron^default^elite^xo_lance.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": false,
+         "squadSpawnStrategy": false,
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Reduced",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "wraith",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "alpha",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": false,
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/wraith^default^alpha^xo_beacon_mass.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": false,
+         "squadSpawnStrategy": false,
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Reduced",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "wraith",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "alpha",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": false,
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/wraith^default^alpha^xo_beacon_mass.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": false,
+         "squadSpawnStrategy": false,
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Reduced",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "wraith",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "elite",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": false,
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/wraith^default^elite^xo_smoke_mass.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": false,
+         "squadSpawnStrategy": false,
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Reduced",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "andron",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "sniper",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": false,
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/andron^default^sniper^default.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": false,
+         "squadSpawnStrategy": false,
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Reduced",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "wraith",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "elite",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": {
+          "&v": "aggressive"
+         },
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/wraith^default^elite^xo_role_grenadier_xo_mass_lmg.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": {
+          "&v": [
+           [
+            "spawn",
+            "37f3ef33-0cd1-4e2d-ace1-1f41a4d407d5"
+           ]
+          ]
+         },
+         "squadSpawnStrategy": {
+          "&v": "Normal"
+         },
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Reduced",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "wraith",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "elite",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": {
+          "&v": "passive"
+         },
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/wraith^default^elite^xo_role_flash_xo_mass_lmg.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": {
+          "&v": [
+           [
+            "spawn",
+            "868d0bff-3e38-4b31-86ed-7f81392fa453"
+           ]
+          ]
+         },
+         "squadSpawnStrategy": {
+          "&v": "Normal"
+         },
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Reduced",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "wraith",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "elite",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": {
+          "&v": "aggressive"
+         },
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/wraith^default^elite^xo_role_smoke_xo_mass_lmg.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": {
+          "&v": [
+           [
+            "spawn",
+            "37f3ef33-0cd1-4e2d-ace1-1f41a4d407d5"
+           ]
+          ]
+         },
+         "squadSpawnStrategy": {
+          "&v": "Normal"
+         },
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Reduced",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "wraith",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "elite",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": false,
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/wraith^default^elite^xo_role_grenadier_xo_dark_rifle.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": false,
+         "squadSpawnStrategy": false,
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Reduced",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "wraith",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "elite",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": {
+          "&v": "passive"
+         },
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/wraith^default^elite^xo_role_mixed_xo_mass_lmg.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": {
+          "&v": [
+           [
+            "spawn",
+            "868d0bff-3e38-4b31-86ed-7f81392fa453"
+           ]
+          ]
+         },
+         "squadSpawnStrategy": {
+          "&v": "Normal"
+         },
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Reduced",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "wraith",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "elite",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": {
+          "&v": "aggressive"
+         },
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/wraith^default^elite^xo_role_grenadier_xo_mass_lmg.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": {
+          "&v": [
+           [
+            "spawn",
+            "37f3ef33-0cd1-4e2d-ace1-1f41a4d407d5"
+           ]
+          ]
+         },
+         "squadSpawnStrategy": {
+          "&v": "Normal"
+         },
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Normal",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "wraith",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "elite",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": {
+          "&v": "aggressive"
+         },
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/wraith^default^elite^xo_role_flash_xo_mass_lmg.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": {
+          "&v": [
+           [
+            "spawn",
+            "868d0bff-3e38-4b31-86ed-7f81392fa453"
+           ]
+          ]
+         },
+         "squadSpawnStrategy": {
+          "&v": "Normal"
+         },
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Normal",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "wraith",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "elite",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": {
+          "&v": "aggressive"
+         },
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/wraith^default^elite^xo_role_smoke_xo_mass_lmg.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": {
+          "&v": [
+           [
+            "spawn",
+            "868d0bff-3e38-4b31-86ed-7f81392fa453"
+           ]
+          ]
+         },
+         "squadSpawnStrategy": {
+          "&v": "Normal"
+         },
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Normal",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "wraith",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "elite",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": {
+          "&v": "aggressive"
+         },
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/wraith^default^elite^xo_role_grenadier_xo_mass_lmg.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": {
+          "&v": [
+           [
+            "spawn",
+            "868d0bff-3e38-4b31-86ed-7f81392fa453"
+           ]
+          ]
+         },
+         "squadSpawnStrategy": {
+          "&v": "Normal"
+         },
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Excessive",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "wraith",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "elite",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": {
+          "&v": "passive"
+         },
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/wraith^default^elite^xo_role_mixed_xo_dark_rifle.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": {
+          "&v": [
+           [
+            "spawn",
+            "868d0bff-3e38-4b31-86ed-7f81392fa453"
+           ]
+          ]
+         },
+         "squadSpawnStrategy": {
+          "&v": "Normal"
+         },
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  }
+ ]
+}

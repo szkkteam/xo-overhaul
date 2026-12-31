@@ -1,0 +1,18 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-blueprints/common/common/simple/effect/environmental/strike/xo_shell_artillery.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_shell_artillery_2",
+  "_components": [
+   {
+    "$content": 1002.0,
+    "$t": "Priority"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

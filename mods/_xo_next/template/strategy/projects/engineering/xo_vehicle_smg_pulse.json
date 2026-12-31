@@ -1,0 +1,265 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/projects/engineering/engineering_duration2.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_vehicle_smg_pulse",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Pulse Autorifle (Vehicles)",
+    "$t": "Name"
+   },
+   {
+    "$content": "Unlocks the Pulse Autorifle for our vehicles. It replaces every older autorifle we own.",
+    "$t": "Description"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/vehicle/xo_vehicle_smg_pulse.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/vehicle_mars.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_vehicle_gun_pulse.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     },
+     {
+      "Operator": "All",
+      "Number": 0,
+      "selector": {
+       "Player": "xenonauts",
+       "$t": "PlayerSe"
+      },
+      "prerequisites": [
+       {
+        "value": 50000.0,
+        "Variant": "Cost",
+        "$t": "CashPq"
+       }
+      ],
+      "Variant": "Cost",
+      "$t": "ADelegatePq"
+     },
+     {
+      "Operator": "All",
+      "Number": 0,
+      "selector": {
+       "Target": null,
+       "$t": "MyGeoBaseSe"
+      },
+      "prerequisites": [
+       {
+        "Quantity": 9,
+        "Item": {
+         "$content": "ST-::-item/alloys.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": true,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Cost",
+        "$t": "ItemsPq"
+       },
+       {
+        "Quantity": 9,
+        "Item": {
+         "$content": "ST-::-item/alenium.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": true,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Cost",
+        "$t": "ItemsPq"
+       }
+      ],
+      "Variant": "Cost",
+      "$t": "ADelegatePq"
+     },
+     {
+      "Operator": "None",
+      "Number": 0,
+      "Children": [
+       {
+        "Project": {
+         "$content": "ST-::-projects/engineering/vehicle_weapon_smg_gauss.json",
+         "$t": "ar_Template"
+        },
+        "Status": "Finished",
+        "Variant": "Unlocks",
+        "$t": "ProjectPq"
+       },
+       {
+        "Project": {
+         "$content": "ST-::-projects/engineering/vehicle_weapon_smg_plasma.json",
+         "$t": "ar_Template"
+        },
+        "Status": "Finished",
+        "Variant": "Unlocks",
+        "$t": "ProjectPq"
+       }
+      ],
+      "Variant": "Unlocks",
+      "$t": "LogicPq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/engineering/vehicle_weapon_smg_laser.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Cost",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": "Cancellable,CompleteNotification,AvailableNotification",
+    "$t": "ProjectMeta"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 165.0,
+    "$t": "ProgressPoints"
+   },
+   {
+    "TriggerEffects": {},
+    "EntryEffects": {
+     "Finished": [
+      {
+       "selector": {
+        "Player": "xenonauts",
+        "$t": "PlayerSe"
+       },
+       "effects": [
+        {
+         "From": {
+          "$content": "ST-::-item/weapon/vehicle_smg_laser.json",
+          "$t": "ar_Template"
+         },
+         "To": {
+          "$content": "ST-::-item/weapon/xo_vehicle_smg_pulse.json",
+          "$t": "ar_Template"
+         },
+         "$t": "UpgradeItemsEffect"
+        },
+        {
+         "From": {
+          "$content": "ST-::-item/weapon/vehicle_smg_ballistic.json",
+          "$t": "ar_Template"
+         },
+         "To": {
+          "$content": "ST-::-item/weapon/xo_vehicle_smg_pulse.json",
+          "$t": "ar_Template"
+         },
+         "$t": "UpgradeItemsEffect"
+        },
+        {
+         "From": {
+          "$content": "ST-::-item/weapon/vehicle_smg_accelerated.json",
+          "$t": "ar_Template"
+         },
+         "To": {
+          "$content": "ST-::-item/weapon/xo_vehicle_smg_pulse.json",
+          "$t": "ar_Template"
+         },
+         "$t": "UpgradeItemsEffect"
+        },
+        {
+         "From": {
+          "$content": "ST-::-item/weapon/xo_vehicle_smg_mag.json",
+          "$t": "ar_Template"
+         },
+         "To": {
+          "$content": "ST-::-item/weapon/xo_vehicle_smg_pulse.json",
+          "$t": "ar_Template"
+         },
+         "$t": "UpgradeItemsEffect"
+        },
+        {
+         "From": {
+          "$content": "ST-::-item/ammo/vehicle_smg_laser.json",
+          "$t": "ar_Template"
+         },
+         "To": {
+          "$content": "ST-::-item/ammo/xo_vehicle_smg_pulse.json",
+          "$t": "ar_Template"
+         },
+         "$t": "UpgradeItemsEffect"
+        },
+        {
+         "From": {
+          "$content": "ST-::-item/ammo/vehicle_smg_ballistic.json",
+          "$t": "ar_Template"
+         },
+         "To": {
+          "$content": "ST-::-item/ammo/xo_vehicle_smg_pulse.json",
+          "$t": "ar_Template"
+         },
+         "$t": "UpgradeItemsEffect"
+        },
+        {
+         "From": {
+          "$content": "ST-::-item/ammo/xo_vehicle_smg_mag.json",
+          "$t": "ar_Template"
+         },
+         "To": {
+          "$content": "ST-::-item/ammo/xo_vehicle_smg_pulse.json",
+          "$t": "ar_Template"
+         },
+         "$t": "UpgradeItemsEffect"
+        }
+       ],
+       "$t": "ADelegateEffect"
+      }
+     ]
+    },
+    "ExitEffects": {},
+    "Prerequisites": {},
+    "State": "Setup",
+    "$t": "ProjectFSM"
+   },
+   {
+    "$content": [
+     {
+      "$content": "ST-::-sort_categories/project/engineering/vehicles.json",
+      "$t": "ar_Template"
+     }
+    ],
+    "$t": "SortCategoriesReference"
+   },
+   {
+    "$content": 377.4,
+    "$t": "SortOrder"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

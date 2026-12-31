@@ -1,0 +1,10 @@
+[
+ "texture/groundcombat/ui/item/weapon/xo_mech_gun_singularity.png",
+ "texture/groundcombat/ui/item/weapon/xo_mech_gun_singularity_mask.png",
+ "texture/groundcombat/ui/item/ammo/xo_mech_cell_singularity.png",
+ "texture/groundcombat/ui/item/armor/xo_ursa_plate_full.png",
+ "texture/strategy/ui/engineering/xo_ursa_plate_full_project.png",
+ "texture/strategy/ui/aircraft_weapons/xo_air_singularity.png",
+ "texture/strategy/ui/aircombat/weapons/xo_air_singularity.png",
+ "texture/strategy/ui/engineering/xo_air_singularity.png"
+]

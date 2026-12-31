@@ -1,0 +1,4311 @@
+# A7: can every one of our 133 research and 301 engineering projects be opened by its gates, paid, finished, and does its reward arrive?
+# written by tools/xo_livetest.py, do not edit; run it again after a change of the mod
+# needs: strategy
+cmd mods
+cmd cash 200000000
+cmd hire engineer 5
+cmd hire scientist 5
+# pictures and texts first: if the game cannot open a file, everything below is an echo
+assert projects.art? /xo_
+assert items.art? /xo_
+assert projects? /xo_ open == 0
+assert projects? /xo_ any == 436
+assert project? engineering/xo_fuel_pod locked
+assert project? engineering/xo_hevy_smoke locked
+# engineering/xo_vehicle_lmg_gauss
+cmd project.force research/vehicle_mars
+cmd project.force research/weapon_gauss
+cmd give alloys 6
+cmd give alenium 6
+wait 0.1
+cmd project.start engineering/xo_vehicle_lmg_gauss
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_vehicle_lmg_gauss done
+assert store? ^item/weapon/vehicle_lmg_gauss(\.|$) >= 1
+assert store? ^item/ammo/vehicle_lmg_gauss(\.|$) >= 1e+06
+# engineering/xo_vehicle_lmg_laser
+cmd project.force research/weapon_lasers
+cmd give alloys 4
+cmd give alenium 4
+wait 0.1
+cmd project.start engineering/xo_vehicle_lmg_laser
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_vehicle_lmg_laser done
+assert store? ^item/weapon/vehicle_lmg_laser(\.|$) >= 1
+assert store? ^item/ammo/vehicle_lmg_laser(\.|$) >= 1e+06
+# engineering/xo_vehicle_lmg_plasma
+cmd project.force research/weapon_plasmas_heavy
+cmd give alloys 8
+cmd give alenium 10
+wait 0.1
+cmd project.start engineering/xo_vehicle_lmg_plasma
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_vehicle_lmg_plasma done
+assert store? ^item/weapon/vehicle_lmg_plasma(\.|$) >= 1
+assert store? ^item/ammo/vehicle_lmg_plasma(\.|$) >= 1e+06
+# research/xo_autopsy_secton_warden
+cmd remember damage secton
+cmd project.force research/autopsy_secton
+assert project? research/xo_autopsy_secton_warden locked
+cmd give corpse_secton 1
+wait 0.1
+cmd project.start research/xo_autopsy_secton_warden
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_autopsy_secton_warden done
+assert grew? damage secton >= 0.099
+# research/xo_brood_study
+cmd remember damage reaper
+cmd project.force research/autopsy_reaper
+assert project? research/xo_brood_study locked
+cmd give corpse_xo_brood 1
+wait 0.5
+assert project? research/xo_brood_study done
+assert grew? damage reaper >= 0.099
+# research/xo_chieftain_study
+cmd remember damage sebillian
+cmd remember damage brute
+cmd project.force research/autopsy_sebillian
+assert project? research/xo_chieftain_study locked
+cmd give corpse_xo_chieftain 1
+wait 0.5
+assert project? research/xo_chieftain_study done
+assert grew? damage sebillian >= 0.099
+assert grew? damage brute >= 0.0495
+# research/xo_cleaner_arsenal
+cmd project.force research/cleaner_2
+assert project? research/xo_cleaner_arsenal locked
+cmd give corpse_cleaner_agent 1
+wait 0.1
+cmd project.start research/xo_cleaner_arsenal
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_cleaner_arsenal done
+assert store? ^item/weapon/ballistic_smg(\.|$) >= 1e+06
+# research/xo_division_tech
+cmd project.force research/alien_weapons_magnetic
+assert project? research/xo_division_tech locked
+cmd give alien_magnetic_weapon 1
+wait 0.1
+cmd project.start research/xo_division_tech
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_division_tech done
+assert store? xo_division_cannon_mk1_clip >= 1e+06
+assert store? xo_division_heavy_mk1_clip >= 1e+06
+assert store? xo_division_minigun_mk1_clip >= 1e+06
+assert store? xo_division_pistol_mk1_clip >= 1e+06
+assert store? xo_division_rifle_mk1_clip >= 1e+06
+assert store? xo_division_shotgun_mk1_clip >= 1e+06
+assert store? xo_division_smg_mk1_clip >= 1e+06
+assert store? xo_division_sniper_mk1_clip >= 1e+06
+# engineering/xo_division_cannon_mk1
+cmd give alloys 8
+wait 0.1
+cmd project.start engineering/xo_division_cannon_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_division_cannon_mk1 done
+assert store? xo_division_cannon_mk1 >= 1
+# engineering/xo_division_heavy_mk1
+cmd give alloys 6
+wait 0.1
+cmd project.start engineering/xo_division_heavy_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_division_heavy_mk1 done
+assert store? xo_division_heavy_mk1 >= 1
+wait strategy 120
+# engineering/xo_division_minigun_mk1
+cmd give alloys 8
+wait 0.1
+cmd project.start engineering/xo_division_minigun_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_division_minigun_mk1 done
+assert store? xo_division_minigun_mk1 >= 1
+# engineering/xo_division_pistol_mk1
+cmd give alloys 3
+wait 0.1
+cmd project.start engineering/xo_division_pistol_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_division_pistol_mk1 done
+assert store? xo_division_pistol_mk1 >= 1
+# engineering/xo_division_rifle_mk1
+cmd give alloys 6
+wait 0.1
+cmd project.start engineering/xo_division_rifle_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_division_rifle_mk1 done
+assert store? xo_division_rifle_mk1 >= 1
+# engineering/xo_division_shotgun_mk1
+cmd give alloys 6
+wait 0.1
+cmd project.start engineering/xo_division_shotgun_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_division_shotgun_mk1 done
+assert store? xo_division_shotgun_mk1 >= 1
+# engineering/xo_division_smg_mk1
+cmd give alloys 6
+wait 0.1
+cmd project.start engineering/xo_division_smg_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_division_smg_mk1 done
+assert store? xo_division_smg_mk1 >= 1
+# engineering/xo_division_sniper_mk1
+cmd give alloys 6
+wait 0.1
+cmd project.start engineering/xo_division_sniper_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_division_sniper_mk1 done
+assert store? xo_division_sniper_mk1 >= 1
+# engineering/xo_strip_ion
+assert project? engineering/xo_strip_ion locked
+cmd give alien_ion_weapon 1
+wait 0.1
+cmd project.start engineering/xo_strip_ion
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_strip_ion done
+assert store? xo_core_energy >= 1
+# engineering/xo_strip_magnetic
+cmd give alien_magnetic_weapon 1
+wait 0.1
+cmd project.start engineering/xo_strip_magnetic
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_strip_magnetic done
+assert store? xo_core_ballistic >= 1
+# engineering/xo_strip_mass
+assert project? engineering/xo_strip_mass locked
+cmd give alien_mass_weapon 1
+wait 0.1
+cmd project.start engineering/xo_strip_mass
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_strip_mass done
+assert store? xo_core_ballistic >= 2
+# engineering/xo_strip_matergy
+assert project? engineering/xo_strip_matergy locked
+cmd give alien_matergy_weapon 1
+cmd give alien_matergy_weapon 1
+wait 0.1
+cmd project.start engineering/xo_strip_matergy
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_strip_matergy done
+assert store? xo_core_ballistic >= 3
+wait strategy 120
+# engineering/xo_strip_plasma
+assert project? engineering/xo_strip_plasma locked
+cmd give alien_plasma_weapon 1
+cmd give alien_plasma_weapon 1
+wait 0.1
+cmd project.start engineering/xo_strip_plasma
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_strip_plasma done
+assert store? xo_core_energy >= 2
+# engineering/xo_strip_plasma_ballistic
+cmd give alien_plasma_weapon 1
+cmd give alien_plasma_weapon 1
+wait 0.1
+cmd project.start engineering/xo_strip_plasma_ballistic
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_strip_plasma_ballistic done
+assert store? xo_core_ballistic >= 4
+# engineering/xo_strip_wave
+assert project? engineering/xo_strip_wave locked
+cmd give alien_wave_weapon 1
+cmd give alien_wave_weapon 1
+wait 0.1
+cmd project.start engineering/xo_strip_wave
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_strip_wave done
+assert store? xo_core_energy >= 3
+# research/xo_flight_computers
+cmd remember var research_point_generation_multiplier
+cmd project.force research/resource_alien_alloys
+assert project? research/xo_flight_computers locked
+cmd give datacore_mimic 1
+wait 0.1
+cmd project.start research/xo_flight_computers
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_flight_computers done
+assert grew? var research_point_generation_multiplier >= 0.0495
+# research/xo_dis_swarm_drone
+cmd remember damage drone
+assert project? research/xo_dis_swarm_drone locked
+cmd give corpse_xo_swarm_drone 1
+wait 0.5
+assert project? research/xo_dis_swarm_drone done
+assert grew? damage drone >= 0.099
+# research/xo_dis_andron_frame
+cmd remember damage andron
+cmd project.force research/abstract_xenobiology
+assert project? research/xo_dis_andron_frame locked
+cmd give corpse_andron 1
+wait 0.5
+assert project? research/xo_dis_andron_frame done
+assert grew? damage andron >= 0.099
+# research/xo_dis_andron_warrior
+cmd remember damage andron
+cmd project.force research/abstract_alien_electronics
+wait 0.5
+assert project? research/xo_dis_andron_warrior done
+assert grew? damage andron >= 0.099
+# research/xo_dis_goliath
+cmd remember damage drone
+assert project? research/xo_dis_goliath locked
+cmd give corpse_xo_goliath 1
+wait 0.5
+assert project? research/xo_dis_goliath done
+assert grew? damage drone >= 0.099
+# research/xo_dis_gundrone
+cmd remember damage drone
+assert project? research/xo_dis_gundrone locked
+cmd give corpse_xo_gundrone 1
+wait 0.5
+assert project? research/xo_dis_gundrone done
+assert grew? damage drone >= 0.099
+# research/xo_dis_scuttler
+cmd remember damage drone
+assert project? research/xo_dis_scuttler locked
+cmd give corpse_xo_scuttler 1
+cmd give datacore_harvester 1
+wait 0.5
+assert project? research/xo_dis_scuttler done
+assert grew? damage drone >= 0.099
+wait strategy 120
+# research/xo_dis_walker
+cmd remember damage andron
+assert project? research/xo_dis_walker locked
+cmd give corpse_xo_walker 1
+wait 0.5
+assert project? research/xo_dis_walker done
+assert grew? damage andron >= 0.099
+# research/xo_int_cleaner_command
+cmd remember damage cleaner
+cmd remember player OperationPoints
+assert project? research/xo_int_cleaner_command locked
+cmd give captured_commander 1
+wait 0.1
+cmd project.start research/xo_int_cleaner_command
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_int_cleaner_command done
+assert grew? damage cleaner >= 0.099
+assert grew? player OperationPoints >= 49.5
+# research/xo_int_officer_psyon
+cmd remember player OperationPoints
+cmd project.force research/interrogation_psyon
+assert project? research/xo_int_officer_psyon locked
+cmd give captured_psyon_officer 1
+wait 0.5
+assert project? research/xo_int_officer_psyon done
+assert grew? player OperationPoints >= 74.25
+# research/xo_int_leader_psyon
+cmd remember damage psyon
+cmd remember player OperationPoints
+assert project? research/xo_int_leader_psyon locked
+cmd give captured_psyon_leader 1
+wait 0.5
+assert project? research/xo_int_leader_psyon done
+assert grew? damage psyon >= 0.099
+assert grew? player OperationPoints >= 148.5
+# research/xo_int_officer_sebillian
+cmd remember player OperationPoints
+cmd remember player TrainingPointProduction
+cmd project.force research/interrogation_sebillian
+assert project? research/xo_int_officer_sebillian locked
+cmd give captured_sebillian_officer 1
+wait 0.5
+assert project? research/xo_int_officer_sebillian done
+assert grew? player OperationPoints >= 74.25
+assert project? research/xo_shieldbearer_study done
+assert grew? player TrainingPointProduction >= 0.2475
+# research/xo_int_leader_sebillian
+cmd remember damage sebillian
+cmd remember player OperationPoints
+assert project? research/xo_int_leader_sebillian locked
+cmd give captured_sebillian_leader 1
+wait 0.5
+assert project? research/xo_int_leader_sebillian done
+assert grew? damage sebillian >= 0.099
+assert grew? player OperationPoints >= 148.5
+# research/xo_int_officer_wraith
+cmd remember player OperationPoints
+cmd project.force research/interrogation_wraith
+assert project? research/xo_int_officer_wraith locked
+cmd give captured_wraith_officer 1
+wait 0.5
+assert project? research/xo_int_officer_wraith done
+assert grew? player OperationPoints >= 74.25
+# research/xo_int_leader_wraith
+cmd remember damage wraith
+cmd remember player OperationPoints
+assert project? research/xo_int_leader_wraith locked
+cmd give captured_wraith_leader 1
+wait 0.5
+assert project? research/xo_int_leader_wraith done
+assert grew? damage wraith >= 0.099
+assert grew? player OperationPoints >= 148.5
+# research/xo_perimeter_study
+cmd remember player TrainingPointProduction
+wait 0.1
+cmd project.start research/xo_perimeter_study
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_perimeter_study done
+assert grew? player TrainingPointProduction >= 0.495
+wait strategy 120
+cmd cash 20000000
+log 40 of 434 projects
+# research/xo_salvage_protocol
+wait 0.1
+cmd project.start research/xo_salvage_protocol
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_salvage_protocol done
+assert store? alloys >= 12
+# research/xo_alloy_fabrication
+cmd remember var research_point_generation_multiplier
+cmd project.force research/abstract_ufo_hull_plating
+wait 0.1
+cmd project.start research/xo_alloy_fabrication
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_alloy_fabrication done
+assert grew? var research_point_generation_multiplier >= 0.0495
+assert store? alloys >= 42
+# research/xo_field_webbing
+assert project? research/xo_field_webbing locked
+cmd give corpse_cleaner_soldier 1
+wait 0.1
+cmd project.start research/xo_field_webbing
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_field_webbing done
+assert store? module_move_tier1 >= 1e+06
+# research/xo_armour_jackal
+cmd project.force research/armour_soldier_warden
+wait 0.1
+cmd project.start research/xo_armour_jackal
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_armour_jackal done
+# engineering/xo_armour_jackal
+wait 0.1
+cmd project.start engineering/xo_armour_jackal
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_armour_jackal done
+assert store? xo_jackal >= 1
+# research/xo_black_market
+wait 0.1
+cmd project.start research/xo_black_market
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_black_market done
+assert store? c4_charge >= 1e+06
+# research/xo_lance_study
+cmd remember player OperationPoints
+assert project? research/xo_lance_study locked
+cmd give alien_lance_weapon 1
+wait 0.5
+assert project? research/xo_lance_study done
+assert grew? player OperationPoints >= 49.5
+# research/xo_signal_intercept
+cmd remember region FlatRelationsFunding
+assert project? research/xo_signal_intercept locked
+cmd give datacore_destroyer 1
+wait 0.1
+cmd project.start research/xo_signal_intercept
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_signal_intercept done
+assert grew? region FlatRelationsFunding >= 4950
+# research/xo_alenium_handling
+cmd project.force research/building_alenium_generator
+cmd give alenium 1
+wait 0.1
+cmd project.start research/xo_alenium_handling
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_alenium_handling done
+assert store? alenium >= 11
+# research/xo_alenium_charges
+cmd project.force research/weapon_explosives_alenium
+wait 0.1
+cmd project.start research/xo_alenium_charges
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_alenium_charges done
+wait strategy 120
+# engineering/xo_grenade_proximity
+wait 0.1
+cmd project.start engineering/xo_grenade_proximity
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_grenade_proximity done
+assert store? grenade_proximity >= 3
+# research/xo_alien_reactor
+cmd remember var research_point_generation_multiplier
+wait 0.1
+cmd project.start research/xo_alien_reactor
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_alien_reactor done
+assert grew? var research_point_generation_multiplier >= 0.0495
+assert store? alenium >= 30
+# research/xo_alloy_hardening
+cmd remember var research_point_generation_multiplier
+cmd project.force research/abstract_advanced_alloys
+assert project? research/xo_alloy_hardening locked
+cmd give alloys_hardened 1
+wait 0.1
+cmd project.start research/xo_alloy_hardening
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_alloy_hardening done
+assert grew? var research_point_generation_multiplier >= 0.0495
+assert store? alloys_hardened >= 11
+# engineering/xo_hardened_plates
+wait 0.1
+cmd project.start engineering/xo_hardened_plates
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_hardened_plates done
+assert store? module_insert_tier4 >= 1
+# research/xo_armour_fox
+cmd give alien_grenade_poisongas 1
+wait 0.1
+cmd project.start research/xo_armour_fox
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_armour_fox done
+# engineering/xo_armour_fox
+wait 0.1
+cmd project.start engineering/xo_armour_fox
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_armour_fox done
+assert store? xo_fox >= 1
+# research/xo_armour_buzzard
+wait 0.1
+cmd project.start research/xo_armour_buzzard
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_armour_buzzard done
+# engineering/xo_armour_buzzard
+wait 0.1
+cmd project.start engineering/xo_armour_buzzard
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_armour_buzzard done
+assert store? xo_buzzard >= 1
+assert store? warden^jetpack >= 1
+# research/xo_armour_direwolf
+cmd project.force research/armour_soldier_guardian
+wait 0.5
+assert project? research/xo_armour_direwolf done
+assert project? research/xo_armour_ripper done
+wait strategy 120
+# engineering/xo_armour_direwolf
+wait 0.1
+cmd project.start engineering/xo_armour_direwolf
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_armour_direwolf done
+assert store? xo_direwolf >= 1
+# engineering/xo_armour_ripper
+cmd give alloys 1
+wait 0.1
+cmd project.start engineering/xo_armour_ripper
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_armour_ripper done
+assert store? xo_ripper >= 1
+# research/xo_armour_sentinel
+cmd project.force research/abstract_alien_antigrav_emitter
+wait 0.5
+assert project? research/xo_armour_sentinel done
+# engineering/xo_armour_sentinel
+cmd give alloys 10
+wait 0.1
+cmd project.start engineering/xo_armour_sentinel
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_armour_sentinel done
+assert store? xo_sentinel >= 1
+assert store? exosuit^jetpack >= 1
+assert store? exosuit_sentinel_helmet >= 1
+# research/xo_caller_study
+cmd remember damage psyon
+assert project? research/xo_caller_study locked
+cmd give captured_xo_psyon_caller 1
+wait 0.5
+assert project? research/xo_caller_study done
+assert grew? damage psyon >= 0.099
+# engineering/xo_mind_shield
+cmd give alloys 3
+wait 0.1
+cmd project.start engineering/xo_mind_shield
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mind_shield done
+assert store? mind_shield >= 1
+# research/xo_autopsy_praetor
+assert project? research/xo_autopsy_praetor locked
+cmd give corpse_xo_praetor 1
+wait 0.5
+assert project? research/xo_autopsy_praetor done
+# engineering/xo_serum_iron_will
+wait 0.1
+cmd project.start engineering/xo_serum_iron_will
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_serum_iron_will done
+assert store? xo_serum_iron_will >= 1
+# research/xo_control_hub
+cmd remember damage andron
+assert project? research/xo_control_hub locked
+cmd give alien_electronics 1
+wait 0.1
+cmd project.start research/xo_control_hub
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_control_hub done
+assert project? research/xo_dis_andron_elite done
+assert grew? damage andron >= 0.099
+wait strategy 120
+# engineering/xo_grenade_emp
+wait 0.1
+cmd project.start engineering/xo_grenade_emp
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_grenade_emp done
+assert store? xo_grenade_emp >= 3
+# research/xo_dis_andronx
+cmd remember damage andron
+assert project? research/xo_dis_andronx locked
+cmd give corpse_xo_andronx 1
+wait 0.5
+assert project? research/xo_dis_andronx done
+assert grew? damage andron >= 0.099
+# research/xo_fusion_reactor
+cmd remember var research_point_generation_multiplier
+assert project? research/xo_fusion_reactor locked
+cmd give datacore_cruiser 1
+wait 0.1
+cmd project.start research/xo_fusion_reactor
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_fusion_reactor done
+assert grew? var research_point_generation_multiplier >= 0.0495
+assert store? alenium >= 47
+# research/xo_armour_alphawolf
+wait 0.1
+cmd project.start research/xo_armour_alphawolf
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_armour_alphawolf done
+# engineering/xo_armour_alphawolf
+cmd give alloys 14
+wait 0.1
+cmd project.start engineering/xo_armour_alphawolf
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_armour_alphawolf done
+assert store? xo_alphawolf >= 1
+# research/xo_armour_devastator
+cmd project.force research/abstract_alloys_ultradense
+wait 0.1
+cmd project.start research/xo_armour_devastator
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_armour_devastator done
+# engineering/xo_armour_devastator
+cmd give alloys 25
+wait 0.1
+cmd project.start engineering/xo_armour_devastator
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_armour_devastator done
+assert store? xo_devastator >= 1
+# research/xo_armour_warder
+assert project? research/xo_armour_warder locked
+cmd give alloys_ultradense 1
+wait 0.1
+cmd project.start research/xo_armour_warder
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_armour_warder done
+# engineering/xo_armour_warder
+cmd give alloys 15
+wait 0.1
+cmd project.start engineering/xo_armour_warder
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_armour_warder done
+assert store? xo_warder >= 1
+assert store? exosuit^jetpack >= 2
+assert store? exosuit_sentinel_helmet >= 2
+# research/xo_armour_paragon
+assert project? research/xo_armour_paragon locked
+cmd give alien_singularity_core 1
+wait 0.1
+cmd project.start research/xo_armour_paragon
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_armour_paragon done
+wait strategy 120
+cmd cash 20000000
+log 80 of 434 projects
+# engineering/xo_armour_paragon
+cmd give alloys 15
+wait 0.1
+cmd project.start engineering/xo_armour_paragon
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_armour_paragon done
+assert store? xo_paragon >= 1
+assert store? exosuit^jetpack >= 3
+assert store? exosuit_sentinel_helmet >= 3
+# research/xo_gauss_tech_ultimate
+cmd project.force research/weapon_gauss_heavy
+wait 0.1
+cmd project.start research/xo_gauss_tech_ultimate
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_gauss_tech_ultimate done
+assert store? xo_gauss_heavy_mk3_clip >= 1e+06
+assert store? xo_gauss_pistol_mk3_clip >= 1e+06
+assert store? xo_gauss_rifle_mk3_clip >= 1e+06
+assert store? xo_gauss_shotgun_mk3_clip >= 1e+06
+assert store? xo_gauss_sniper_mk3_clip >= 1e+06
+# engineering/xo_gauss_heavy_mk3
+cmd give alloys 7
+wait 0.1
+cmd project.start engineering/xo_gauss_heavy_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_gauss_heavy_mk3 done
+assert store? xo_gauss_heavy_mk3 >= 1
+# engineering/xo_gauss_pistol_mk3
+cmd give alloys 5
+wait 0.1
+cmd project.start engineering/xo_gauss_pistol_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_gauss_pistol_mk3 done
+assert store? xo_gauss_pistol_mk3 >= 1
+# engineering/xo_gauss_rifle_mk3
+cmd give alloys 7
+cmd give xo_core_ballistic 2
+wait 0.1
+cmd project.start engineering/xo_gauss_rifle_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_gauss_rifle_mk3 done
+assert store? xo_gauss_rifle_mk3 >= 1
+# engineering/xo_gauss_shotgun_mk3
+cmd give alloys 7
+cmd give alenium 6
+cmd give xo_core_ballistic 2
+wait 0.1
+cmd project.start engineering/xo_gauss_shotgun_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_gauss_shotgun_mk3 done
+assert store? xo_gauss_shotgun_mk3 >= 1
+# engineering/xo_gauss_sniper_mk3
+cmd give alloys 7
+cmd give alenium 7
+cmd give xo_core_ballistic 2
+wait 0.1
+cmd project.start engineering/xo_gauss_sniper_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_gauss_sniper_mk3 done
+assert store? xo_gauss_sniper_mk3 >= 1
+# research/xo_hack_navigation
+cmd remember player OperationPoints
+cmd project.force research/abstract_ufo_datacore
+wait 0.1
+cmd project.start research/xo_hack_navigation
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_hack_navigation done
+assert grew? player OperationPoints >= 148.5
+# research/xo_hack_armoury
+cmd remember var research_point_generation_multiplier
+wait 0.1
+cmd project.start research/xo_hack_armoury
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_hack_armoury done
+assert grew? var research_point_generation_multiplier >= 0.0495
+# research/xo_hack_command
+cmd remember player OperationPoints
+cmd remember damage andron
+cmd remember damage drone
+wait 0.1
+cmd project.start research/xo_hack_command
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_hack_command done
+assert grew? player OperationPoints >= 247.5
+assert project? research/xo_andronx_command done
+assert grew? damage andron >= 0.1485
+assert grew? damage drone >= 0.1485
+wait strategy 120
+# research/xo_hardpoint_airframes
+cmd project.force research/aircraft_interceptor_tier2
+wait 0.1
+cmd project.start research/xo_hardpoint_airframes
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_hardpoint_airframes done
+# engineering/xo_interceptor_tier1_hp4
+cmd hangar 1
+wait 0.1
+cmd project.start engineering/xo_interceptor_tier1_hp4
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_interceptor_tier1_hp4 done
+assert own? "^Angel H4$" >= 1
+# engineering/xo_interceptor_tier2_hp4
+cmd give alloys 30
+cmd give alenium 20
+cmd hangar 1
+wait 0.1
+cmd project.start engineering/xo_interceptor_tier2_hp4
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_interceptor_tier2_hp4 done
+assert own? "^Phantom H4$" >= 1
+# engineering/xo_interceptor_tier3_hp4
+cmd project.force research/aircraft_interceptor_tier3
+cmd give alenium 30
+cmd give alloys 45
+cmd hangar 1
+wait 0.1
+cmd project.start engineering/xo_interceptor_tier3_hp4
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_interceptor_tier3_hp4 done
+assert own? "^Gemini H4$" >= 1
+# research/xo_escort_doctrine
+cmd project.force research/aircraft_aerial_warfare
+assert project? research/xo_escort_doctrine locked
+cmd give datacore_fighter 1
+wait 0.1
+cmd project.start research/xo_escort_doctrine
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_escort_doctrine done
+assert project? research/xo_air_prototype done
+# engineering/xo_air_z1
+cmd give alloys 45
+cmd give alenium 30
+cmd hangar 1
+wait 0.1
+cmd project.start engineering/xo_air_z1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_air_z1 done
+assert own? "^Z-1$" >= 1
+# research/xo_air_corsair
+wait 0.1
+cmd project.start research/xo_air_corsair
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_air_corsair done
+# engineering/xo_air_corsair
+cmd give alloys 30
+cmd give alenium 20
+cmd hangar 1
+wait 0.1
+cmd project.start engineering/xo_air_corsair
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_air_corsair done
+assert own? "^Corsair$" >= 1
+wait strategy 120
+# engineering/xo_air_salvo
+cmd give alloys 15
+cmd give alenium 20
+wait 0.1
+cmd project.start engineering/xo_air_salvo
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_air_salvo done
+assert store? xo_air_salvo >= 1e+06
+# research/xo_air_awacs
+assert project? research/xo_air_awacs locked
+cmd give datacore_observer 1
+wait 0.5
+assert project? research/xo_air_awacs done
+# engineering/xo_air_awacs
+cmd give alloys 20
+cmd give alenium 10
+cmd hangar 1
+wait 0.1
+cmd project.start engineering/xo_air_awacs
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_air_awacs done
+assert own? "^AWACS$" >= 1
+# research/xo_air_contrail
+wait 0.1
+cmd project.start research/xo_air_contrail
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_air_contrail done
+# engineering/xo_air_contrail
+cmd give alloys 60
+cmd give alenium 40
+cmd hangar 1
+wait 0.1
+cmd project.start engineering/xo_air_contrail
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_air_contrail done
+assert own? "^Contrail$" >= 1
+# engineering/xo_air_focus
+cmd give alloys 60
+cmd give alenium 60
+wait 0.1
+cmd project.start engineering/xo_air_focus
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_air_focus done
+assert store? xo_air_focus >= 1e+06
+# research/xo_air_plasma_weapons
+cmd project.force research/alien_weapons_plasma
+wait 0.1
+cmd project.start research/xo_air_plasma_weapons
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_air_plasma_weapons done
+# engineering/xo_air_cannon_tier4
+cmd give cannon_tier3 1
+cmd project.force engineering/aircraft_cannon_tier3
+cmd give alloys 50
+cmd give alenium 50
+wait 0.1
+cmd project.start engineering/xo_air_cannon_tier4
+wait 0.1
+cmd research
+wait 0.2
+assert store? cannon_tier4 >= 1
+assert project? engineering/xo_air_cannon_tier4 done
+# engineering/xo_air_missile_tier4
+cmd give missile_tier3 1
+cmd project.force engineering/aircraft_missiles_all_tier3
+cmd give alenium 60
+wait 0.1
+cmd project.start engineering/xo_air_missile_tier4
+wait 0.1
+cmd research
+wait 0.2
+assert store? missile_tier4 >= 1
+assert project? engineering/xo_air_missile_tier4 done
+# engineering/xo_air_torpedo_tier4
+cmd give torpedo_tier3 1
+cmd give alenium 80
+wait 0.1
+cmd project.start engineering/xo_air_torpedo_tier4
+wait 0.1
+cmd research
+wait 0.2
+assert store? torpedo_tier4 >= 1
+assert project? engineering/xo_air_torpedo_tier4 done
+wait strategy 120
+# research/xo_int_praetor_overmind
+cmd remember player OperationPoints
+assert project? research/xo_int_praetor_overmind locked
+cmd give captured_xo_praetor 1
+wait 0.5
+assert project? research/xo_int_praetor_overmind done
+assert grew? player OperationPoints >= 297
+# research/xo_laser_tech_ultimate
+cmd project.force research/weapon_lasers_heavy
+cmd give alien_plasma_weapon 1
+wait 0.1
+cmd project.start research/xo_laser_tech_ultimate
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_laser_tech_ultimate done
+# engineering/xo_air_lance_tier2
+cmd give weapon_lance_1 1
+cmd project.force engineering/aircraft_lance_tier1
+cmd give alloys 40
+cmd give alenium 40
+wait 0.1
+cmd project.start engineering/xo_air_lance_tier2
+wait 0.1
+cmd research
+wait 0.2
+assert store? weapon_lance_2 >= 1
+assert project? engineering/xo_air_lance_tier2 done
+# engineering/xo_laser_heavy_mk3
+cmd give alloys 10
+cmd give alenium 10
+wait 0.1
+cmd project.start engineering/xo_laser_heavy_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_laser_heavy_mk3 done
+assert store? xo_laser_heavy_mk3 >= 1
+# engineering/xo_laser_pistol_mk3
+cmd give alloys 7
+cmd give alenium 10
+cmd give xo_core_energy 1
+wait 0.1
+cmd project.start engineering/xo_laser_pistol_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_laser_pistol_mk3 done
+assert store? xo_laser_pistol_mk3 >= 1
+# engineering/xo_laser_rifle_mk3
+cmd give alloys 10
+cmd give alenium 10
+cmd give xo_core_energy 2
+wait 0.1
+cmd project.start engineering/xo_laser_rifle_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_laser_rifle_mk3 done
+assert store? xo_laser_rifle_mk3 >= 1
+# engineering/xo_laser_shotgun_mk3
+cmd give alloys 10
+cmd give alenium 10
+cmd give xo_core_energy 2
+wait 0.1
+cmd project.start engineering/xo_laser_shotgun_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_laser_shotgun_mk3 done
+assert store? xo_laser_shotgun_mk3 >= 1
+# engineering/xo_laser_sniper_mk3
+cmd give alloys 10
+cmd give alenium 10
+cmd give xo_core_energy 2
+wait 0.1
+cmd project.start engineering/xo_laser_sniper_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_laser_sniper_mk3 done
+assert store? xo_laser_sniper_mk3 >= 1
+# research/xo_mech_spiritwolf
+wait 0.1
+cmd project.start research/xo_mech_spiritwolf
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_mech_spiritwolf done
+assert project? research/xo_mech_timberwolf done
+wait strategy 120
+cmd cash 20000000
+log 120 of 434 projects
+# engineering/xo_mech_spiritwolf
+cmd give alloys 20
+cmd give alenium 12
+wait 0.1
+cmd project.start engineering/xo_mech_spiritwolf
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mech_spiritwolf done
+assert own? actor/combatant/mechanical/xenonauts/xo_mech_spiritwolf$ >= 1
+assert store? xo_spiritwolf >= 1
+assert store? xo_mech_gun_mag >= 1
+assert store? xo_mech_cell_mag >= 1e+06
+# engineering/xo_mech_spiritwolf_wreckage
+assert project? engineering/xo_mech_spiritwolf_wreckage locked
+cmd give wreckage_xo_mech_spiritwolf 1
+wait 0.1
+cmd project.start engineering/xo_mech_spiritwolf_wreckage
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mech_spiritwolf_wreckage done
+assert own? actor/combatant/mechanical/xenonauts/xo_mech_spiritwolf$ >= 1
+assert store? xo_spiritwolf >= 2
+assert store? xo_mech_gun_mag >= 2
+assert store? xo_mech_cell_mag >= 1e+06
+# engineering/xo_mech_timberwolf
+cmd give alloys 30
+cmd give alenium 18
+wait 0.1
+cmd project.start engineering/xo_mech_timberwolf
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mech_timberwolf done
+assert own? actor/combatant/mechanical/xenonauts/xo_mech_timberwolf$ >= 1
+assert store? xo_timberwolf >= 1
+assert store? xo_mech_gun_mag >= 3
+assert store? xo_mech_cell_mag >= 1e+06
+# engineering/xo_mech_timberwolf_wreckage
+assert project? engineering/xo_mech_timberwolf_wreckage locked
+cmd give wreckage_xo_mech_timberwolf 1
+wait 0.1
+cmd project.start engineering/xo_mech_timberwolf_wreckage
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mech_timberwolf_wreckage done
+assert own? actor/combatant/mechanical/xenonauts/xo_mech_timberwolf$ >= 1
+assert store? xo_timberwolf >= 2
+assert store? xo_mech_gun_mag >= 4
+assert store? xo_mech_cell_mag >= 1e+06
+# research/xo_mech_ursa
+wait 0.1
+cmd project.start research/xo_mech_ursa
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_mech_ursa done
+# engineering/xo_mech_ursa
+cmd give alloys_ultradense 1
+cmd give alenium 30
+cmd give corpse_xo_andron_elite 2
+wait 0.1
+cmd project.start engineering/xo_mech_ursa
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mech_ursa done
+assert own? actor/combatant/mechanical/xenonauts/xo_mech_ursa$ >= 1
+assert store? xo_ursa >= 1
+assert store? xo_mech_cannon_rail >= 1
+assert store? xo_mech_cell_rail_cannon >= 1e+06
+# engineering/xo_mech_ursa_wreckage
+assert project? engineering/xo_mech_ursa_wreckage locked
+cmd give wreckage_xo_mech_ursa 1
+wait 0.1
+cmd project.start engineering/xo_mech_ursa_wreckage
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mech_ursa_wreckage done
+assert own? actor/combatant/mechanical/xenonauts/xo_mech_ursa$ >= 1
+assert store? xo_ursa >= 2
+assert store? xo_mech_cannon_rail >= 2
+assert store? xo_mech_cell_rail_cannon >= 1e+06
+# research/xo_plasma_tech_ultimate
+cmd give alien_fusion_weapon 1
+wait 0.1
+cmd project.start research/xo_plasma_tech_ultimate
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_plasma_tech_ultimate done
+assert store? xo_plasma_heavy_mk3_clip >= 1e+06
+assert store? xo_plasma_pistol_mk3_clip >= 1e+06
+assert store? xo_plasma_rifle_mk3_clip >= 1e+06
+assert store? xo_plasma_shotgun_mk3_clip >= 1e+06
+assert store? xo_plasma_sniper_mk3_clip >= 1e+06
+# engineering/xo_plasma_heavy_mk3
+cmd give alloys 6
+cmd give alenium 7
+cmd give xo_core_energy 2
+wait 0.1
+cmd project.start engineering/xo_plasma_heavy_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_plasma_heavy_mk3 done
+assert store? xo_plasma_heavy_mk3 >= 1
+# engineering/xo_plasma_pistol_mk3
+cmd give alloys 4
+cmd give alenium 7
+cmd give xo_core_energy 2
+wait 0.1
+cmd project.start engineering/xo_plasma_pistol_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_plasma_pistol_mk3 done
+assert store? xo_plasma_pistol_mk3 >= 1
+wait strategy 120
+# engineering/xo_plasma_rifle_mk3
+cmd give alloys 6
+cmd give alenium 7
+cmd give xo_core_energy 2
+wait 0.1
+cmd project.start engineering/xo_plasma_rifle_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_plasma_rifle_mk3 done
+assert store? xo_plasma_rifle_mk3 >= 1
+# engineering/xo_plasma_shotgun_mk3
+cmd give alloys 6
+cmd give alenium 7
+cmd give xo_core_energy 2
+wait 0.1
+cmd project.start engineering/xo_plasma_shotgun_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_plasma_shotgun_mk3 done
+assert store? xo_plasma_shotgun_mk3 >= 1
+# engineering/xo_plasma_sniper_mk3
+cmd give alloys 6
+cmd give alenium 7
+cmd give xo_core_energy 2
+wait 0.1
+cmd project.start engineering/xo_plasma_sniper_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_plasma_sniper_mk3 done
+assert store? xo_plasma_sniper_mk3 >= 1
+# research/xo_pulse_tech
+wait 0.1
+cmd project.start research/xo_pulse_tech
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_pulse_tech done
+assert store? xo_pulse_cannon_mk1_clip >= 1e+06
+assert store? xo_pulse_heavy_mk1_clip >= 1e+06
+assert store? xo_pulse_minigun_mk1_clip >= 1e+06
+assert store? xo_pulse_pistol_mk1_clip >= 1e+06
+assert store? xo_pulse_rifle_mk1_clip >= 1e+06
+assert store? xo_pulse_shotgun_mk1_clip >= 1e+06
+assert store? xo_pulse_smg_mk1_clip >= 1e+06
+assert store? xo_pulse_sniper_mk1_clip >= 1e+06
+assert project? research/xo_pulse_tech_advanced done
+assert store? xo_pulse_cannon_mk2_clip >= 1e+06
+assert store? xo_pulse_heavy_mk2_clip >= 1e+06
+assert store? xo_pulse_minigun_mk2_clip >= 1e+06
+assert store? xo_pulse_pistol_mk2_clip >= 1e+06
+assert store? xo_pulse_rifle_mk2_clip >= 1e+06
+assert store? xo_pulse_shotgun_mk2_clip >= 1e+06
+assert store? xo_pulse_smg_mk2_clip >= 1e+06
+assert store? xo_pulse_sniper_mk2_clip >= 1e+06
+# engineering/xo_pulse_cannon_mk1
+cmd give alloys 8
+cmd give alenium 6
+wait 0.1
+cmd project.start engineering/xo_pulse_cannon_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_pulse_cannon_mk1 done
+assert store? xo_pulse_cannon_mk1 >= 1
+# engineering/xo_pulse_cannon_mk2
+cmd give alloys 10
+cmd give alenium 8
+cmd give xo_core_energy 2
+wait 0.1
+cmd project.start engineering/xo_pulse_cannon_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_pulse_cannon_mk2 done
+assert store? xo_pulse_cannon_mk2 >= 1
+# engineering/xo_pulse_heavy_mk1
+cmd give alloys 6
+cmd give alenium 6
+wait 0.1
+cmd project.start engineering/xo_pulse_heavy_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_pulse_heavy_mk1 done
+assert store? xo_pulse_heavy_mk1 >= 1
+# engineering/xo_pulse_heavy_mk2
+cmd give alloys 8
+cmd give alenium 8
+cmd give xo_core_energy 2
+wait 0.1
+cmd project.start engineering/xo_pulse_heavy_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_pulse_heavy_mk2 done
+assert store? xo_pulse_heavy_mk2 >= 1
+# engineering/xo_pulse_minigun_mk1
+cmd give alloys 8
+cmd give alenium 6
+wait 0.1
+cmd project.start engineering/xo_pulse_minigun_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_pulse_minigun_mk1 done
+assert store? xo_pulse_minigun_mk1 >= 1
+wait strategy 120
+# engineering/xo_pulse_minigun_mk2
+cmd give alloys 10
+cmd give alenium 8
+cmd give xo_core_energy 2
+wait 0.1
+cmd project.start engineering/xo_pulse_minigun_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_pulse_minigun_mk2 done
+assert store? xo_pulse_minigun_mk2 >= 1
+# engineering/xo_pulse_pistol_mk1
+cmd give alloys 3
+cmd give alenium 6
+wait 0.1
+cmd project.start engineering/xo_pulse_pistol_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_pulse_pistol_mk1 done
+assert store? xo_pulse_pistol_mk1 >= 1
+# engineering/xo_pulse_pistol_mk2
+cmd give alloys 5
+cmd give alenium 8
+cmd give xo_core_energy 2
+wait 0.1
+cmd project.start engineering/xo_pulse_pistol_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_pulse_pistol_mk2 done
+assert store? xo_pulse_pistol_mk2 >= 1
+# engineering/xo_pulse_rifle_mk1
+cmd give alloys 6
+cmd give alenium 6
+wait 0.1
+cmd project.start engineering/xo_pulse_rifle_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_pulse_rifle_mk1 done
+assert store? xo_pulse_rifle_mk1 >= 1
+# engineering/xo_pulse_rifle_mk2
+cmd give alloys 8
+cmd give alenium 8
+cmd give xo_core_energy 2
+wait 0.1
+cmd project.start engineering/xo_pulse_rifle_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_pulse_rifle_mk2 done
+assert store? xo_pulse_rifle_mk2 >= 1
+# engineering/xo_pulse_shotgun_mk1
+cmd give alloys 6
+cmd give alenium 6
+wait 0.1
+cmd project.start engineering/xo_pulse_shotgun_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_pulse_shotgun_mk1 done
+assert store? xo_pulse_shotgun_mk1 >= 1
+# engineering/xo_pulse_shotgun_mk2
+cmd give alloys 8
+cmd give alenium 8
+cmd give xo_core_energy 2
+wait 0.1
+cmd project.start engineering/xo_pulse_shotgun_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_pulse_shotgun_mk2 done
+assert store? xo_pulse_shotgun_mk2 >= 1
+# engineering/xo_pulse_smg_mk1
+cmd give alloys 6
+cmd give alenium 6
+wait 0.1
+cmd project.start engineering/xo_pulse_smg_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_pulse_smg_mk1 done
+assert store? xo_pulse_smg_mk1 >= 1
+# engineering/xo_pulse_smg_mk2
+cmd give alloys 8
+cmd give alenium 8
+cmd give xo_core_energy 2
+wait 0.1
+cmd project.start engineering/xo_pulse_smg_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_pulse_smg_mk2 done
+assert store? xo_pulse_smg_mk2 >= 1
+# engineering/xo_pulse_sniper_mk1
+cmd give alloys 6
+cmd give alenium 6
+wait 0.1
+cmd project.start engineering/xo_pulse_sniper_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_pulse_sniper_mk1 done
+assert store? xo_pulse_sniper_mk1 >= 1
+wait strategy 120
+# engineering/xo_pulse_sniper_mk2
+cmd give alloys 8
+cmd give alenium 8
+cmd give xo_core_energy 2
+wait 0.1
+cmd project.start engineering/xo_pulse_sniper_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_pulse_sniper_mk2 done
+assert store? xo_pulse_sniper_mk2 >= 1
+# research/xo_pulse_tech_ultimate
+wait 0.1
+cmd project.start research/xo_pulse_tech_ultimate
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_pulse_tech_ultimate done
+assert store? xo_pulse_cannon_mk3_clip >= 1e+06
+assert store? xo_pulse_heavy_mk3_clip >= 1e+06
+assert store? xo_pulse_minigun_mk3_clip >= 1e+06
+assert store? xo_pulse_pistol_mk3_clip >= 1e+06
+assert store? xo_pulse_rifle_mk3_clip >= 1e+06
+assert store? xo_pulse_shotgun_mk3_clip >= 1e+06
+assert store? xo_pulse_smg_mk3_clip >= 1e+06
+assert store? xo_pulse_sniper_mk3_clip >= 1e+06
+# engineering/xo_pulse_cannon_mk3
+cmd give alloys 10
+cmd give alenium 8
+cmd give xo_core_energy 4
+wait 0.1
+cmd project.start engineering/xo_pulse_cannon_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_pulse_cannon_mk3 done
+assert store? xo_pulse_cannon_mk3 >= 1
+# engineering/xo_pulse_heavy_mk3
+cmd give alloys 8
+cmd give alenium 8
+cmd give xo_core_energy 4
+wait 0.1
+cmd project.start engineering/xo_pulse_heavy_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_pulse_heavy_mk3 done
+assert store? xo_pulse_heavy_mk3 >= 1
+# engineering/xo_pulse_minigun_mk3
+cmd give alloys 10
+cmd give alenium 8
+cmd give xo_core_energy 4
+wait 0.1
+cmd project.start engineering/xo_pulse_minigun_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_pulse_minigun_mk3 done
+assert store? xo_pulse_minigun_mk3 >= 1
+# engineering/xo_pulse_pistol_mk3
+cmd give alloys 6
+cmd give alenium 8
+cmd give xo_core_energy 4
+wait 0.1
+cmd project.start engineering/xo_pulse_pistol_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_pulse_pistol_mk3 done
+assert store? xo_pulse_pistol_mk3 >= 1
+# engineering/xo_pulse_rifle_mk3
+cmd give alloys 8
+cmd give alenium 8
+cmd give xo_core_energy 4
+wait 0.1
+cmd project.start engineering/xo_pulse_rifle_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_pulse_rifle_mk3 done
+assert store? xo_pulse_rifle_mk3 >= 1
+# engineering/xo_pulse_shotgun_mk3
+cmd give alloys 8
+cmd give alenium 8
+cmd give xo_core_energy 4
+wait 0.1
+cmd project.start engineering/xo_pulse_shotgun_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_pulse_shotgun_mk3 done
+assert store? xo_pulse_shotgun_mk3 >= 1
+# engineering/xo_pulse_smg_mk3
+cmd give alloys 8
+cmd give alenium 8
+cmd give xo_core_energy 4
+wait 0.1
+cmd project.start engineering/xo_pulse_smg_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_pulse_smg_mk3 done
+assert store? xo_pulse_smg_mk3 >= 1
+# engineering/xo_pulse_sniper_mk3
+cmd give alloys 8
+cmd give alenium 8
+cmd give xo_core_energy 4
+wait 0.1
+cmd project.start engineering/xo_pulse_sniper_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_pulse_sniper_mk3 done
+assert store? xo_pulse_sniper_mk3 >= 1
+wait strategy 120
+cmd cash 20000000
+log 160 of 434 projects
+# research/xo_singularity_harness
+cmd remember var research_point_generation_multiplier
+cmd give alien_singularity_core 1
+wait 0.1
+cmd project.start research/xo_singularity_harness
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_singularity_harness done
+assert grew? var research_point_generation_multiplier >= 0.0495
+# engineering/xo_air_reactor_plasma
+cmd give xo_reactor_hp4 1
+cmd give alloys 40
+cmd give alenium 80
+wait 0.1
+cmd project.start engineering/xo_air_reactor_plasma
+wait 0.1
+cmd research
+wait 0.2
+assert store? xo_reactor_plasma >= 1
+assert project? engineering/xo_air_reactor_plasma done
+# research/xo_mech_ursa_full
+wait 0.1
+cmd project.start research/xo_mech_ursa_full
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_mech_ursa_full done
+# engineering/xo_ursa_plate_full
+cmd give alloys 25
+cmd give alloys_ultradense 2
+wait 0.1
+cmd project.start engineering/xo_ursa_plate_full
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_ursa_plate_full done
+assert store? xo_ursa_plate_full >= 1
+# research/xo_sonic_tech
+wait 0.1
+cmd project.start research/xo_sonic_tech
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_sonic_tech done
+assert store? xo_sonic_cannon_mk1_clip >= 1e+06
+assert store? xo_sonic_heavy_mk1_clip >= 1e+06
+assert store? xo_sonic_minigun_mk1_clip >= 1e+06
+assert store? xo_sonic_pistol_mk1_clip >= 1e+06
+assert store? xo_sonic_rifle_mk1_clip >= 1e+06
+assert store? xo_sonic_shotgun_mk1_clip >= 1e+06
+assert store? xo_sonic_smg_mk1_clip >= 1e+06
+assert store? xo_sonic_sniper_mk1_clip >= 1e+06
+assert project? research/xo_sonic_tech_advanced done
+assert store? xo_sonic_cannon_mk2_clip >= 1e+06
+assert store? xo_sonic_heavy_mk2_clip >= 1e+06
+assert store? xo_sonic_minigun_mk2_clip >= 1e+06
+assert store? xo_sonic_pistol_mk2_clip >= 1e+06
+assert store? xo_sonic_rifle_mk2_clip >= 1e+06
+assert store? xo_sonic_shotgun_mk2_clip >= 1e+06
+assert store? xo_sonic_smg_mk2_clip >= 1e+06
+assert store? xo_sonic_sniper_mk2_clip >= 1e+06
+# engineering/xo_sonic_cannon_mk1
+cmd give alloys 4
+cmd give alenium 8
+wait 0.1
+cmd project.start engineering/xo_sonic_cannon_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_sonic_cannon_mk1 done
+assert store? xo_sonic_cannon_mk1 >= 1
+# engineering/xo_sonic_cannon_mk2
+cmd give alloys 5
+cmd give alenium 8
+cmd give xo_core_energy 2
+wait 0.1
+cmd project.start engineering/xo_sonic_cannon_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_sonic_cannon_mk2 done
+assert store? xo_sonic_cannon_mk2 >= 1
+# engineering/xo_sonic_heavy_mk1
+cmd give alloys 3
+cmd give alenium 8
+wait 0.1
+cmd project.start engineering/xo_sonic_heavy_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_sonic_heavy_mk1 done
+assert store? xo_sonic_heavy_mk1 >= 1
+# engineering/xo_sonic_heavy_mk2
+cmd give alloys 4
+cmd give alenium 8
+cmd give xo_core_energy 2
+wait 0.1
+cmd project.start engineering/xo_sonic_heavy_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_sonic_heavy_mk2 done
+assert store? xo_sonic_heavy_mk2 >= 1
+wait strategy 120
+# engineering/xo_sonic_minigun_mk1
+cmd give alloys 4
+cmd give alenium 8
+wait 0.1
+cmd project.start engineering/xo_sonic_minigun_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_sonic_minigun_mk1 done
+assert store? xo_sonic_minigun_mk1 >= 1
+# engineering/xo_sonic_minigun_mk2
+cmd give alloys 5
+cmd give alenium 8
+cmd give xo_core_energy 2
+wait 0.1
+cmd project.start engineering/xo_sonic_minigun_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_sonic_minigun_mk2 done
+assert store? xo_sonic_minigun_mk2 >= 1
+# engineering/xo_sonic_pistol_mk1
+cmd give alloys 2
+cmd give alenium 8
+wait 0.1
+cmd project.start engineering/xo_sonic_pistol_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_sonic_pistol_mk1 done
+assert store? xo_sonic_pistol_mk1 >= 1
+# engineering/xo_sonic_pistol_mk2
+cmd give alloys 3
+cmd give alenium 8
+cmd give xo_core_energy 2
+wait 0.1
+cmd project.start engineering/xo_sonic_pistol_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_sonic_pistol_mk2 done
+assert store? xo_sonic_pistol_mk2 >= 1
+# engineering/xo_sonic_rifle_mk1
+cmd give alloys 3
+cmd give alenium 8
+wait 0.1
+cmd project.start engineering/xo_sonic_rifle_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_sonic_rifle_mk1 done
+assert store? xo_sonic_rifle_mk1 >= 1
+# engineering/xo_sonic_rifle_mk2
+cmd give alloys 4
+cmd give alenium 8
+cmd give xo_core_energy 2
+wait 0.1
+cmd project.start engineering/xo_sonic_rifle_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_sonic_rifle_mk2 done
+assert store? xo_sonic_rifle_mk2 >= 1
+# engineering/xo_sonic_shotgun_mk1
+cmd give alloys 3
+cmd give alenium 8
+wait 0.1
+cmd project.start engineering/xo_sonic_shotgun_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_sonic_shotgun_mk1 done
+assert store? xo_sonic_shotgun_mk1 >= 1
+# engineering/xo_sonic_shotgun_mk2
+cmd give alloys 4
+cmd give alenium 8
+cmd give xo_core_energy 2
+wait 0.1
+cmd project.start engineering/xo_sonic_shotgun_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_sonic_shotgun_mk2 done
+assert store? xo_sonic_shotgun_mk2 >= 1
+# engineering/xo_sonic_smg_mk1
+cmd give alloys 3
+cmd give alenium 8
+wait 0.1
+cmd project.start engineering/xo_sonic_smg_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_sonic_smg_mk1 done
+assert store? xo_sonic_smg_mk1 >= 1
+# engineering/xo_sonic_smg_mk2
+cmd give alloys 4
+cmd give alenium 8
+cmd give xo_core_energy 2
+wait 0.1
+cmd project.start engineering/xo_sonic_smg_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_sonic_smg_mk2 done
+assert store? xo_sonic_smg_mk2 >= 1
+wait strategy 120
+# engineering/xo_sonic_sniper_mk1
+cmd give alloys 3
+cmd give alenium 8
+wait 0.1
+cmd project.start engineering/xo_sonic_sniper_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_sonic_sniper_mk1 done
+assert store? xo_sonic_sniper_mk1 >= 1
+# engineering/xo_sonic_sniper_mk2
+cmd give alloys 4
+cmd give alenium 8
+cmd give xo_core_energy 2
+wait 0.1
+cmd project.start engineering/xo_sonic_sniper_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_sonic_sniper_mk2 done
+assert store? xo_sonic_sniper_mk2 >= 1
+# research/xo_antimatter_tech
+cmd give alien_dark_weapon 1
+wait 0.1
+cmd project.start research/xo_antimatter_tech
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_antimatter_tech done
+assert store? xo_antimatter_cell_cannon >= 1e+06
+assert store? xo_antimatter_cell_heavy >= 1e+06
+assert store? xo_antimatter_cell_minigun >= 1e+06
+assert store? xo_antimatter_cell_pistol >= 1e+06
+assert store? xo_antimatter_cell_rifle >= 1e+06
+assert store? xo_antimatter_cell_shotgun >= 1e+06
+assert store? xo_antimatter_cell_smg >= 1e+06
+assert store? xo_antimatter_cell_sniper >= 1e+06
+assert project? research/xo_antimatter_tech_advanced done
+# engineering/xo_antimatter_cannon_mk1
+cmd give alloys 4
+cmd give alenium 8
+cmd give xo_core_anti 1
+wait 0.1
+cmd project.start engineering/xo_antimatter_cannon_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_antimatter_cannon_mk1 done
+assert store? xo_antimatter_cannon_mk1 >= 1
+# engineering/xo_antimatter_cannon_mk2
+cmd give alloys 5
+cmd give alenium 9
+cmd give xo_core_anti 1
+wait 0.1
+cmd project.start engineering/xo_antimatter_cannon_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_antimatter_cannon_mk2 done
+assert store? xo_antimatter_cannon_mk2 >= 1
+# engineering/xo_antimatter_heavy_mk1
+cmd give alloys 3
+cmd give alenium 8
+cmd give xo_core_anti 1
+wait 0.1
+cmd project.start engineering/xo_antimatter_heavy_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_antimatter_heavy_mk1 done
+assert store? xo_antimatter_heavy_mk1 >= 1
+# engineering/xo_antimatter_heavy_mk2
+cmd give alloys 4
+cmd give alenium 9
+cmd give xo_core_anti 1
+wait 0.1
+cmd project.start engineering/xo_antimatter_heavy_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_antimatter_heavy_mk2 done
+assert store? xo_antimatter_heavy_mk2 >= 1
+# engineering/xo_antimatter_minigun_mk1
+cmd give alloys 4
+cmd give alenium 8
+cmd give xo_core_anti 1
+wait 0.1
+cmd project.start engineering/xo_antimatter_minigun_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_antimatter_minigun_mk1 done
+assert store? xo_antimatter_minigun_mk1 >= 1
+# engineering/xo_antimatter_minigun_mk2
+cmd give alloys 5
+cmd give alenium 9
+cmd give xo_core_anti 1
+wait 0.1
+cmd project.start engineering/xo_antimatter_minigun_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_antimatter_minigun_mk2 done
+assert store? xo_antimatter_minigun_mk2 >= 1
+wait strategy 120
+# engineering/xo_antimatter_pistol_mk1
+cmd give alloys 2
+cmd give alenium 8
+cmd give xo_core_anti 1
+wait 0.1
+cmd project.start engineering/xo_antimatter_pistol_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_antimatter_pistol_mk1 done
+assert store? xo_antimatter_pistol_mk1 >= 1
+# engineering/xo_antimatter_pistol_mk2
+cmd give alloys 3
+cmd give alenium 9
+cmd give xo_core_anti 1
+wait 0.1
+cmd project.start engineering/xo_antimatter_pistol_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_antimatter_pistol_mk2 done
+assert store? xo_antimatter_pistol_mk2 >= 1
+# engineering/xo_antimatter_rifle_mk1
+cmd give alloys 3
+cmd give alenium 8
+cmd give xo_core_anti 1
+wait 0.1
+cmd project.start engineering/xo_antimatter_rifle_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_antimatter_rifle_mk1 done
+assert store? xo_antimatter_rifle_mk1 >= 1
+# engineering/xo_antimatter_rifle_mk2
+cmd give alloys 4
+cmd give alenium 9
+cmd give xo_core_anti 1
+wait 0.1
+cmd project.start engineering/xo_antimatter_rifle_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_antimatter_rifle_mk2 done
+assert store? xo_antimatter_rifle_mk2 >= 1
+# engineering/xo_antimatter_shotgun_mk1
+cmd give alloys 3
+cmd give alenium 8
+cmd give xo_core_anti 1
+wait 0.1
+cmd project.start engineering/xo_antimatter_shotgun_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_antimatter_shotgun_mk1 done
+assert store? xo_antimatter_shotgun_mk1 >= 1
+# engineering/xo_antimatter_shotgun_mk2
+cmd give alloys 4
+cmd give alenium 9
+cmd give xo_core_anti 1
+wait 0.1
+cmd project.start engineering/xo_antimatter_shotgun_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_antimatter_shotgun_mk2 done
+assert store? xo_antimatter_shotgun_mk2 >= 1
+# engineering/xo_antimatter_smg_mk1
+cmd give alloys 3
+cmd give alenium 8
+cmd give xo_core_anti 1
+wait 0.1
+cmd project.start engineering/xo_antimatter_smg_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_antimatter_smg_mk1 done
+assert store? xo_antimatter_smg_mk1 >= 1
+# engineering/xo_antimatter_smg_mk2
+cmd give alloys 4
+cmd give alenium 9
+cmd give xo_core_anti 1
+wait 0.1
+cmd project.start engineering/xo_antimatter_smg_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_antimatter_smg_mk2 done
+assert store? xo_antimatter_smg_mk2 >= 1
+# engineering/xo_antimatter_sniper_mk1
+cmd give alloys 3
+cmd give alenium 8
+cmd give xo_core_anti 1
+wait 0.1
+cmd project.start engineering/xo_antimatter_sniper_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_antimatter_sniper_mk1 done
+assert store? xo_antimatter_sniper_mk1 >= 1
+# engineering/xo_antimatter_sniper_mk2
+cmd give alloys 4
+cmd give alenium 9
+cmd give xo_core_anti 1
+wait 0.1
+cmd project.start engineering/xo_antimatter_sniper_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_antimatter_sniper_mk2 done
+assert store? xo_antimatter_sniper_mk2 >= 1
+wait strategy 120
+cmd cash 20000000
+log 200 of 434 projects
+# engineering/xo_strip_dark
+wait 0.1
+cmd project.start engineering/xo_strip_dark
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_strip_dark done
+assert store? xo_core_anti >= 1
+# research/xo_antimatter_tech_ultimate
+wait 0.1
+cmd project.start research/xo_antimatter_tech_ultimate
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_antimatter_tech_ultimate done
+# engineering/xo_antimatter_cannon_mk3
+cmd give alloys 6
+cmd give alenium 10
+wait 0.1
+cmd project.start engineering/xo_antimatter_cannon_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_antimatter_cannon_mk3 done
+assert store? xo_antimatter_cannon_mk3 >= 1
+# engineering/xo_antimatter_heavy_mk3
+cmd give alloys 5
+cmd give alenium 10
+cmd give xo_core_anti 1
+wait 0.1
+cmd project.start engineering/xo_antimatter_heavy_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_antimatter_heavy_mk3 done
+assert store? xo_antimatter_heavy_mk3 >= 1
+# engineering/xo_antimatter_minigun_mk3
+cmd give alloys 6
+cmd give alenium 10
+cmd give xo_core_anti 1
+wait 0.1
+cmd project.start engineering/xo_antimatter_minigun_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_antimatter_minigun_mk3 done
+assert store? xo_antimatter_minigun_mk3 >= 1
+# engineering/xo_antimatter_pistol_mk3
+cmd give alloys 4
+cmd give alenium 10
+cmd give xo_core_anti 1
+wait 0.1
+cmd project.start engineering/xo_antimatter_pistol_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_antimatter_pistol_mk3 done
+assert store? xo_antimatter_pistol_mk3 >= 1
+# engineering/xo_antimatter_rifle_mk3
+cmd give alloys 5
+cmd give alenium 10
+cmd give xo_core_anti 1
+wait 0.1
+cmd project.start engineering/xo_antimatter_rifle_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_antimatter_rifle_mk3 done
+assert store? xo_antimatter_rifle_mk3 >= 1
+# engineering/xo_antimatter_shotgun_mk3
+cmd give alloys 5
+cmd give alenium 10
+cmd give xo_core_anti 1
+wait 0.1
+cmd project.start engineering/xo_antimatter_shotgun_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_antimatter_shotgun_mk3 done
+assert store? xo_antimatter_shotgun_mk3 >= 1
+# engineering/xo_antimatter_smg_mk3
+cmd give alloys 5
+cmd give alenium 10
+cmd give xo_core_anti 1
+wait 0.1
+cmd project.start engineering/xo_antimatter_smg_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_antimatter_smg_mk3 done
+assert store? xo_antimatter_smg_mk3 >= 1
+# engineering/xo_antimatter_sniper_mk3
+cmd give alloys 5
+cmd give alenium 10
+cmd give xo_core_anti 1
+wait 0.1
+cmd project.start engineering/xo_antimatter_sniper_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_antimatter_sniper_mk3 done
+assert store? xo_antimatter_sniper_mk3 >= 1
+wait strategy 120
+# research/xo_antimatter_tech_ancient
+cmd give alien_singularity_core 1
+wait 0.1
+cmd project.start research/xo_antimatter_tech_ancient
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_antimatter_tech_ancient done
+assert store? xo_antimatter_core_cannon >= 1e+06
+assert store? xo_antimatter_core_heavy >= 1e+06
+assert store? xo_antimatter_core_minigun >= 1e+06
+assert store? xo_antimatter_core_pistol >= 1e+06
+assert store? xo_antimatter_core_rifle >= 1e+06
+assert store? xo_antimatter_core_shotgun >= 1e+06
+assert store? xo_antimatter_core_smg >= 1e+06
+assert store? xo_antimatter_core_sniper >= 1e+06
+# engineering/xo_antimatter_cannon_mk4
+cmd give alloys 7
+cmd give alenium 12
+cmd give xo_core_anti 1
+wait 0.1
+cmd project.start engineering/xo_antimatter_cannon_mk4
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_antimatter_cannon_mk4 done
+assert store? xo_antimatter_cannon_mk4 >= 1
+# engineering/xo_antimatter_heavy_mk4
+cmd give alloys 6
+cmd give alenium 12
+cmd give alien_singularity_core 1
+cmd give xo_core_anti 1
+wait 0.1
+cmd project.start engineering/xo_antimatter_heavy_mk4
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_antimatter_heavy_mk4 done
+assert store? xo_antimatter_heavy_mk4 >= 1
+# engineering/xo_antimatter_minigun_mk4
+cmd give alloys 7
+cmd give alenium 12
+cmd give alien_singularity_core 1
+cmd give xo_core_anti 1
+wait 0.1
+cmd project.start engineering/xo_antimatter_minigun_mk4
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_antimatter_minigun_mk4 done
+assert store? xo_antimatter_minigun_mk4 >= 1
+# engineering/xo_antimatter_pistol_mk4
+cmd give alloys 5
+cmd give alenium 12
+cmd give alien_singularity_core 1
+cmd give xo_core_anti 1
+wait 0.1
+cmd project.start engineering/xo_antimatter_pistol_mk4
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_antimatter_pistol_mk4 done
+assert store? xo_antimatter_pistol_mk4 >= 1
+# engineering/xo_antimatter_rifle_mk4
+cmd give alloys 6
+cmd give alenium 12
+cmd give alien_singularity_core 1
+cmd give xo_core_anti 1
+wait 0.1
+cmd project.start engineering/xo_antimatter_rifle_mk4
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_antimatter_rifle_mk4 done
+assert store? xo_antimatter_rifle_mk4 >= 1
+# engineering/xo_antimatter_shotgun_mk4
+cmd give alloys 6
+cmd give alenium 12
+cmd give alien_singularity_core 1
+cmd give xo_core_anti 1
+wait 0.1
+cmd project.start engineering/xo_antimatter_shotgun_mk4
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_antimatter_shotgun_mk4 done
+assert store? xo_antimatter_shotgun_mk4 >= 1
+# engineering/xo_antimatter_smg_mk4
+cmd give alloys 6
+cmd give alenium 12
+cmd give alien_singularity_core 1
+cmd give xo_core_anti 1
+wait 0.1
+cmd project.start engineering/xo_antimatter_smg_mk4
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_antimatter_smg_mk4 done
+assert store? xo_antimatter_smg_mk4 >= 1
+# engineering/xo_antimatter_sniper_mk4
+cmd give alloys 6
+cmd give alenium 12
+cmd give alien_singularity_core 1
+cmd give xo_core_anti 1
+wait 0.1
+cmd project.start engineering/xo_antimatter_sniper_mk4
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_antimatter_sniper_mk4 done
+assert store? xo_antimatter_sniper_mk4 >= 1
+# research/xo_singularity_weapons
+cmd give alien_singularity_core 1
+wait 0.1
+cmd project.start research/xo_singularity_weapons
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_singularity_weapons done
+wait strategy 120
+# engineering/xo_air_singularity
+cmd give torpedo_tier4 1
+cmd give alloys 30
+cmd give alenium 60
+wait 0.1
+cmd project.start engineering/xo_air_singularity
+wait 0.1
+cmd research
+wait 0.2
+assert store? xo_air_singularity >= 1
+assert project? engineering/xo_air_singularity done
+# engineering/xo_mech_gun_singularity
+cmd give alloys 12
+cmd give alenium 12
+cmd give xo_core_anti 1
+cmd give alien_singularity_core 1
+wait 0.1
+cmd project.start engineering/xo_mech_gun_singularity
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mech_gun_singularity done
+assert store? xo_mech_gun_singularity >= 1
+assert store? xo_mech_cell_singularity >= 1e+06
+# research/xo_sonic_tech_ultimate
+wait 0.1
+cmd project.start research/xo_sonic_tech_ultimate
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_sonic_tech_ultimate done
+assert store? xo_sonic_cannon_mk3_clip >= 1e+06
+assert store? xo_sonic_heavy_mk3_clip >= 1e+06
+assert store? xo_sonic_minigun_mk3_clip >= 1e+06
+assert store? xo_sonic_pistol_mk3_clip >= 1e+06
+assert store? xo_sonic_rifle_mk3_clip >= 1e+06
+assert store? xo_sonic_shotgun_mk3_clip >= 1e+06
+assert store? xo_sonic_smg_mk3_clip >= 1e+06
+assert store? xo_sonic_sniper_mk3_clip >= 1e+06
+# engineering/xo_sonic_cannon_mk3
+cmd give alloys 6
+cmd give alenium 9
+cmd give xo_core_energy 3
+wait 0.1
+cmd project.start engineering/xo_sonic_cannon_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_sonic_cannon_mk3 done
+assert store? xo_sonic_cannon_mk3 >= 1
+# engineering/xo_sonic_heavy_mk3
+cmd give alloys 5
+cmd give alenium 9
+cmd give xo_core_energy 3
+wait 0.1
+cmd project.start engineering/xo_sonic_heavy_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_sonic_heavy_mk3 done
+assert store? xo_sonic_heavy_mk3 >= 1
+# engineering/xo_sonic_minigun_mk3
+cmd give alloys 6
+cmd give alenium 9
+cmd give xo_core_energy 3
+wait 0.1
+cmd project.start engineering/xo_sonic_minigun_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_sonic_minigun_mk3 done
+assert store? xo_sonic_minigun_mk3 >= 1
+# engineering/xo_sonic_pistol_mk3
+cmd give alloys 4
+cmd give alenium 9
+cmd give xo_core_energy 3
+wait 0.1
+cmd project.start engineering/xo_sonic_pistol_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_sonic_pistol_mk3 done
+assert store? xo_sonic_pistol_mk3 >= 1
+# engineering/xo_sonic_rifle_mk3
+cmd give alloys 5
+cmd give alenium 9
+cmd give xo_core_energy 3
+wait 0.1
+cmd project.start engineering/xo_sonic_rifle_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_sonic_rifle_mk3 done
+assert store? xo_sonic_rifle_mk3 >= 1
+# engineering/xo_sonic_shotgun_mk3
+cmd give alloys 5
+cmd give alenium 9
+cmd give xo_core_energy 3
+wait 0.1
+cmd project.start engineering/xo_sonic_shotgun_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_sonic_shotgun_mk3 done
+assert store? xo_sonic_shotgun_mk3 >= 1
+# engineering/xo_sonic_smg_mk3
+cmd give alloys 5
+cmd give alenium 9
+cmd give xo_core_energy 3
+wait 0.1
+cmd project.start engineering/xo_sonic_smg_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_sonic_smg_mk3 done
+assert store? xo_sonic_smg_mk3 >= 1
+wait strategy 120
+# engineering/xo_sonic_sniper_mk3
+cmd give alloys 5
+cmd give alenium 9
+cmd give xo_core_energy 3
+wait 0.1
+cmd project.start engineering/xo_sonic_sniper_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_sonic_sniper_mk3 done
+assert store? xo_sonic_sniper_mk3 >= 1
+# research/xo_stalker_study
+cmd remember damage wraith
+cmd project.force research/autopsy_wraith
+wait 0.5
+assert project? research/xo_stalker_study done
+assert grew? damage wraith >= 0.099
+# research/xo_suppression_study
+cmd remember player TrainingPointProduction
+assert project? research/xo_suppression_study locked
+cmd give datacore_scout 1
+wait 0.1
+cmd project.start research/xo_suppression_study
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_suppression_study done
+assert grew? player TrainingPointProduction >= 0.495
+# research/xo_division_tech_advanced
+cmd give alien_magnetic_weapon 1
+wait 0.5
+assert project? research/xo_division_tech_advanced done
+assert store? xo_division_cannon_mk2_clip >= 1e+06
+assert store? xo_division_heavy_mk2_clip >= 1e+06
+assert store? xo_division_minigun_mk2_clip >= 1e+06
+assert store? xo_division_pistol_mk2_clip >= 1e+06
+assert store? xo_division_rifle_mk2_clip >= 1e+06
+assert store? xo_division_shotgun_mk2_clip >= 1e+06
+assert store? xo_division_smg_mk2_clip >= 1e+06
+assert store? xo_division_sniper_mk2_clip >= 1e+06
+# engineering/xo_division_cannon_mk2
+cmd give alloys 10
+cmd give xo_core_ballistic 2
+wait 0.1
+cmd project.start engineering/xo_division_cannon_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_division_cannon_mk2 done
+assert store? xo_division_cannon_mk2 >= 1
+# engineering/xo_division_heavy_mk2
+cmd give alloys 8
+cmd give xo_core_ballistic 2
+wait 0.1
+cmd project.start engineering/xo_division_heavy_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_division_heavy_mk2 done
+assert store? xo_division_heavy_mk2 >= 1
+# engineering/xo_division_minigun_mk2
+cmd give alloys 10
+cmd give xo_core_ballistic 2
+wait 0.1
+cmd project.start engineering/xo_division_minigun_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_division_minigun_mk2 done
+assert store? xo_division_minigun_mk2 >= 1
+# engineering/xo_division_pistol_mk2
+cmd give alloys 5
+cmd give xo_core_ballistic 2
+wait 0.1
+cmd project.start engineering/xo_division_pistol_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_division_pistol_mk2 done
+assert store? xo_division_pistol_mk2 >= 1
+# engineering/xo_division_rifle_mk2
+cmd give alloys 8
+cmd give xo_core_ballistic 2
+wait 0.1
+cmd project.start engineering/xo_division_rifle_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_division_rifle_mk2 done
+assert store? xo_division_rifle_mk2 >= 1
+# engineering/xo_division_shotgun_mk2
+cmd give alloys 8
+cmd give xo_core_ballistic 2
+wait 0.1
+cmd project.start engineering/xo_division_shotgun_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_division_shotgun_mk2 done
+assert store? xo_division_shotgun_mk2 >= 1
+wait strategy 120
+cmd cash 20000000
+log 240 of 434 projects
+# engineering/xo_division_smg_mk2
+cmd give alloys 8
+cmd give xo_core_ballistic 2
+wait 0.1
+cmd project.start engineering/xo_division_smg_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_division_smg_mk2 done
+assert store? xo_division_smg_mk2 >= 1
+# engineering/xo_division_sniper_mk2
+cmd give alloys 8
+cmd give xo_core_ballistic 2
+wait 0.1
+cmd project.start engineering/xo_division_sniper_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_division_sniper_mk2 done
+assert store? xo_division_sniper_mk2 >= 1
+# research/xo_division_tech_ultimate
+wait 0.1
+cmd project.start research/xo_division_tech_ultimate
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_division_tech_ultimate done
+assert store? xo_division_cannon_mk3_clip >= 1e+06
+assert store? xo_division_heavy_mk3_clip >= 1e+06
+assert store? xo_division_minigun_mk3_clip >= 1e+06
+assert store? xo_division_pistol_mk3_clip >= 1e+06
+assert store? xo_division_rifle_mk3_clip >= 1e+06
+assert store? xo_division_shotgun_mk3_clip >= 1e+06
+assert store? xo_division_smg_mk3_clip >= 1e+06
+assert store? xo_division_sniper_mk3_clip >= 1e+06
+# engineering/xo_division_cannon_mk3
+cmd give alloys 12
+cmd give alenium 2
+cmd give xo_core_ballistic 3
+wait 0.1
+cmd project.start engineering/xo_division_cannon_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_division_cannon_mk3 done
+assert store? xo_division_cannon_mk3 >= 1
+# engineering/xo_division_heavy_mk3
+cmd give alloys 10
+cmd give alenium 2
+cmd give xo_core_ballistic 3
+wait 0.1
+cmd project.start engineering/xo_division_heavy_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_division_heavy_mk3 done
+assert store? xo_division_heavy_mk3 >= 1
+# engineering/xo_division_minigun_mk3
+cmd give alloys 12
+cmd give alenium 2
+cmd give xo_core_ballistic 3
+wait 0.1
+cmd project.start engineering/xo_division_minigun_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_division_minigun_mk3 done
+assert store? xo_division_minigun_mk3 >= 1
+# engineering/xo_division_pistol_mk3
+cmd give alloys 7
+cmd give alenium 2
+cmd give xo_core_ballistic 3
+wait 0.1
+cmd project.start engineering/xo_division_pistol_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_division_pistol_mk3 done
+assert store? xo_division_pistol_mk3 >= 1
+# engineering/xo_division_rifle_mk3
+cmd give alloys 10
+cmd give alenium 2
+cmd give xo_core_ballistic 3
+wait 0.1
+cmd project.start engineering/xo_division_rifle_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_division_rifle_mk3 done
+assert store? xo_division_rifle_mk3 >= 1
+# engineering/xo_division_shotgun_mk3
+cmd give alloys 10
+cmd give alenium 2
+cmd give xo_core_ballistic 3
+wait 0.1
+cmd project.start engineering/xo_division_shotgun_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_division_shotgun_mk3 done
+assert store? xo_division_shotgun_mk3 >= 1
+# engineering/xo_division_smg_mk3
+cmd give alloys 10
+cmd give alenium 2
+cmd give xo_core_ballistic 3
+wait 0.1
+cmd project.start engineering/xo_division_smg_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_division_smg_mk3 done
+assert store? xo_division_smg_mk3 >= 1
+wait strategy 120
+# engineering/xo_division_sniper_mk3
+cmd give alloys 10
+cmd give alenium 2
+cmd give xo_core_ballistic 3
+wait 0.1
+cmd project.start engineering/xo_division_sniper_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_division_sniper_mk3 done
+assert store? xo_division_sniper_mk3 >= 1
+# research/xo_ballistics_lab
+cmd remember player TrainingPointProduction
+wait 0.1
+cmd project.start research/xo_ballistics_lab
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_ballistics_lab done
+assert grew? player TrainingPointProduction >= 0.495
+# engineering/xo_vehicle_rangefinder_advanced
+cmd give alloys 2
+cmd give alenium 3
+wait 0.1
+cmd project.start engineering/xo_vehicle_rangefinder_advanced
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_vehicle_rangefinder_advanced done
+assert store? vehicle_rangefinder_advanced >= 1
+# research/xo_mag_tech
+wait 0.1
+cmd project.start research/xo_mag_tech
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_mag_tech done
+assert store? xo_mag_cannon_mk1_clip >= 1e+06
+assert store? xo_mag_heavy_mk1_clip >= 1e+06
+assert store? xo_mag_minigun_mk1_clip >= 1e+06
+assert store? xo_mag_pistol_mk1_clip >= 1e+06
+assert store? xo_mag_rifle_mk1_clip >= 1e+06
+assert store? xo_mag_shotgun_mk1_clip >= 1e+06
+assert store? xo_mag_smg_mk1_clip >= 1e+06
+assert store? xo_mag_sniper_mk1_clip >= 1e+06
+# engineering/xo_mag_cannon_mk1
+cmd give alloys 6
+cmd give alenium 6
+wait 0.1
+cmd project.start engineering/xo_mag_cannon_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mag_cannon_mk1 done
+assert store? xo_mag_cannon_mk1 >= 1
+# engineering/xo_mag_heavy_mk1
+cmd give alloys 5
+cmd give alenium 6
+wait 0.1
+cmd project.start engineering/xo_mag_heavy_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mag_heavy_mk1 done
+assert store? xo_mag_heavy_mk1 >= 1
+# engineering/xo_mag_minigun_mk1
+cmd give alloys 6
+cmd give alenium 6
+wait 0.1
+cmd project.start engineering/xo_mag_minigun_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mag_minigun_mk1 done
+assert store? xo_mag_minigun_mk1 >= 1
+# engineering/xo_mag_pistol_mk1
+cmd give alloys 3
+cmd give alenium 6
+wait 0.1
+cmd project.start engineering/xo_mag_pistol_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mag_pistol_mk1 done
+assert store? xo_mag_pistol_mk1 >= 1
+# engineering/xo_mag_rifle_mk1
+cmd give alloys 5
+cmd give alenium 6
+wait 0.1
+cmd project.start engineering/xo_mag_rifle_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mag_rifle_mk1 done
+assert store? xo_mag_rifle_mk1 >= 1
+# engineering/xo_mag_shotgun_mk1
+cmd give alloys 5
+cmd give alenium 6
+wait 0.1
+cmd project.start engineering/xo_mag_shotgun_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mag_shotgun_mk1 done
+assert store? xo_mag_shotgun_mk1 >= 1
+wait strategy 120
+# engineering/xo_mag_smg_mk1
+cmd give alloys 5
+cmd give alenium 6
+wait 0.1
+cmd project.start engineering/xo_mag_smg_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mag_smg_mk1 done
+assert store? xo_mag_smg_mk1 >= 1
+# engineering/xo_mag_sniper_mk1
+cmd give alloys 5
+cmd give alenium 6
+wait 0.1
+cmd project.start engineering/xo_mag_sniper_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mag_sniper_mk1 done
+assert store? xo_mag_sniper_mk1 >= 1
+# research/xo_mag_tech_advanced
+cmd give alien_matergy_weapon 1
+wait 0.5
+assert project? research/xo_mag_tech_advanced done
+assert store? xo_mag_cannon_mk2_clip >= 1e+06
+assert store? xo_mag_heavy_mk2_clip >= 1e+06
+assert store? xo_mag_minigun_mk2_clip >= 1e+06
+assert store? xo_mag_pistol_mk2_clip >= 1e+06
+assert store? xo_mag_rifle_mk2_clip >= 1e+06
+assert store? xo_mag_shotgun_mk2_clip >= 1e+06
+assert store? xo_mag_smg_mk2_clip >= 1e+06
+assert store? xo_mag_sniper_mk2_clip >= 1e+06
+# engineering/xo_mag_cannon_mk2
+cmd give alloys 7
+cmd give alenium 7
+cmd give xo_core_ballistic 2
+wait 0.1
+cmd project.start engineering/xo_mag_cannon_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mag_cannon_mk2 done
+assert store? xo_mag_cannon_mk2 >= 1
+# engineering/xo_mag_heavy_mk2
+cmd give alloys 6
+cmd give alenium 7
+cmd give xo_core_ballistic 2
+wait 0.1
+cmd project.start engineering/xo_mag_heavy_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mag_heavy_mk2 done
+assert store? xo_mag_heavy_mk2 >= 1
+# engineering/xo_mag_minigun_mk2
+cmd give alloys 7
+cmd give alenium 7
+cmd give xo_core_ballistic 2
+wait 0.1
+cmd project.start engineering/xo_mag_minigun_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mag_minigun_mk2 done
+assert store? xo_mag_minigun_mk2 >= 1
+# engineering/xo_mag_pistol_mk2
+cmd give alloys 4
+cmd give alenium 7
+cmd give xo_core_ballistic 2
+wait 0.1
+cmd project.start engineering/xo_mag_pistol_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mag_pistol_mk2 done
+assert store? xo_mag_pistol_mk2 >= 1
+# engineering/xo_mag_rifle_mk2
+cmd give alloys 6
+cmd give alenium 7
+cmd give xo_core_ballistic 2
+wait 0.1
+cmd project.start engineering/xo_mag_rifle_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mag_rifle_mk2 done
+assert store? xo_mag_rifle_mk2 >= 1
+# engineering/xo_mag_shotgun_mk2
+cmd give alloys 6
+cmd give alenium 7
+cmd give xo_core_ballistic 2
+wait 0.1
+cmd project.start engineering/xo_mag_shotgun_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mag_shotgun_mk2 done
+assert store? xo_mag_shotgun_mk2 >= 1
+# engineering/xo_mag_smg_mk2
+cmd give alloys 6
+cmd give alenium 7
+cmd give xo_core_ballistic 2
+wait 0.1
+cmd project.start engineering/xo_mag_smg_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mag_smg_mk2 done
+assert store? xo_mag_smg_mk2 >= 1
+wait strategy 120
+# engineering/xo_mag_sniper_mk2
+cmd give alloys 6
+cmd give alenium 7
+cmd give xo_core_ballistic 2
+wait 0.1
+cmd project.start engineering/xo_mag_sniper_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mag_sniper_mk2 done
+assert store? xo_mag_sniper_mk2 >= 1
+# research/xo_droid_mk1
+cmd give corpse_andron 1
+wait 0.1
+cmd project.start research/xo_droid_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_droid_mk1 done
+assert project? research/xo_droid_mk2 done
+# engineering/xo_droid_lmg_gauss
+cmd give alloys 5
+cmd give alenium 5
+wait 0.1
+cmd project.start engineering/xo_droid_lmg_gauss
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_droid_lmg_gauss done
+assert store? ^item/weapon/xo_droid_lmg_gauss(\.|$) >= 1
+assert store? ^item/ammo/xo_droid_lmg_gauss(\.|$) >= 1e+06
+# engineering/xo_droid_lmg_laser
+cmd give alloys 4
+cmd give alenium 4
+wait 0.1
+cmd project.start engineering/xo_droid_lmg_laser
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_droid_lmg_laser done
+assert store? ^item/weapon/xo_droid_lmg_laser(\.|$) >= 1
+assert store? ^item/ammo/xo_droid_lmg_laser(\.|$) >= 1e+06
+# engineering/xo_droid_mk1
+cmd give alloys 8
+cmd give alenium 6
+wait 0.1
+cmd project.start engineering/xo_droid_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_droid_mk1 done
+assert own? actor/combatant/mechanical/xenonauts/xo_droid_mk1$ >= 1
+assert store? xo_droid >= 1
+assert store? ^item/weapon/xo_droid_lmg_ballistic(\.|$) >= 1
+assert store? ^item/ammo/xo_droid_lmg_ballistic(\.|$) >= 1e+06
+# engineering/xo_droid_mk1_wreckage
+assert project? engineering/xo_droid_mk1_wreckage locked
+cmd give wreckage_xo_droid 1
+cmd give alloys 4
+wait 0.1
+cmd project.start engineering/xo_droid_mk1_wreckage
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_droid_mk1_wreckage done
+assert own? actor/combatant/mechanical/xenonauts/xo_droid_mk1$ >= 1
+assert store? xo_droid >= 2
+assert store? ^item/weapon/xo_droid_lmg_ballistic(\.|$) >= 2
+assert store? ^item/ammo/xo_droid_lmg_ballistic(\.|$) >= 1e+06
+# engineering/xo_droid_mk2
+cmd give alloys 15
+cmd give alenium 12
+wait 0.1
+cmd project.start engineering/xo_droid_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_droid_mk2 done
+assert own? actor/combatant/mechanical/xenonauts/xo_droid_mk2$ >= 1
+assert store? xo_droid_mk2 >= 1
+assert store? ^item/weapon/xo_droid_lmg_gauss(\.|$) >= 2
+assert store? ^item/ammo/xo_droid_lmg_gauss(\.|$) >= 1e+06
+# engineering/xo_droid_mk2_wreckage
+cmd give wreckage_xo_droid 1
+cmd give alloys 10
+cmd give alenium 6
+wait 0.1
+cmd project.start engineering/xo_droid_mk2_wreckage
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_droid_mk2_wreckage done
+assert own? actor/combatant/mechanical/xenonauts/xo_droid_mk2$ >= 1
+assert store? xo_droid_mk2 >= 2
+assert store? ^item/weapon/xo_droid_lmg_gauss(\.|$) >= 3
+assert store? ^item/ammo/xo_droid_lmg_gauss(\.|$) >= 1e+06
+# research/xo_droid_mk3
+wait 0.1
+cmd project.start research/xo_droid_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_droid_mk3 done
+wait strategy 120
+cmd cash 20000000
+log 280 of 434 projects
+# engineering/xo_droid_lmg_plasma
+cmd give alloys 8
+cmd give alenium 10
+cmd give xo_core_energy 1
+wait 0.1
+cmd project.start engineering/xo_droid_lmg_plasma
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_droid_lmg_plasma done
+assert store? ^item/weapon/xo_droid_lmg_plasma(\.|$) >= 1
+assert store? ^item/ammo/xo_droid_lmg_plasma(\.|$) >= 1e+06
+# engineering/xo_droid_mk3
+cmd give alloys 25
+cmd give alenium 18
+cmd give corpse_xo_andron_elite 1
+wait 0.1
+cmd project.start engineering/xo_droid_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_droid_mk3 done
+assert own? actor/combatant/mechanical/xenonauts/xo_droid_mk3$ >= 1
+assert store? xo_droid_mk3 >= 1
+assert store? ^item/weapon/xo_droid_lmg_plasma(\.|$) >= 2
+assert store? ^item/ammo/xo_droid_lmg_plasma(\.|$) >= 1e+06
+# engineering/xo_droid_mk3_wreckage
+cmd give wreckage_xo_droid 1
+cmd give alloys 16
+cmd give alenium 10
+wait 0.1
+cmd project.start engineering/xo_droid_mk3_wreckage
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_droid_mk3_wreckage done
+assert own? actor/combatant/mechanical/xenonauts/xo_droid_mk3$ >= 1
+assert store? xo_droid_mk3 >= 2
+assert store? ^item/weapon/xo_droid_lmg_plasma(\.|$) >= 3
+assert store? ^item/ammo/xo_droid_lmg_plasma(\.|$) >= 1e+06
+# research/xo_droid_mk4
+wait 0.1
+cmd project.start research/xo_droid_mk4
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_droid_mk4 done
+# engineering/xo_droid_mk4
+cmd give alloys 40
+cmd give alenium 25
+wait 0.1
+cmd project.start engineering/xo_droid_mk4
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_droid_mk4 done
+assert own? actor/combatant/mechanical/xenonauts/xo_droid_mk4$ >= 1
+assert store? xo_droid_mk4 >= 1
+assert store? ^item/weapon/xo_droid_lmg_rail(\.|$) >= 1
+assert store? ^item/ammo/xo_droid_lmg_rail(\.|$) >= 1e+06
+# engineering/xo_droid_mk4_wreckage
+cmd give wreckage_xo_droid 1
+cmd give alloys 26
+cmd give alenium 15
+wait 0.1
+cmd project.start engineering/xo_droid_mk4_wreckage
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_droid_mk4_wreckage done
+assert own? actor/combatant/mechanical/xenonauts/xo_droid_mk4$ >= 1
+assert store? xo_droid_mk4 >= 2
+assert store? ^item/weapon/xo_droid_lmg_rail(\.|$) >= 2
+assert store? ^item/ammo/xo_droid_lmg_rail(\.|$) >= 1e+06
+# research/xo_mag_tech_ultimate
+wait 0.1
+cmd project.start research/xo_mag_tech_ultimate
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_mag_tech_ultimate done
+assert store? xo_mag_cannon_mk3_clip >= 1e+06
+assert store? xo_mag_heavy_mk3_clip >= 1e+06
+assert store? xo_mag_minigun_mk3_clip >= 1e+06
+assert store? xo_mag_pistol_mk3_clip >= 1e+06
+assert store? xo_mag_rifle_mk3_clip >= 1e+06
+assert store? xo_mag_shotgun_mk3_clip >= 1e+06
+assert store? xo_mag_smg_mk3_clip >= 1e+06
+assert store? xo_mag_sniper_mk3_clip >= 1e+06
+# engineering/xo_mag_cannon_mk3
+cmd give alloys 9
+cmd give alenium 7
+cmd give xo_core_ballistic 3
+wait 0.1
+cmd project.start engineering/xo_mag_cannon_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mag_cannon_mk3 done
+assert store? xo_mag_cannon_mk3 >= 1
+# engineering/xo_mag_heavy_mk3
+cmd give alloys 7
+cmd give alenium 7
+cmd give xo_core_ballistic 3
+wait 0.1
+cmd project.start engineering/xo_mag_heavy_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mag_heavy_mk3 done
+assert store? xo_mag_heavy_mk3 >= 1
+# engineering/xo_mag_minigun_mk3
+cmd give alloys 9
+cmd give alenium 7
+cmd give xo_core_ballistic 3
+wait 0.1
+cmd project.start engineering/xo_mag_minigun_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mag_minigun_mk3 done
+assert store? xo_mag_minigun_mk3 >= 1
+wait strategy 120
+# engineering/xo_mag_pistol_mk3
+cmd give alloys 5
+cmd give alenium 7
+cmd give xo_core_ballistic 3
+wait 0.1
+cmd project.start engineering/xo_mag_pistol_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mag_pistol_mk3 done
+assert store? xo_mag_pistol_mk3 >= 1
+# engineering/xo_mag_rifle_mk3
+cmd give alloys 7
+cmd give alenium 7
+cmd give xo_core_ballistic 3
+wait 0.1
+cmd project.start engineering/xo_mag_rifle_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mag_rifle_mk3 done
+assert store? xo_mag_rifle_mk3 >= 1
+# engineering/xo_mag_shotgun_mk3
+cmd give alloys 7
+cmd give alenium 7
+cmd give xo_core_ballistic 3
+wait 0.1
+cmd project.start engineering/xo_mag_shotgun_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mag_shotgun_mk3 done
+assert store? xo_mag_shotgun_mk3 >= 1
+# engineering/xo_mag_smg_mk3
+cmd give alloys 7
+cmd give alenium 7
+cmd give xo_core_ballistic 3
+wait 0.1
+cmd project.start engineering/xo_mag_smg_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mag_smg_mk3 done
+assert store? xo_mag_smg_mk3 >= 1
+# engineering/xo_mag_sniper_mk3
+cmd give alloys 7
+cmd give alenium 7
+cmd give xo_core_ballistic 3
+wait 0.1
+cmd project.start engineering/xo_mag_sniper_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mag_sniper_mk3 done
+assert store? xo_mag_sniper_mk3 >= 1
+# research/xo_mech_guns_mag
+wait 0.1
+cmd project.start research/xo_mech_guns_mag
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_mech_guns_mag done
+assert project? research/xo_mech_guns_ion done
+# engineering/xo_mech_cannon_ion
+cmd give alloys 12
+cmd give alenium 10
+cmd give xo_core_energy 4
+wait 0.1
+cmd project.start engineering/xo_mech_cannon_ion
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mech_cannon_ion done
+assert store? xo_mech_cannon_ion >= 1
+assert store? xo_mech_cell_ion_cannon >= 1e+06
+# engineering/xo_mech_cannon_mag
+cmd give alloys 12
+cmd give alenium 10
+cmd give xo_core_ballistic 2
+wait 0.1
+cmd project.start engineering/xo_mech_cannon_mag
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mech_cannon_mag done
+assert store? xo_mech_cannon_mag >= 1
+assert store? xo_mech_cell_mag_cannon >= 1e+06
+# engineering/xo_mech_cannon_pulse
+cmd give alloys 12
+cmd give alenium 10
+cmd give xo_core_energy 3
+wait 0.1
+cmd project.start engineering/xo_mech_cannon_pulse
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mech_cannon_pulse done
+assert store? xo_mech_cannon_pulse >= 1
+assert store? xo_mech_cell_pulse_cannon >= 1e+06
+wait strategy 120
+# engineering/xo_mech_gun_ion
+cmd give alloys 12
+cmd give alenium 10
+cmd give xo_core_energy 4
+wait 0.1
+cmd project.start engineering/xo_mech_gun_ion
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mech_gun_ion done
+assert store? xo_mech_gun_ion >= 1
+assert store? xo_mech_cell_ion >= 1e+06
+# engineering/xo_mech_gun_mag
+cmd give alloys 12
+cmd give alenium 10
+cmd give xo_core_ballistic 2
+wait 0.1
+cmd project.start engineering/xo_mech_gun_mag
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mech_gun_mag done
+assert store? xo_mech_gun_mag >= 5
+assert store? xo_mech_cell_mag >= 1e+06
+# engineering/xo_mech_gun_pulse
+cmd give alloys 12
+cmd give alenium 10
+cmd give xo_core_energy 3
+wait 0.1
+cmd project.start engineering/xo_mech_gun_pulse
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mech_gun_pulse done
+assert store? xo_mech_gun_pulse >= 1
+assert store? xo_mech_cell_pulse >= 1e+06
+# research/xo_rail_tech
+wait 0.1
+cmd project.start research/xo_rail_tech
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_rail_tech done
+assert store? xo_rail_cannon_mk1_clip >= 1e+06
+assert store? xo_rail_heavy_mk1_clip >= 1e+06
+assert store? xo_rail_minigun_mk1_clip >= 1e+06
+assert store? xo_rail_pistol_mk1_clip >= 1e+06
+assert store? xo_rail_rifle_mk1_clip >= 1e+06
+assert store? xo_rail_shotgun_mk1_clip >= 1e+06
+assert store? xo_rail_smg_mk1_clip >= 1e+06
+assert store? xo_rail_sniper_mk1_clip >= 1e+06
+assert project? research/xo_mech_guns_rail done
+assert project? research/xo_rail_tech_advanced done
+assert store? xo_rail_cannon_mk2_clip >= 1e+06
+assert store? xo_rail_heavy_mk2_clip >= 1e+06
+assert store? xo_rail_minigun_mk2_clip >= 1e+06
+assert store? xo_rail_pistol_mk2_clip >= 1e+06
+assert store? xo_rail_rifle_mk2_clip >= 1e+06
+assert store? xo_rail_shotgun_mk2_clip >= 1e+06
+assert store? xo_rail_smg_mk2_clip >= 1e+06
+assert store? xo_rail_sniper_mk2_clip >= 1e+06
+# engineering/xo_droid_lmg_rail
+cmd give alloys 10
+cmd give alenium 12
+cmd give xo_core_ballistic 1
+wait 0.1
+cmd project.start engineering/xo_droid_lmg_rail
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_droid_lmg_rail done
+assert store? ^item/weapon/xo_droid_lmg_rail(\.|$) >= 3
+assert store? ^item/ammo/xo_droid_lmg_rail(\.|$) >= 1e+06
+# engineering/xo_mech_cannon_gauss
+cmd give alloys 12
+cmd give alenium 10
+cmd give xo_core_ballistic 2
+wait 0.1
+cmd project.start engineering/xo_mech_cannon_gauss
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mech_cannon_gauss done
+assert store? xo_mech_cannon_gauss >= 1
+assert store? xo_mech_cell_gauss_cannon >= 1e+06
+# engineering/xo_mech_cannon_rail
+cmd give alloys 12
+cmd give alenium 10
+cmd give xo_core_ballistic 4
+wait 0.1
+cmd project.start engineering/xo_mech_cannon_rail
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mech_cannon_rail done
+assert store? xo_mech_cannon_rail >= 3
+assert store? xo_mech_cell_rail_cannon >= 1e+06
+# engineering/xo_mech_gun_gauss
+cmd give alloys 12
+cmd give alenium 10
+cmd give xo_core_ballistic 2
+wait 0.1
+cmd project.start engineering/xo_mech_gun_gauss
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mech_gun_gauss done
+assert store? xo_mech_gun_gauss >= 1
+assert store? xo_mech_cell_gauss >= 1e+06
+wait strategy 120
+# engineering/xo_mech_gun_rail
+cmd give alloys 12
+cmd give alenium 10
+cmd give xo_core_ballistic 4
+wait 0.1
+cmd project.start engineering/xo_mech_gun_rail
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mech_gun_rail done
+assert store? xo_mech_gun_rail >= 1
+assert store? xo_mech_cell_rail >= 1e+06
+# engineering/xo_rail_cannon_mk1
+cmd give alloys 5
+cmd give alenium 9
+wait 0.1
+cmd project.start engineering/xo_rail_cannon_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_rail_cannon_mk1 done
+assert store? xo_rail_cannon_mk1 >= 1
+# engineering/xo_rail_cannon_mk2
+cmd give alloys 6
+cmd give alenium 9
+cmd give xo_core_ballistic 2
+wait 0.1
+cmd project.start engineering/xo_rail_cannon_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_rail_cannon_mk2 done
+assert store? xo_rail_cannon_mk2 >= 1
+# engineering/xo_rail_heavy_mk1
+cmd give alloys 4
+cmd give alenium 9
+wait 0.1
+cmd project.start engineering/xo_rail_heavy_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_rail_heavy_mk1 done
+assert store? xo_rail_heavy_mk1 >= 1
+# engineering/xo_rail_heavy_mk2
+cmd give alloys 5
+cmd give alenium 9
+cmd give xo_core_ballistic 2
+wait 0.1
+cmd project.start engineering/xo_rail_heavy_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_rail_heavy_mk2 done
+assert store? xo_rail_heavy_mk2 >= 1
+# engineering/xo_rail_minigun_mk1
+cmd give alloys 5
+cmd give alenium 9
+wait 0.1
+cmd project.start engineering/xo_rail_minigun_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_rail_minigun_mk1 done
+assert store? xo_rail_minigun_mk1 >= 1
+# engineering/xo_rail_minigun_mk2
+cmd give alloys 6
+cmd give alenium 9
+cmd give xo_core_ballistic 2
+wait 0.1
+cmd project.start engineering/xo_rail_minigun_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_rail_minigun_mk2 done
+assert store? xo_rail_minigun_mk2 >= 1
+# engineering/xo_rail_pistol_mk1
+cmd give alloys 2
+cmd give alenium 9
+wait 0.1
+cmd project.start engineering/xo_rail_pistol_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_rail_pistol_mk1 done
+assert store? xo_rail_pistol_mk1 >= 1
+# engineering/xo_rail_pistol_mk2
+cmd give alloys 3
+cmd give alenium 9
+cmd give xo_core_ballistic 2
+wait 0.1
+cmd project.start engineering/xo_rail_pistol_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_rail_pistol_mk2 done
+assert store? xo_rail_pistol_mk2 >= 1
+# engineering/xo_rail_rifle_mk1
+cmd give alloys 4
+cmd give alenium 9
+wait 0.1
+cmd project.start engineering/xo_rail_rifle_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_rail_rifle_mk1 done
+assert store? xo_rail_rifle_mk1 >= 1
+wait strategy 120
+cmd cash 20000000
+log 320 of 434 projects
+# engineering/xo_rail_rifle_mk2
+cmd give alloys 5
+cmd give alenium 9
+cmd give xo_core_ballistic 2
+wait 0.1
+cmd project.start engineering/xo_rail_rifle_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_rail_rifle_mk2 done
+assert store? xo_rail_rifle_mk2 >= 1
+# engineering/xo_rail_shotgun_mk1
+cmd give alloys 4
+cmd give alenium 9
+wait 0.1
+cmd project.start engineering/xo_rail_shotgun_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_rail_shotgun_mk1 done
+assert store? xo_rail_shotgun_mk1 >= 1
+# engineering/xo_rail_shotgun_mk2
+cmd give alloys 5
+cmd give alenium 9
+cmd give xo_core_ballistic 2
+wait 0.1
+cmd project.start engineering/xo_rail_shotgun_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_rail_shotgun_mk2 done
+assert store? xo_rail_shotgun_mk2 >= 1
+# engineering/xo_rail_smg_mk1
+cmd give alloys 4
+cmd give alenium 9
+wait 0.1
+cmd project.start engineering/xo_rail_smg_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_rail_smg_mk1 done
+assert store? xo_rail_smg_mk1 >= 1
+# engineering/xo_rail_smg_mk2
+cmd give alloys 5
+cmd give alenium 9
+cmd give xo_core_ballistic 2
+wait 0.1
+cmd project.start engineering/xo_rail_smg_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_rail_smg_mk2 done
+assert store? xo_rail_smg_mk2 >= 1
+# engineering/xo_rail_sniper_mk1
+cmd give alloys 4
+cmd give alenium 9
+wait 0.1
+cmd project.start engineering/xo_rail_sniper_mk1
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_rail_sniper_mk1 done
+assert store? xo_rail_sniper_mk1 >= 1
+# engineering/xo_rail_sniper_mk2
+cmd give alloys 5
+cmd give alenium 9
+cmd give xo_core_ballistic 2
+wait 0.1
+cmd project.start engineering/xo_rail_sniper_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_rail_sniper_mk2 done
+assert store? xo_rail_sniper_mk2 >= 1
+# research/xo_ares_weapons
+cmd project.force research/vehicle_ares
+wait 0.5
+assert project? research/xo_ares_weapons done
+# engineering/xo_vehicle_lmg_sonic
+cmd give alloys 10
+cmd give alenium 14
+cmd give xo_core_energy 1
+wait 0.1
+cmd project.start engineering/xo_vehicle_lmg_sonic
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_vehicle_lmg_sonic done
+assert store? ^item/weapon/xo_vehicle_lmg_sonic(\.|$) >= 1
+assert store? ^item/ammo/xo_vehicle_lmg_sonic(\.|$) >= 1e+06
+# research/xo_rail_tech_ultimate
+wait 0.1
+cmd project.start research/xo_rail_tech_ultimate
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_rail_tech_ultimate done
+assert store? xo_rail_cannon_mk3_clip >= 1e+06
+assert store? xo_rail_heavy_mk3_clip >= 1e+06
+assert store? xo_rail_minigun_mk3_clip >= 1e+06
+assert store? xo_rail_pistol_mk3_clip >= 1e+06
+assert store? xo_rail_rifle_mk3_clip >= 1e+06
+assert store? xo_rail_shotgun_mk3_clip >= 1e+06
+assert store? xo_rail_smg_mk3_clip >= 1e+06
+assert store? xo_rail_sniper_mk3_clip >= 1e+06
+wait strategy 120
+# engineering/xo_rail_cannon_mk3
+cmd give alloys 7
+cmd give alenium 10
+cmd give xo_core_ballistic 3
+wait 0.1
+cmd project.start engineering/xo_rail_cannon_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_rail_cannon_mk3 done
+assert store? xo_rail_cannon_mk3 >= 1
+# engineering/xo_rail_heavy_mk3
+cmd give alloys 6
+cmd give alenium 10
+cmd give xo_core_ballistic 3
+wait 0.1
+cmd project.start engineering/xo_rail_heavy_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_rail_heavy_mk3 done
+assert store? xo_rail_heavy_mk3 >= 1
+# engineering/xo_rail_minigun_mk3
+cmd give alloys 7
+cmd give alenium 10
+cmd give xo_core_ballistic 3
+wait 0.1
+cmd project.start engineering/xo_rail_minigun_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_rail_minigun_mk3 done
+assert store? xo_rail_minigun_mk3 >= 1
+# engineering/xo_rail_pistol_mk3
+cmd give alloys 4
+cmd give alenium 10
+cmd give xo_core_ballistic 3
+wait 0.1
+cmd project.start engineering/xo_rail_pistol_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_rail_pistol_mk3 done
+assert store? xo_rail_pistol_mk3 >= 1
+# engineering/xo_rail_rifle_mk3
+cmd give alloys 6
+cmd give alenium 10
+cmd give xo_core_ballistic 3
+wait 0.1
+cmd project.start engineering/xo_rail_rifle_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_rail_rifle_mk3 done
+assert store? xo_rail_rifle_mk3 >= 1
+# engineering/xo_rail_shotgun_mk3
+cmd give alloys 6
+cmd give alenium 10
+cmd give xo_core_ballistic 3
+wait 0.1
+cmd project.start engineering/xo_rail_shotgun_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_rail_shotgun_mk3 done
+assert store? xo_rail_shotgun_mk3 >= 1
+# engineering/xo_rail_smg_mk3
+cmd give alloys 6
+cmd give alenium 10
+cmd give xo_core_ballistic 3
+wait 0.1
+cmd project.start engineering/xo_rail_smg_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_rail_smg_mk3 done
+assert store? xo_rail_smg_mk3 >= 1
+# engineering/xo_rail_sniper_mk3
+cmd give alloys 6
+cmd give alenium 10
+cmd give xo_core_ballistic 3
+wait 0.1
+cmd project.start engineering/xo_rail_sniper_mk3
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_rail_sniper_mk3 done
+assert store? xo_rail_sniper_mk3 >= 1
+# research/xo_terror_afteraction
+cmd remember player TrainingPointProduction
+cmd remember region FlatRelationsFunding
+assert project? research/xo_terror_afteraction locked
+cmd give corpse_reaper 1
+wait 0.1
+cmd project.start research/xo_terror_afteraction
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_terror_afteraction done
+assert grew? player TrainingPointProduction >= 0.2475
+assert grew? region FlatRelationsFunding >= 4950
+assert project? research/xo_rally_doctrine done
+assert grew? player TrainingPointProduction >= 0.495
+wait strategy 120
+# engineering/xo_rally
+wait 0.1
+cmd project.start engineering/xo_rally
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_rally done
+assert store? xo_rally >= 1
+# research/xo_fs_artillery
+wait 0.1
+cmd project.start research/xo_fs_artillery
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_fs_artillery done
+# engineering/xo_marker_artillery
+cmd give alenium 2
+wait 0.1
+cmd project.start engineering/xo_marker_artillery
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_marker_artillery done
+assert store? xo_marker_artillery >= 1
+# research/xo_liaison
+cmd remember region FlatRelationsFunding
+wait 0.1
+cmd project.start research/xo_liaison
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_liaison done
+assert grew? region FlatRelationsFunding >= 4950
+# research/xo_fs_airstrike
+wait 0.1
+cmd project.start research/xo_fs_airstrike
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_fs_airstrike done
+# research/xo_fs_heavy_battery
+assert project? research/xo_fs_heavy_battery locked
+cmd give datacore_bomber 1
+wait 0.1
+cmd project.start research/xo_fs_heavy_battery
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_fs_heavy_battery done
+# engineering/xo_marker_battery
+cmd give alenium 6
+cmd give alloys 4
+wait 0.1
+cmd project.start engineering/xo_marker_battery
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_marker_battery done
+assert store? xo_marker_battery >= 1
+# engineering/xo_vehicle_mortar
+cmd give alloys 10
+cmd give alenium 4
+wait 0.1
+cmd project.start engineering/xo_vehicle_mortar
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_vehicle_mortar done
+assert store? ^item/weapon/xo_vehicle_mortar(\.|$) >= 1
+assert store? ^item/ammo/xo_vehicle_mortar(\.|$) >= 1e+06
+# research/xo_trauma_kit
+assert project? research/xo_trauma_kit locked
+cmd give captured_secton 1
+wait 0.1
+cmd project.start research/xo_trauma_kit
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_trauma_kit done
+assert project? research/xo_toxin_samples done
+wait strategy 120
+# engineering/xo_gas_filter
+wait 0.1
+cmd project.start engineering/xo_gas_filter
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_gas_filter done
+assert store? xo_gas_filter >= 1
+# engineering/xo_trauma_kit
+wait 0.1
+cmd project.start engineering/xo_trauma_kit
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_trauma_kit done
+assert store? xo_trauma_kit >= 1
+# research/xo_gene_therapy
+cmd remember region FlatRelationsFunding
+cmd project.force research/abstract_tissue_regeneration
+wait 0.1
+cmd project.start research/xo_gene_therapy
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_gene_therapy done
+assert grew? region FlatRelationsFunding >= 4950
+# research/xo_genome_sebillian
+assert project? research/xo_genome_sebillian locked
+cmd give corpse_sebillian 1
+wait 0.1
+cmd project.start research/xo_genome_sebillian
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_genome_sebillian done
+# engineering/xo_serum_second_heart
+cmd give corpse_sebillian 1
+wait 0.1
+cmd project.start engineering/xo_serum_second_heart
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_serum_second_heart done
+assert store? xo_serum_second_heart >= 1
+# engineering/xo_serum_thick_skin
+cmd give corpse_sebillian 2
+wait 0.1
+cmd project.start engineering/xo_serum_thick_skin
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_serum_thick_skin done
+assert store? xo_serum_thick_skin >= 1
+# research/xo_genome_secton
+wait 0.1
+cmd project.start research/xo_genome_secton
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_genome_secton done
+# engineering/xo_serum_dense_nerves
+cmd give corpse_secton 1
+wait 0.1
+cmd project.start engineering/xo_serum_dense_nerves
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_serum_dense_nerves done
+assert store? xo_serum_dense_nerves >= 1
+# engineering/xo_serum_regeneration
+cmd give corpse_secton 2
+wait 0.1
+cmd project.start engineering/xo_serum_regeneration
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_serum_regeneration done
+assert store? xo_serum_regeneration >= 1
+# research/xo_genome_wraith
+assert project? research/xo_genome_wraith locked
+cmd give corpse_wraith 1
+wait 0.1
+cmd project.start research/xo_genome_wraith
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_genome_wraith done
+wait strategy 120
+cmd cash 20000000
+log 360 of 434 projects
+# engineering/xo_serum_blurred_outline
+cmd give corpse_wraith 1
+wait 0.1
+cmd project.start engineering/xo_serum_blurred_outline
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_serum_blurred_outline done
+assert store? xo_serum_blurred_outline >= 1
+# engineering/xo_serum_night_eyes
+cmd give corpse_wraith 2
+wait 0.1
+cmd project.start engineering/xo_serum_night_eyes
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_serum_night_eyes done
+assert store? xo_serum_night_eyes >= 1
+# research/xo_stun_gas
+wait 0.1
+cmd project.start research/xo_stun_gas
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_stun_gas done
+# engineering/xo_grenade_stungas
+wait 0.1
+cmd project.start engineering/xo_grenade_stungas
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_grenade_stungas done
+assert store? grenade_stungas >= 3
+# research/xo_flame_tech
+assert project? research/xo_flame_tech locked
+cmd give alien_hyperdrive 1
+wait 0.1
+cmd project.start research/xo_flame_tech
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_flame_tech done
+assert project? research/xo_smoke_ladder done
+# engineering/xo_grenade_incendiary
+cmd give alenium 1
+wait 0.1
+cmd project.start engineering/xo_grenade_incendiary
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_grenade_incendiary done
+assert store? xo_grenade_incendiary >= 3
+# engineering/xo_grenade_smoke_dense
+wait 0.1
+cmd project.start engineering/xo_grenade_smoke_dense
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_grenade_smoke_dense done
+assert store? xo_grenade_smoke_dense >= 3
+# engineering/xo_grenade_smoke_thermal
+cmd give alenium 2
+wait 0.1
+cmd project.start engineering/xo_grenade_smoke_thermal
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_grenade_smoke_thermal done
+assert store? xo_grenade_smoke_thermal >= 3
+# engineering/xo_hevy_incendiary
+cmd give alenium 2
+wait 0.1
+cmd project.start engineering/xo_hevy_incendiary
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_hevy_incendiary done
+assert store? xo_hevy_incendiary >= 3
+wait strategy 120
+# engineering/xo_hevy_smoke_dense
+wait 0.1
+cmd project.start engineering/xo_hevy_smoke_dense
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_hevy_smoke_dense done
+assert store? xo_hevy_smoke_dense >= 3
+# research/xo_rocket_alenium
+wait 0.1
+cmd project.start research/xo_rocket_alenium
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_rocket_alenium done
+# engineering/xo_hevy_fusion
+cmd give alenium 3
+cmd give alloys 2
+wait 0.1
+cmd project.start engineering/xo_hevy_fusion
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_hevy_fusion done
+assert store? ballistic_grenadelauncher_tier4 >= 3
+# engineering/xo_vehicle_rocket_fusion
+cmd give ^item/weapon/vehicle_rocket_standard(\.|$) 1
+cmd give alenium 24
+cmd give alloys 8
+cmd project.force engineering/vehicle_weapon_rockets_plasma
+wait 0.1
+cmd project.start engineering/xo_vehicle_rocket_fusion
+wait 0.1
+cmd research
+wait 0.2
+assert store? ^item/weapon/vehicle_rocket_fusion(\.|$) >= 1
+assert project? engineering/xo_vehicle_rocket_fusion done
+# research/xo_air_lancer
+wait 0.1
+cmd project.start research/xo_air_lancer
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_air_lancer done
+assert project? research/xo_air_merlin done
+# engineering/xo_air_lancer
+cmd give alloys 30
+cmd give alenium 20
+cmd hangar 1
+wait 0.1
+cmd project.start engineering/xo_air_lancer
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_air_lancer done
+assert own? "^Lancer$" >= 1
+# engineering/xo_air_merlin
+cmd give alloys 45
+cmd give alenium 30
+cmd hangar 1
+wait 0.1
+cmd project.start engineering/xo_air_merlin
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_air_merlin done
+assert own? "^Merlin$" >= 1
+# research/xo_air_antimissile
+wait 0.1
+cmd project.start research/xo_air_antimissile
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_air_antimissile done
+# engineering/xo_air_mines
+cmd give alloys 15
+cmd give alenium 30
+wait 0.1
+cmd project.start engineering/xo_air_mines
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_air_mines done
+assert store? xo_air_mines >= 1e+06
+wait strategy 120
+# engineering/xo_air_pointdefence
+cmd give alloys 20
+cmd give alenium 15
+wait 0.1
+cmd project.start engineering/xo_air_pointdefence
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_air_pointdefence done
+assert store? xo_air_pointdefence >= 1e+06
+# research/xo_emp_cloud
+cmd give alien_electronics 1
+wait 0.5
+assert project? research/xo_emp_cloud done
+# engineering/xo_hevy_emp
+cmd give alenium 4
+cmd give alien_electronics 1
+wait 0.1
+cmd project.start engineering/xo_hevy_emp
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_hevy_emp done
+assert store? xo_hevy_emp >= 3
+# engineering/xo_vehicle_rocket_emp
+cmd give alloys 8
+cmd give alenium 10
+cmd give alien_electronics 4
+wait 0.1
+cmd project.start engineering/xo_vehicle_rocket_emp
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_vehicle_rocket_emp done
+assert store? ^item/weapon/xo_vehicle_rocket_emp(\.|$) >= 1
+assert store? ^item/ammo/xo_vehicle_rocket_emp(\.|$) >= 1e+06
+# research/xo_stun_gas_advanced
+cmd project.force research/weapon_stun_advanced
+wait 0.1
+cmd project.start research/xo_stun_gas_advanced
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_stun_gas_advanced done
+assert project? research/xo_chem_gas done
+# engineering/xo_grenade_chem
+cmd give alenium 3
+wait 0.1
+cmd project.start engineering/xo_grenade_chem
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_grenade_chem done
+assert store? xo_grenade_chem >= 3
+# engineering/xo_hevy_stun
+cmd give alenium 1
+wait 0.1
+cmd project.start engineering/xo_hevy_stun
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_hevy_stun done
+assert store? ballistic_grenadelauncher_stun >= 3
+# engineering/xo_vehicle_rocket_chem
+cmd give alloys 8
+cmd give alenium 14
+wait 0.1
+cmd project.start engineering/xo_vehicle_rocket_chem
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_vehicle_rocket_chem done
+assert store? ^item/weapon/xo_vehicle_rocket_chem(\.|$) >= 1
+assert store? ^item/ammo/xo_vehicle_rocket_chem(\.|$) >= 1e+06
+# research/xo_surgery_suite
+assert project? research/xo_surgery_suite locked
+cmd give alien_surgicaltable 1
+wait 0.1
+cmd project.start research/xo_surgery_suite
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_surgery_suite done
+wait strategy 120
+# research/xo_genome_mantid
+cmd project.force research/autopsy_mantid
+assert project? research/xo_genome_mantid locked
+cmd give corpse_mantid 1
+wait 0.5
+assert project? research/xo_genome_mantid done
+# engineering/xo_serum_compound_eyes
+cmd give corpse_mantid 1
+wait 0.1
+cmd project.start engineering/xo_serum_compound_eyes
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_serum_compound_eyes done
+assert store? xo_serum_compound_eyes >= 1
+# engineering/xo_serum_spring_legs
+cmd give corpse_mantid 2
+wait 0.1
+cmd project.start engineering/xo_serum_spring_legs
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_serum_spring_legs done
+assert store? xo_serum_spring_legs >= 1
+# research/xo_genome_psyon
+assert project? research/xo_genome_psyon locked
+cmd give corpse_psyon 1
+wait 0.5
+assert project? research/xo_genome_psyon done
+assert project? research/xo_psion_study done
+# engineering/xo_mind_shield_mk2
+cmd give alloys 6
+cmd give alenium 4
+cmd give corpse_xo_psion_master 1
+wait 0.1
+cmd project.start engineering/xo_mind_shield_mk2
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mind_shield_mk2 done
+assert store? xo_mind_shield_mk2 >= 1
+# engineering/xo_serum_calm_mind
+cmd give corpse_psyon 1
+wait 0.1
+cmd project.start engineering/xo_serum_calm_mind
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_serum_calm_mind done
+assert store? xo_serum_calm_mind >= 1
+# engineering/xo_serum_closed_mind
+cmd give corpse_psyon 2
+wait 0.1
+cmd project.start engineering/xo_serum_closed_mind
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_serum_closed_mind done
+assert store? xo_serum_closed_mind >= 1
+# research/xo_genome_eternal
+assert project? research/xo_genome_eternal locked
+cmd give corpse_eternal 1
+wait 0.5
+assert project? research/xo_genome_eternal done
+# engineering/xo_serum_eternal_flesh
+wait 0.1
+cmd project.start engineering/xo_serum_eternal_flesh
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_serum_eternal_flesh done
+assert store? xo_serum_eternal_flesh >= 1
+wait strategy 120
+cmd cash 20000000
+log 400 of 434 projects
+# research/xo_vehicle_gun_mag
+wait 0.1
+cmd project.start research/xo_vehicle_gun_mag
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_vehicle_gun_mag done
+# engineering/xo_vehicle_cannon_mag
+cmd give ^item/weapon/vehicle_cannon_laser(\.|$) 1
+cmd give alenium 10
+cmd give alloys 10
+cmd project.force engineering/vehicle_weapon_cannon_laser
+wait 0.1
+cmd project.start engineering/xo_vehicle_cannon_mag
+wait 0.1
+cmd research
+wait 0.2
+assert store? ^item/weapon/xo_vehicle_cannon_mag(\.|$) >= 1
+assert project? engineering/xo_vehicle_cannon_mag done
+# engineering/xo_vehicle_cannon_rail
+cmd give ^item/weapon/vehicle_cannon_plasma(\.|$) 1
+cmd give alenium 18
+cmd give alloys 18
+cmd give xo_core_ballistic 4
+wait 0.1
+cmd project.start engineering/xo_vehicle_cannon_rail
+wait 0.1
+cmd research
+wait 0.2
+assert store? ^item/weapon/xo_vehicle_cannon_rail(\.|$) >= 1
+assert project? engineering/xo_vehicle_cannon_rail done
+# engineering/xo_vehicle_smg_mag
+cmd give ^item/weapon/vehicle_smg_laser(\.|$) 1
+cmd give alloys 7
+cmd give alenium 7
+cmd project.force engineering/vehicle_weapon_smg_laser
+wait 0.1
+cmd project.start engineering/xo_vehicle_smg_mag
+wait 0.1
+cmd research
+wait 0.2
+assert store? ^item/weapon/xo_vehicle_smg_mag(\.|$) >= 1
+assert project? engineering/xo_vehicle_smg_mag done
+# research/xo_vehicle_gun_pulse
+assert project? research/xo_vehicle_gun_pulse locked
+cmd give corpse_cyberdrone 1
+wait 0.1
+cmd project.start research/xo_vehicle_gun_pulse
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_vehicle_gun_pulse done
+# engineering/xo_vehicle_smg_pulse
+cmd give ^item/weapon/vehicle_smg_laser(\.|$) 1
+cmd give alloys 9
+cmd give alenium 9
+wait 0.1
+cmd project.start engineering/xo_vehicle_smg_pulse
+wait 0.1
+cmd research
+wait 0.2
+assert store? ^item/weapon/xo_vehicle_smg_pulse(\.|$) >= 1
+assert project? engineering/xo_vehicle_smg_pulse done
+# research/xo_tank_hunter
+wait 0.1
+cmd project.start research/xo_tank_hunter
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_tank_hunter done
+assert project? research/xo_tank_scimitar done
+assert project? research/xo_vehicle_plates done
+assert project? research/xo_field_workshop done
+wait strategy 120
+# engineering/xo_hunter_composite
+cmd give alloys 6
+wait 0.1
+cmd project.start engineering/xo_hunter_composite
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_hunter_composite done
+assert store? xo_hunter_composite >= 1
+# engineering/xo_mech_spiritwolf_workshop
+cmd give wreckage_xo_mech_spiritwolf 1
+wait 0.1
+cmd project.start engineering/xo_mech_spiritwolf_workshop
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mech_spiritwolf_workshop done
+assert own? actor/combatant/mechanical/xenonauts/xo_mech_spiritwolf$ >= 1
+assert store? xo_spiritwolf >= 3
+assert store? xo_mech_gun_mag >= 6
+assert store? xo_mech_cell_mag >= 1e+06
+# engineering/xo_mech_timberwolf_workshop
+cmd give wreckage_xo_mech_timberwolf 1
+wait 0.1
+cmd project.start engineering/xo_mech_timberwolf_workshop
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mech_timberwolf_workshop done
+assert own? actor/combatant/mechanical/xenonauts/xo_mech_timberwolf$ >= 1
+assert store? xo_timberwolf >= 3
+assert store? xo_mech_gun_mag >= 7
+assert store? xo_mech_cell_mag >= 1e+06
+# engineering/xo_mech_ursa_workshop
+cmd give wreckage_xo_mech_ursa 1
+wait 0.1
+cmd project.start engineering/xo_mech_ursa_workshop
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mech_ursa_workshop done
+assert own? actor/combatant/mechanical/xenonauts/xo_mech_ursa$ >= 1
+assert store? xo_ursa >= 3
+assert store? xo_mech_cannon_rail >= 4
+assert store? xo_mech_cell_rail_cannon >= 1e+06
+# engineering/xo_scimitar_composite
+cmd give alloys 10
+wait 0.1
+cmd project.start engineering/xo_scimitar_composite
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_scimitar_composite done
+assert store? xo_scimitar_composite >= 1
+# engineering/xo_spiritwolf_composite
+cmd give alloys 10
+wait 0.1
+cmd project.start engineering/xo_spiritwolf_composite
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_spiritwolf_composite done
+assert store? xo_spiritwolf_composite >= 1
+# engineering/xo_tank_hunter
+cmd give alloys 10
+wait 0.1
+cmd project.start engineering/xo_tank_hunter
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_tank_hunter done
+assert own? actor/combatant/mechanical/xenonauts/xo_tank_hunter$ >= 1
+assert store? xo_hunter >= 1
+# engineering/xo_tank_hunter_workshop
+assert project? engineering/xo_tank_hunter_workshop locked
+cmd give wreckage_xo_tank_hunter 1
+wait 0.1
+cmd project.start engineering/xo_tank_hunter_workshop
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_tank_hunter_workshop done
+assert own? actor/combatant/mechanical/xenonauts/xo_tank_hunter$ >= 1
+assert store? xo_hunter >= 2
+# engineering/xo_tank_scimitar
+cmd give alloys 20
+cmd give alenium 8
+wait 0.1
+cmd project.start engineering/xo_tank_scimitar
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_tank_scimitar done
+assert own? actor/combatant/mechanical/xenonauts/xo_tank_scimitar$ >= 1
+assert store? xo_scimitar >= 1
+assert store? ^item/weapon/vehicle_lmg_ballistic(\.|$) >= 1
+assert store? ^item/weapon/vehicle_smokelauncher(\.|$) >= 1
+assert store? ^item/ammo/vehicle_lmg_ballistic(\.|$) >= 1e+06
+assert store? ^item/ammo/vehicle_smokelauncher(\.|$) >= 1e+06
+# engineering/xo_tank_scimitar_workshop
+assert project? engineering/xo_tank_scimitar_workshop locked
+cmd give wreckage_xo_tank_scimitar 1
+wait 0.1
+cmd project.start engineering/xo_tank_scimitar_workshop
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_tank_scimitar_workshop done
+assert own? actor/combatant/mechanical/xenonauts/xo_tank_scimitar$ >= 1
+assert store? xo_scimitar >= 2
+assert store? ^item/weapon/vehicle_lmg_ballistic(\.|$) >= 2
+assert store? ^item/weapon/vehicle_smokelauncher(\.|$) >= 2
+assert store? ^item/ammo/vehicle_lmg_ballistic(\.|$) >= 1e+06
+assert store? ^item/ammo/vehicle_smokelauncher(\.|$) >= 1e+06
+wait strategy 120
+# engineering/xo_timberwolf_composite
+cmd give alloys 15
+wait 0.1
+cmd project.start engineering/xo_timberwolf_composite
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_timberwolf_composite done
+assert store? xo_timberwolf_composite >= 1
+# engineering/xo_ursa_composite
+cmd give alloys 25
+cmd give alloys_hardened 1
+wait 0.1
+cmd project.start engineering/xo_ursa_composite
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_ursa_composite done
+assert store? xo_ursa_composite >= 1
+# research/xo_apc_mastiff
+wait 0.1
+cmd project.start research/xo_apc_mastiff
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_apc_mastiff done
+# engineering/xo_apc_mastiff
+cmd give alloys 35
+cmd give alenium 8
+wait 0.1
+cmd project.start engineering/xo_apc_mastiff
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_apc_mastiff done
+assert own? actor/combatant/mechanical/xenonauts/xo_apc_mastiff$ >= 1
+assert store? xo_mastiff >= 1
+# engineering/xo_apc_mastiff_workshop
+assert project? engineering/xo_apc_mastiff_workshop locked
+cmd give wreckage_xo_apc_mastiff 1
+wait 0.1
+cmd project.start engineering/xo_apc_mastiff_workshop
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_apc_mastiff_workshop done
+assert own? actor/combatant/mechanical/xenonauts/xo_apc_mastiff$ >= 1
+assert store? xo_mastiff >= 2
+# engineering/xo_mastiff_composite
+cmd give alloys 20
+cmd give alloys_hardened 2
+wait 0.1
+cmd project.start engineering/xo_mastiff_composite
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_mastiff_composite done
+assert store? xo_mastiff_composite >= 1
+# research/xo_tank_siege
+cmd give corpse_xo_goliath 1
+wait 0.1
+cmd project.start research/xo_tank_siege
+wait 0.1
+cmd research
+wait 0.2
+assert project? research/xo_tank_siege done
+# engineering/xo_siege_composite
+cmd give alloys 20
+cmd give alloys_hardened 3
+wait 0.1
+cmd project.start engineering/xo_siege_composite
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_siege_composite done
+assert store? xo_siege_composite >= 1
+# engineering/xo_tank_siege
+cmd give alloys_hardened 2
+cmd give alloys 40
+cmd give alenium 20
+wait 0.1
+cmd project.start engineering/xo_tank_siege
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_tank_siege done
+assert own? actor/combatant/mechanical/xenonauts/xo_tank_siege$ >= 1
+assert store? xo_siege >= 1
+# engineering/xo_tank_siege_workshop
+assert project? engineering/xo_tank_siege_workshop locked
+cmd give wreckage_xo_tank_siege 1
+wait 0.1
+cmd project.start engineering/xo_tank_siege_workshop
+wait 0.1
+cmd research
+wait 0.2
+assert project? engineering/xo_tank_siege_workshop done
+assert own? actor/combatant/mechanical/xenonauts/xo_tank_siege$ >= 1
+assert store? xo_siege >= 2
+wait strategy 120
+wait strategy 180
+assert projects? /xo_ done == 430
+shot geoscape
+assert nofail?
+quit

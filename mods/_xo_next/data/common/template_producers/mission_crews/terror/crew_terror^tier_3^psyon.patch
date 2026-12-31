@@ -1,0 +1,1498 @@
+{
+ "$version": 1,
+ "target": "data/common/template_producers/mission_crews/terror/crew_terror^tier_3^psyon.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/value/0/Value/value/0/1/Value/species",
+   "value": "psyon"
+  },
+  {
+   "op": "test",
+   "path": "/value/0/Value/value/0/1/Value/rank",
+   "value": "officer"
+  },
+  {
+   "op": "test",
+   "path": "/value/0/Value/value/0/1/Value/quantity",
+   "value": {
+    "_min": 1.0,
+    "_val": 1.0,
+    "_max": 1.0
+   }
+  },
+  {
+   "op": "test",
+   "path": "/value/1/Value/value/0/1/Value/species",
+   "value": "psyon"
+  },
+  {
+   "op": "test",
+   "path": "/value/1/Value/value/0/1/Value/rank",
+   "value": "warrior"
+  },
+  {
+   "op": "test",
+   "path": "/value/1/Value/value/0/1/Value/quantity",
+   "value": {
+    "_min": 2.0,
+    "_val": 2.0,
+    "_max": 2.0
+   }
+  },
+  {
+   "op": "test",
+   "path": "/value/3/Value/value/0/1/Value/species",
+   "value": "psyon"
+  },
+  {
+   "op": "test",
+   "path": "/value/3/Value/value/0/1/Value/rank",
+   "value": "warrior"
+  },
+  {
+   "op": "test",
+   "path": "/value/3/Value/value/0/1/Value/quantity",
+   "value": {
+    "_min": 1.0,
+    "_val": 1.0,
+    "_max": 1.0
+   }
+  },
+  {
+   "op": "test",
+   "path": "/value/5/Value/value/0/1/Value/species",
+   "value": "psyon"
+  },
+  {
+   "op": "test",
+   "path": "/value/5/Value/value/0/1/Value/rank",
+   "value": "warrior"
+  },
+  {
+   "op": "test",
+   "path": "/value/5/Value/value/0/1/Value/quantity",
+   "value": {
+    "_min": 2.0,
+    "_val": 2.0,
+    "_max": 2.0
+   }
+  },
+  {
+   "op": "test",
+   "path": "/value/7/Value/value/0/1/Value/species",
+   "value": "psyon"
+  },
+  {
+   "op": "test",
+   "path": "/value/7/Value/value/0/1/Value/rank",
+   "value": "warrior"
+  },
+  {
+   "op": "test",
+   "path": "/value/7/Value/value/0/1/Value/quantity",
+   "value": {
+    "_min": 1.0,
+    "_val": 1.0,
+    "_max": 1.0
+   }
+  },
+  {
+   "op": "replace",
+   "path": "/value/0/Value/value/0/1/Value/quantity/_min",
+   "value": 2.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/0/Value/value/0/1/Value/quantity/_val",
+   "value": 2.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/0/Value/value/0/1/Value/quantity/_max",
+   "value": 2.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/1/Value/value/0/1/Value/species",
+   "value": "psyon"
+  },
+  {
+   "op": "replace",
+   "path": "/value/1/Value/value/0/1/Value/rank",
+   "value": "warrior"
+  },
+  {
+   "op": "replace",
+   "path": "/value/1/Value/value/0/1/Value/loadout",
+   "value": {
+    "&v": {
+     "Value": {
+      "value": {
+       "$content": "ST-::-loadout/combatant/psyon^default^warrior^xo_role_flash_xo_wave_rifle.json",
+       "$t": "ar_Template"
+      },
+      "$t": "152"
+     },
+     "$t": "1"
+    }
+   }
+  },
+  {
+   "op": "replace",
+   "path": "/value/1/Value/value/0/1/Value/quantity/_min",
+   "value": 1.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/1/Value/value/0/1/Value/quantity/_val",
+   "value": 1.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/1/Value/value/0/1/Value/quantity/_max",
+   "value": 1.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/3/Value/value/0/1/Value/loadout",
+   "value": {
+    "&v": {
+     "Value": {
+      "value": {
+       "$content": "ST-::-loadout/combatant/psyon^default^warrior^xo_wave_rifle.json",
+       "$t": "ar_Template"
+      },
+      "$t": "152"
+     },
+     "$t": "1"
+    }
+   }
+  },
+  {
+   "op": "replace",
+   "path": "/value/3/Value/value/0/1/Value/quantity/_min",
+   "value": 1.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/3/Value/value/0/1/Value/quantity/_val",
+   "value": 1.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/3/Value/value/0/1/Value/quantity/_max",
+   "value": 1.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/5/Value/value/0/1/Value/loadout",
+   "value": {
+    "&v": {
+     "Value": {
+      "value": {
+       "$content": "ST-::-loadout/combatant/psyon^default^warrior^xo_wave_rifle.json",
+       "$t": "ar_Template"
+      },
+      "$t": "152"
+     },
+     "$t": "1"
+    }
+   }
+  },
+  {
+   "op": "replace",
+   "path": "/value/5/Value/value/0/1/Value/quantity/_min",
+   "value": 2.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/5/Value/value/0/1/Value/quantity/_val",
+   "value": 2.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/5/Value/value/0/1/Value/quantity/_max",
+   "value": 2.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/7/Value/value/0/1/Value/loadout",
+   "value": {
+    "&v": {
+     "Value": {
+      "value": {
+       "$content": "ST-::-loadout/combatant/psyon^default^warrior^xo_wave_rifle.json",
+       "$t": "ar_Template"
+      },
+      "$t": "152"
+     },
+     "$t": "1"
+    }
+   }
+  },
+  {
+   "op": "replace",
+   "path": "/value/7/Value/value/0/1/Value/quantity/_min",
+   "value": 1.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/7/Value/value/0/1/Value/quantity/_val",
+   "value": 1.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/7/Value/value/0/1/Value/quantity/_max",
+   "value": 1.0
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Reduced",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "psyon",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "warrior",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": false,
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/psyon^default^warrior^xo_plasma_sniper.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": false,
+         "squadSpawnStrategy": false,
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Reduced",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "psyon",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "warrior",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": false,
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/psyon^default^warrior^xo_wave_rifle.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": false,
+         "squadSpawnStrategy": false,
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Reduced",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "psyon",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "warrior",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": false,
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/psyon^default^warrior^xo_plasma_shotgun.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": false,
+         "squadSpawnStrategy": false,
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Reduced",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "psyon",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "warrior",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": false,
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/psyon^default^warrior^xo_plasma_sniper.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": false,
+         "squadSpawnStrategy": false,
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Increased",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "psyon",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "warrior",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": false,
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/psyon^default^warrior^xo_plasma_sniper.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": false,
+         "squadSpawnStrategy": false,
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Excessive",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "psyon",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "warrior",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": false,
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/psyon^default^warrior^xo_wave_rifle.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": false,
+         "squadSpawnStrategy": false,
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Reduced",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "psyon",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "warrior",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": false,
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/psyon^default^warrior^xo_lance.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": false,
+         "squadSpawnStrategy": false,
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Reduced",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "psyon",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "alpha",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": false,
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/psyon^default^alpha^xo_beacon_wave.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": false,
+         "squadSpawnStrategy": false,
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Reduced",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "psyon",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "warrior",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": false,
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/psyon^default^warrior^xo_blood_wave.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": false,
+         "squadSpawnStrategy": false,
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Reduced",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "psyon",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "warrior",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": {
+          "&v": "aggressive"
+         },
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/psyon^default^warrior^xo_role_grenadier_xo_wave_rifle.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": {
+          "&v": [
+           [
+            "spawn",
+            "4d792245-62ea-4b2c-a4f2-b81d9a98e83d"
+           ]
+          ]
+         },
+         "squadSpawnStrategy": {
+          "&v": "Normal"
+         },
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Normal",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "psyon",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "warrior",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": false,
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/psyon^default^warrior^xo_role_smoke_xo_wave_rifle.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": false,
+         "squadSpawnStrategy": false,
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Increased",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "psyon",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "warrior",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": false,
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/psyon^default^warrior^xo_role_grenadier_xo_plasma_shotgun.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": false,
+         "squadSpawnStrategy": false,
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Increased",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "psyon",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "warrior",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": {
+          "&v": "passive"
+         },
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/psyon^default^warrior^xo_role_mixed_xo_wave_rifle.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": {
+          "&v": [
+           [
+            "spawn",
+            "1a6304df-8a0e-4e8f-a7f7-c0f3444484ae"
+           ]
+          ]
+         },
+         "squadSpawnStrategy": {
+          "&v": "Normal"
+         },
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Excessive",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "psyon",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "warrior",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": {
+          "&v": "passive"
+         },
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/psyon^default^warrior^xo_role_grenadier_xo_wave_rifle.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": {
+          "&v": [
+           [
+            "spawn",
+            "1a6304df-8a0e-4e8f-a7f7-c0f3444484ae"
+           ]
+          ]
+         },
+         "squadSpawnStrategy": {
+          "&v": "Normal"
+         },
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/value/-",
+   "value": {
+    "Value": {
+     "value": [
+      [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "$t": "DiffConfigSe"
+        },
+        "prerequisites": [
+         {
+          "DifficultySetting": {
+           "Key": {
+            "$content": "NL-::-difficulty/setting/enemy_quantity"
+           },
+           "Value": {
+            "$content": "Excessive",
+            "$t": "EnemyQuantity"
+           }
+          },
+          "Quantifier": "OrHarder",
+          "Variant": "Unlocks",
+          "$t": "DiffSettingPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       {
+        "Value": {
+         "species": "psyon",
+         "ethnicity": "default",
+         "group": "default",
+         "gender": "default",
+         "rank": "warrior",
+         "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+         "actorDataRef": false,
+         "quantity": {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0
+         },
+         "aiArchetype": false,
+         "aiTactics": false,
+         "spawnRegionTarget": {
+          "&v": "General"
+         },
+         "loadout": {
+          "&v": {
+           "Value": {
+            "value": {
+             "$content": "ST-::-loadout/combatant/psyon^default^warrior^xo_role_flash_xo_plasma_shotgun.json",
+             "$t": "ar_Template"
+            },
+            "$t": "152"
+           },
+           "$t": "1"
+          }
+         },
+         "squadGuids": false,
+         "squadSpawnStrategy": false,
+         "squadCombatRole": false,
+         "backerList": false,
+         "backerChance": 0,
+         "randomizePortrait": false,
+         "recoverable": false,
+         "$t": "153"
+        },
+        "$t": "1"
+       }
+      ]
+     ],
+     "$t": "154"
+    },
+    "$t": "1"
+   }
+  }
+ ]
+}

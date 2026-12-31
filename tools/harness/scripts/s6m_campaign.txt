@@ -1,0 +1,218 @@
+# The Mastiff of a real campaign: built in the workshop, flown to a mission with the squad, six ride, saved and loaded, won with all six inside, home and whole again; then the next flight, where he is destroyed with two inside. Mod: _xo_next alone (code 1.9.0)
+# Three launches. Everybody who flies is chosen by the script (`unseat`, `seat`): `mission` adds nobody. Run with --timeout 900.
+# needs: strategy
+cmd nogameover
+cmd cash 5000000
+cmd hire engineer 5
+# 1. built the player's way: price, queue, delivery; only the research before it is given
+cmd project.force research/xo_tank_hunter
+cmd project.force research/xo_alloy_fabrication
+cmd project.force research/xo_apc_mastiff
+cmd give alloys 35
+cmd give alenium 8
+wait 0.5
+must assert project? engineering/xo_apc_mastiff open
+assert own? xo_apc_mastiff == 0
+must cmd project.start engineering/xo_apc_mastiff
+wait 0.5
+cmd research
+wait 2
+must assert own? xo_apc_mastiff == 1
+shot built
+must assert athome? ^Mastiff == 1
+assert homehp? ^Mastiff == 250
+# 2. a seat for him: the 16 starters fill all 16 seats, so three of them get out. 13 soldiers and he fly
+must assert athome? . == 17
+cmd seat *
+wait 0.5
+must assert aboard? . == 16
+must cmd unseat 3
+wait 0.5
+must assert aboard? . == 13
+must cmd seat ^Mastiff
+wait 0.5
+must assert aboard? ^Mastiff == 1
+must assert aboard? . == 14
+# 3. the flight with him
+cmd note soldiers
+must mission terror/terror.tier0
+must assert exists? ^Mastiff
+assert count? soldier == 14
+must cmd nowin on
+cmd reveal
+cmd tu alien:* 0
+cmd name apc ^Mastiff
+# soldier:n is never a machine
+cmd name one soldier:0
+cmd name two soldier:1
+cmd name three soldier:2
+cmd name four soldier:3
+cmd name five soldier:4
+cmd name six soldier:5
+wait 1
+# arrival, beside the dropship or in it: whole, on nine tiles of his own, armed
+assert xo_machine? apc mastiff
+assert xo_tiles? apc == 9
+assert placed? soldier
+assert xo_seats? apc == 0
+assert hand? apc .
+cmd board apc 8
+cmd focus apc
+wait 1
+shot arrival
+# damaged first, then noted: a damaged unit aims worse (vanilla), and `kept?` allows no lower value
+cmd hp apc 150
+wait 1
+assert hp? apc == 150
+cmd note apc
+cmd note one
+cmd note two
+cmd note three
+cmd note four
+cmd note five
+cmd note six
+# in, one after the other, with the button
+cmd xo_beside one apc
+wait 1
+assert xo_button? in on
+cmd xo_press in
+wait 1
+cmd xo_beside two apc
+wait 1
+cmd xo_press in
+wait 1
+cmd xo_beside three apc
+wait 1
+cmd xo_press in
+wait 1
+cmd xo_beside four apc
+wait 1
+cmd xo_press in
+wait 1
+cmd xo_beside five apc
+wait 1
+cmd xo_press in
+wait 1
+cmd xo_beside six apc
+wait 1
+cmd xo_press in
+wait 1
+must assert xo_seats? apc == 6
+assert selected? apc
+shot six_inside
+# drive
+cmd tu alien:* 0
+cmd tu apc max
+move apc free:apc:5 60
+assert arrived?
+assert moved? >= 3
+assert xo_seats? apc == 6
+assert xo_tiles? apc == 9
+cmd focus apc
+wait 1
+shot driven
+save s6m_campaign
+load s6m_campaign
+wait 2
+assert xo_machine? apc mastiff
+assert xo_tiles? apc == 9
+assert xo_seats? apc == 6
+assert hp? apc == 150
+assert kept? apc
+cmd focus apc
+wait 1
+shot after_loading
+# won with all six inside, and home
+win
+assert missions? == 1
+assert won? == 1
+# the dropship lands by itself. Then the game unloads the team and heals every machine completely (StrikeTeamSystem.ReturnStrikeTeam, flag FullRecover)
+days 1
+# all 17 live, he among them, whole again and still in his seat. His damage shows in the battle only, see `hp? apc == 150` after loading
+assert athome? . == 17
+assert own? xo_apc_mastiff == 1
+assert homehp? apc == 250
+assert aboard? apc == 1
+assert aboard? . == 14
+# the same six men by name and Guid, alive, with their gear, no value lower and no scratch
+assert kept? apc
+assert kept? one
+assert kept? two
+assert kept? three
+assert kept? four
+assert kept? five
+assert kept? six
+assert homehp? one >= before
+assert homehp? two >= before
+assert homehp? three >= before
+assert homehp? four >= before
+assert homehp? five >= before
+assert homehp? six >= before
+shot home
+# 4. the next flight: he is there again, whole, and nobody is missing
+cmd note soldiers
+must mission terror/terror.tier0
+must assert exists? ^Mastiff
+must cmd nowin on
+cmd reveal
+cmd tu alien:* 0
+assert count? soldier == 14
+cmd name apc ^Mastiff
+cmd name one soldier:0
+cmd name two soldier:1
+wait 1
+assert hp? apc == 250
+assert xo_machine? apc mastiff
+assert xo_tiles? apc == 9
+assert xo_seats? apc == 0
+assert placed? soldier
+cmd note one
+cmd note two
+cmd heal
+cmd xo_beside one apc
+wait 1
+cmd xo_press in
+wait 1
+cmd xo_beside two apc
+wait 1
+cmd xo_press in
+wait 1
+must assert xo_seats? apc == 2
+# destroyed with two inside
+cmd hp apc 0
+wait 6
+assert !alive? apc
+assert corpse? apc corpse_xo_apc_mastiff
+assert conscious? one
+assert conscious? two
+assert placed? soldier
+cmd info one
+cmd info two
+cmd focus one
+wait 1
+shot wreck
+win
+assert missions? == 2
+assert won? == 2
+# he is gone, all 16 soldiers live; the two riders came home hurt (thrown out, 25 damage) but whole
+days 1
+assert athome? . == 16
+assert own? xo_apc_mastiff == 0
+assert athome? ^Mastiff == 0
+assert aboard? ^Mastiff == 0
+assert kept? one
+assert kept? two
+assert homehp? one > 0
+assert homehp? one < before
+assert homehp? two > 0
+assert homehp? two < before
+assert store? ^item/wreckage_xo_apc_mastiff(\.|$) >= 1
+# 5. he is gone for good. 13 soldiers fly, or 11 or 12: who comes home below half of his health must rest and gives up his seat (vanilla)
+assert aboard? . >= 11
+assert aboard? . <= 13
+must mission terror/terror.tier0
+assert !exists? ^Mastiff
+assert count? soldier >= 11
+assert count? soldier <= 13
+assert nofail?
+quit

@@ -1,0 +1,158 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-item/weapon/mind_shield.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_mind_shield_mk2",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Mind Shield MK2",
+    "$t": "Name"
+   },
+   {
+    "$content": "A lined helmet insert, built from the remains of one Psion Master, and it protects one soldier. Its wearer cannot be mind-controlled or mesmerised, takes no psionic damage and has 30 more Bravery. It is as bulky as the first model and needs a hand slot, the belt or the backpack.",
+    "$t": "Description"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/xo_mind_shield_mk2.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Target": "Common.Components.ResistancesComponent",
+      "Type": "Additive",
+      "Deltas": {
+       "kinetic": {
+        "_min": 0.0,
+        "_val": 0.0,
+        "_max": 100.0
+       },
+       "shock": {
+        "_min": 0.0,
+        "_val": 0.0,
+        "_max": 100.0
+       },
+       "chemical": {
+        "_min": 0.0,
+        "_val": 0.0,
+        "_max": 100.0
+       },
+       "default": {
+        "_min": 0.0,
+        "_val": 0.0,
+        "_max": 100.0
+       },
+       "thermal": {
+        "_min": 0.0,
+        "_val": 0.0,
+        "_max": 100.0
+       },
+       "gas": {
+        "_min": 0.0,
+        "_val": 0.0,
+        "_max": 100.0
+       },
+       "psionic": {
+        "_min": 100.0,
+        "_val": 100.0,
+        "_max": 100.0
+       },
+       "suppression": {
+        "_min": 0.0,
+        "_val": 0.0,
+        "_max": 100.0
+       },
+       "alien_atmosphere": {
+        "_min": 0.0,
+        "_val": 0.0,
+        "_max": 100.0
+       },
+       "energy": {
+        "_min": 0.0,
+        "_val": 0.0,
+        "_max": 100.0
+       },
+       "fall": {
+        "_min": 0.0,
+        "_val": 0.0,
+        "_max": 100.0
+       },
+       "heal": {
+        "_min": 0.0,
+        "_val": 0.0,
+        "_max": 100.0
+       },
+       "$t": "Resistances"
+      },
+      "Precedence": 0,
+      "UniqueKey": false,
+      "$t": "37"
+     },
+     {
+      "Target": "Xenonauts.Common.Stats.Bravery",
+      "Type": "Additive",
+      "DeltaMinimum": 0.0,
+      "DeltaValue": 30.0,
+      "DeltaMaximum": 0.0,
+      "MinimumRounding": "None",
+      "ValueRounding": "None",
+      "MaximumRounding": "None",
+      "Precedence": 0,
+      "UniqueKey": false,
+      "$t": "36"
+     },
+     {
+      "Target": "Xenonauts.GroundCombat.Components.GCCombatantMetaComponent",
+      "Value": {
+       "$content": "PsionicInvulnerable",
+       "$t": "100"
+      },
+      "Type": "Add",
+      "Precedence": 0,
+      "UniqueKey": false,
+      "$t": "31"
+     }
+    ],
+    "$t": "Modifiers"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/weapon/xo_mind_shield_mk2.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

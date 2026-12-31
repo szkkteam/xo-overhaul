@@ -1,0 +1,67 @@
+# W6: the first UFO the campaign itself sends (about day 10 to 45) is intercepted by three Corsairs through the game's own windows and hurt
+# Proves: the whole way of a player's first interception with the mod on. Does not prove: escorts and damage to us (w7), a victory, crash sites.
+# Nobody is repaired in the fight, the UFO is not of our making, it is reached by flying: UFO window, "launch interceptors", launch button, flight, interception window, "engage".
+# After the checks what is left of the UFOs is taken down by command, only to end the fight.
+# How to read a failure: `aw.chase?` running out: its line names the stage and every wing seen. "waiting for a wing" = the campaign's dice sent none within reach in that time, run again;
+#   a stage that stands still (info, launch, flight) = a window, its button or the flight: the mod or the game. No harm to the UFO: read the tally line first.
+# Preparation by shortcut: money, three Corsairs built at once, no defeat, the sites of the ground war are ignored.
+# needs: strategy
+cmd cash 50000000
+cmd nogameover
+cmd clock stop
+policy missions ignore
+must cmd hangar 3
+cmd give alloys 900
+cmd give alenium 900
+must cmd project.force research/xo_air_corsair
+wait 1
+must cmd air.construct xo_air_corsair
+wait 1
+cmd air.finish
+wait 1
+must cmd air.construct xo_air_corsair
+wait 1
+cmd air.finish
+wait 1
+must cmd air.construct xo_air_corsair
+wait 1
+cmd air.finish
+wait 1
+must assert air.own? Corsair 3
+wait strategy 30
+must cmd air.ready
+cmd aw.forget
+days 9
+cmd nogameover
+cmd regions.hold
+cmd cash 3000000
+must until 420 aw.chase? 1
+assert aw.window? AirUFOIntercepted
+wait 1
+shot campaign_window new
+must cmd air.fight
+must until 20 aw.fight?
+must until 60 air.phase? Deploy
+wait 1
+cmd aw.forget
+assert air.planes? alien >= 1
+cmd air.begin 1
+cmd air.attack spread
+wait 3
+shot campaign_fight new
+cmd air.speed 3
+need until 60 air.hurt? alien > 0
+assert air.spent? xenonaut > 0
+cmd air.speed 1
+cmd aw.tally
+cmd air.report
+cmd air.over alien
+need until 45 air.ui? AirMissionResult
+wait 1
+cmd air.done
+wait 2
+wait strategy 30
+section end
+assert exceptions? == 0
+assert nofail?
+quit

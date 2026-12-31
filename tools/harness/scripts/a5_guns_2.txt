@@ -1,0 +1,216 @@
+# A5, part 2 of 4: do these gun prefabs load, sit in a hand and shoot? xo_division_minigun, xo_division_rifle, xo_mag_rifle, xo_pulse_rifle
+# Mod: _xo_slice5 alone. One mission, 12 shots: about 4 to 5 minutes at a guess, --timeout 400.
+# `must` = the whole script needs it, stop there. `need` = only this gun needs it, go on with the next `section`.
+# Everything happens in our first turn: time units are refilled, aliens have none, so nobody shoots back.
+# needs: strategy
+must mission terror/terror.tier0
+must cmd nowin on
+must cmd reveal
+must cmd name man soldier:0
+must cmd name man2 soldier:1
+# a straight free line: shooter at one end, target 6 tiles away at the other, those who wait beside the shooter
+must cmd lane spot man 6
+must cmd put man mark:spot.from
+must cmd put man2 mark:spot.side
+# else his first shot only turns him: a new alien comes into sight and the game drops the shot
+cmd face man mark:spot.to
+must cmd tu alien:* 0
+cmd info man
+cmd info man2
+
+# ---- xo_division_minigun
+section xo_division_minigun_mk1
+need cmd arm man xo_division_minigun_mk1 clip=xo_division_minigun_mk1_clip
+must cmd spawn ^sebillian.default.leader.default$ alien mark:spot.to as t
+cmd tu t 0
+cmd tu man max
+assert hand? man xo_division_minigun_mk1
+assert model? man human_xo_division_minigun_mk1
+assert ammo? man == 150
+fire man t "Short Burst"
+assert fired?
+assert ammoused? == 20
+assert ammo? man == 130
+assert bullets? == 20
+cmd closeup man
+wait 1
+assert visible? man
+shot xo_division_minigun
+cmd closeup off
+cmd kill t
+section xo_division_minigun_mk2
+need cmd arm man xo_division_minigun_mk2 clip=xo_division_minigun_mk2_clip
+need cmd spawn ^sebillian.default.leader.default$ alien mark:spot.to as t
+cmd tu t 0
+cmd tu man max
+assert hand? man xo_division_minigun_mk2
+assert model? man human_xo_division_minigun_mk2
+assert ammo? man == 150
+fire man t "Short Burst"
+assert fired?
+assert ammoused? == 20
+assert ammo? man == 130
+assert bullets? == 20
+cmd kill t
+section xo_division_minigun_mk3
+need cmd arm man xo_division_minigun_mk3 clip=xo_division_minigun_mk3_clip
+need cmd spawn ^sebillian.default.leader.default$ alien mark:spot.to as t
+cmd tu t 0
+cmd tu man max
+assert hand? man xo_division_minigun_mk3
+assert model? man human_xo_division_minigun_mk3
+assert ammo? man == 150
+fire man t "Short Burst"
+assert fired?
+assert ammoused? == 20
+assert ammo? man == 130
+assert bullets? == 20
+cmd kill t
+# ---- xo_division_rifle
+section xo_division_rifle_mk1
+need cmd arm man xo_division_rifle_mk1 clip=xo_division_rifle_mk1_clip
+need cmd spawn ^sebillian.default.leader.default$ alien mark:spot.to as t
+cmd tu t 0
+cmd tu man max
+assert hand? man xo_division_rifle_mk1
+assert model? man human_xo_division_rifle_mk1
+assert ammo? man == 30
+fire man t "Snap Shot"
+assert fired?
+assert ammoused? == 1
+assert ammo? man == 29
+assert bullets? == 1
+cmd closeup man
+wait 1
+assert visible? man
+shot xo_division_rifle
+cmd closeup off
+cmd kill t
+section xo_division_rifle_mk2
+need cmd arm man xo_division_rifle_mk2 clip=xo_division_rifle_mk2_clip
+need cmd spawn ^sebillian.default.leader.default$ alien mark:spot.to as t
+cmd tu t 0
+cmd tu man max
+assert hand? man xo_division_rifle_mk2
+assert model? man human_xo_division_rifle_mk2
+assert ammo? man == 40
+fire man t "Snap Shot"
+assert fired?
+assert ammoused? == 1
+assert ammo? man == 39
+assert bullets? == 1
+cmd kill t
+section xo_division_rifle_mk3
+need cmd arm man xo_division_rifle_mk3 clip=xo_division_rifle_mk3_clip
+need cmd spawn ^sebillian.default.leader.default$ alien mark:spot.to as t
+cmd tu t 0
+cmd tu man max
+assert hand? man xo_division_rifle_mk3
+assert model? man human_xo_division_rifle_mk3
+assert ammo? man == 50
+fire man t "Snap Shot"
+assert fired?
+assert ammoused? == 1
+assert ammo? man == 49
+assert bullets? == 1
+cmd kill t
+# ---- xo_mag_rifle
+section xo_mag_rifle_mk1
+need cmd arm man xo_mag_rifle_mk1 clip=xo_mag_rifle_mk1_clip
+need cmd spawn ^sebillian.default.leader.default$ alien mark:spot.to as t
+cmd tu t 0
+cmd tu man max
+assert hand? man xo_mag_rifle_mk1
+assert model? man human_xo_mag_rifle_mk1
+assert ammo? man == 50
+fire man t "Snap Shot"
+assert fired?
+assert ammoused? == 1
+assert ammo? man == 49
+assert bullets? == 1
+cmd closeup man
+wait 1
+assert visible? man
+shot xo_mag_rifle
+cmd closeup off
+cmd kill t
+section xo_mag_rifle_mk2
+need cmd arm man xo_mag_rifle_mk2 clip=xo_mag_rifle_mk2_clip
+need cmd spawn ^sebillian.default.leader.default$ alien mark:spot.to as t
+cmd tu t 0
+cmd tu man max
+assert hand? man xo_mag_rifle_mk2
+assert model? man human_xo_mag_rifle_mk2
+assert ammo? man == 60
+fire man t "Snap Shot"
+assert fired?
+assert ammoused? == 1
+assert ammo? man == 59
+assert bullets? == 1
+cmd kill t
+section xo_mag_rifle_mk3
+need cmd arm man xo_mag_rifle_mk3 clip=xo_mag_rifle_mk3_clip
+need cmd spawn ^sebillian.default.leader.default$ alien mark:spot.to as t
+cmd tu t 0
+cmd tu man max
+assert hand? man xo_mag_rifle_mk3
+assert model? man human_xo_mag_rifle_mk3
+assert ammo? man == 60
+fire man t "Snap Shot"
+assert fired?
+assert ammoused? == 1
+assert ammo? man == 59
+assert bullets? == 1
+cmd kill t
+# ---- xo_pulse_rifle
+section xo_pulse_rifle_mk1
+need cmd arm man xo_pulse_rifle_mk1 clip=xo_pulse_rifle_mk1_clip
+need cmd spawn ^sebillian.default.leader.default$ alien mark:spot.to as t
+cmd tu t 0
+cmd tu man max
+assert hand? man xo_pulse_rifle_mk1
+assert model? man human_xo_pulse_rifle_mk1
+assert ammo? man == 50
+fire man t "Snap Shot"
+assert fired?
+assert ammoused? == 1
+assert ammo? man == 49
+assert bullets? == 1
+cmd closeup man
+wait 1
+assert visible? man
+shot xo_pulse_rifle
+cmd closeup off
+cmd kill t
+section xo_pulse_rifle_mk2
+need cmd arm man xo_pulse_rifle_mk2 clip=xo_pulse_rifle_mk2_clip
+need cmd spawn ^sebillian.default.leader.default$ alien mark:spot.to as t
+cmd tu t 0
+cmd tu man max
+assert hand? man xo_pulse_rifle_mk2
+assert model? man human_xo_pulse_rifle_mk2
+assert ammo? man == 80
+fire man t "Snap Shot"
+assert fired?
+assert ammoused? == 1
+assert ammo? man == 79
+assert bullets? == 1
+cmd kill t
+section xo_pulse_rifle_mk3
+need cmd arm man xo_pulse_rifle_mk3 clip=xo_pulse_rifle_mk3_clip
+need cmd spawn ^sebillian.default.leader.default$ alien mark:spot.to as t
+cmd tu t 0
+cmd tu man max
+assert hand? man xo_pulse_rifle_mk3
+assert model? man human_xo_pulse_rifle_mk3
+assert ammo? man == 80
+fire man t "Snap Shot"
+assert fired?
+assert ammoused? == 1
+assert ammo? man == 79
+assert bullets? == 1
+cmd kill t
+section end
+assert exceptions? == 0
+assert nofail?
+quit

@@ -1,0 +1,109 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/actor/combatant/mechanical/xenonauts/mechanical.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_tank_hunter",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "xo_tank",
+    "$t": "Rank"
+   },
+   {
+    "$content": "GC-::-item/armour/mechanical/xenonaut/xo_hunter.json",
+    "$t": "DefaultArmour",
+    "$valuetypekey": "ar_Template"
+   },
+   {
+    "Target": "ST-::-loadout_profiles/xo_tank_hunter.json",
+    "$t": "DefaultLoadoutProfile",
+    "$valuetype": "Xenonauts.Strategy.Components.ReferencedDefaultLoadoutProfileStrategy"
+   },
+   {
+    "XO_HUNTER": 0,
+    "$t": "KeyedCounter"
+   },
+   {
+    "$content": "Hunter-{XO_HUNTER}",
+    "$t": "NameFormatter"
+   },
+   {
+    "$content": [
+     "ST-::-ui/portraits/character/xo_hunter^head.png"
+    ],
+    "$t": "PortraitLayers"
+   },
+   {
+    "Dead": {
+     "$content": "GC-::-item/corpse/corpse_xo_tank_hunter.json",
+     "$t": "ar_Template"
+    },
+    "Unconscious": {
+     "$content": "GC-::-item/corpse/corpse_xo_tank_hunter.json",
+     "$t": "ar_Template"
+    },
+    "$t": "RecoveredBody"
+   },
+   {
+    "_min": 55.0,
+    "_val": 55.0,
+    "_max": 55.0,
+    "$t": "Accuracy"
+   },
+   {
+    "_min": 100.0,
+    "_val": 100.0,
+    "_max": 100.0,
+    "$t": "Bravery"
+   },
+   {
+    "_min": 120.0,
+    "_val": 120.0,
+    "_max": 120.0,
+    "$t": "HitPoints"
+   },
+   {
+    "_min": 60.0,
+    "_val": 60.0,
+    "_max": 60.0,
+    "$t": "Reflexes"
+   },
+   {
+    "_min": 100.0,
+    "_val": 100.0,
+    "_max": 100.0,
+    "$t": "Strength"
+   },
+   {
+    "_min": 100.0,
+    "_val": 100.0,
+    "_max": 100.0,
+    "$t": "TimeUnits"
+   },
+   {
+    "$content": 5000.0,
+    "$t": "Expense"
+   },
+   {
+    "$content": 43000.0,
+    "$t": "SellPrice"
+   },
+   {
+    "$content": 2092.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "Transferable,Sellable,Unique",
+    "$t": "SItemMeta"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

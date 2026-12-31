@@ -1,0 +1,109 @@
+# A campaign saved with slice 1 goes on with the release candidate: it opens, one project of each later slice can be finished, a workshop project can be paid and built, a mission can be played
+# Mod: the release candidate, --profile old1 --keep-saves, after m1_1_save with xo_overhaul
+# Before a project is finished by force its own gates are opened (the projects and finds it asks for), and it must be open: force itself asks for nothing.
+must load m1_old
+wait strategy 60
+cmd mods
+cmd nogameover
+assert exceptions? == 0
+assert project? research/xo_division_tech done
+# only for a save of 1.0.0, which had no pages: they come as read. In a save of 2.0.0 the page is there and unread, this line and 'nofail' at the end fail (2026-12-24)
+assert xo_page? xo_division_tech read
+days 1
+assert !project? research/xo_field_webbing done
+cmd evidence item/corpse/corpse_cleaner_soldier
+wait 0.5
+assert project? research/xo_field_webbing open
+cmd project.force research/xo_field_webbing
+wait 0.5
+assert project? research/xo_field_webbing done
+assert !project? research/xo_trauma_kit done
+cmd project.force research/xo_autopsy_secton_warden
+cmd project.force research/xo_armour_jackal
+cmd evidence item/corpse/captured_secton
+wait 0.5
+assert project? research/xo_trauma_kit open
+cmd project.force research/xo_trauma_kit
+wait 0.5
+assert project? research/xo_trauma_kit done
+assert !project? research/xo_droid_mk1 done
+cmd project.force research/xo_control_hub
+cmd project.force research/xo_mag_tech_advanced
+cmd evidence item/corpse/corpse_andron
+wait 0.5
+assert project? research/xo_droid_mk1 open
+cmd project.force research/xo_droid_mk1
+wait 0.5
+assert project? research/xo_droid_mk1 done
+assert !project? research/xo_antimatter_tech done
+cmd project.force research/xo_rail_tech
+cmd project.force research/xo_sonic_tech
+cmd project.force research/xo_fusion_reactor
+cmd evidence item/weapon/alien_dark_weapon item/datacore_harvester item/alloys_ultradense
+wait 0.5
+assert project? research/xo_antimatter_tech open
+cmd project.force research/xo_antimatter_tech
+wait 0.5
+assert project? research/xo_antimatter_tech done
+assert !project? research/xo_apc_mastiff done
+cmd project.force research/xo_tank_hunter
+cmd project.force research/xo_alloy_fabrication
+cmd evidence item/datacore_destroyer item/corpse/corpse_servitor
+wait 0.5
+assert project? research/xo_apc_mastiff open
+cmd project.force research/xo_apc_mastiff
+wait 0.5
+assert project? research/xo_apc_mastiff done
+assert !project? research/xo_air_corsair done
+cmd project.force research/xo_hardpoint_airframes
+cmd project.force research/xo_escort_doctrine
+cmd evidence item/datacore_fighter item/datacore_defender
+wait 0.5
+assert project? research/xo_air_corsair open
+cmd project.force research/xo_air_corsair
+wait 0.5
+assert project? research/xo_air_corsair done
+assert !project? research/xo_fs_artillery done
+cmd project.force research/xo_suppression_study
+cmd project.force research/xo_signal_intercept
+cmd project.force research/xo_terror_afteraction
+cmd evidence item/alien_signal_beacon item/datacore_destroyer
+wait 0.5
+assert project? research/xo_fs_artillery open
+cmd project.force research/xo_fs_artillery
+wait 0.5
+assert project? research/xo_fs_artillery done
+assert !project? research/xo_singularity_weapons done
+cmd project.force research/xo_int_leader_sebillian
+cmd project.force research/xo_singularity_harness
+cmd project.force research/xo_antimatter_tech_advanced
+cmd evidence item/alien_singularity_core item/datacore_battleship
+wait 0.5
+assert project? research/xo_singularity_weapons open
+cmd project.force research/xo_singularity_weapons
+wait 0.5
+assert project? research/xo_singularity_weapons done
+assert projects.art? /xo_
+cmd give alloys 200
+cmd give alenium 200
+cmd cash 5000000
+must cmd project.start engineering/xo_marker_artillery
+wait 0.5
+cmd research
+days 0.25
+assert store? xo_marker_artillery >= 1
+days 5
+save m1_new
+load m1_new
+wait strategy 60
+assert project? research/xo_fs_artillery done
+must mission next
+assert count? soldier >= 12
+cmd units
+wait 1
+shot mission_old_campaign
+endturn 1
+win
+wait strategy 60
+days 5
+assert nofail?

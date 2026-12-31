@@ -1,0 +1,39 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/items/weapon_primary.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_rail_sniper_mk3",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Rail Sniper Rifle MK3",
+    "$t": "Name"
+   },
+   {
+    "$content": 1164.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": 188000.0,
+    "$t": "SellPrice"
+   },
+   {
+    "$content": 23500.0,
+    "$t": "SellPriceTransactionDelta"
+   },
+   {
+    "$content": "ST-::-item/ammo/xo_rail_sniper_mk3_clip.json",
+    "$valuetypekey": "ar_Template",
+    "$t": "DefaultAmmo"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

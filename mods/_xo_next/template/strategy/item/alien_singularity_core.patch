@@ -1,0 +1,27 @@
+{
+ "$version": 1,
+ "target": "template/strategy/item/alien_singularity_core.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/Parent/$content",
+   "value": "ST-::-masters/items/alien_component_sellable.json"
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "$content": "The heart of a Battleship. Every AntiMatter MK4 weapon, the Paragon Armour and each of our singularity projects use one up, so do not sell it without need.",
+    "$t": "Description"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "$content": "ExcludeFromArmory,Transferable,Sellable",
+    "$t": "SItemMeta"
+   }
+  }
+ ]
+}

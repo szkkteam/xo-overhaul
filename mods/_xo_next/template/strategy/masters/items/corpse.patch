@@ -1,0 +1,36 @@
+{
+ "$version": 1,
+ "target": "template/strategy/masters/items/corpse.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Weight>/_min",
+   "value": 1.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Weight>/_val",
+   "value": 1.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Weight>/_max",
+   "value": 1.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Weight>/_min",
+   "value": 0.2
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Weight>/_val",
+   "value": 0.2
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Weight>/_max",
+   "value": 0.2
+  }
+ ]
+}

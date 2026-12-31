@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_droid_mk2",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Combat Droid MK2",
+    "$t": "Name"
+   },
+   {
+    "$content": "The second droid has an alloy shell and carries a Gauss machinegun. An officer's account of how his machines are drilled helped more than any blueprint, and the workshop can now build better guns for the first model too. It is still a machine, so keep it away from electroshock and Wave guns.\n\nUnlocks: Combat Droid MK2, Droid Gauss Machinegun and Droid Laser Machinegun",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_droid_mk2.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_droid_mk2.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 255.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_xenonaut_vehicles.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

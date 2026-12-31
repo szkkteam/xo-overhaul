@@ -1,0 +1,24 @@
+{
+ "xo_striketest": [
+  "groundcombat/ui/item/weapon/alien_beacon.png",
+  "groundcombat/ui/item/weapon/alien_grenade_acid.png",
+  "groundcombat/ui/item/weapon/alien_grenade_blood.png",
+  "groundcombat/ui/item/weapon/alien_grenade_smoke.png",
+  "groundcombat/ui/item/weapon/xo_grenade_chem.png",
+  "groundcombat/ui/item/weapon/xo_grenade_smoke_dense.png",
+  "groundcombat/ui/item/weapon/xo_grenade_smoke_thermal.png",
+  "groundcombat/ui/item/ammo/xo_hevy_emp.png",
+  "groundcombat/ui/item/ammo/xo_hevy_smoke_dense.png",
+  "groundcombat/ui/item/weapon/xo_marker_artillery.png",
+  "groundcombat/ui/item/weapon/xo_marker_battery.png",
+  "groundcombat/ui/item/weapon/xo_marker_bomb.png",
+  "groundcombat/ui/item/weapon/xo_marker_strafe.png",
+  "groundcombat/ui/item/weapon/xo_rally.png",
+  "groundcombat/ui/item/weapon/vehicle/xo_vehicle_mortar.png",
+  "groundcombat/ui/item/weapon/vehicle/xo_vehicle_mortar_mask.png",
+  "groundcombat/ui/item/weapon/vehicle/xo_vehicle_rocket_chem.png",
+  "groundcombat/ui/item/weapon/vehicle/xo_vehicle_rocket_chem_mask.png",
+  "groundcombat/ui/item/weapon/vehicle/xo_vehicle_rocket_emp.png",
+  "groundcombat/ui/item/weapon/vehicle/xo_vehicle_rocket_emp_mask.png"
+ ]
+}

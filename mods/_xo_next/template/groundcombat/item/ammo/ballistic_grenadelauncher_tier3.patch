@@ -1,0 +1,20 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/ammo/ballistic_grenadelauncher_tier3.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<LocalizableGUID>/$content/0/GUID",
+   "value": "1d56c711-6293-425e-8e6e-c83e051ce15c"
+  },
+  {
+   "op": "remove",
+   "path": "/_components/<LocalizableGUID>/$content/0"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Name>/$content",
+   "value": "HEVY Plasma Rounds"
+  }
+ ]
+}

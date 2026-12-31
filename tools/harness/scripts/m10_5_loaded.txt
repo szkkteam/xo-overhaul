@@ -1,0 +1,297 @@
+# The open points of m10_3 after its run on 10y: after saving and loading in the mission the drawback of Night Eyes (accuracy and hit chance), the Closed Mind against the Psion Master with a control man, Regeneration and Eternal Flesh with numbers below the wound caps
+# Mod: _xo_slice10y or later. Needs --dll tools/harness/next11/XoAutoTest.dll. About 5 minutes.
+# Everything else about mutations in battle: m10_3.
+# The men get equal values before the injection (mut.same) and equal armour and guns in the mission: `plain` is each of them as he was before his serum. `plain` stays unhurt; `hurt` is the wounded man without a serum.
+# No turn ends while an enemy lives: `freeze` takes time units and mind control costs none, so the frozen Psion Master took `plain` in the first alien turn on 24.12.
+# Mod fault or script fault: "a window is open already", "page is not open", "N buttons match", "no two free tiles", "no spot found" and every failed must/need are the script or the scene. A failed assert mut.* after a click that is logged as "takes it with PortraitClick" is the mod.
+# needs: strategy
+policy dialogs none
+wait 3
+wait strategy
+cmd dialog.clear
+wait 3
+cmd dialog.clear
+wait 3
+cmd dialog.clear
+wait 3
+must assert dialog? none
+must cmd seat *
+# the first seat carries a shield: he gets no part here
+must cmd man bearer next
+must cmd man regen next
+must cmd man flesh next
+must cmd man eyes next
+must cmd man outline next
+must cmd man closed next
+must cmd man plain next
+must cmd man hurt next
+must cmd mut.same hurt plain
+must cmd mut.same regen plain
+must cmd mut.same flesh plain
+must cmd mut.same eyes plain
+must cmd mut.same outline plain
+must cmd mut.same closed plain
+cmd clock stop
+must cmd project.force research/xo_surgery_suite
+wait 1
+cmd mut.note *
+cmd screen GeoscapeMain
+wait 1
+cmd soldier regen
+wait 2
+must cmd give ^item/xo_serum_regeneration(\.|$) 1
+cmd mut.click regen
+until 10 dialog? regen "<b>Regeneration</b>"
+wait 1
+cmd mut.pick "^Yes, inject$"
+until 10 history? regen xo.mut.regeneration == 1
+wait 1
+assert store? xo_serum_regeneration == 0
+cmd screen GeoscapeMain
+wait 1
+cmd soldier flesh
+wait 2
+must cmd give ^item/xo_serum_eternal_flesh(\.|$) 1
+cmd mut.click flesh
+until 10 dialog? flesh "<b>Eternal Flesh</b>"
+wait 1
+cmd mut.pick "^Yes, inject$"
+until 10 history? flesh xo.mut.eternal_flesh == 1
+wait 1
+assert store? xo_serum_eternal_flesh == 0
+cmd screen GeoscapeMain
+wait 1
+cmd soldier eyes
+wait 2
+must cmd give ^item/xo_serum_night_eyes(\.|$) 1
+cmd mut.click eyes
+until 10 dialog? eyes "<b>Night Eyes</b>"
+wait 1
+cmd mut.pick "^Yes, inject$"
+until 10 history? eyes xo.mut.night_eyes == 1
+wait 1
+assert store? xo_serum_night_eyes == 0
+cmd screen GeoscapeMain
+wait 1
+cmd soldier outline
+wait 2
+must cmd give ^item/xo_serum_blurred_outline(\.|$) 1
+cmd mut.click outline
+until 10 dialog? outline "<b>Blurred Outline</b>"
+wait 1
+cmd mut.pick "^Yes, inject$"
+until 10 history? outline xo.mut.blurred_outline == 1
+wait 1
+assert store? xo_serum_blurred_outline == 0
+cmd screen GeoscapeMain
+wait 1
+cmd soldier closed
+wait 2
+must cmd give ^item/xo_serum_closed_mind(\.|$) 1
+cmd mut.click closed
+until 10 dialog? closed "<b>Closed Mind</b>"
+wait 1
+cmd mut.pick "^Yes, inject$"
+until 10 history? closed xo.mut.closed_mind == 1
+wait 1
+assert store? xo_serum_closed_mind == 0
+cmd screen GeoscapeMain
+wait 1
+must cmd mut.heal regen
+must cmd mut.heal flesh
+must cmd mut.heal eyes
+must cmd mut.heal outline
+must cmd mut.heal closed
+wait 1
+must assert mut.has? regen regeneration
+must assert mut.seated? regen
+must assert mut.has? flesh eternal_flesh
+must assert mut.seated? flesh
+must assert mut.has? eyes night_eyes
+must assert mut.seated? eyes
+must assert mut.has? outline blurred_outline
+must assert mut.seated? outline
+must assert mut.has? closed closed_mind
+must assert mut.seated? closed
+must assert mut.has? plain none
+must assert mut.seated? plain
+must assert mut.has? hurt none
+must assert mut.seated? hurt
+
+# ---- the mission
+policy dialogs cancel
+cmd nogameover
+cmd daylight day
+cmd landscape farm
+must mission ambush/ambush.tier1
+must cmd nowin on
+must cmd men
+cmd tu alien:* 0
+cmd kill local:*
+cmd kill alien:*
+wait 3
+must cmd wear regen tactical
+must cmd strip regen
+must cmd arm regen ballistic_rifle clip=ballistic_rifle
+must cmd wear flesh tactical
+must cmd strip flesh
+must cmd arm flesh ballistic_rifle clip=ballistic_rifle
+must cmd wear eyes tactical
+must cmd strip eyes
+must cmd arm eyes ballistic_rifle clip=ballistic_rifle
+must cmd wear outline tactical
+must cmd strip outline
+must cmd arm outline ballistic_rifle clip=ballistic_rifle
+must cmd wear closed tactical
+must cmd strip closed
+must cmd arm closed ballistic_rifle clip=ballistic_rifle
+must cmd wear plain tactical
+must cmd strip plain
+must cmd arm plain ballistic_rifle clip=ballistic_rifle
+must cmd wear hurt tactical
+must cmd strip hurt
+must cmd arm hurt ballistic_rifle clip=ballistic_rifle
+wait 1
+# marks first: they stay over the save. S.far lies beyond the sight of plain and within that of Compound Eyes (+2)
+cmd mut.sightspot S plain 2
+cmd lane L plain 12
+cmd lane C plain 3
+
+section first_values
+assert mut.has? plain none
+assert mut.has? hurt none
+assert mut.has? regen regeneration
+assert mut.has? flesh eternal_flesh
+assert mut.has? eyes night_eyes
+assert mut.has? outline blurred_outline
+assert mut.has? closed closed_mind
+assert mut.over? eyes plain vision == 3
+assert mut.over? regen plain vision == 0
+assert mut.over? eyes plain accuracy == -5
+assert mut.over? regen plain carry < 0
+assert mut.over? outline plain defence == 10
+
+section first_regeneration
+cmd hp regen 20
+cmd hp flesh 8
+cmd hp hurt 20
+wait 0.5
+need assert hp? regen == 20
+need assert hp? flesh == 8
+need assert hp? hurt == 20
+need endturn 1 200
+assert hp? regen == 25
+assert hp? flesh == 18
+assert hp? hurt == 20
+
+# ---- the enemies come only now, after the turn that was ended
+section enemies
+must cmd spawn ^sebillian.default.leader.default$ alien far:plain:20 as target
+must cmd spawn psyon/default/general/default alien far:plain:16 as master loadout=^psyon.default.general.default$
+cmd freeze target
+cmd freeze master
+cmd tu alien:* 0
+wait 1
+
+section first_mind_control
+need cmd put master mark:C.to
+need cmd put plain mark:C.from
+cmd face master plain
+cmd face plain master
+wait 1
+need assert cancontrol? master plain
+need cmd put plain mark:C.side
+need cmd put closed mark:C.from
+cmd face master closed
+cmd face closed master
+wait 1
+assert !cancontrol? master closed
+cmd put closed mark:C.side2
+
+# ---- saved and loaded in the mission, in the same turn: nobody has shot, nobody is controlled
+section load
+must assert side? plain soldier
+save m10_open
+must load m10_open
+wait gc 60
+must cmd nowin on
+must cmd men
+cmd freeze target
+cmd freeze master
+wait 1
+must assert side? plain soldier
+assert hp? regen == 25
+assert hp? flesh == 18
+assert hp? hurt == 20
+
+section loaded_values
+assert mut.has? plain none
+assert mut.has? hurt none
+assert mut.has? regen regeneration
+assert mut.has? flesh eternal_flesh
+assert mut.has? eyes night_eyes
+assert mut.has? outline blurred_outline
+assert mut.has? closed closed_mind
+assert mut.over? eyes plain vision == 3
+assert mut.over? regen plain vision == 0
+assert mut.over? eyes plain accuracy == -5
+assert mut.over? regen hurt carry < 0
+assert mut.over? outline plain defence == 10
+
+section loaded_hit_chance
+need cmd put plain mark:L.from
+need cmd put outline mark:L.to
+cmd face plain outline
+wait 0.5
+cmd mut.aim at_outline plain outline
+need cmd put outline mark:L.side
+need cmd put closed mark:L.to
+wait 0.5
+cmd mut.aim at_other plain closed
+assert mut.aimed? at_outline at_other < 0
+need cmd put plain mark:L.side2
+need cmd put eyes mark:L.from
+cmd face eyes closed
+wait 0.5
+cmd mut.aim by_eyes eyes closed
+assert mut.aimed? by_eyes at_other < 0
+cmd put eyes far:mark:L.from:14
+cmd put closed far:mark:L.to:14
+
+section loaded_mind_control
+need cmd put master mark:C.to
+need cmd put plain mark:C.from
+cmd face master plain
+cmd face plain master
+wait 1
+need assert cancontrol? master plain
+need cmd put plain mark:C.side
+need cmd put closed mark:C.from
+cmd face master closed
+cmd face closed master
+wait 1
+assert !cancontrol? master closed
+cmd put closed mark:C.side2
+
+section enemies_gone
+cmd kill target
+cmd kill master
+wait 3
+
+section loaded_regeneration
+need assert hp? regen == 25
+need assert hp? flesh == 18
+need assert hp? hurt == 20
+need endturn 1 200
+assert hp? regen == 30
+assert hp? flesh == 28
+assert hp? hurt == 20
+# never above the health he can still have
+cmd mut.hurt regen 2
+cmd mut.hurt flesh 2
+cmd mut.hurt hurt 2
+need endturn 1 200
+assert mut.full? regen
+assert mut.full? flesh
+assert !mut.full? hurt
+assert nofail?

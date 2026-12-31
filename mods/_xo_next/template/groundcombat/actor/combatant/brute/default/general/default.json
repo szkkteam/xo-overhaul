@@ -1,0 +1,61 @@
+{
+  "version": "0.1.0",
+  "asset": {
+    "Parent": {
+      "$content": "GC-::-masters/actor/combatant/brute/brute.json",
+      "$t": "ar_Template"
+    },
+    "Name": "default",
+    "_components": [
+      {
+        "$content": [],
+        "$t": "LocalizableGUID"
+      },
+      {
+        "$content": "Praetor",
+        "$t": "Name"
+      },
+      {
+        "$content": "general",
+        "$t": "Rank"
+      },
+      {
+        "_min": 0.0,
+        "_val": 320.0,
+        "_max": 320.0,
+        "$t": "HitPoints"
+      },
+      {
+        "_min": 0.0,
+        "_val": 45.0,
+        "_max": 3.402823e+38,
+        "$t": "Accuracy"
+      },
+      {
+        "_min": 0.0,
+        "_val": 100.0,
+        "_max": 100.0,
+        "$t": "Bravery"
+      },
+      {
+        "Dead": {
+          "$content": "GC-::-item/corpse/corpse_xo_praetor.json",
+          "$t": "ar_Template"
+        },
+        "Unconscious": {
+          "$content": "GC-::-item/corpse/captured_xo_praetor.json",
+          "$t": "ar_Template"
+        },
+        "$t": "RecoveredBody"
+      },
+      {
+        "$content": [
+          "Common.Validation.TemplateValidators.PrototypeComponentValidator"
+        ],
+        "$t": "IgnoredValidators"
+      }
+    ],
+    "$t": "4"
+  },
+  "$t": "15"
+}

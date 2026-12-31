@@ -1,0 +1,137 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-masters/item/alien_grenade.json",
+   "$t": "ar_Template"
+  },
+  "Name": "alien_grenade_smoke",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Alien Smoke Grenade",
+    "$t": "Name"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/alien_grenade_smoke.png",
+    "$t": "Portrait"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 3.402823e+38,
+    "$t": "Damage"
+   },
+   {
+    "Range": 3.0,
+    "Force": 500.0,
+    "NonDestructive": true,
+    "SpawnOnExplosion": [
+     {
+      "Chance": 100,
+      "Quantity": {
+       "Value": 0,
+       "IsSet": false
+      },
+      "Template": {
+       "$content": "GC-::-blueprints/common/common/simple/effect/environmental/xo_smoke_dense.json",
+       "$t": "ar_Template"
+      },
+      "SpawnStyles": {
+       "Value": [
+        "SpawnAsGas",
+        "CanSpawnOnImpassableWater",
+        "CanSpawnInMidAir"
+       ],
+       "IsSet": true
+      },
+      "AIWorth": 25.0
+     }
+    ],
+    "$t": "DamageVector",
+    "$valuetype": "Xenonauts.GroundCombat.Components.DamageVectorComponent+ExplosionVector"
+   },
+   {
+    "value": "GC-::-item/weapon/alien_grenade_gas.prefab",
+    "addColliders": false,
+    "dontInstantiate": true,
+    "pool": false,
+    "$t": "Prototype"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/alloys.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     },
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/weapon/alien_grenade_smoke.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   },
+   {
+    "$content": "alien_grenade_gas",
+    "$t": "WeaponID"
+   },
+   {
+    "$content": "CannotBeActive,NonDestructiveExplosion",
+    "$t": "GCItemMeta"
+   },
+   {
+    "$content": "gas",
+    "$t": "DamageType"
+   },
+   {
+    "$content": "An alien grenade that leaves a cloud. Targets stay visible, but shots hit less often: x0.6 through one tile, x0.2 through two, x0 through three. Unlike ordinary smoke, it does not stun our own men. A new cloud replaces a weaker one.",
+    "$t": "Description"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

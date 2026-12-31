@@ -1,0 +1,131 @@
+# Slice 10: the plan FallBack, forced. In the night of 2026-12-24 no fight chose it: most groups were two or three aliens, and the last one of a pair is no group any more.
+# When it fits (Planner.Fitting): as many members lost as are left ("half lost"), or the leader dead and two or more left ("leader lost"). It lasts three rounds, then it is forgotten.
+# Six sebillians 12 tiles from three men in a free line. Round 1 without a plan, so that the group is remembered; then half of them die, or the leader.
+# Read "[xo] tactics" (FallBack, Runner, "(no way out)"), "[xo] TURN INFO aliens to the nearest of ours" (before and after), "idle aliens", and the `units alien` lists (tiles). A Runner without a way out stays and shoots: an order, no fault.
+# The men turn to each alien before `seen?`, so out of sight means behind something or too far, not behind their backs.
+# First run on _xo_slice10y (1.17.17): only one of three left in round 2, whoever had a man within 6 tiles fought on. With 1.17.18 all of them have to leave in the first round of the plan, in both sections.
+# Mod: code 1.17.18 or later. Harness: tools/harness/next11/XoAutoTest.dll. About 7 minutes.
+# needs: strategy
+cmd nogameover
+must cmd xo_module tactics on
+must mission terror/terror.tier0 400
+must cmd nowin on
+cmd daylight day
+cmd kill local:*
+cmd kill alien:*
+cmd xo_squad 3
+wait 5
+cmd name m1 soldier:0
+cmd name m2 soldier:1
+cmd name m3 soldier:2
+cmd hp soldier:* 3000
+must cmd lane L m1 12
+must cmd put m1 mark:L.from
+must cmd put m2 free:m1
+must cmd put m3 free:m1
+must cmd spawn sebillian/default/leader/default alien mark:L.to as a1 loadout=^sebillian.default.leader.default$
+must cmd spawn sebillian/default/soldier/default alien free:a1 as a2 loadout=^sebillian.default.soldier.default$
+must cmd spawn sebillian/default/soldier/default alien free:a1 as a3 loadout=^sebillian.default.soldier.default$
+must cmd spawn sebillian/default/soldier/default alien free:a1 as a4 loadout=^sebillian.default.soldier.default$
+must cmd spawn sebillian/default/soldier/default alien free:a1 as a5 loadout=^sebillian.default.soldier.default$
+must cmd spawn sebillian/default/warrior/default alien free:a1 as a6 loadout=^sebillian.default.warrior.default$
+wait 2
+cmd face m1 a1
+cmd face m2 a1
+cmd face m3 a1
+cmd face a1 m1
+cmd face a2 m1
+cmd face a3 m1
+wait 1
+must assert seen? a1
+cmd xo_tac_trace on
+save s10_fallback
+section half_lost
+must cmd calm alien:*
+must cmd calm soldier:*
+cmd xo_tac_plans fallback
+cmd heal
+cmd tu soldier:* 0
+endturn 1 400
+assert xo_tac? groups == 1
+assert xo_tac_rounds? fallback == 0
+cmd kill a4
+cmd kill a5
+cmd kill a6
+cmd units alien
+cmd units xenonauts
+cmd heal
+cmd tu soldier:* 0
+endturn 1 400
+assert xo_tac_rounds? fallback == 1
+assert xo_tac_roles? runner >= 2
+assert did? a1 move >= 3
+assert did? a2 move >= 3
+assert did? a3 move >= 3
+cmd units alien
+cmd heal
+cmd tu soldier:* 0
+endturn 1 400
+assert xo_tac_rounds? fallback == 2
+cmd units alien
+cmd face m1 a1
+cmd face m2 a1
+cmd face m3 a1
+wait 1
+assert !seen? a1
+cmd face m1 a2
+cmd face m2 a2
+cmd face m3 a2
+wait 1
+assert !seen? a2
+cmd face m1 a3
+cmd face m2 a3
+cmd face m3 a3
+wait 1
+assert !seen? a3
+cmd heal
+cmd tu soldier:* 0
+endturn 1 400
+assert xo_tac_rounds? fallback == 3
+cmd heal
+cmd tu soldier:* 0
+endturn 1 400
+# three rounds and no more: now it is the game's own turn again
+assert xo_tac_rounds? fallback == 0
+cmd units alien
+assert xo_tac? vanilla == 0
+section leader_lost
+must load s10_fallback
+wait gc 60
+must cmd nowin on
+must cmd calm alien:*
+must cmd calm soldier:*
+cmd xo_tac_plans fallback
+cmd heal
+cmd tu soldier:* 0
+endturn 1 400
+assert xo_tac_rounds? fallback == 0
+cmd kill a1
+cmd units alien
+cmd units xenonauts
+cmd heal
+cmd tu soldier:* 0
+endturn 1 400
+assert xo_tac_rounds? fallback == 1
+assert xo_tac_roles? runner >= 3
+assert did? a2 move >= 3
+assert did? a3 move >= 3
+assert did? a4 move >= 3
+assert did? a5 move >= 3
+assert did? a6 move >= 3
+cmd units alien
+cmd heal
+cmd tu soldier:* 0
+endturn 1 400
+assert xo_tac_rounds? fallback == 2
+cmd units alien
+assert xo_tac? vanilla == 0
+cmd nowin off
+win
+wait strategy 240
+assert nofail?

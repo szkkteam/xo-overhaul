@@ -1,0 +1,80 @@
+{
+  "version": "0.1.0",
+  "asset": {
+    "Parent": {
+      "$content": "GC-::-item/weapon/alien_mass_lmg.json",
+      "$t": "ar_Template"
+    },
+    "Name": "xo_walker_cannon",
+    "_components": [
+      {
+        "$content": [],
+        "$t": "LocalizableGUID"
+      },
+      {
+        "$content": "Walker Mass Cannon",
+        "$t": "Name"
+      },
+      {
+        "_min": 0.0,
+        "_val": 78.0,
+        "_max": 3.402823e+38,
+        "$t": "Damage"
+      },
+      {
+        "_min": 0.0,
+        "_val": 28.0,
+        "_max": 100.0,
+        "$t": "ArmourPenetration"
+      },
+      {
+        "_min": 0.0,
+        "_val": 24.0,
+        "_max": 100.0,
+        "$t": "ArmourDestruction"
+      },
+      {
+        "_min": 0.0,
+        "_val": 18.0,
+        "_max": 3.402823e+38,
+        "$t": "EMPDamage"
+      },
+      {
+        "$content": [
+          "xo_walker_clip"
+        ],
+        "$t": "CompatibleAmmo"
+      },
+      {
+        "$content": [
+          {
+            "FireMode": "burst3",
+            "Trajectory": "Straight",
+            "NoMoveAccuracyBonus": {
+              "Value": null,
+              "IsSet": false
+            },
+            "Ik": true,
+            "ConsumesAmmo": true,
+            "Shots": 3,
+            "ShotsDelay": 0.1,
+            "Name": "Cannon Burst",
+            "AbsoluteCostTimeUnits": 29,
+            "PercentageCostTimeUnits": 0.0,
+            "ImportanceScale": 1.0,
+            "Crosshair": "GC-::-ui/crosshairs/crosshair_burst3.prefab",
+            "Accuracy": 44,
+            "Tooltip": {
+              "Value": null,
+              "IsSet": false
+            },
+            "$t": "114"
+          }
+        ],
+        "$t": "GCAbilityDefinitions"
+      }
+    ],
+    "$t": "4"
+  },
+  "$t": "15"
+}

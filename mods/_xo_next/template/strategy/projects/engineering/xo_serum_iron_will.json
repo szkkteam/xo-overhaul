@@ -1,0 +1,139 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/projects/engineering/engineering_duration1.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_serum_iron_will",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 70.0,
+    "$t": "ProgressPoints"
+   },
+   {
+    "$content": "Serum: Iron Will",
+    "$t": "Name"
+   },
+   {
+    "$content": "Produces one serum that changes one soldier for good. He is almost never afraid: +15 Bravery. It takes the site \"Brain\". One mutation per site, two once the Surgery Suite is finished. To inject it, open a soldier of this base and click his portrait. Effect and drawback are shown before you confirm. The injection costs health, so plan it between missions.",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/engineering/xo_serum_iron_will.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Operator": "All",
+      "Number": 0,
+      "selector": {
+       "Player": "xenonauts",
+       "$t": "PlayerSe"
+      },
+      "prerequisites": [
+       {
+        "value": 40000.0,
+        "Variant": "Cost",
+        "$t": "CashPq"
+       }
+      ],
+      "Variant": "Cost",
+      "$t": "ADelegatePq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_autopsy_praetor.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     },
+     {
+      "Operator": "All",
+      "Number": 0,
+      "selector": {
+       "Target": null,
+       "$t": "MyGeoBaseSe"
+      },
+      "prerequisites": [
+       {
+        "Quantity": 1,
+        "Item": {
+         "$content": "ST-::-item/corpse/corpse_xo_praetor.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": true,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Cost",
+        "$t": "ItemsPq"
+       }
+      ],
+      "Variant": "Cost",
+      "$t": "ADelegatePq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "TriggerEffects": {},
+    "EntryEffects": {
+     "Finished": [
+      {
+       "selector": {
+        "Target": null,
+        "$t": "MyGeoBaseSe"
+       },
+       "effects": [
+        {
+         "Quantity": 1.0,
+         "Rounding": "None",
+         "Item": {
+          "$content": "ST-::-item/xo_serum_iron_will.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "DeltaItemEffect"
+        }
+       ],
+       "$t": "ADelegateEffect"
+      }
+     ]
+    },
+    "ExitEffects": {},
+    "Prerequisites": {},
+    "State": "Setup",
+    "$t": "ProjectFSM"
+   },
+   {
+    "$content": [
+     {
+      "$content": "ST-::-sort_categories/project/engineering/soldier_equipment.json",
+      "$t": "ar_Template"
+     }
+    ],
+    "$t": "SortCategoriesReference"
+   },
+   {
+    "$content": 50.0,
+    "$t": "SortOrder"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

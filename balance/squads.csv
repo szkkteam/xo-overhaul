@@ -1,0 +1,16 @@
+id,kind,owner,file,field,vanilla,xo,rule,reason
+skyhawk.crew,dropship,xo_squads,template/strategy/aircraft/profiles/xenonaut/dropship_tier1.json,Crew InventorySlotSize (both InventorySlotsLink blocks),8,16,2x,P3 bigger squads; probe 0.4 tests deployment
+dragonfly.crew,dropship,xo_squads,template/strategy/aircraft/profiles/xenonaut/dropship_tier2.json,Crew InventorySlotSize (both InventorySlotsLink blocks),10,20,2x,P3
+pegasus.crew,dropship,xo_squads,template/strategy/aircraft/profiles/xenonaut/dropship_tier3.json,Crew InventorySlotSize (both InventorySlotsLink blocks),12,24,2x,P3
+alien_crews.quantity,rule,xo_squads,template/**/mission_crews/*.json,crew entry quantity,,,x1.75 ceil min +1,matching enemy numbers; rows per file filled by scouts in Phase 1
+reinforcements.quantity,rule,xo_squads,template/**/reinforcements_*.json,quantity,,,x1.5 ceil,R2: limited by map SpawnPoints
+skyhawk.vehicles,dropship,xo_squads,template/strategy/aircraft/profiles/xenonaut/dropship_tier1.json,StrikeTeamMechanicalMembersLimitPq.Limit,1,16,= seats,Armada rule (user): no vehicle cap below the seat count
+dragonfly.vehicles,dropship,xo_squads,template/strategy/aircraft/profiles/xenonaut/dropship_tier2.json,StrikeTeamMechanicalMembersLimitPq.Limit,2,20,= seats,Armada rule (user): no vehicle cap below the seat count
+pegasus.vehicles,dropship,xo_squads,template/strategy/aircraft/profiles/xenonaut/dropship_tier3.json,StrikeTeamMechanicalMembersLimitPq.Limit,3,24,= seats,Armada rule (user): no vehicle cap below the seat count
+dragonfly.board,dropship,xo_squads,template/strategy/aircraft/profiles/xenonaut/dropship_tier2.json,BoardParams width x depth,5x3,6x5,UI prefab dropship_tier3 (42 cells),"20 seats need 20+ cells; hull cabin holds 15, 5 deploy beside the side door"
+uoo_teleporter.crew,strike_team,xo_squads,template/strategy/strike_teams/uoo_teleporter.json,Crew InventorySlotSize (both blocks) + positions + BoardParams,12,20,5x4 block,"region has 16 tiles; seats outside it stand on free floor in all three maps, our DLL places them first (slice 5; 16 in slices 1-4)"
+uoo_teleporter.vehicles,strike_team,xo_squads,template/strategy/strike_teams/uoo_teleporter.json,StrikeTeamMechanicalMembersLimitPq.Limit,3,20,= seats,Armada rule
+uoo_teleporter_endgame.crew,strike_team,xo_squads,template/strategy/strike_teams/uoo_teleporter_endgame.json,Crew slot in InventoryTemplate + an own TemplateRelationships block,16,24,6x4 block,vanilla takes the seats from the shared master team; that one must stay 16 (slice 5)
+uoo_teleporter_endgame.vehicles,strike_team,xo_squads,template/strategy/strike_teams/uoo_teleporter_endgame.json,StrikeTeamMechanicalMembersLimitPq.Limit,4,24,= seats,Armada rule
+starting.soldiers,roster,xo_squads,template/strategy/actor/combatant/human/xenonauts/starting_pool/soldiers/*.json,files in directory,12,16,+4 files,heavy / sniper / assault / rifleman
+living_quarters.capacity,building,xo_squads,template/strategy/construction/building/living_quarters.json,PersonnelCapacity,10,16,2 start quarters: 24 -> 36,16 soldiers + 10 staff + 3 rescued = 29

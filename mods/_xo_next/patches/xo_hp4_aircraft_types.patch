@@ -1,0 +1,21 @@
+{
+ "$version": 1,
+ "target": "data/common/enums/xenonaut_aircraft_types.json",
+ "operations": [
+  {
+   "op": "add",
+   "path": "/$content/-",
+   "value": "Angel H4"
+  },
+  {
+   "op": "add",
+   "path": "/$content/-",
+   "value": "Phantom H4"
+  },
+  {
+   "op": "add",
+   "path": "/$content/-",
+   "value": "Gemini H4"
+  }
+ ]
+}

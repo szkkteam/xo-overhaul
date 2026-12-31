@@ -1,0 +1,14 @@
+# After xo_liaison terror sites have five or six local soldiers with better guns; before it the zero to two armed civilians of the landscape
+# Mod: needs code 1.12.2 (before that, module locals never acted).
+# needs: strategy
+cmd nogameover
+must mission terror/terror.tier0
+cmd units local
+
+win
+wait strategy 60
+must cmd project.force research/xo_liaison
+wait 1
+must mission terror/terror.tier0
+cmd units local    # their guns stand here
+assert named? "Local Soldier" >= 5

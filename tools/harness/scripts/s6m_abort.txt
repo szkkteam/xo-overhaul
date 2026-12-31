@@ -1,0 +1,136 @@
+# Abort with six riders: the machine far from the dropship = the window says so and all six are missing; the machine in the dropship, with most tiles beside him outside of it = all six come home. Before that: not through a wall, and the inventory of a rider does not open. Mod: _xo_next alone (code 1.9.1)
+# Ends by the event of the abort window's own button, so the game itself recovers by its extraction area.
+# needs: strategy
+cmd nogameover
+must mission terror/terror.tier0
+must cmd nowin on
+cmd reveal
+cmd tu alien:* 0
+cmd name one soldier:0
+cmd name two soldier:1
+cmd name three soldier:2
+cmd name four soldier:3
+cmd name five soldier:4
+cmd name six soldier:5
+must cmd mark spot free:one:5
+must cmd spawn mechanical^xenonaut^default^xo_apc_mastiff soldier mark:spot as apc
+wait 1
+# a wall between them: grey
+cmd xo_walled one apc
+wait 1
+assert xo_button? in off
+cmd focus one
+wait 1
+shot wall_between
+# somewhere in the open, all six in
+cmd xo_park apc outside
+wait 1
+cmd xo_beside one apc
+wait 1
+assert xo_button? in on
+cmd xo_press in
+wait 1
+cmd xo_beside two apc
+wait 1
+# the number key of a rider while the inventory of another is open: a machine has none, so it closes instead of showing his
+cmd xo_bag two
+wait 1
+assert xo_bag? two
+cmd xo_bag one
+wait 1
+assert xo_bag? no
+cmd select two
+wait 1
+cmd xo_press in
+wait 1
+cmd xo_beside three apc
+wait 1
+cmd xo_press in
+wait 1
+cmd xo_beside four apc
+wait 1
+cmd xo_press in
+wait 1
+cmd xo_beside five apc
+wait 1
+cmd xo_press in
+wait 1
+cmd xo_beside six apc
+wait 1
+cmd xo_press in
+wait 1
+must assert xo_seats? apc == 6
+# what the abort window counts: in the dropship safe, outside lost
+cmd xo_park apc ship
+wait 1
+assert xo_safe? apc
+assert xo_safe? one
+assert xo_safe? six
+cmd xo_park apc outside
+wait 1
+assert !xo_safe? apc
+assert !xo_safe? one
+assert !xo_safe? six
+assert xo_seats? apc == 6
+cmd xo_abort
+wait strategy
+assert missions? == 1
+assert xo_missing? == 6
+assert xo_home? == 0
+# the same in the dropship; who stepped aside for the machine is gone, so new people
+cmd hire soldier 8
+wait 1
+must mission terror/terror.tier0
+must cmd nowin on
+cmd reveal
+cmd tu alien:* 0
+cmd name one soldier:0
+cmd name two soldier:1
+cmd name three soldier:2
+cmd name four soldier:3
+cmd name five soldier:4
+cmd name six soldier:5
+must cmd mark spot free:one:5
+must cmd spawn mechanical^xenonaut^default^xo_apc_mastiff soldier mark:spot as apc
+wait 1
+cmd xo_park apc outside
+wait 1
+cmd xo_beside one apc
+wait 1
+cmd xo_press in
+wait 1
+cmd xo_beside two apc
+wait 1
+cmd xo_press in
+wait 1
+cmd xo_beside three apc
+wait 1
+cmd xo_press in
+wait 1
+cmd xo_beside four apc
+wait 1
+cmd xo_press in
+wait 1
+cmd xo_beside five apc
+wait 1
+cmd xo_press in
+wait 1
+cmd xo_beside six apc
+wait 1
+cmd xo_press in
+wait 1
+must assert xo_seats? apc == 6
+cmd xo_park apc ship
+wait 1
+assert xo_safe? one
+assert xo_safe? six
+cmd focus apc
+wait 1
+shot in_the_ship
+cmd xo_abort
+wait strategy
+assert missions? == 2
+assert xo_home? == 6
+assert xo_missing? == 0
+assert nofail?
+quit

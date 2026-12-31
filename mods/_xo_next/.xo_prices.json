@@ -1,0 +1,1781 @@
+{
+ "generator": "tools/xo_prices.py",
+ "files": {
+  "template/strategy/actor/combatant/mechanical/xenonauts/mars.patch": [
+   "mars",
+   "product"
+  ],
+  "template/strategy/actor/combatant/mechanical/xenonauts/sentry.patch": [
+   "sentry",
+   "product"
+  ],
+  "template/strategy/actor/combatant/mechanical/xenonauts/xo_apc_mastiff.json": [
+   "xo_apc_mastiff",
+   "product"
+  ],
+  "template/strategy/actor/combatant/mechanical/xenonauts/xo_droid_mk1.json": [
+   "xo_droid_mk1",
+   "product"
+  ],
+  "template/strategy/actor/combatant/mechanical/xenonauts/xo_mech_spiritwolf.json": [
+   "xo_mech_spiritwolf",
+   "product"
+  ],
+  "template/strategy/actor/combatant/mechanical/xenonauts/xo_mech_timberwolf.json": [
+   "xo_mech_timberwolf",
+   "product"
+  ],
+  "template/strategy/actor/combatant/mechanical/xenonauts/xo_mech_ursa.json": [
+   "xo_mech_ursa",
+   "product"
+  ],
+  "template/strategy/actor/combatant/mechanical/xenonauts/xo_tank_hunter.json": [
+   "xo_tank_hunter",
+   "product"
+  ],
+  "template/strategy/actor/combatant/mechanical/xenonauts/xo_tank_scimitar.json": [
+   "xo_tank_scimitar",
+   "product"
+  ],
+  "template/strategy/actor/combatant/mechanical/xenonauts/xo_tank_siege.json": [
+   "xo_tank_siege",
+   "product"
+  ],
+  "template/strategy/item/armour/human/xenonaut/xo_alphawolf.json": [
+   "xo_alphawolf",
+   "product"
+  ],
+  "template/strategy/item/armour/human/xenonaut/xo_buzzard.json": [
+   "xo_buzzard",
+   "product"
+  ],
+  "template/strategy/item/armour/human/xenonaut/xo_devastator.json": [
+   "xo_devastator",
+   "product"
+  ],
+  "template/strategy/item/armour/human/xenonaut/xo_direwolf.json": [
+   "xo_direwolf",
+   "product"
+  ],
+  "template/strategy/item/armour/human/xenonaut/xo_fox.json": [
+   "xo_fox",
+   "product"
+  ],
+  "template/strategy/item/armour/human/xenonaut/xo_jackal.json": [
+   "xo_jackal",
+   "product"
+  ],
+  "template/strategy/item/armour/human/xenonaut/xo_paragon.json": [
+   "xo_paragon",
+   "product"
+  ],
+  "template/strategy/item/armour/human/xenonaut/xo_ripper.json": [
+   "xo_ripper",
+   "product"
+  ],
+  "template/strategy/item/armour/human/xenonaut/xo_sentinel.json": [
+   "xo_sentinel",
+   "product"
+  ],
+  "template/strategy/item/armour/human/xenonaut/xo_warder.json": [
+   "xo_warder",
+   "product"
+  ],
+  "template/strategy/item/armour/mechanical/xenonaut/xo_ursa_plate_full.json": [
+   "xo_ursa_plate_full",
+   "product"
+  ],
+  "template/strategy/item/weapon/ballistic_lmg_v2.patch": [
+   "ballistic_lmg_v2",
+   "product"
+  ],
+  "template/strategy/item/weapon/ballistic_pistol_v2.patch": [
+   "ballistic_pistol_v2",
+   "product"
+  ],
+  "template/strategy/item/weapon/ballistic_rifle_v2.patch": [
+   "ballistic_rifle_v2",
+   "product"
+  ],
+  "template/strategy/item/weapon/ballistic_shotgun_v2.patch": [
+   "ballistic_shotgun_v2",
+   "product"
+  ],
+  "template/strategy/item/weapon/ballistic_sniper_v2.patch": [
+   "ballistic_sniper_v2",
+   "product"
+  ],
+  "template/strategy/item/weapon/gauss_lmg.patch": [
+   "gauss_lmg",
+   "product"
+  ],
+  "template/strategy/item/weapon/gauss_lmg_v2.patch": [
+   "gauss_lmg_v2",
+   "product"
+  ],
+  "template/strategy/item/weapon/gauss_pistol.patch": [
+   "gauss_pistol",
+   "product"
+  ],
+  "template/strategy/item/weapon/gauss_pistol_v2.patch": [
+   "gauss_pistol_v2",
+   "product"
+  ],
+  "template/strategy/item/weapon/gauss_rifle.patch": [
+   "gauss_rifle",
+   "product"
+  ],
+  "template/strategy/item/weapon/gauss_rifle_v2.patch": [
+   "gauss_rifle_v2",
+   "product"
+  ],
+  "template/strategy/item/weapon/gauss_shotgun.patch": [
+   "gauss_shotgun",
+   "product"
+  ],
+  "template/strategy/item/weapon/gauss_shotgun_v2.patch": [
+   "gauss_shotgun_v2",
+   "product"
+  ],
+  "template/strategy/item/weapon/gauss_sniper.patch": [
+   "gauss_sniper",
+   "product"
+  ],
+  "template/strategy/item/weapon/gauss_sniper_v2.patch": [
+   "gauss_sniper_v2",
+   "product"
+  ],
+  "template/strategy/item/weapon/laser_lmg.patch": [
+   "laser_lmg",
+   "product"
+  ],
+  "template/strategy/item/weapon/laser_lmg_v2.patch": [
+   "laser_lmg_v2",
+   "product"
+  ],
+  "template/strategy/item/weapon/laser_pistol.patch": [
+   "laser_pistol",
+   "product"
+  ],
+  "template/strategy/item/weapon/laser_pistol_v2.patch": [
+   "laser_pistol_v2",
+   "product"
+  ],
+  "template/strategy/item/weapon/laser_rifle.patch": [
+   "laser_rifle",
+   "product"
+  ],
+  "template/strategy/item/weapon/laser_rifle_v2.patch": [
+   "laser_rifle_v2",
+   "product"
+  ],
+  "template/strategy/item/weapon/laser_shotgun.patch": [
+   "laser_shotgun",
+   "product"
+  ],
+  "template/strategy/item/weapon/laser_shotgun_v2.patch": [
+   "laser_shotgun_v2",
+   "product"
+  ],
+  "template/strategy/item/weapon/laser_sniper.patch": [
+   "laser_sniper",
+   "product"
+  ],
+  "template/strategy/item/weapon/laser_sniper_v2.patch": [
+   "laser_sniper_v2",
+   "product"
+  ],
+  "template/strategy/item/weapon/plasma_lmg.patch": [
+   "plasma_lmg",
+   "product"
+  ],
+  "template/strategy/item/weapon/plasma_lmg_v2.patch": [
+   "plasma_lmg_v2",
+   "product"
+  ],
+  "template/strategy/item/weapon/plasma_pistol.patch": [
+   "plasma_pistol",
+   "product"
+  ],
+  "template/strategy/item/weapon/plasma_pistol_v2.patch": [
+   "plasma_pistol_v2",
+   "product"
+  ],
+  "template/strategy/item/weapon/plasma_rifle.patch": [
+   "plasma_rifle",
+   "product"
+  ],
+  "template/strategy/item/weapon/plasma_rifle_v2.patch": [
+   "plasma_rifle_v2",
+   "product"
+  ],
+  "template/strategy/item/weapon/plasma_shotgun.patch": [
+   "plasma_shotgun",
+   "product"
+  ],
+  "template/strategy/item/weapon/plasma_shotgun_v2.patch": [
+   "plasma_shotgun_v2",
+   "product"
+  ],
+  "template/strategy/item/weapon/plasma_sniper.patch": [
+   "plasma_sniper",
+   "product"
+  ],
+  "template/strategy/item/weapon/plasma_sniper_v2.patch": [
+   "plasma_sniper_v2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_antimatter_cannon_mk1.json": [
+   "xo_antimatter_cannon_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_antimatter_cannon_mk2.json": [
+   "xo_antimatter_cannon_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_antimatter_cannon_mk3.json": [
+   "xo_antimatter_cannon_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_antimatter_cannon_mk4.json": [
+   "xo_antimatter_cannon_mk4",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_antimatter_heavy_mk1.json": [
+   "xo_antimatter_heavy_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_antimatter_heavy_mk2.json": [
+   "xo_antimatter_heavy_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_antimatter_heavy_mk3.json": [
+   "xo_antimatter_heavy_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_antimatter_heavy_mk4.json": [
+   "xo_antimatter_heavy_mk4",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_antimatter_minigun_mk1.json": [
+   "xo_antimatter_minigun_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_antimatter_minigun_mk2.json": [
+   "xo_antimatter_minigun_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_antimatter_minigun_mk3.json": [
+   "xo_antimatter_minigun_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_antimatter_minigun_mk4.json": [
+   "xo_antimatter_minigun_mk4",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_antimatter_pistol_mk1.json": [
+   "xo_antimatter_pistol_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_antimatter_pistol_mk2.json": [
+   "xo_antimatter_pistol_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_antimatter_pistol_mk3.json": [
+   "xo_antimatter_pistol_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_antimatter_pistol_mk4.json": [
+   "xo_antimatter_pistol_mk4",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_antimatter_rifle_mk1.json": [
+   "xo_antimatter_rifle_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_antimatter_rifle_mk2.json": [
+   "xo_antimatter_rifle_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_antimatter_rifle_mk3.json": [
+   "xo_antimatter_rifle_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_antimatter_rifle_mk4.json": [
+   "xo_antimatter_rifle_mk4",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_antimatter_shotgun_mk1.json": [
+   "xo_antimatter_shotgun_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_antimatter_shotgun_mk2.json": [
+   "xo_antimatter_shotgun_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_antimatter_shotgun_mk3.json": [
+   "xo_antimatter_shotgun_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_antimatter_shotgun_mk4.json": [
+   "xo_antimatter_shotgun_mk4",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_antimatter_smg_mk1.json": [
+   "xo_antimatter_smg_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_antimatter_smg_mk2.json": [
+   "xo_antimatter_smg_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_antimatter_smg_mk3.json": [
+   "xo_antimatter_smg_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_antimatter_smg_mk4.json": [
+   "xo_antimatter_smg_mk4",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_antimatter_sniper_mk1.json": [
+   "xo_antimatter_sniper_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_antimatter_sniper_mk2.json": [
+   "xo_antimatter_sniper_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_antimatter_sniper_mk3.json": [
+   "xo_antimatter_sniper_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_antimatter_sniper_mk4.json": [
+   "xo_antimatter_sniper_mk4",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_division_cannon_mk1.json": [
+   "xo_division_cannon_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_division_cannon_mk2.json": [
+   "xo_division_cannon_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_division_cannon_mk3.json": [
+   "xo_division_cannon_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_division_heavy_mk1.json": [
+   "xo_division_heavy_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_division_heavy_mk2.json": [
+   "xo_division_heavy_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_division_heavy_mk3.json": [
+   "xo_division_heavy_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_division_minigun_mk1.json": [
+   "xo_division_minigun_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_division_minigun_mk2.json": [
+   "xo_division_minigun_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_division_minigun_mk3.json": [
+   "xo_division_minigun_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_division_pistol_mk1.json": [
+   "xo_division_pistol_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_division_pistol_mk2.json": [
+   "xo_division_pistol_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_division_pistol_mk3.json": [
+   "xo_division_pistol_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_division_rifle_mk1.json": [
+   "xo_division_rifle_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_division_rifle_mk2.json": [
+   "xo_division_rifle_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_division_rifle_mk3.json": [
+   "xo_division_rifle_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_division_shotgun_mk1.json": [
+   "xo_division_shotgun_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_division_shotgun_mk2.json": [
+   "xo_division_shotgun_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_division_shotgun_mk3.json": [
+   "xo_division_shotgun_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_division_smg_mk1.json": [
+   "xo_division_smg_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_division_smg_mk2.json": [
+   "xo_division_smg_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_division_smg_mk3.json": [
+   "xo_division_smg_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_division_sniper_mk1.json": [
+   "xo_division_sniper_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_division_sniper_mk2.json": [
+   "xo_division_sniper_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_division_sniper_mk3.json": [
+   "xo_division_sniper_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_gauss_heavy_mk3.json": [
+   "xo_gauss_heavy_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_gauss_pistol_mk3.json": [
+   "xo_gauss_pistol_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_gauss_rifle_mk3.json": [
+   "xo_gauss_rifle_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_gauss_shotgun_mk3.json": [
+   "xo_gauss_shotgun_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_gauss_sniper_mk3.json": [
+   "xo_gauss_sniper_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_laser_heavy_mk3.json": [
+   "xo_laser_heavy_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_laser_pistol_mk3.json": [
+   "xo_laser_pistol_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_laser_rifle_mk3.json": [
+   "xo_laser_rifle_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_laser_shotgun_mk3.json": [
+   "xo_laser_shotgun_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_laser_sniper_mk3.json": [
+   "xo_laser_sniper_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_mag_cannon_mk1.json": [
+   "xo_mag_cannon_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_mag_cannon_mk2.json": [
+   "xo_mag_cannon_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_mag_cannon_mk3.json": [
+   "xo_mag_cannon_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_mag_heavy_mk1.json": [
+   "xo_mag_heavy_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_mag_heavy_mk2.json": [
+   "xo_mag_heavy_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_mag_heavy_mk3.json": [
+   "xo_mag_heavy_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_mag_minigun_mk1.json": [
+   "xo_mag_minigun_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_mag_minigun_mk2.json": [
+   "xo_mag_minigun_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_mag_minigun_mk3.json": [
+   "xo_mag_minigun_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_mag_pistol_mk1.json": [
+   "xo_mag_pistol_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_mag_pistol_mk2.json": [
+   "xo_mag_pistol_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_mag_pistol_mk3.json": [
+   "xo_mag_pistol_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_mag_rifle_mk1.json": [
+   "xo_mag_rifle_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_mag_rifle_mk2.json": [
+   "xo_mag_rifle_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_mag_rifle_mk3.json": [
+   "xo_mag_rifle_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_mag_shotgun_mk1.json": [
+   "xo_mag_shotgun_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_mag_shotgun_mk2.json": [
+   "xo_mag_shotgun_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_mag_shotgun_mk3.json": [
+   "xo_mag_shotgun_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_mag_smg_mk1.json": [
+   "xo_mag_smg_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_mag_smg_mk2.json": [
+   "xo_mag_smg_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_mag_smg_mk3.json": [
+   "xo_mag_smg_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_mag_sniper_mk1.json": [
+   "xo_mag_sniper_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_mag_sniper_mk2.json": [
+   "xo_mag_sniper_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_mag_sniper_mk3.json": [
+   "xo_mag_sniper_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_mech_gun_singularity.json": [
+   "xo_mech_gun_singularity",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_plasma_heavy_mk3.json": [
+   "xo_plasma_heavy_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_plasma_pistol_mk3.json": [
+   "xo_plasma_pistol_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_plasma_rifle_mk3.json": [
+   "xo_plasma_rifle_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_plasma_shotgun_mk3.json": [
+   "xo_plasma_shotgun_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_plasma_sniper_mk3.json": [
+   "xo_plasma_sniper_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_pulse_cannon_mk1.json": [
+   "xo_pulse_cannon_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_pulse_cannon_mk2.json": [
+   "xo_pulse_cannon_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_pulse_cannon_mk3.json": [
+   "xo_pulse_cannon_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_pulse_heavy_mk1.json": [
+   "xo_pulse_heavy_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_pulse_heavy_mk2.json": [
+   "xo_pulse_heavy_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_pulse_heavy_mk3.json": [
+   "xo_pulse_heavy_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_pulse_minigun_mk1.json": [
+   "xo_pulse_minigun_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_pulse_minigun_mk2.json": [
+   "xo_pulse_minigun_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_pulse_minigun_mk3.json": [
+   "xo_pulse_minigun_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_pulse_pistol_mk1.json": [
+   "xo_pulse_pistol_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_pulse_pistol_mk2.json": [
+   "xo_pulse_pistol_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_pulse_pistol_mk3.json": [
+   "xo_pulse_pistol_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_pulse_rifle_mk1.json": [
+   "xo_pulse_rifle_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_pulse_rifle_mk2.json": [
+   "xo_pulse_rifle_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_pulse_rifle_mk3.json": [
+   "xo_pulse_rifle_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_pulse_shotgun_mk1.json": [
+   "xo_pulse_shotgun_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_pulse_shotgun_mk2.json": [
+   "xo_pulse_shotgun_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_pulse_shotgun_mk3.json": [
+   "xo_pulse_shotgun_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_pulse_smg_mk1.json": [
+   "xo_pulse_smg_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_pulse_smg_mk2.json": [
+   "xo_pulse_smg_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_pulse_smg_mk3.json": [
+   "xo_pulse_smg_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_pulse_sniper_mk1.json": [
+   "xo_pulse_sniper_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_pulse_sniper_mk2.json": [
+   "xo_pulse_sniper_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_pulse_sniper_mk3.json": [
+   "xo_pulse_sniper_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_rail_cannon_mk1.json": [
+   "xo_rail_cannon_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_rail_cannon_mk2.json": [
+   "xo_rail_cannon_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_rail_cannon_mk3.json": [
+   "xo_rail_cannon_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_rail_heavy_mk1.json": [
+   "xo_rail_heavy_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_rail_heavy_mk2.json": [
+   "xo_rail_heavy_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_rail_heavy_mk3.json": [
+   "xo_rail_heavy_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_rail_minigun_mk1.json": [
+   "xo_rail_minigun_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_rail_minigun_mk2.json": [
+   "xo_rail_minigun_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_rail_minigun_mk3.json": [
+   "xo_rail_minigun_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_rail_pistol_mk1.json": [
+   "xo_rail_pistol_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_rail_pistol_mk2.json": [
+   "xo_rail_pistol_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_rail_pistol_mk3.json": [
+   "xo_rail_pistol_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_rail_rifle_mk1.json": [
+   "xo_rail_rifle_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_rail_rifle_mk2.json": [
+   "xo_rail_rifle_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_rail_rifle_mk3.json": [
+   "xo_rail_rifle_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_rail_shotgun_mk1.json": [
+   "xo_rail_shotgun_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_rail_shotgun_mk2.json": [
+   "xo_rail_shotgun_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_rail_shotgun_mk3.json": [
+   "xo_rail_shotgun_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_rail_smg_mk1.json": [
+   "xo_rail_smg_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_rail_smg_mk2.json": [
+   "xo_rail_smg_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_rail_smg_mk3.json": [
+   "xo_rail_smg_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_rail_sniper_mk1.json": [
+   "xo_rail_sniper_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_rail_sniper_mk2.json": [
+   "xo_rail_sniper_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_rail_sniper_mk3.json": [
+   "xo_rail_sniper_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_sonic_cannon_mk1.json": [
+   "xo_sonic_cannon_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_sonic_cannon_mk2.json": [
+   "xo_sonic_cannon_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_sonic_cannon_mk3.json": [
+   "xo_sonic_cannon_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_sonic_heavy_mk1.json": [
+   "xo_sonic_heavy_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_sonic_heavy_mk2.json": [
+   "xo_sonic_heavy_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_sonic_heavy_mk3.json": [
+   "xo_sonic_heavy_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_sonic_minigun_mk1.json": [
+   "xo_sonic_minigun_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_sonic_minigun_mk2.json": [
+   "xo_sonic_minigun_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_sonic_minigun_mk3.json": [
+   "xo_sonic_minigun_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_sonic_pistol_mk1.json": [
+   "xo_sonic_pistol_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_sonic_pistol_mk2.json": [
+   "xo_sonic_pistol_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_sonic_pistol_mk3.json": [
+   "xo_sonic_pistol_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_sonic_rifle_mk1.json": [
+   "xo_sonic_rifle_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_sonic_rifle_mk2.json": [
+   "xo_sonic_rifle_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_sonic_rifle_mk3.json": [
+   "xo_sonic_rifle_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_sonic_shotgun_mk1.json": [
+   "xo_sonic_shotgun_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_sonic_shotgun_mk2.json": [
+   "xo_sonic_shotgun_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_sonic_shotgun_mk3.json": [
+   "xo_sonic_shotgun_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_sonic_smg_mk1.json": [
+   "xo_sonic_smg_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_sonic_smg_mk2.json": [
+   "xo_sonic_smg_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_sonic_smg_mk3.json": [
+   "xo_sonic_smg_mk3",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_sonic_sniper_mk1.json": [
+   "xo_sonic_sniper_mk1",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_sonic_sniper_mk2.json": [
+   "xo_sonic_sniper_mk2",
+   "product"
+  ],
+  "template/strategy/item/weapon/xo_sonic_sniper_mk3.json": [
+   "xo_sonic_sniper_mk3",
+   "product"
+  ],
+  "template/strategy/item/xo_core_anti.json": [
+   "xo_core_anti",
+   "product"
+  ],
+  "template/strategy/item/xo_core_ballistic.json": [
+   "xo_core_ballistic",
+   "product"
+  ],
+  "template/strategy/item/xo_core_energy.json": [
+   "xo_core_energy",
+   "product"
+  ],
+  "template/strategy/projects/engineering/armour_soldier_colossus.patch": [
+   "colossus",
+   "project"
+  ],
+  "template/strategy/projects/engineering/armour_soldier_colossus_v2.patch": [
+   "colossus_v2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/armour_soldier_guardian.patch": [
+   "guardian",
+   "project"
+  ],
+  "template/strategy/projects/engineering/armour_soldier_guardian_v2.patch": [
+   "guardian_v2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/armour_soldier_sentinel.patch": [
+   "exosuit",
+   "project"
+  ],
+  "template/strategy/projects/engineering/armour_soldier_stealthsuit.patch": [
+   "stealthsuit",
+   "project"
+  ],
+  "template/strategy/projects/engineering/armour_soldier_warden.patch": [
+   "warden",
+   "project"
+  ],
+  "template/strategy/projects/engineering/weapon_gauss_lmg.patch": [
+   "gauss_lmg",
+   "project"
+  ],
+  "template/strategy/projects/engineering/weapon_gauss_lmg_v2.patch": [
+   "gauss_lmg_v2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/weapon_gauss_pistol.patch": [
+   "gauss_pistol",
+   "project"
+  ],
+  "template/strategy/projects/engineering/weapon_gauss_pistol_v2.patch": [
+   "gauss_pistol_v2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/weapon_gauss_rifle.patch": [
+   "gauss_rifle",
+   "project"
+  ],
+  "template/strategy/projects/engineering/weapon_gauss_rifle_v2.patch": [
+   "gauss_rifle_v2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/weapon_gauss_shotgun.patch": [
+   "gauss_shotgun",
+   "project"
+  ],
+  "template/strategy/projects/engineering/weapon_gauss_shotgun_v2.patch": [
+   "gauss_shotgun_v2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/weapon_gauss_sniper.patch": [
+   "gauss_sniper",
+   "project"
+  ],
+  "template/strategy/projects/engineering/weapon_gauss_sniper_v2.patch": [
+   "gauss_sniper_v2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/weapon_laser_lmg.patch": [
+   "laser_lmg",
+   "project"
+  ],
+  "template/strategy/projects/engineering/weapon_laser_lmg_v2.patch": [
+   "laser_lmg_v2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/weapon_laser_pistol.patch": [
+   "laser_pistol",
+   "project"
+  ],
+  "template/strategy/projects/engineering/weapon_laser_pistol_v2.patch": [
+   "laser_pistol_v2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/weapon_laser_rifle.patch": [
+   "laser_rifle",
+   "project"
+  ],
+  "template/strategy/projects/engineering/weapon_laser_rifle_v2.patch": [
+   "laser_rifle_v2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/weapon_laser_shotgun.patch": [
+   "laser_shotgun",
+   "project"
+  ],
+  "template/strategy/projects/engineering/weapon_laser_shotgun_v2.patch": [
+   "laser_shotgun_v2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/weapon_laser_sniper.patch": [
+   "laser_sniper",
+   "project"
+  ],
+  "template/strategy/projects/engineering/weapon_laser_sniper_v2.patch": [
+   "laser_sniper_v2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/weapon_plasma_lmg.patch": [
+   "plasma_lmg",
+   "project"
+  ],
+  "template/strategy/projects/engineering/weapon_plasma_lmg_v2.patch": [
+   "plasma_lmg_v2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/weapon_plasma_pistol.patch": [
+   "plasma_pistol",
+   "project"
+  ],
+  "template/strategy/projects/engineering/weapon_plasma_pistol_v2.patch": [
+   "plasma_pistol_v2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/weapon_plasma_rifle.patch": [
+   "plasma_rifle",
+   "project"
+  ],
+  "template/strategy/projects/engineering/weapon_plasma_rifle_v2.patch": [
+   "plasma_rifle_v2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/weapon_plasma_shotgun.patch": [
+   "plasma_shotgun",
+   "project"
+  ],
+  "template/strategy/projects/engineering/weapon_plasma_shotgun_v2.patch": [
+   "plasma_shotgun_v2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/weapon_plasma_sniper.patch": [
+   "plasma_sniper",
+   "project"
+  ],
+  "template/strategy/projects/engineering/weapon_plasma_sniper_v2.patch": [
+   "plasma_sniper_v2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_air_singularity.json": [
+   "xo_air_singularity",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_antimatter_cannon_mk1.json": [
+   "xo_antimatter_cannon_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_antimatter_cannon_mk2.json": [
+   "xo_antimatter_cannon_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_antimatter_cannon_mk3.json": [
+   "xo_antimatter_cannon_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_antimatter_cannon_mk4.json": [
+   "xo_antimatter_cannon_mk4",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_antimatter_heavy_mk1.json": [
+   "xo_antimatter_heavy_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_antimatter_heavy_mk2.json": [
+   "xo_antimatter_heavy_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_antimatter_heavy_mk3.json": [
+   "xo_antimatter_heavy_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_antimatter_heavy_mk4.json": [
+   "xo_antimatter_heavy_mk4",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_antimatter_minigun_mk1.json": [
+   "xo_antimatter_minigun_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_antimatter_minigun_mk2.json": [
+   "xo_antimatter_minigun_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_antimatter_minigun_mk3.json": [
+   "xo_antimatter_minigun_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_antimatter_minigun_mk4.json": [
+   "xo_antimatter_minigun_mk4",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_antimatter_pistol_mk1.json": [
+   "xo_antimatter_pistol_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_antimatter_pistol_mk2.json": [
+   "xo_antimatter_pistol_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_antimatter_pistol_mk3.json": [
+   "xo_antimatter_pistol_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_antimatter_pistol_mk4.json": [
+   "xo_antimatter_pistol_mk4",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_antimatter_rifle_mk1.json": [
+   "xo_antimatter_rifle_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_antimatter_rifle_mk2.json": [
+   "xo_antimatter_rifle_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_antimatter_rifle_mk3.json": [
+   "xo_antimatter_rifle_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_antimatter_rifle_mk4.json": [
+   "xo_antimatter_rifle_mk4",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_antimatter_shotgun_mk1.json": [
+   "xo_antimatter_shotgun_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_antimatter_shotgun_mk2.json": [
+   "xo_antimatter_shotgun_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_antimatter_shotgun_mk3.json": [
+   "xo_antimatter_shotgun_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_antimatter_shotgun_mk4.json": [
+   "xo_antimatter_shotgun_mk4",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_antimatter_smg_mk1.json": [
+   "xo_antimatter_smg_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_antimatter_smg_mk2.json": [
+   "xo_antimatter_smg_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_antimatter_smg_mk3.json": [
+   "xo_antimatter_smg_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_antimatter_smg_mk4.json": [
+   "xo_antimatter_smg_mk4",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_antimatter_sniper_mk1.json": [
+   "xo_antimatter_sniper_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_antimatter_sniper_mk2.json": [
+   "xo_antimatter_sniper_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_antimatter_sniper_mk3.json": [
+   "xo_antimatter_sniper_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_antimatter_sniper_mk4.json": [
+   "xo_antimatter_sniper_mk4",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_armour_alphawolf.json": [
+   "xo_alphawolf",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_armour_buzzard.json": [
+   "xo_buzzard",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_armour_devastator.json": [
+   "xo_devastator",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_armour_direwolf.json": [
+   "xo_direwolf",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_armour_fox.json": [
+   "xo_fox",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_armour_jackal.json": [
+   "xo_jackal",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_armour_paragon.json": [
+   "xo_paragon",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_armour_ripper.json": [
+   "xo_ripper",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_armour_sentinel.json": [
+   "xo_sentinel",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_armour_warder.json": [
+   "xo_warder",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_division_cannon_mk1.json": [
+   "xo_division_cannon_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_division_cannon_mk2.json": [
+   "xo_division_cannon_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_division_cannon_mk3.json": [
+   "xo_division_cannon_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_division_heavy_mk1.json": [
+   "xo_division_heavy_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_division_heavy_mk2.json": [
+   "xo_division_heavy_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_division_heavy_mk3.json": [
+   "xo_division_heavy_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_division_minigun_mk1.json": [
+   "xo_division_minigun_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_division_minigun_mk2.json": [
+   "xo_division_minigun_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_division_minigun_mk3.json": [
+   "xo_division_minigun_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_division_pistol_mk1.json": [
+   "xo_division_pistol_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_division_pistol_mk2.json": [
+   "xo_division_pistol_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_division_pistol_mk3.json": [
+   "xo_division_pistol_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_division_rifle_mk1.json": [
+   "xo_division_rifle_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_division_rifle_mk2.json": [
+   "xo_division_rifle_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_division_rifle_mk3.json": [
+   "xo_division_rifle_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_division_shotgun_mk1.json": [
+   "xo_division_shotgun_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_division_shotgun_mk2.json": [
+   "xo_division_shotgun_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_division_shotgun_mk3.json": [
+   "xo_division_shotgun_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_division_smg_mk1.json": [
+   "xo_division_smg_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_division_smg_mk2.json": [
+   "xo_division_smg_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_division_smg_mk3.json": [
+   "xo_division_smg_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_division_sniper_mk1.json": [
+   "xo_division_sniper_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_division_sniper_mk2.json": [
+   "xo_division_sniper_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_division_sniper_mk3.json": [
+   "xo_division_sniper_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_gauss_heavy_mk3.json": [
+   "xo_gauss_heavy_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_gauss_pistol_mk3.json": [
+   "xo_gauss_pistol_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_gauss_rifle_mk3.json": [
+   "xo_gauss_rifle_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_gauss_shotgun_mk3.json": [
+   "xo_gauss_shotgun_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_gauss_sniper_mk3.json": [
+   "xo_gauss_sniper_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_laser_heavy_mk3.json": [
+   "xo_laser_heavy_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_laser_pistol_mk3.json": [
+   "xo_laser_pistol_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_laser_rifle_mk3.json": [
+   "xo_laser_rifle_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_laser_shotgun_mk3.json": [
+   "xo_laser_shotgun_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_laser_sniper_mk3.json": [
+   "xo_laser_sniper_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_mag_cannon_mk1.json": [
+   "xo_mag_cannon_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_mag_cannon_mk2.json": [
+   "xo_mag_cannon_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_mag_cannon_mk3.json": [
+   "xo_mag_cannon_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_mag_heavy_mk1.json": [
+   "xo_mag_heavy_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_mag_heavy_mk2.json": [
+   "xo_mag_heavy_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_mag_heavy_mk3.json": [
+   "xo_mag_heavy_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_mag_minigun_mk1.json": [
+   "xo_mag_minigun_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_mag_minigun_mk2.json": [
+   "xo_mag_minigun_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_mag_minigun_mk3.json": [
+   "xo_mag_minigun_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_mag_pistol_mk1.json": [
+   "xo_mag_pistol_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_mag_pistol_mk2.json": [
+   "xo_mag_pistol_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_mag_pistol_mk3.json": [
+   "xo_mag_pistol_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_mag_rifle_mk1.json": [
+   "xo_mag_rifle_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_mag_rifle_mk2.json": [
+   "xo_mag_rifle_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_mag_rifle_mk3.json": [
+   "xo_mag_rifle_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_mag_shotgun_mk1.json": [
+   "xo_mag_shotgun_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_mag_shotgun_mk2.json": [
+   "xo_mag_shotgun_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_mag_shotgun_mk3.json": [
+   "xo_mag_shotgun_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_mag_smg_mk1.json": [
+   "xo_mag_smg_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_mag_smg_mk2.json": [
+   "xo_mag_smg_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_mag_smg_mk3.json": [
+   "xo_mag_smg_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_mag_sniper_mk1.json": [
+   "xo_mag_sniper_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_mag_sniper_mk2.json": [
+   "xo_mag_sniper_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_mag_sniper_mk3.json": [
+   "xo_mag_sniper_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_mech_gun_singularity.json": [
+   "xo_mech_gun_singularity",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_plasma_heavy_mk3.json": [
+   "xo_plasma_heavy_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_plasma_pistol_mk3.json": [
+   "xo_plasma_pistol_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_plasma_rifle_mk3.json": [
+   "xo_plasma_rifle_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_plasma_shotgun_mk3.json": [
+   "xo_plasma_shotgun_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_plasma_sniper_mk3.json": [
+   "xo_plasma_sniper_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_pulse_cannon_mk1.json": [
+   "xo_pulse_cannon_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_pulse_cannon_mk2.json": [
+   "xo_pulse_cannon_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_pulse_cannon_mk3.json": [
+   "xo_pulse_cannon_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_pulse_heavy_mk1.json": [
+   "xo_pulse_heavy_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_pulse_heavy_mk2.json": [
+   "xo_pulse_heavy_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_pulse_heavy_mk3.json": [
+   "xo_pulse_heavy_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_pulse_minigun_mk1.json": [
+   "xo_pulse_minigun_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_pulse_minigun_mk2.json": [
+   "xo_pulse_minigun_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_pulse_minigun_mk3.json": [
+   "xo_pulse_minigun_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_pulse_pistol_mk1.json": [
+   "xo_pulse_pistol_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_pulse_pistol_mk2.json": [
+   "xo_pulse_pistol_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_pulse_pistol_mk3.json": [
+   "xo_pulse_pistol_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_pulse_rifle_mk1.json": [
+   "xo_pulse_rifle_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_pulse_rifle_mk2.json": [
+   "xo_pulse_rifle_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_pulse_rifle_mk3.json": [
+   "xo_pulse_rifle_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_pulse_shotgun_mk1.json": [
+   "xo_pulse_shotgun_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_pulse_shotgun_mk2.json": [
+   "xo_pulse_shotgun_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_pulse_shotgun_mk3.json": [
+   "xo_pulse_shotgun_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_pulse_smg_mk1.json": [
+   "xo_pulse_smg_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_pulse_smg_mk2.json": [
+   "xo_pulse_smg_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_pulse_smg_mk3.json": [
+   "xo_pulse_smg_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_pulse_sniper_mk1.json": [
+   "xo_pulse_sniper_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_pulse_sniper_mk2.json": [
+   "xo_pulse_sniper_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_pulse_sniper_mk3.json": [
+   "xo_pulse_sniper_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_rail_cannon_mk1.json": [
+   "xo_rail_cannon_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_rail_cannon_mk2.json": [
+   "xo_rail_cannon_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_rail_cannon_mk3.json": [
+   "xo_rail_cannon_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_rail_heavy_mk1.json": [
+   "xo_rail_heavy_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_rail_heavy_mk2.json": [
+   "xo_rail_heavy_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_rail_heavy_mk3.json": [
+   "xo_rail_heavy_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_rail_minigun_mk1.json": [
+   "xo_rail_minigun_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_rail_minigun_mk2.json": [
+   "xo_rail_minigun_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_rail_minigun_mk3.json": [
+   "xo_rail_minigun_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_rail_pistol_mk1.json": [
+   "xo_rail_pistol_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_rail_pistol_mk2.json": [
+   "xo_rail_pistol_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_rail_pistol_mk3.json": [
+   "xo_rail_pistol_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_rail_rifle_mk1.json": [
+   "xo_rail_rifle_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_rail_rifle_mk2.json": [
+   "xo_rail_rifle_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_rail_rifle_mk3.json": [
+   "xo_rail_rifle_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_rail_shotgun_mk1.json": [
+   "xo_rail_shotgun_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_rail_shotgun_mk2.json": [
+   "xo_rail_shotgun_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_rail_shotgun_mk3.json": [
+   "xo_rail_shotgun_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_rail_smg_mk1.json": [
+   "xo_rail_smg_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_rail_smg_mk2.json": [
+   "xo_rail_smg_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_rail_smg_mk3.json": [
+   "xo_rail_smg_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_rail_sniper_mk1.json": [
+   "xo_rail_sniper_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_rail_sniper_mk2.json": [
+   "xo_rail_sniper_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_rail_sniper_mk3.json": [
+   "xo_rail_sniper_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_sonic_cannon_mk1.json": [
+   "xo_sonic_cannon_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_sonic_cannon_mk2.json": [
+   "xo_sonic_cannon_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_sonic_cannon_mk3.json": [
+   "xo_sonic_cannon_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_sonic_heavy_mk1.json": [
+   "xo_sonic_heavy_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_sonic_heavy_mk2.json": [
+   "xo_sonic_heavy_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_sonic_heavy_mk3.json": [
+   "xo_sonic_heavy_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_sonic_minigun_mk1.json": [
+   "xo_sonic_minigun_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_sonic_minigun_mk2.json": [
+   "xo_sonic_minigun_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_sonic_minigun_mk3.json": [
+   "xo_sonic_minigun_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_sonic_pistol_mk1.json": [
+   "xo_sonic_pistol_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_sonic_pistol_mk2.json": [
+   "xo_sonic_pistol_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_sonic_pistol_mk3.json": [
+   "xo_sonic_pistol_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_sonic_rifle_mk1.json": [
+   "xo_sonic_rifle_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_sonic_rifle_mk2.json": [
+   "xo_sonic_rifle_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_sonic_rifle_mk3.json": [
+   "xo_sonic_rifle_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_sonic_shotgun_mk1.json": [
+   "xo_sonic_shotgun_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_sonic_shotgun_mk2.json": [
+   "xo_sonic_shotgun_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_sonic_shotgun_mk3.json": [
+   "xo_sonic_shotgun_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_sonic_smg_mk1.json": [
+   "xo_sonic_smg_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_sonic_smg_mk2.json": [
+   "xo_sonic_smg_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_sonic_smg_mk3.json": [
+   "xo_sonic_smg_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_sonic_sniper_mk1.json": [
+   "xo_sonic_sniper_mk1",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_sonic_sniper_mk2.json": [
+   "xo_sonic_sniper_mk2",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_sonic_sniper_mk3.json": [
+   "xo_sonic_sniper_mk3",
+   "project"
+  ],
+  "template/strategy/projects/engineering/xo_ursa_plate_full.json": [
+   "xo_ursa_plate_full",
+   "project"
+  ]
+ }
+}

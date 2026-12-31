@@ -1,0 +1,55 @@
+{
+  "name": "alien_dark_lmg_v2",
+  "units": "metres",
+  "objects": [
+    "alien_dark_lmg_v2"
+  ],
+  "triangles": {
+    "alien_dark_lmg_v2": 5421
+  },
+  "dimensions_m": {
+    "length": 0.912,
+    "width": 0.1377,
+    "height": 0.29
+  },
+  "origin": "grip",
+  "blender_axes": "-Y forward, +Z up",
+  "uv": {
+    "size_px": [
+      1024,
+      1024
+    ],
+    "overlap_pairs": 0,
+    "coverage_percent": 37.24
+  },
+  "sockets_blender_m": {
+    "muzzle": [
+      0,
+      -0.632,
+      0.104
+    ],
+    "left_handler": [
+      0,
+      -0.225,
+      0.03
+    ]
+  },
+  "sockets_unity_local_m": {
+    "muzzle": [
+      0,
+      0.104,
+      0.632
+    ],
+    "left_handler": [
+      0,
+      0.03,
+      0.225
+    ]
+  },
+  "textures": [
+    "../textures/alien_dark_lmg_v2_d.png",
+    "../textures/alien_dark_lmg_v2_e.png"
+  ],
+  "material": "m_alien_dark_lmg_v2",
+  "reference": "../refs/alien_dark_lmg_x3.png"
+}

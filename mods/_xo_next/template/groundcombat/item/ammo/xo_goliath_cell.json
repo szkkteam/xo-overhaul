@@ -1,0 +1,36 @@
+{
+  "version": "0.1.0",
+  "asset": {
+    "Parent": {
+      "$content": "GC-::-item/ammo/alien_cyberbeam_cell_heavy.json",
+      "$t": "ar_Template"
+    },
+    "Name": "xo_goliath_cell",
+    "_components": [
+      {
+        "$content": [],
+        "$t": "LocalizableGUID"
+      },
+      {
+        "$content": "Goliath Cell",
+        "$t": "Name"
+      },
+      {
+        "$content": "xo_goliath_cell",
+        "$t": "AmmoStandard"
+      },
+      {
+        "$content": "energy",
+        "$t": "DamageType"
+      },
+      {
+        "_min": 0.0,
+        "_val": 999.0,
+        "_max": 999.0,
+        "$t": "Shots"
+      }
+    ],
+    "$t": "4"
+  },
+  "$t": "15"
+}

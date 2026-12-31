@@ -1,0 +1,34 @@
+# Three corpse studies that finish by themselves in the same moment, one of them with two bonuses: does every damage bonus arrive? Mod: 1.10.25 or later. About 1 minute.
+# needs: strategy
+cmd project.force research/autopsy_sebillian
+cmd project.force research/autopsy_reaper
+cmd project.force research/autopsy_wraith
+cmd project.force research/xo_autopsy_secton_warden
+wait 1
+need assert project? research/xo_chieftain_study locked
+need assert project? research/xo_brood_study locked
+need assert project? research/xo_stalker_study locked
+cmd remember damage sebillian
+cmd remember damage brute
+cmd remember damage reaper
+cmd remember damage wraith
+# all three bodies in one command, as a mission brings them
+cmd evidence item/corpse/corpse_xo_chieftain item/corpse/corpse_xo_brood item/corpse/corpse_xo_wraith_stalker
+wait 1
+need assert project? research/xo_chieftain_study done
+need assert project? research/xo_brood_study done
+need assert project? research/xo_stalker_study done
+assert grew? damage sebillian >= 0.099
+assert grew? damage brute >= 0.0495
+assert grew? damage reaper >= 0.099
+assert grew? damage wraith >= 0.099
+# and they are in the save
+save bonus
+load bonus
+wait strategy
+assert grew? damage sebillian >= 0.099
+assert grew? damage brute >= 0.0495
+assert grew? damage reaper >= 0.099
+assert grew? damage wraith >= 0.099
+assert nofail?
+quit

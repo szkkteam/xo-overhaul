@@ -1,0 +1,16 @@
+{
+ "$version": 1,
+ "target": "template/strategy/item/weapon/grenade_stungas.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<SItemMeta>/$content",
+   "value": "ExcludeFromBaseStoresSell,ExcludeFromBaseStoresTransfer"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<SItemMeta>/$content",
+   "value": "ExcludeFromBaseStoresSell,Transferable"
+  }
+ ]
+}

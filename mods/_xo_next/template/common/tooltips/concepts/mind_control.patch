@@ -1,0 +1,25 @@
+{
+ "$version": 1,
+ "target": "template/common/tooltips/concepts/mind_control.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Description>/$content",
+   "value": "This unit has temporarily fallen under enemy control and is currently being treated as an alien unit.\n\nThey will be returned to player control at the end of the next alien turn."
+  },
+  {
+   "op": "test",
+   "path": "/_components/<LocalizableGUID>/$content/1/GUID",
+   "value": "69da1e2b-f478-4d5e-a3e1-48d9bcb2835f"
+  },
+  {
+   "op": "remove",
+   "path": "/_components/<LocalizableGUID>/$content/1"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Description>/$content",
+   "value": "This unit has temporarily fallen under enemy control and is currently being treated as an alien unit.\n\nThey will be returned to player control at the end of the next alien turn, unless a Psion Master holds them: he does not let go until he is suppressed, stunned or dead."
+  }
+ ]
+}

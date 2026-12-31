@@ -1,0 +1,39 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia_starting.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_manual_medals",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Medals",
+    "$t": "Name"
+   },
+   {
+    "$content": "A medal gives its owner a few permanent points, and you choose one ability for it. The abilities are on the page Medal Abilities.\n\n<b>CHOOSING</b>\nOpen the page of the soldier and click the orange button on the portrait. It is there as long as a medal has no ability. The choice is final. After a mission or a load a note on the world map says when somebody can choose.\n\n<b>Award For Bravery</b>: +2 Reflexes, +1 Accuracy\nFor successful completion of a UFO Crash Site mission.\n\n<b>Award For Courage</b>: +2 Bravery, +1 Time Units\nFor successful completion of a Terror Site mission.\n\n<b>Golden Star</b>: +2 Accuracy, +1 Reflexes\nFor eliminating five hostile units over a career.\n\n<b>Award For Valor</b>: +1 Strength, +2 Health\nFor successful completion of an Alien Base mission.\n\n<b>Distinguished Service Medal</b>: +1 Time Units, +2 Strength\nFor completing ten missions.\n\n<b>Crimson Heart</b>: +3 Health\nFor surviving a mission after suffering 30 or more HP of damage in it.\n\n<b>Crux Solaris</b>: +3 Accuracy\nFor eliminating four or more hostile units in a single mission.\n\n<b>Gallantry Citation</b>: +3 Bravery\nFor successful completion of a mission in which at least 25% of the participating Xenonauts were reduced to 0 HP, if the soldier was not one of them.\n\n<b>Clear Mind Citation</b>: +3 Bravery\nFor a soldier who came back from a mission in which an alien controlled this mind, or stopped an alien that was controlling a comrade.\n\n<b>Guardian Angel</b>: +1 Time Units, +2 Bravery\nFor a soldier who treated 3 comrades in one mission.\n\nPoint at a medal to read what it offers, or at the portrait to see what the soldier has.",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_manual_medals.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": 4.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/xo_category_manual.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

@@ -1,0 +1,942 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-aircraft/profiles/xenonaut/interceptor_tier0.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_air_awacs",
+  "_components": [
+   {
+    "$content": "AWACS",
+    "$t": "XenonautAircraftType"
+   },
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "XENONAUT_AWACS": 0,
+    "$t": "KeyedCounter"
+   },
+   {
+    "$content": "{XenonautAircraftType}-{XENONAUT_AWACS}",
+    "$t": "NameFormatter"
+   },
+   {
+    "_min": 0.0,
+    "_val": 150.0,
+    "_max": 150.0,
+    "$t": "HitPoints"
+   },
+   {
+    "$content": 0.125,
+    "$t": "HitPointRegenerate"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 0.0,
+    "$t": "ACArmor"
+   },
+   {
+    "_min": 0.3,
+    "_val": 0.5,
+    "_max": 0.5,
+    "$t": "ACSpeed"
+   },
+   {
+    "$content": 0.1,
+    "$t": "ACAcceleration"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 20.0,
+    "$t": "ACTurnSpeed"
+   },
+   {
+    "$content": 1000.0,
+    "$t": "ACTurnAcceleration"
+   },
+   {
+    "$content": false,
+    "$t": "ACManeuverPermitted"
+   },
+   {
+    "_min": 0.0,
+    "_val": 220.0,
+    "_max": 220.0,
+    "$t": "Speed"
+   },
+   {
+    "$content": 0.9,
+    "$t": "FuelConsumptionRate"
+   },
+   {
+    "DetectionRange": 144.0,
+    "TrackingOffset": 0.0,
+    "Mask": "Ground,Air",
+    "IsActive": false,
+    "$t": "DetectionS",
+    "$valuetype": "Xenonauts.Strategy.Components.Radar.ProximityDetectionStrategy"
+   },
+   {
+    "_min": 3.0,
+    "_val": 3.0,
+    "_max": 3.0,
+    "$t": "PowerGeneration"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 0.0,
+    "$t": "EquipmentCapacity"
+   },
+   {
+    "$content": 150000.0,
+    "$t": "Expense"
+   },
+   {
+    "$content": 300000.0,
+    "$t": "SellPrice"
+   },
+   {
+    "$content": 250000.0,
+    "$t": "RushReplaceCost"
+   },
+   {
+    "Horizontal": {
+     "$content": "ST-::-ui/aircraft/building/normal/xo_awacs_hangar_h.png",
+     "$t": "ar_Sprite"
+    },
+    "Vertical": {
+     "$content": "ST-::-ui/aircraft/building/normal/xo_awacs_hangar_v.png",
+     "$t": "ar_Sprite"
+    },
+    "$t": "BuildingSprite"
+   },
+   {
+    "$content": "ST-::-ui/aircraft/portrait/normal/xo_awacs.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": "ST-::-ui/aircombat/combatants/ac_combatant_xo_awacs.png",
+    "$t": "ACUIPortrait"
+   },
+   {
+    "TriggerEffects": {},
+    "EntryEffects": {
+     "UnderConstruction": [
+      {
+       "Template": {
+        "Value": {
+         "_components": [
+          {
+           "Horizontal": {
+            "$content": "ST-::-ui/aircraft/building/cons/xo_awacs_hangar_h_cons.png",
+            "$t": "ar_Sprite"
+           },
+           "Vertical": {
+            "$content": "ST-::-ui/aircraft/building/cons/xo_awacs_hangar_v_cons.png",
+            "$t": "ar_Sprite"
+           },
+           "$t": "BuildingSprite"
+          },
+          {
+           "$content": "ST-::-ui/aircraft/portrait/cons/xo_awacs_constr.png",
+           "$t": "Portrait"
+          }
+         ]
+        },
+        "$t": "0"
+       },
+       "$t": "ApplyTemplateEffect"
+      }
+     ]
+    },
+    "ExitEffects": {
+     "UnderConstruction": [
+      {
+       "Template": {
+        "Value": {
+         "_components": [
+          {
+           "Horizontal": {
+            "$content": "ST-::-ui/aircraft/building/normal/xo_awacs_hangar_h.png",
+            "$t": "ar_Sprite"
+           },
+           "Vertical": {
+            "$content": "ST-::-ui/aircraft/building/normal/xo_awacs_hangar_v.png",
+            "$t": "ar_Sprite"
+           },
+           "$t": "BuildingSprite"
+          },
+          {
+           "$content": "ST-::-ui/aircraft/portrait/normal/xo_awacs.png",
+           "$t": "Portrait"
+          }
+         ]
+        },
+        "$t": "0"
+       },
+       "$t": "ApplyTemplateEffect"
+      }
+     ]
+    },
+    "Prerequisites": {},
+    "State": "Start",
+    "$t": "AircraftFSM"
+   },
+   {
+    "Value": {
+     "_components": [
+      {
+       "OneLinkTemplates": {},
+       "ManyLinkTemplates": {
+        "Xenonauts.Common.Components.Item.InventorySlotsLink": [
+         {
+          "Value": {
+           "_components": [
+            {
+             "$content": "{$ID} InventorySlot - {InventorySlotType} [{InventorySlotOwner}]",
+             "$t": "ComposableFormatter"
+            },
+            {
+             "$content": "Nothing",
+             "$t": "InventorySlotMeta"
+            },
+            {
+             "$content": [
+              {
+               "$content": "Crew",
+               "$t": "AircraftSlots"
+              }
+             ],
+             "$t": "InventorySlotType"
+            }
+           ]
+          },
+          "$t": "0"
+         },
+         {
+          "Value": {
+           "_components": [
+            {
+             "$content": "{$ID} InventorySlot - {InventorySlotType} [{InventorySlotOwner}]",
+             "$t": "ComposableFormatter"
+            },
+            {
+             "$content": "Nothing",
+             "$t": "InventorySlotMeta"
+            },
+            {
+             "$content": [
+              {
+               "$content": "Cargo",
+               "$t": "AircraftSlots"
+              }
+             ],
+             "$t": "InventorySlotType"
+            }
+           ]
+          },
+          "$t": "0"
+         },
+         {
+          "Value": {
+           "_components": [
+            {
+             "_min": 0.0,
+             "_val": 0.0,
+             "_max": 0.0,
+             "$t": "ACTurnSpeed"
+            },
+            {
+             "$content": 0,
+             "$t": "ACWeaponArc"
+            },
+            {
+             "$content": "{$ID} InventorySlot - {InventorySlotType} [{InventorySlotOwner}]",
+             "$t": "ComposableFormatter"
+            },
+            {
+             "$content": "Equipment",
+             "$t": "HardpointType"
+            },
+            {
+             "$content": "CanApplyModifiers,WillApplyModifiers",
+             "$t": "InventorySlotMeta"
+            },
+            {
+             "_min": 1.0,
+             "_val": 1.0,
+             "_max": 1.0,
+             "$t": "InventorySlotSize"
+            },
+            {
+             "$content": [
+              {
+               "$content": "Hardpoint",
+               "$t": "AircraftSlots"
+              }
+             ],
+             "$t": "InventorySlotType"
+            },
+            {
+             "$t": "KeyedCounter"
+            },
+            {
+             "$content": "{HardpointType} Slot",
+             "$t": "NameFormatter"
+            },
+            {
+             "$content": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+             ],
+             "$t": "Rotation"
+            },
+            {
+             "OneLinkTemplates": {},
+             "ManyLinkTemplates": {
+              "Xenonauts.Common.Components.Item.InventoryLink": [
+               {
+                "Value": {
+                 "_components": [
+                  {
+                   "$content": "{$ID} ItemRequest: {ItemID}",
+                   "$t": "ComposableFormatter"
+                  },
+                  {
+                   "$content": "ST-::-item/aircraft_equipment/armor_tier1.json",
+                   "$t": "ItemID",
+                   "$valuetypekey": "ar_Template"
+                  },
+                  {
+                   "$t": "ItemRequest",
+                   "$valuetypekey": "82",
+                   "$valueid": "-95"
+                  },
+                  {
+                   "$content": "Pending",
+                   "$t": "ItemRequestStatus"
+                  },
+                  {
+                   "_min": 0.0,
+                   "_val": 1.0,
+                   "_max": Infinity,
+                   "$t": "Quantity"
+                  }
+                 ]
+                },
+                "$t": "0"
+               }
+              ]
+             },
+             "ShallowReferenceTemplates": {},
+             "ListTemplates": {},
+             "$t": "TemplateRelationships"
+            }
+           ]
+          },
+          "$t": "0"
+         },
+         {
+          "Value": {
+           "_components": [
+            {
+             "_min": 0.0,
+             "_val": 0.0,
+             "_max": 0.0,
+             "$t": "ACTurnSpeed"
+            },
+            {
+             "$content": 0,
+             "$t": "ACWeaponArc"
+            },
+            {
+             "$content": "{$ID} InventorySlot - {InventorySlotType} [{InventorySlotOwner}]",
+             "$t": "ComposableFormatter"
+            },
+            {
+             "$content": "Engine",
+             "$t": "HardpointType"
+            },
+            {
+             "$content": "CanApplyModifiers,WillApplyModifiers,Hidden",
+             "$t": "InventorySlotMeta"
+            },
+            {
+             "_min": 1.0,
+             "_val": 1.0,
+             "_max": 1.0,
+             "$t": "InventorySlotSize"
+            },
+            {
+             "$content": [
+              {
+               "$content": "Hardpoint",
+               "$t": "AircraftSlots"
+              }
+             ],
+             "$t": "InventorySlotType"
+            },
+            {
+             "$content": "{HardpointType} Slot",
+             "$t": "NameFormatter"
+            },
+            {
+             "$content": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+             ],
+             "$t": "Rotation"
+            },
+            {
+             "OneLinkTemplates": {},
+             "ManyLinkTemplates": {
+              "Xenonauts.Common.Components.Item.InventoryLink": [
+               {
+                "Value": {
+                 "_components": [
+                  {
+                   "$content": "{$ID} ItemRequest: {ItemID}",
+                   "$t": "ComposableFormatter"
+                  },
+                  {
+                   "$content": "ST-::-item/aircraft_equipment/afterburner_xo_noroll.json",
+                   "$t": "ItemID",
+                   "$valuetypekey": "ar_Template"
+                  },
+                  {
+                   "$t": "ItemRequest",
+                   "$valuereference": "-95"
+                  },
+                  {
+                   "$content": "Pending",
+                   "$t": "ItemRequestStatus"
+                  },
+                  {
+                   "_min": 0.0,
+                   "_val": 1.0,
+                   "_max": Infinity,
+                   "$t": "Quantity"
+                  }
+                 ]
+                },
+                "$t": "0"
+               }
+              ]
+             },
+             "ShallowReferenceTemplates": {},
+             "ListTemplates": {},
+             "$t": "TemplateRelationships"
+            }
+           ]
+          },
+          "$t": "0"
+         },
+         {
+          "Value": {
+           "_components": [
+            {
+             "_min": 0.0,
+             "_val": 0.0,
+             "_max": 0.0,
+             "$t": "ACTurnSpeed"
+            },
+            {
+             "$content": 0,
+             "$t": "ACWeaponArc"
+            },
+            {
+             "$content": "{$ID} InventorySlot - {InventorySlotType} {HardpointType} - {Name:v} [{InventorySlotOwner}]",
+             "$t": "ComposableFormatter"
+            },
+            {
+             "$content": "Engine",
+             "$t": "HardpointType"
+            },
+            {
+             "$content": "CanApplyModifiers,WillApplyModifiers,Hidden,IgnoreContentWeight",
+             "$t": "InventorySlotMeta"
+            },
+            {
+             "_min": 1.0,
+             "_val": 1.0,
+             "_max": 1.0,
+             "$t": "InventorySlotSize"
+            },
+            {
+             "$content": [
+              {
+               "$content": "Hardpoint",
+               "$t": "AircraftSlots"
+              }
+             ],
+             "$t": "InventorySlotType"
+            },
+            {
+             "$content": "Engine Item Slot",
+             "$t": "NameFormatter"
+            },
+            {
+             "$content": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+             ],
+             "$t": "Rotation"
+            },
+            {
+             "OneLinkTemplates": {},
+             "ManyLinkTemplates": {
+              "Xenonauts.Common.Components.Item.InventoryLink": [
+               {
+                "Value": {
+                 "_components": [
+                  {
+                   "$content": "{$ID} ItemRequest: {ItemID}",
+                   "$t": "ComposableFormatter"
+                  },
+                  {
+                   "$content": "ST-::-item/aircraft_equipment/engine_gemini.json",
+                   "$t": "ItemID",
+                   "$valuetypekey": "ar_Template"
+                  },
+                  {
+                   "$t": "ItemRequest",
+                   "$valuereference": "-95"
+                  },
+                  {
+                   "$content": "Pending",
+                   "$t": "ItemRequestStatus"
+                  },
+                  {
+                   "_min": 0.0,
+                   "_val": 1.0,
+                   "_max": Infinity,
+                   "$t": "Quantity"
+                  }
+                 ]
+                },
+                "$t": "0"
+               }
+              ]
+             },
+             "ShallowReferenceTemplates": {},
+             "ListTemplates": {},
+             "$t": "TemplateRelationships"
+            }
+           ]
+          },
+          "$t": "0"
+         },
+         {
+          "Value": {
+           "_components": [
+            {
+             "_min": 0.0,
+             "_val": 0.0,
+             "_max": 0.0,
+             "$t": "ACTurnSpeed"
+            },
+            {
+             "$content": 0,
+             "$t": "ACWeaponArc"
+            },
+            {
+             "$content": "{$ID} InventorySlot - {InventorySlotType} [{InventorySlotOwner}]",
+             "$t": "ComposableFormatter"
+            },
+            {
+             "$content": "Reactor",
+             "$t": "HardpointType"
+            },
+            {
+             "$content": "CanApplyModifiers,WillApplyModifiers,Hidden,IgnoreContentWeight",
+             "$t": "InventorySlotMeta"
+            },
+            {
+             "_min": 1.0,
+             "_val": 1.0,
+             "_max": 1.0,
+             "$t": "InventorySlotSize"
+            },
+            {
+             "$content": [
+              {
+               "$content": "Hardpoint",
+               "$t": "AircraftSlots"
+              }
+             ],
+             "$t": "InventorySlotType"
+            },
+            {
+             "$content": "Armour Passive Regen Slot",
+             "$t": "NameFormatter"
+            },
+            {
+             "$content": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+             ],
+             "$t": "Rotation"
+            },
+            {
+             "OneLinkTemplates": {},
+             "ManyLinkTemplates": {
+              "Xenonauts.Common.Components.Item.InventoryLink": [
+               {
+                "Value": {
+                 "_components": [
+                  {
+                   "$content": "{$ID} ItemRequest: {ItemID}",
+                   "$t": "ComposableFormatter"
+                  },
+                  {
+                   "$content": "ST-::-item/aircraft_equipment/armor_passiveregen.json",
+                   "$t": "ItemID",
+                   "$valuetypekey": "ar_Template"
+                  },
+                  {
+                   "$t": "ItemRequest",
+                   "$valuereference": "-95"
+                  },
+                  {
+                   "$content": "Pending",
+                   "$t": "ItemRequestStatus"
+                  },
+                  {
+                   "_min": 0.0,
+                   "_val": 1.0,
+                   "_max": Infinity,
+                   "$t": "Quantity"
+                  }
+                 ]
+                },
+                "$t": "0"
+               }
+              ]
+             },
+             "ShallowReferenceTemplates": {},
+             "ListTemplates": {},
+             "$t": "TemplateRelationships"
+            }
+           ]
+          },
+          "$t": "0"
+         }
+        ]
+       },
+       "ShallowReferenceTemplates": {},
+       "ListTemplates": {},
+       "$t": "TemplateRelationships"
+      }
+     ]
+    },
+    "$t": "InventoryTemplate",
+    "$valuetypekey": "0"
+   },
+   {
+    "OneLinkTemplates": {},
+    "ManyLinkTemplates": {
+     "Xenonauts.Common.Components.Item.InventorySlotsLink": [
+      {
+       "Value": {
+        "_components": [
+         {
+          "$content": "{$ID} InventorySlot - {InventorySlotType} [{InventorySlotOwner}]",
+          "$t": "ComposableFormatter"
+         },
+         {
+          "$content": "Nothing",
+          "$t": "InventorySlotMeta"
+         },
+         {
+          "$content": [
+           {
+            "$content": "Crew",
+            "$t": "AircraftSlots"
+           }
+          ],
+          "$t": "InventorySlotType"
+         }
+        ]
+       },
+       "$t": "0"
+      },
+      {
+       "Value": {
+        "_components": [
+         {
+          "$content": "{$ID} InventorySlot - {InventorySlotType} [{InventorySlotOwner}]",
+          "$t": "ComposableFormatter"
+         },
+         {
+          "$content": "Nothing",
+          "$t": "InventorySlotMeta"
+         },
+         {
+          "$content": [
+           {
+            "$content": "Cargo",
+            "$t": "AircraftSlots"
+           }
+          ],
+          "$t": "InventorySlotType"
+         }
+        ]
+       },
+       "$t": "0"
+      },
+      {
+       "Value": {
+        "_components": [
+         {
+          "_min": 0.0,
+          "_val": 0.0,
+          "_max": 0.0,
+          "$t": "ACTurnSpeed"
+         },
+         {
+          "$content": 0,
+          "$t": "ACWeaponArc"
+         },
+         {
+          "$content": "{$ID} InventorySlot - {InventorySlotType} [{InventorySlotOwner}]",
+          "$t": "ComposableFormatter"
+         },
+         {
+          "$content": "Equipment",
+          "$t": "HardpointType"
+         },
+         {
+          "$content": "CanApplyModifiers,WillApplyModifiers",
+          "$t": "InventorySlotMeta"
+         },
+         {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0,
+          "$t": "InventorySlotSize"
+         },
+         {
+          "$content": [
+           {
+            "$content": "Hardpoint",
+            "$t": "AircraftSlots"
+           }
+          ],
+          "$t": "InventorySlotType"
+         },
+         {
+          "$t": "KeyedCounter"
+         },
+         {
+          "$content": "{HardpointType} Slot",
+          "$t": "NameFormatter"
+         },
+         {
+          "$content": [
+           1.0,
+           0.0,
+           0.0,
+           0.0
+          ],
+          "$t": "Rotation"
+         }
+        ]
+       },
+       "$t": "0"
+      },
+      {
+       "Value": {
+        "_components": [
+         {
+          "_min": 0.0,
+          "_val": 0.0,
+          "_max": 0.0,
+          "$t": "ACTurnSpeed"
+         },
+         {
+          "$content": 0,
+          "$t": "ACWeaponArc"
+         },
+         {
+          "$content": "{$ID} InventorySlot - {InventorySlotType} [{InventorySlotOwner}]",
+          "$t": "ComposableFormatter"
+         },
+         {
+          "$content": "Engine",
+          "$t": "HardpointType"
+         },
+         {
+          "$content": "CanApplyModifiers,WillApplyModifiers,Hidden",
+          "$t": "InventorySlotMeta"
+         },
+         {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0,
+          "$t": "InventorySlotSize"
+         },
+         {
+          "$content": [
+           {
+            "$content": "Hardpoint",
+            "$t": "AircraftSlots"
+           }
+          ],
+          "$t": "InventorySlotType"
+         },
+         {
+          "$content": "{HardpointType} Slot",
+          "$t": "NameFormatter"
+         },
+         {
+          "$content": [
+           1.0,
+           0.0,
+           0.0,
+           0.0
+          ],
+          "$t": "Rotation"
+         }
+        ]
+       },
+       "$t": "0"
+      },
+      {
+       "Value": {
+        "_components": [
+         {
+          "_min": 0.0,
+          "_val": 0.0,
+          "_max": 0.0,
+          "$t": "ACTurnSpeed"
+         },
+         {
+          "$content": 0,
+          "$t": "ACWeaponArc"
+         },
+         {
+          "$content": "{$ID} InventorySlot - {InventorySlotType} {HardpointType} - {Name:v} [{InventorySlotOwner}]",
+          "$t": "ComposableFormatter"
+         },
+         {
+          "$content": "Engine",
+          "$t": "HardpointType"
+         },
+         {
+          "$content": "CanApplyModifiers,WillApplyModifiers,Hidden,IgnoreContentWeight",
+          "$t": "InventorySlotMeta"
+         },
+         {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0,
+          "$t": "InventorySlotSize"
+         },
+         {
+          "$content": [
+           {
+            "$content": "Hardpoint",
+            "$t": "AircraftSlots"
+           }
+          ],
+          "$t": "InventorySlotType"
+         },
+         {
+          "$content": "Engine Item Slot",
+          "$t": "NameFormatter"
+         },
+         {
+          "$content": [
+           1.0,
+           0.0,
+           0.0,
+           0.0
+          ],
+          "$t": "Rotation"
+         }
+        ]
+       },
+       "$t": "0"
+      },
+      {
+       "Value": {
+        "_components": [
+         {
+          "_min": 0.0,
+          "_val": 0.0,
+          "_max": 0.0,
+          "$t": "ACTurnSpeed"
+         },
+         {
+          "$content": 0,
+          "$t": "ACWeaponArc"
+         },
+         {
+          "$content": "{$ID} InventorySlot - {InventorySlotType} [{InventorySlotOwner}]",
+          "$t": "ComposableFormatter"
+         },
+         {
+          "$content": "Reactor",
+          "$t": "HardpointType"
+         },
+         {
+          "$content": "CanApplyModifiers,WillApplyModifiers,Hidden,IgnoreContentWeight",
+          "$t": "InventorySlotMeta"
+         },
+         {
+          "_min": 1.0,
+          "_val": 1.0,
+          "_max": 1.0,
+          "$t": "InventorySlotSize"
+         },
+         {
+          "$content": [
+           {
+            "$content": "Hardpoint",
+            "$t": "AircraftSlots"
+           }
+          ],
+          "$t": "InventorySlotType"
+         },
+         {
+          "$content": "Armour Passive Regen Slot",
+          "$t": "NameFormatter"
+         },
+         {
+          "$content": [
+           1.0,
+           0.0,
+           0.0,
+           0.0
+          ],
+          "$t": "Rotation"
+         }
+        ]
+       },
+       "$t": "0"
+      }
+     ]
+    },
+    "ShallowReferenceTemplates": {},
+    "ListTemplates": {},
+    "$t": "TemplateRelationships"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

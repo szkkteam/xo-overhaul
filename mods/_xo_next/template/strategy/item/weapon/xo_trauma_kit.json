@@ -1,0 +1,30 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/items/equipment.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_trauma_kit",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Field Trauma Kit",
+    "$t": "Name"
+   },
+   {
+    "$content": 612.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "ExcludeFromBaseStoresSell,Transferable",
+    "$t": "SItemMeta"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

@@ -1,0 +1,16 @@
+{
+	"version": "0.0.4",
+	"asset": {
+		"Name": "XO Overhaul",
+		"UID": "79ee48e1-2adc-4d02-ab81-7852f8f8f800",
+		"Description": "One mod for the whole overhaul: 16 to 24 soldiers and as many tanks as you like, bigger alien crews with new enemies, automatic fire for both sides, Division, laser, MAG, Pulse, Rail, Sonic and AntiMatter weapons, combat droids, new armours, fighters and tank guns, artillery and air strikes on both sides, mutations, medals that let you choose an ability, a deeper research tree, and a vest, pouches and backpack with their own time costs. Start a new campaign and keep the mod on for all of it.",
+		"Author": "xenonauts-mods",
+		"Website": "",
+		"Tags": [
+			"Mod"
+		],
+		"Version": "1.19.0",
+		"$t": "14"
+	},
+	"$t": "15"
+}

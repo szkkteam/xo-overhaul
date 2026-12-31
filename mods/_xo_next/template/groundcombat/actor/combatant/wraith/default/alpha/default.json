@@ -1,0 +1,43 @@
+{
+  "version": "0.1.0",
+  "asset": {
+    "Parent": {
+      "$content": "GC-::-actor/combatant/wraith/default/warrior/default.json",
+      "$t": "ar_Template"
+    },
+    "Name": "default",
+    "_components": [
+      {
+        "$content": [],
+        "$t": "LocalizableGUID"
+      },
+      {
+        "$content": "Wraith Field Officer",
+        "$t": "Name"
+      },
+      {
+        "$content": "alpha",
+        "$t": "Rank"
+      },
+      {
+        "Dead": {
+          "$content": "GC-::-item/corpse/corpse_wraith.json",
+          "$t": "ar_Template"
+        },
+        "Unconscious": {
+          "$content": "GC-::-item/corpse/captured_wraith_officer.json",
+          "$t": "ar_Template"
+        },
+        "$t": "RecoveredBody"
+      },
+      {
+        "$content": [
+          "Common.Validation.TemplateValidators.PrototypeComponentValidator"
+        ],
+        "$t": "IgnoredValidators"
+      }
+    ],
+    "$t": "4"
+  },
+  "$t": "15"
+}

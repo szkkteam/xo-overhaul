@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_mech_guns_ion",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Mech Guns: Pulse and Ion",
+    "$t": "Name"
+   },
+   {
+    "$content": "Energy mounts draw on the mech's own reactor, but even so a full magazine lasts only five to six turns. The workshop can now build a gun and a cannon of both kinds, Pulse and Ion. Of the guns that every mech can carry, Pulse does the most damage, and Ion also burns out machines.\n\nUnlocks: Pulse Mech Cannon and Pulse Mech Gun\nUnlocks: Ion Mech Cannon and Ion Mech Gun",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_mech_guns_ion.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_mech_guns_ion.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 308.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_xenonaut_vehicles.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

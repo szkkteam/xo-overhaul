@@ -1,0 +1,66 @@
+{
+ "$version": 1,
+ "target": "template/strategy/projects/engineering/armour_module_jetpack.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<ProjectFSM>/EntryEffects/Finished/0/effects/4/Item/$content",
+   "value": "ST-::-item/attachment/module/simple/warden^jetpack.json"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<ProjectFSM>/EntryEffects/Finished/1/effects/3/Item/$content",
+   "value": "ST-::-item/attachment/module/simple/tactical^jetpack.json"
+  },
+  {
+   "op": "add",
+   "path": "/_components/<ProjectFSM>/EntryEffects/Finished/0/effects/-",
+   "value": {
+    "Quantity": Infinity,
+    "Rounding": "None",
+    "Item": {
+     "$content": "ST-::-item/attachment/module/simple/tactical^jetpack.json",
+     "$t": "ar_Template"
+    },
+    "SlotType": {
+     "$content": "Stores",
+     "$t": "MainBaseSlots"
+    },
+    "$t": "DeltaItemEffect"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/_components/<ProjectFSM>/EntryEffects/Finished/0/effects/-",
+   "value": {
+    "Quantity": Infinity,
+    "Rounding": "None",
+    "Item": {
+     "$content": "ST-::-item/attachment/module/simple/combat^jetpack.json",
+     "$t": "ar_Template"
+    },
+    "SlotType": {
+     "$content": "Stores",
+     "$t": "MainBaseSlots"
+    },
+    "$t": "DeltaItemEffect"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/_components/<ProjectFSM>/EntryEffects/Finished/1/effects/-",
+   "value": {
+    "Quantity": Infinity,
+    "Item": {
+     "$content": "ST-::-item/attachment/module/simple/combat^jetpack.json",
+     "$t": "ar_Template"
+    },
+    "SlotType": {
+     "$content": "Stores",
+     "$t": "MainBaseSlots"
+    },
+    "$t": "AddItemToGeoBaseRequisitionEffect"
+   }
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/weapon/vehicle_rocket_standard.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<PortraitAndPaperdollLayers>/Paperdoll/0/armor",
+   "value": "xo_hunter"
+  },
+  {
+   "op": "add",
+   "path": "/_components/<PortraitAndPaperdollLayers>/Paperdoll/0",
+   "value": {
+    "Filename": null,
+    "armor": "xo_mastiff",
+    "modules": [],
+    "gender": "default",
+    "images": [
+     "ST-::-ui/paperdoll/armour/xo_blank^weapon.png"
+    ]
+   }
+  }
+ ]
+}

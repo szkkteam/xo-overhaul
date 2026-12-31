@@ -1,0 +1,183 @@
+# A4, part 2: does each of these enemies stand, move, attack, die and leave its corpse: Praetor, Chieftain, Shield-bearer, Stalker, Andron Gunner, Andronx?
+# Mod: _xo_slice5 alone. Lines with crew?, placed?, crewpick, did?, corpse?, tu soldier:* need docs/live-tests.md, "Commands wanted", block A3-A8.
+# The enemy stands 2 tiles from a soldier on open ground, alone on his side: what is hurt was hurt by him. Our side has no time units, so nobody reacts.
+# needs: strategy
+cmd hire soldier 8
+must mission terror/terror.tier0
+must cmd nowin on
+cmd kill local:*
+cmd kill alien:*
+wait 3
+cmd mark arena free:soldier:0:5
+cmd mark post mark:arena+2,0
+
+# ---- brute/default/general/default brute^default^xo_praetor^default
+cmd name man soldier:0
+cmd put man mark:arena
+cmd spawn brute/default/general/default alien mark:post as praetor loadout=^brute.default.xo_praetor.default$
+assert side? praetor alien
+assert onboard? praetor
+assert placed? alien
+assert hand? praetor alien_fusion_lmg
+cmd info praetor
+cmd face man praetor
+cmd focus praetor
+wait 1
+assert visible? praetor
+shot praetor
+cmd tu praetor max
+move praetor free:praetor
+assert arrived?
+assert moved? >= 1
+cmd heal
+cmd tu soldier:* 0
+endturn 1 200
+cmd info man
+assert did? praetor attack >= 1
+cmd kill praetor
+wait 1
+assert !alive? praetor
+assert corpse? praetor corpse_xo_praetor
+
+# ---- brute/default/officer/default brute^default^xo_chieftain^default
+cmd name man soldier:0
+cmd put man mark:arena
+cmd spawn brute/default/officer/default alien mark:post as chieftain loadout=^brute.default.xo_chieftain.default$
+assert side? chieftain alien
+assert onboard? chieftain
+assert placed? alien
+assert hand? chieftain alien_magnetic_lmg
+cmd info chieftain
+cmd face man chieftain
+cmd focus chieftain
+wait 1
+assert visible? chieftain
+shot chieftain
+cmd tu chieftain max
+move chieftain free:chieftain
+assert arrived?
+assert moved? >= 1
+cmd heal
+cmd tu soldier:* 0
+endturn 1 200
+cmd info man
+assert did? chieftain attack >= 1
+cmd kill chieftain
+wait 1
+assert !alive? chieftain
+assert corpse? chieftain corpse_xo_chieftain
+
+# ---- brute/default/guard/default brute^default^xo_shieldbearer^default
+cmd name man soldier:0
+cmd put man mark:arena
+cmd spawn brute/default/guard/default alien mark:post as shieldman loadout=^brute.default.xo_shieldbearer.default$
+assert side? shieldman alien
+assert onboard? shieldman
+assert placed? alien
+assert hand? shieldman "alien_wave_pistol|xo_brute_shield"
+cmd info shieldman
+cmd face man shieldman
+cmd focus shieldman
+wait 1
+assert visible? shieldman
+shot shieldman
+cmd tu shieldman max
+move shieldman free:shieldman
+assert arrived?
+assert moved? >= 1
+cmd heal
+cmd tu soldier:* 0
+endturn 1 200
+cmd info man
+assert did? shieldman attack >= 1
+cmd kill shieldman
+wait 1
+assert !alive? shieldman
+assert corpse? shieldman corpse_xo_shieldbearer
+
+# ---- wraith/default/guard/default wraith^default^xo_stalker^default
+cmd name man soldier:0
+cmd put man mark:arena
+cmd spawn wraith/default/guard/default alien mark:post as stalker loadout=^wraith.default.xo_stalker.default$
+assert side? stalker alien
+assert onboard? stalker
+assert placed? alien
+assert hand? stalker alien_wave_pistol
+cmd info stalker
+cmd face man stalker
+cmd focus stalker
+wait 1
+assert visible? stalker
+shot stalker
+cmd tu stalker max
+move stalker free:stalker
+assert arrived?
+assert moved? >= 1
+cmd heal
+cmd tu soldier:* 0
+endturn 1 200
+cmd info man
+assert did? stalker attack >= 1
+cmd kill stalker
+wait 1
+assert !alive? stalker
+assert corpse? stalker corpse_xo_wraith_stalker
+
+# ---- andron/default/guard/default andron^default^xo_gunner^default
+cmd name man soldier:0
+cmd put man mark:arena
+cmd spawn andron/default/guard/default alien mark:post as gunner loadout=^andron.default.xo_gunner.default$
+assert side? gunner alien
+assert onboard? gunner
+assert placed? alien
+assert hand? gunner alien_matergy_lmg
+cmd info gunner
+cmd face man gunner
+cmd focus gunner
+wait 1
+assert visible? gunner
+shot gunner
+cmd tu gunner max
+move gunner free:gunner
+assert arrived?
+assert moved? >= 1
+cmd heal
+cmd tu soldier:* 0
+endturn 1 200
+cmd info man
+assert did? gunner attack >= 1
+cmd kill gunner
+wait 1
+assert !alive? gunner
+assert corpse? gunner corpse_xo_andron_warrior
+
+# ---- andron/default/alpha/default andron^default^alpha^default
+cmd name man soldier:0
+cmd put man mark:arena
+cmd spawn andron/default/alpha/default alien mark:post as andronx loadout=^andron.default.alpha.default$
+assert side? andronx alien
+assert onboard? andronx
+assert placed? alien
+assert hand? andronx alien_mass_lmg
+cmd info andronx
+cmd face man andronx
+cmd focus andronx
+wait 1
+assert visible? andronx
+shot andronx
+cmd tu andronx max
+move andronx free:andronx
+assert arrived?
+assert moved? >= 1
+cmd heal
+cmd tu soldier:* 0
+endturn 1 200
+cmd info man
+assert did? andronx attack >= 1
+cmd kill andronx
+wait 1
+assert !alive? andronx
+assert corpse? andronx corpse_xo_andronx
+
+assert nofail?
+quit

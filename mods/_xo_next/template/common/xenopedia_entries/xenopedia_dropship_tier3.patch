@@ -1,0 +1,25 @@
+{
+ "$version": 1,
+ "target": "template/common/xenopedia_entries/xenopedia_dropship_tier3.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Description>/$content",
+   "value": "The X-4 Pegasus dropship has been designed specifically to fulfill the exact needs of our organisation, making it the ultimate method of transporting our soldiers to mission sites.\r\n\r\nIndeed, the Pegasus can operate in almost any environment imaginable - the reinforced airframe can withstand anything from the crushing pressures of the deepest oceans to the hard vacuum of outer space, while the heat-resistant plating of the dense outer hull could easily endure the stress of orbital re-entry.\r\n\r\nPropulsion is provided by a sizeable bank of ion thrusters mounted on the rear of the craft. While these have distinctly mediocre power output, they are incredibly energy-efficient and maintain function in a variety of different environments. If operating in atmosphere, they grant the Pegasus by far the longest range of any aircraft yet designed.\r\n\r\nHowever, the key element of the design is the antigravity emitter that sits atop the hull. The Pegasus weighs more than the average battle tank; without an antigravity field it cannot even lift itself off the ground. With the emitter active, however, the Pegasus can rival our most advanced interceptors for speed.\r\n\r\nAn enlarged squad of twelve soldiers can be carried within the spacious troop compartment, including up to three armoured vehicles. Naturally, the ability to deploy additional soldiers on tactical missions makes this new dropship a valuable force multiplier for our combat operations.\r\n\r\nI therefore see little reason not to commence construction of a Pegasus as soon as possible - it is superior to its predecessors in every way, and little scope for further improvement remains. The pinnacle of dropship technology has been reached."
+  },
+  {
+   "op": "test",
+   "path": "/_components/<LocalizableGUID>/$content/1/GUID",
+   "value": "37dd888c-827a-411c-af74-59792e204e64"
+  },
+  {
+   "op": "remove",
+   "path": "/_components/<LocalizableGUID>/$content/1"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Description>/$content",
+   "value": "The X-4 Pegasus dropship has been designed specifically to fulfill the exact needs of our organisation, making it the ultimate method of transporting our soldiers to mission sites.\r\n\r\nIndeed, the Pegasus can operate in almost any environment imaginable - the reinforced airframe can withstand anything from the crushing pressures of the deepest oceans to the hard vacuum of outer space, while the heat-resistant plating of the dense outer hull could easily endure the stress of orbital re-entry.\r\n\r\nPropulsion is provided by a sizeable bank of ion thrusters mounted on the rear of the craft. While these have distinctly mediocre power output, they are incredibly energy-efficient and maintain function in a variety of different environments. If operating in atmosphere, they grant the Pegasus by far the longest range of any aircraft yet designed.\r\n\r\nHowever, the key element of the design is the antigravity emitter that sits atop the hull. The Pegasus weighs more than the average battle tank; without an antigravity field it cannot even lift itself off the ground. With the emitter active, however, the Pegasus can rival our most advanced interceptors for speed.\r\n\r\nAn enlarged squad of twenty-four can be carried within the spacious troop compartment, and any number of them may be armoured vehicles. Naturally, the ability to deploy additional soldiers on tactical missions makes this new dropship a valuable force multiplier for our combat operations.\r\n\r\nI therefore see little reason not to commence construction of a Pegasus as soon as possible - it is superior to its predecessors in every way, and little scope for further improvement remains. The pinnacle of dropship technology has been reached."
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-masters/item/grenade_gas.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_grenade_smoke_thermal",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Thermal Smoke Grenade",
+    "$t": "Name"
+   },
+   {
+    "$content": "Warm smoke, as thick as dense smoke. Targets stay visible, but shots hit less often: x0.6 through one tile, x0.2 through two, x0 through three. It also puts to sleep whoever stays inside, friend or foe: Stun 5 for every tile walked through it and 22 for ending the turn inside. Gas filters and rebreathers protect against it, and machines are immune. A new cloud replaces a weaker one.",
+    "$t": "Description"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/xo_grenade_smoke_thermal.png",
+    "$t": "Portrait"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 3.402823e+38,
+    "$t": "Damage"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 3.402823e+38,
+    "$t": "StunDamage"
+   },
+   {
+    "$content": "gas",
+    "$t": "DamageType"
+   },
+   {
+    "Range": 3.0,
+    "Force": 500.0,
+    "NonDestructive": true,
+    "SpawnOnExplosion": [
+     {
+      "Chance": 100,
+      "Quantity": {
+       "Value": 0,
+       "IsSet": false
+      },
+      "Template": {
+       "$content": "GC-::-blueprints/common/common/simple/effect/environmental/xo_smoke_thermal.json",
+       "$t": "ar_Template"
+      },
+      "SpawnStyles": {
+       "Value": [
+        "SpawnAsGas",
+        "CanSpawnOnImpassableWater",
+        "CanSpawnInMidAir"
+       ],
+       "IsSet": true
+      },
+      "AIWorth": 0.0
+     }
+    ],
+    "$t": "DamageVector",
+    "$valuetype": "Xenonauts.GroundCombat.Components.DamageVectorComponent+ExplosionVector"
+   },
+   {
+    "value": "GC-::-item/weapon/grenade_smoke.prefab",
+    "addColliders": false,
+    "dontInstantiate": true,
+    "pool": false,
+    "$t": "Prototype"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/weapon/xo_grenade_smoke_thermal.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   },
+   {
+    "$content": "grenade_smoke",
+    "$t": "WeaponID"
+   },
+   {
+    "$content": "CannotBeActive,NonDestructiveExplosion",
+    "$t": "GCItemMeta"
+   },
+   {
+    "$content": "NL-::-ui/tooltip/item/weapon/tooltip_grenade_gas_smoke.prefab",
+    "$t": "TooltipReference",
+    "$valuetypekey": "ar_GameObject"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

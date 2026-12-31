@@ -1,0 +1,177 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-item/weapon/gauss_lmg.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_mag_cannon_mk3",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "MAG Cannon MK3",
+    "$t": "Name"
+   },
+   {
+    "$content": "MAG weapons throw a solid slug with magnetic coils. Armour hardly slows it down. Use them on Sebillians and Brutes, who shrug off energy weapons. A shoulder cannon firing heavy armour-piercing shells.",
+    "$t": "Description"
+   },
+   {
+    "_min": 0.0,
+    "_val": 109.0,
+    "_max": 3.402823e+38,
+    "$t": "Damage"
+   },
+   {
+    "_min": 0.0,
+    "_val": 34.0,
+    "_max": 100.0,
+    "$t": "ArmourPenetration"
+   },
+   {
+    "_min": 0.0,
+    "_val": 39.0,
+    "_max": 3.402823e+38,
+    "$t": "SuppressionDamage"
+   },
+   {
+    "_min": 0.0,
+    "_val": 36.0,
+    "_max": 3.402823e+38,
+    "$t": "ReloadCost"
+   },
+   {
+    "_min": 0.0,
+    "_val": 20.0,
+    "_max": 20.0,
+    "$t": "Weight"
+   },
+   {
+    "$content": [
+     "xo_mag_cannon_mk3_clip"
+    ],
+    "$t": "CompatibleAmmo"
+   },
+   {
+    "$content": [
+     {
+      "FireMode": "normal",
+      "Trajectory": "Straight",
+      "NoMoveAccuracyBonus": false,
+      "Ik": true,
+      "ConsumesAmmo": true,
+      "Shots": 1,
+      "ShotsDelay": 0.05,
+      "Name": "Normal Shot",
+      "AbsoluteCostTimeUnits": 20,
+      "PercentageCostTimeUnits": 0.0,
+      "ImportanceScale": 1.0,
+      "Crosshair": "GC-::-ui/crosshairs/crosshair_normal",
+      "Accuracy": 65,
+      "Tooltip": false,
+      "$t": "114"
+     },
+     {
+      "FireMode": "aimed",
+      "Trajectory": "Straight",
+      "NoMoveAccuracyBonus": false,
+      "Ik": true,
+      "ConsumesAmmo": true,
+      "Shots": 1,
+      "ShotsDelay": 0.05,
+      "Name": "Aimed Shot",
+      "AbsoluteCostTimeUnits": 28,
+      "PercentageCostTimeUnits": 0.0,
+      "ImportanceScale": 1.0,
+      "Crosshair": "GC-::-ui/crosshairs/crosshair_aimed",
+      "Accuracy": 100,
+      "Tooltip": false,
+      "$t": "114"
+     },
+     {
+      "FireMode": "burst5",
+      "Trajectory": "Straight",
+      "NoMoveAccuracyBonus": false,
+      "Ik": true,
+      "ConsumesAmmo": true,
+      "Shots": 5,
+      "ShotsDelay": 0.05,
+      "Name": "Burst Fire",
+      "AbsoluteCostTimeUnits": 35,
+      "PercentageCostTimeUnits": 0.0,
+      "ImportanceScale": 0.41,
+      "Crosshair": "GC-::-ui/crosshairs/crosshair_burst5.prefab",
+      "Accuracy": 36,
+      "Tooltip": false,
+      "$t": "114"
+     }
+    ],
+    "$t": "GCAbilityDefinitions"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/xo_mag_cannon_mk3.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/xo_mag_cannon_mk3_mask.png",
+    "$t": "Silhouette"
+   },
+   {
+    "value": "GC-::-item/weapon/human_gauss_lmg.prefab",
+    "addColliders": false,
+    "dontInstantiate": true,
+    "pool": false,
+    "$t": "Prototype"
+   },
+   {
+    "single": [
+     "GC-::-sfx/weapon/fire/fire_mag_lmg.ogg"
+    ],
+    "burst": [],
+    "empty": [
+     "GC-::-sfx/weapon/empty/empty_default.ogg"
+    ],
+    "reload": [
+     "GC-::-sfx/weapon/reload/reload_magstorm_1.ogg"
+    ],
+    "meleeHit": [],
+    "meleeMiss": [],
+    "$t": "FireSounds"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/weapon/xo_mag_cannon_mk3.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

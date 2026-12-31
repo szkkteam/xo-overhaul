@@ -1,0 +1,39 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/items/weapon_secondary.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_antimatter_pistol_mk1",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "AntiMatter Pistol MK1",
+    "$t": "Name"
+   },
+   {
+    "$content": 1081.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": 103000.0,
+    "$t": "SellPrice"
+   },
+   {
+    "$content": 12875.0,
+    "$t": "SellPriceTransactionDelta"
+   },
+   {
+    "$content": "ST-::-item/ammo/xo_antimatter_cell_pistol.json",
+    "$valuetypekey": "ar_Template",
+    "$t": "DefaultAmmo"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

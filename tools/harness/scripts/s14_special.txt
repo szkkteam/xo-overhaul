@@ -1,0 +1,23 @@
+# The missions with a crew of their own, with as many extra enemies as there can be: everybody is placed, two rounds are played, the mission can be won.
+# needs: strategy
+cmd nogameover
+cmd hire soldier 8
+must cmd xo_more 1
+must mission wave_defense/wave_defense.uoo_bridge 400
+assert tactical?
+assert placed? soldier
+cmd hp soldier:* 3000
+need endturn 1 900
+need endturn 1 900
+shot bridge
+win
+must assert strategy?
+must cmd xo_more 1
+must mission endgame/endgame.stage_1 400
+assert tactical?
+assert placed? soldier
+cmd hp soldier:* 3000
+need endturn 1 900
+need endturn 1 900
+shot endgame
+assert nofail?

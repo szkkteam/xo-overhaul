@@ -1,0 +1,37 @@
+# The strafing run: nine tiles from the thrower through the marker, one shell each, all announced; the direction survives a save while the mark lies
+# Mod: _xo_next.
+# needs: strategy
+cmd nogameover
+cmd daylight day
+must mission terror/terror.tier0
+must cmd nowin on
+cmd kill alien:*    # else they shoot the thrower, and walk off the shown tiles
+cmd reveal
+cmd tu alien:* 0
+cmd name one soldier:0
+must cmd lane L one 8
+must cmd put one mark:L.from
+wait 1
+must cmd s8.give one xo_marker_strafe
+cmd tu one 99
+must cmd throw one xo_marker_strafe mark:L.to
+must until 20 s8.effects? xo_mark_strafe == 1
+assert s8.left? strafe == 0
+save s8_strafe
+load s8_strafe
+wait gc 60
+assert s8.effects? xo_mark_strafe == 1
+endturn 1
+must assert s8.effects? xo_zone_strafe >= 1
+assert s8.effects? xo_shell_strafe > 4
+assert s8.effects? xo_shell_strafe <= 9
+assert s8.under? strafe
+assert s8.warned?
+assert !s8.covers? xo_zone_strafe mark:L.from
+cmd zoom 2
+cmd focus mark:L.to
+wait 1
+shot strafe_zone
+endturn 1
+assert s8.effects? xo_shell_ == 0
+assert s8.effects? xo_zone_ == 0

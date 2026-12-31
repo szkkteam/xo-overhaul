@@ -1,0 +1,87 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "templateRef": {
+   "$content": "Xenonauts.GameScreens.Strategy-::-aircraft/profiles/alien/xo_defender_4.json",
+   "$t": "ar_Template"
+  },
+  "quantity": {
+   "_min": 1.0,
+   "_val": 1.0,
+   "_max": 1.0
+  },
+  "crew": {
+   "Value": {
+    "Value": {
+     "value": [
+      {
+       "Value": {
+        "species": "psyon",
+        "ethnicity": "default",
+        "group": "default",
+        "gender": "default",
+        "rank": "noncom",
+        "combatantMeta": "FullRecover,NoExperienceGain,NoMedalGain",
+        "actorDataRef": {
+         "Value": null,
+         "IsSet": false
+        },
+        "quantity": {
+         "_min": 1.0,
+         "_val": 1.0,
+         "_max": 1.0
+        },
+        "aiArchetype": {
+         "Value": null,
+         "IsSet": false
+        },
+        "aiTactics": {
+         "Value": null,
+         "IsSet": false
+        },
+        "spawnRegionTarget": {
+         "Value": null,
+         "IsSet": false
+        },
+        "loadout": {
+         "Value": null,
+         "IsSet": false
+        },
+        "squadGuids": {
+         "Value": null,
+         "IsSet": false
+        },
+        "squadSpawnStrategy": {
+         "Value": null,
+         "IsSet": false
+        },
+        "squadCombatRole": {
+         "Value": null,
+         "IsSet": false
+        },
+        "backerList": {
+         "Value": null,
+         "IsSet": false
+        },
+        "backerChance": 0,
+        "randomizePortrait": false,
+        "recoverable": false,
+        "$t": "153"
+       },
+       "$t": "1"
+      }
+     ],
+     "$t": "156"
+    },
+    "$t": "1"
+   },
+   "IsSet": true
+  },
+  "cargo": {
+   "Value": null,
+   "IsSet": false
+  },
+  "$t": "150"
+ },
+ "$t": "15"
+}

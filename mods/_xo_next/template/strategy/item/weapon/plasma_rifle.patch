@@ -1,0 +1,26 @@
+{
+ "$version": 1,
+ "target": "template/strategy/item/weapon/plasma_rifle.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<SellPrice>/$content",
+   "value": 320000.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<SellPriceTransactionDelta>/$content",
+   "value": 40000.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<SellPrice>/$content",
+   "value": 77000.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<SellPriceTransactionDelta>/$content",
+   "value": 9625.0
+  }
+ ]
+}

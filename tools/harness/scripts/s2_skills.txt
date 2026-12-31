@@ -1,0 +1,210 @@
+# A promotion asks for a track and then for a skill: is it shown, does the stat rise by exactly that, and do the four skills with a rule work in a mission, after saving and loading, and at home again?
+# Mod: one frozen copy from _xo_slice10h on, alone. Needs --dll tools/harness/next11/XoAutoTest.dll (commands man, men, promote, dialog?, dialog.pick, promised?, skill, price?, cheaper? ...). About 5 minutes.
+# needs: strategy
+# ---- the one number that depends on the copy under test: Quick Pin, his throw as a part of the price of a man without the skill
+#   0.7   code up to 1.17.1 (_xo_slice10h, _xo_slice10i): a throw costs 51 % of the man's own TU
+#   0.8   code from 1.17.2 on: a throw costs a flat 31 TU, with Quick Pin 24 (24.8, the game rounds down)
+# The price itself is asked from `plain`, a man without the skill; cheaper? reads from the grenade whether it is a share or flat.
+cmd number quick_pin 0.8
+# soldiers who came with a rank are asked about first: put them all off
+policy dialogs none
+wait 3
+cmd dialog.clear
+wait 3
+cmd dialog.clear
+wait 3
+assert dialog? none
+must cmd seat *
+cmd stats *
+must cmd man rookie next
+must cmd man gunner next
+must cmd man thrower next
+must cmd man mule next
+must cmd man drawer next
+must cmd man plain next
+must assert rank? rookie private
+
+# ---- the real way: promoted by the game, asked by the mod
+section promotion
+cmd clock stop
+cmd promote rookie 6
+assert rank? rookie corporal
+until 15 dialog? rookie "ready for a track"
+wait 1
+shot dialog_track
+# Later: nothing changes, nobody asks again until something happens
+must cmd dialog.pick later
+wait 4
+assert dialog? none
+assert history? rookie xo.track == 0
+cmd promote rookie 11
+assert rank? rookie sergeant
+until 15 dialog? rookie "ready for a track"
+wait 1
+must cmd dialog.pick 0
+assert history? rookie xo.track > 0
+until 15 dialog? rookie "choose the skill for the rank of"
+assert promised? rookie
+wait 1
+shot dialog_skill
+must cmd dialog.pick 0
+wait 4
+assert dialog? none
+assert promised? rookie
+cmd soldier rookie
+wait 2
+assert tip? portrait "Track:"
+shot skill_shown
+cmd screen GeoscapeMain
+wait 1
+
+# ---- the four skills with a rule, for four others
+section rules
+policy dialogs cancel
+must cmd skill gunner belt_fed
+wait 0.5
+must cmd skill thrower quick_pin
+wait 0.5
+must cmd skill mule pack_mule_gunner
+wait 0.5
+must cmd skill drawer quickdraw_recon
+wait 0.5
+assert history? gunner xo.skill.belt_fed == 2
+assert gained? gunner strength == 5
+assert gained? thrower strength == 5
+assert gained? drawer timeUnits == 3
+cmd soldier gunner
+wait 2
+assert tip? portrait "reload from vest or pouch at half cost"
+assert tip? strength "Track skills"
+shot skill_rule
+cmd screen GeoscapeMain
+wait 1
+
+# ---- saved and loaded at home
+save s2_home
+must load s2_home
+wait 3
+wait strategy
+assert promised? rookie
+assert history? thrower xo.skill.quick_pin == 2
+assert gained? drawer timeUnits == 3
+
+# ---- the mission: prices against a man without the skill, in the same armour (the pockets decide)
+must mission terror/terror.tier0
+must cmd nowin on
+must cmd men
+cmd tu alien:* 0
+cmd kill local:*
+cmd kill alien:*
+wait 2
+cmd strip gunner
+cmd strip thrower
+cmd strip mule
+cmd strip drawer
+cmd strip plain
+wait 0.5
+must cmd wear gunner tactical
+must cmd wear thrower tactical
+must cmd wear mule tactical
+must cmd wear drawer tactical
+must cmd wear plain tactical
+wait 1
+
+section belt_fed
+must cmd arm gunner ballistic_lmg clip=ballistic_lmg
+must cmd arm plain ballistic_lmg clip=ballistic_lmg
+must cmd stow gunner ammo ballistic_lmg belt
+must cmd stow plain ammo ballistic_lmg belt
+wait 0.5
+assert price? plain reload == 40
+assert price? gunner reload == 20
+cmd rounds gunner 5
+cmd rounds plain 5
+cmd tu gunner max
+cmd tu plain max
+cmd reload gunner
+wait 4
+assert paid? gunner == 20
+assert ammo? gunner > 5
+cmd reload plain
+wait 4
+assert paid? plain == 40
+assert ammo? plain > 5
+
+section quick_pin
+must cmd stow thrower weapon grenade_smoke belt
+must cmd stow plain weapon grenade_smoke belt
+wait 0.5
+assert cheaper? thrower plain quick_pin throw grenade_smoke
+
+section pack_mule
+must cmd stow mule weapon ballistic_pistol pack
+must cmd stow plain weapon ballistic_pistol pack
+wait 0.5
+assert price? plain move ballistic_pistol hand == 12
+assert price? mule move ballistic_pistol hand == 6
+assert price? plain move /weapon/ballistic_lmg pack == 6
+must cmd arm mule ballistic_lmg clip=ballistic_lmg
+assert price? mule move /weapon/ballistic_lmg pack == 3
+
+section quickdraw
+cmd strip plain
+wait 0.5
+must cmd stow drawer weapon ballistic_pistol belt
+must cmd stow plain weapon ballistic_pistol belt
+wait 0.5
+assert price? plain move ballistic_pistol hand == 2
+assert price? drawer move ballistic_pistol hand == 0
+must cmd arm drawer ballistic_pistol clip=ballistic_pistol
+must cmd arm plain ballistic_pistol clip=ballistic_pistol
+cmd strip drawer
+cmd strip plain
+wait 0.5
+assert price? plain move /weapon/ballistic_pistol off == 4
+assert price? drawer move /weapon/ballistic_pistol off == 0
+
+# ---- the same after loading in the mission
+section loaded
+must cmd stow plain weapon grenade_smoke belt
+save s2_mission
+must load s2_mission
+wait gc 60
+must cmd nowin on
+assert history? rookie xo.track > 0
+assert price? drawer move /weapon/ballistic_pistol off == 0
+assert price? mule move ballistic_pistol hand == 6
+assert cheaper? thrower plain quick_pin throw grenade_smoke
+must cmd stow gunner ammo ballistic_lmg belt
+wait 0.5
+assert price? gunner reload == 20
+
+# ---- a real throw costs what the price said
+section throw
+must cmd lane air thrower 6
+must cmd put thrower mark:air.from
+cmd face thrower mark:air.to
+cmd tu thrower max
+assert price? thrower throw grenade_smoke > 0
+cmd purse thrower
+must cmd throw thrower grenade_smoke mark:air.to
+wait 5
+assert paid? thrower == price
+
+# ---- home again
+cmd endmission won
+wait strategy 240
+assert won? == 1
+wait 2
+assert history? rookie xo.track > 0
+assert history? gunner xo.skill.belt_fed == 2
+assert history? thrower xo.skill.quick_pin == 2
+assert history? mule xo.skill.pack_mule_gunner == 4
+assert history? drawer xo.skill.quickdraw_recon == 4
+# at least: medals and lessons of the mission come on top
+assert gained? gunner strength >= 5
+assert gained? drawer timeUnits >= 3
+cmd soldier rookie
+wait 2
+assert tip? portrait "Track:"
+assert nofail?

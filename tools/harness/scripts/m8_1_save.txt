@@ -1,0 +1,9 @@
+# A campaign of slice 7 for m8_2_load: some projects done, 20 days played, saved on the geoscape
+# Mod: _xo_slice7, --profile merge8. Then m8_2_load with _xo_slice8, the same profile and --keep-saves
+# needs: strategy
+cmd nogameover
+cmd cash 5000000
+must cmd project.force research/xo_air_corsair
+wait 1
+days 20
+save m8_old

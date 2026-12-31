@@ -1,0 +1,61 @@
+# Three things that share hooks with the strikes: a proximity mine goes off once beside a waiting strike and the strike still comes; the machine's buttons, the marker and the whistle stand side by side
+# Mod: _xo_slice8 alone
+# needs: strategy
+cmd nogameover
+cmd daylight day
+must mission terror/terror.tier0
+must cmd nowin on
+cmd reveal
+cmd tu alien:* 0
+cmd name one soldier:0
+cmd name two soldier:1
+section buttons
+need cmd mark spot free:one:5
+need cmd spawn mechanical^xenonaut^default^xo_apc_mastiff soldier mark:spot as apc
+cmd s8.give one xo_marker_artillery
+cmd s8.give one xo_rally
+cmd s8.rank one Sergeant
+cmd xo_beside one apc
+wait 1
+cmd select one
+wait 1
+assert xo_button? in on
+assert s8.whistle? on
+shot all_buttons
+cmd xo_press in
+wait 1
+assert xo_seats? apc == 1
+cmd select apc
+wait 1
+assert xo_button? out on
+shot machine_buttons
+cmd xo_press out
+wait 1
+assert xo_seats? apc == 0
+section mine
+need cmd lane L two 6
+need cmd put two mark:L.from
+need cmd s8.give two grenade_proximity
+cmd tu two 99
+need cmd throw two grenade_proximity mark:L.to
+wait 4
+need cmd s8.drop xo_marker_artillery mark:L.to
+cmd put two free:apc
+endturn 1
+need assert s8.effects? xo_shell_artillery > 2
+need cmd spawn sebillian/default/soldier/default alien free:mark:L.to as foe
+wait 1
+need cmd s8.under foe xo_shell_artillery
+cmd info foe
+cmd tu foe max
+move foe mark:L.to
+wait 3
+assert s8.hurt?
+shot mine_gone_off
+assert s8.effects? xo_shell_artillery > 2
+assert s8.warned?
+assert s8.rounds? artillery == 1
+endturn 1
+assert s8.effects? xo_shell_ == 0
+assert s8.effects? xo_zone_ == 0
+assert nofail?

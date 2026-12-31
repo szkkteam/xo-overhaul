@@ -1,0 +1,21 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/ammo/gauss_rifle_clip.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Shots>/_val",
+   "value": 16.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Shots>/_val",
+   "value": 24.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Shots>/_max",
+   "value": 24.0
+  }
+ ]
+}

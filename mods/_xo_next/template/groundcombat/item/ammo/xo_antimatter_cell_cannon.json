@@ -1,0 +1,71 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-item/ammo/plasma_sniper_cell.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_antimatter_cell_cannon",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "AntiMatter Cannon Cell",
+    "$t": "Name"
+   },
+   {
+    "$content": "xo_antimatter_cell_cannon",
+    "$t": "AmmoStandard"
+   },
+   {
+    "_min": 0.0,
+    "_val": 4.0,
+    "_max": 4.0,
+    "$t": "Shots"
+   },
+   {
+    "_min": 0.0,
+    "_val": 6.0,
+    "_max": 6.0,
+    "$t": "Weight"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/ammo/xo_antimatter_cell_cannon.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   },
+   {
+    "$content": "GC-::-ui/item/ammo/xo_antimatter_cell_cannon.png",
+    "$t": "Portrait"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

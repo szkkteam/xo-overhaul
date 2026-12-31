@@ -1,0 +1,189 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-masters/item/armour/armour_mechanical.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_hunter",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Hunter Hull Armour",
+    "$t": "Name"
+   },
+   {
+    "$content": "The standard armour of the Hunter. It turns aside 65% of kinetic damage and 45% of energy damage. Rockets, fire and EMP still do full damage.",
+    "$t": "Description"
+   },
+   {
+    "_min": 0.0,
+    "_val": 15.0,
+    "_max": 15.0,
+    "$t": "HitPoints"
+   },
+   {
+    "kinetic": {
+     "_min": 0.0,
+     "_val": 65.0,
+     "_max": 100.0
+    },
+    "shock": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "chemical": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "default": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "thermal": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "gas": {
+     "_min": 0.0,
+     "_val": 100.0,
+     "_max": 100.0
+    },
+    "psionic": {
+     "_min": 0.0,
+     "_val": 100.0,
+     "_max": 100.0
+    },
+    "suppression": {
+     "_min": 0.0,
+     "_val": 100.0,
+     "_max": 100.0
+    },
+    "alien_atmosphere": {
+     "_min": 0.0,
+     "_val": 100.0,
+     "_max": 100.0
+    },
+    "energy": {
+     "_min": 0.0,
+     "_val": 45.0,
+     "_max": 100.0
+    },
+    "$t": "Resistances"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/armour/mechanical/xenonaut/xo_hunter.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   },
+   {
+    "$content": "xo_hunter",
+    "$t": "ArmorID"
+   },
+   {
+    "$content": "GC-::-ui/item/armor/basic.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Prerequisite": {
+       "Forward": "Slot",
+       "Delegate": {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "OneComponent": "Xenonauts.Common.Components.Item.InventorySlotOwnerLink",
+         "$t": "OneEntitySe"
+        },
+        "prerequisites": [
+         {
+          "Species": {
+           "Value": "mechanical",
+           "IsSet": true
+          },
+          "Group": {
+           "Value": null,
+           "IsSet": false
+          },
+          "Ethnicity": {
+           "Value": null,
+           "IsSet": false
+          },
+          "Gender": {
+           "Value": null,
+           "IsSet": false
+          },
+          "Variant": "Unlocks",
+          "$t": "BodyIDPq"
+         },
+         {
+          "Target": {
+           "$content": "xo_tank",
+           "$t": "Rank"
+          },
+          "Variant": "Unlocks",
+          "$t": "ComponentPq"
+         },
+         {
+          "ComponentType": "Common.Components.UnmodifiedHitPoints",
+          "RangeFieldType": "Maximum",
+          "Value": 145.0,
+          "ComparisonOperatorType": "LessThan",
+          "Variant": "Unlocks",
+          "$t": "RangeComparisonOperatorPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       "Variant": "Unlocks",
+       "$t": "ForwardInventorySlotPq"
+      },
+      "Variant": "Unlocks",
+      "$t": "IgnoreInTestWrapperPq"
+     }
+    ],
+    "$t": "InventorySlotAddPrerequisites"
+   },
+   {
+    "$content": "NL-::-ui/tooltip/concept/tooltip_concept.prefab",
+    "$valuetypekey": "ar_GameObject",
+    "$t": "TooltipReference"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

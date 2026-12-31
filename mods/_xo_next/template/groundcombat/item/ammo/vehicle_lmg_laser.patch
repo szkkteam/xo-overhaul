@@ -1,0 +1,16 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/ammo/vehicle_lmg_laser.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<RecoveredItems>/$content/0/Elements/0/1/Value/Parent/$content",
+   "value": "ST-::-item/ammo/vehicle_lmg_plasma.json"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<RecoveredItems>/$content/0/Elements/0/1/Value/Parent/$content",
+   "value": "ST-::-item/ammo/vehicle_lmg_laser.json"
+  }
+ ]
+}

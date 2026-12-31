@@ -1,0 +1,64 @@
+# The strike marks in a cabbage field by day, closest, normal and widest zoom, with one of ours standing and one lying on the zone. Pictures only
+# Mod: from _xo_slice9d on (a body stays readable on a ring)
+# needs: strategy
+cmd nogameover
+cmd daylight day
+cmd landscape farm
+must mission ambush/ambush.tier1
+must cmd nowin on
+cmd kill alien:*
+cmd reveal
+cmd name one soldier:0
+cmd name two soldier:1
+cmd name three soldier:2
+must cmd thingspot C cabbage one 3
+must cmd s8.drop xo_marker_artillery mark:C
+wait 2
+endturn 1
+must assert s8.effects? xo_zone_artillery >= 1
+cmd zoom 0
+cmd focus mark:C
+wait 1
+shot crops_close
+cmd zoom 2
+cmd focus mark:C
+wait 1
+shot crops_normal
+cmd zoom 4
+cmd focus mark:C
+wait 1
+shot crops_widest
+cmd put two free:mark:C
+cmd put three free:mark:C
+cmd put one free:mark:C
+cmd kill three
+wait 3
+cmd zoom 0
+cmd focus mark:C
+wait 1
+shot crops_people_close
+cmd zoom 2
+cmd focus mark:C
+wait 1
+shot crops_people_normal
+# he stood on a ring: now his body lies there
+cmd kill two
+wait 3
+cmd zoom 0
+cmd focus mark:C
+wait 1
+shot crops_body_on_ring
+# two looks away from the middle: one half of the zone lies in his sight, the other in the fog of war
+cmd put one mark:C+12,0
+cmd face one mark:C+16,0
+wait 1
+cmd zoom 0
+cmd focus mark:C
+wait 1
+shot crops_half_fog_close
+cmd zoom 2
+cmd focus mark:C
+wait 1
+shot crops_half_fog_normal
+assert exceptions? == 0
+quit

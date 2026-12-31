@@ -1,0 +1,136 @@
+# Repair of 2026-12-23: in a data raid what the riders of a Mastiff carry counts when it drives into the extraction zone, when they get out there and when they get in there; ten pieces win, not before
+# Mod: _xo_slice10r (or later). DLL next_repairs3 or later. About 6 minutes. All in the first turn, so no reinforcements.
+# Lines marked FAILS ON 10q show the fault: there only the man on foot counts, and the raid is lost at the end.
+# needs: strategy
+cmd nogameover
+cmd daylight day
+must mission capture_resources.data_raid$ 400
+cmd reveal
+cmd kill alien:*
+# room in the dropship: seven men are enough
+must cmd raid.crew 7
+wait 5
+must assert !raid.over?
+must assert raid.needs? == 10
+assert raid.extracted? == 0
+must cmd name one soldier:0
+must cmd name two soldier:1
+must cmd name three soldier:2
+must cmd name four soldier:3
+must cmd name five soldier:4
+must cmd name six soldier:5
+must cmd name lookout soldier:6
+# the lookout stays outside until the end: as long as he does, nobody asks whether we want to leave, and the raid cannot end
+must cmd raid.gate G one
+must cmd raid.place one mark:G.from
+must cmd raid.place lookout free:mark:G.from
+wait 1
+assert !raid.inside? lookout
+
+# ---- control: a man on foot
+must cmd raid.give one 1
+cmd tu one max
+move one mark:G.to
+wait 1
+assert raid.inside? one
+assert raid.extracted? == 1
+assert raid.carries? one == 0
+
+# ---- two riders with two pieces each: they drive in
+must cmd spawn mechanical^xenonaut^default^xo_apc_mastiff soldier free:mark:G.from:5 as apc
+wait 1
+must assert xo_tiles? apc == 9
+must cmd raid.gate M apc
+must cmd raid.place apc mark:M.from
+must cmd raid.into one apc M
+wait 1
+cmd raid.give two 2
+cmd raid.give three 2
+cmd xo_beside two apc
+wait 1
+cmd xo_press in
+wait 1
+cmd xo_beside three apc
+wait 1
+cmd xo_press in
+wait 1
+must assert xo_seats? apc == 2
+assert !raid.inside? apc
+# getting in outside the zone delivers nothing
+assert raid.extracted? == 1
+assert raid.carries? two == 2
+cmd tu apc max
+move apc mark:M.to
+wait 1
+assert arrived?
+assert raid.inside? apc
+# FAILS ON 10q
+assert raid.extracted? == 5
+assert raid.carries? two == 0
+assert raid.carries? three == 0
+assert !raid.over?
+cmd focus apc
+wait 1
+shot apc_in_the_zone
+
+# ---- the machine stands in the zone: a man gets in with one piece
+cmd xo_beside four apc
+wait 1
+cmd raid.give four 1
+cmd xo_press in
+wait 1
+assert xo_seats? apc == 3
+# FAILS ON 10q
+assert raid.extracted? == 6
+assert raid.carries? four == 0
+
+# ---- a man inside has one piece and gets out in the zone
+cmd xo_beside five apc
+wait 1
+cmd xo_press in
+wait 1
+assert xo_seats? apc == 4
+cmd raid.give five 1
+assert raid.extracted? == 6
+# by design they get out at the back of the machine (RidersModule.Leave), wherever the zone is: so it stands with its back to the zone
+must cmd raid.turn apc
+wait 1
+cmd raid.out five apc
+wait 1
+assert xo_seats? apc == 3
+must assert raid.inside? five
+# FAILS ON 10q
+assert raid.extracted? == 7
+assert raid.carries? five == 0
+assert !raid.over?
+
+# ---- out again and in with the rest: what was delivered does not count again, and the tenth piece ends the raid
+must cmd raid.into five apc M
+wait 1
+cmd tu apc max
+move apc mark:M.from
+wait 1
+assert arrived?
+assert !raid.inside? apc
+assert raid.extracted? == 7
+cmd xo_beside six apc
+wait 1
+cmd raid.give six rest
+cmd xo_press in
+wait 1
+assert xo_seats? apc == 4
+assert raid.carries? six == 3
+assert raid.extracted? == 7
+must cmd raid.into lookout apc M
+wait 1
+assert raid.inside? lookout
+assert !raid.over?
+cmd tu apc max
+move apc mark:M.to
+wait strategy 200
+assert missions? == 1
+# FAILS ON 10q
+assert won? == 1
+assert exceptions? == 0
+assert nofail?
+quit

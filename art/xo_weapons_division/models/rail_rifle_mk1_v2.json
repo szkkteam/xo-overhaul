@@ -1,0 +1,57 @@
+{
+  "name": "Rail Rifle MK-1",
+  "units": "metres",
+  "objects": [
+    "rail_rifle_mk1_v2",
+    "rail_rifle_mk1_v2_mag"
+  ],
+  "triangles": {
+    "rail_rifle_mk1_v2": 4878,
+    "rail_rifle_mk1_v2_mag": 192
+  },
+  "dimensions_m": {
+    "length": 0.953,
+    "width": 0.0675,
+    "height": 0.307953
+  },
+  "origin": "grip",
+  "blender_axes": "-Y forward, +Z up",
+  "uv": {
+    "size_px": [
+      1024,
+      1024
+    ],
+    "overlap_pairs": 0,
+    "coverage_percent": 59.56
+  },
+  "sockets_blender_m": {
+    "muzzle": [
+      0,
+      -0.665,
+      0.12
+    ],
+    "left_handler": [
+      0,
+      -0.285,
+      0.05
+    ]
+  },
+  "sockets_unity_local_m": {
+    "muzzle": [
+      0,
+      0.12,
+      0.665
+    ],
+    "left_handler": [
+      0,
+      0.05,
+      0.285
+    ]
+  },
+  "textures": [
+    "../textures/rail_rifle_mk1_v2_d.png",
+    "../textures/rail_rifle_mk1_v2_e.png"
+  ],
+  "material": "m_rail_rifle_mk1_v2",
+  "reference": "../refs/xo_rail_rifle_mk1_x3.png"
+}

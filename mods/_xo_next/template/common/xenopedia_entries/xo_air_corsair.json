@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_air_corsair",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Corsair Dogfighter",
+    "$t": "Name"
+   },
+   {
+    "$content": "The Corsair is built around its guns and turns inside its own shadow, and alien fighters are no longer the quickest thing in the sky. With it comes the Salvo Rack, six small missiles spread over the enemies in reach. Pilots describe both as rude.\n\nUnlocks: Corsair Interceptor and Salvo Rack",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_air_corsair.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_air_corsair.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 315.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_xenonaut_aircraft.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

@@ -1,0 +1,25 @@
+{
+ "$version": 1,
+ "target": "template/common/tooltips/buttons/topbar_launchaircraft.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Description>/$content",
+   "value": "This brings up the Launch Aircraft panel, allowing you to form squadrons of up to three aircraft and order them to head for a target (or waypoint)."
+  },
+  {
+   "op": "test",
+   "path": "/_components/<LocalizableGUID>/$content/1/GUID",
+   "value": "632f572e-214e-4630-8960-c6da19b63919"
+  },
+  {
+   "op": "remove",
+   "path": "/_components/<LocalizableGUID>/$content/1"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Description>/$content",
+   "value": "This brings up the Launch Aircraft panel, allowing you to form squadrons of up to five aircraft and order them to head for a target (or waypoint)."
+  }
+ ]
+}

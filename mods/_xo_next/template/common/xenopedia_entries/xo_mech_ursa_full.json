@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_mech_ursa_full",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "URSA: Full Power",
+    "$t": "Name"
+   },
+   {
+    "$content": "The URSA has been running on a fraction of what its frame can take. With a Singularity Core behind the pilot it carries heavier plates than any machine before it, and it can mount the Singularity Mech Gun once we have built one. The test range, the fence and a small hill did not survive the trial.\n\nUnlocks: URSA Singularity Plates",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_mech_ursa_full.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_mech_ursa_full.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 332.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_xenonaut_vehicles.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

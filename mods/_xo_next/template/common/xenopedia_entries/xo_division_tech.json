@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_division_tech",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Division Weaponry",
+    "$t": "Name"
+   },
+   {
+    "$content": "Recovered alien magnetic weapons show how much energy a round can carry if its jacket survives the shot, and we can copy the jacket. A first generation of Division firearms can be built around alloy-cased ammunition. The next step needs a Cleaner leader or an alien officer taken alive, so bring a Stun Baton.\n\nUnlocks: Division Cannon, Machinegun, Minigun, Pistol, Rifle, SMG, Shotgun and Sniper Rifle MK1\nUnlimited supply: the ammunition for these weapons",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_division_tech.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_division_tech.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 205.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_xenonaut_weapons.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

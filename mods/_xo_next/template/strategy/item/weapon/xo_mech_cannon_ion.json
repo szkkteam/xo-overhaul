@@ -1,0 +1,35 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/items/weapon_primary.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_mech_cannon_ion",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Ion Mech Cannon",
+    "$t": "Name"
+   },
+   {
+    "$content": "ST-::-item/ammo/xo_mech_cell_ion_cannon.json",
+    "$valuetypekey": "ar_Template",
+    "$t": "DefaultAmmo"
+   },
+   {
+    "$content": "ExcludeFromBaseStoresSell,ShowAmmoInArmory,Transferable",
+    "$t": "SItemMeta"
+   },
+   {
+    "$content": 14.5,
+    "$t": "SortOrder"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

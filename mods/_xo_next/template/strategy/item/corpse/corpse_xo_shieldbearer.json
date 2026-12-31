@@ -1,0 +1,30 @@
+{
+  "version": "0.1.0",
+  "asset": {
+    "Parent": {
+      "$content": "ST-::-item/corpse/corpse_sebillian_large.json",
+      "$t": "ar_Template"
+    },
+    "Name": "corpse_xo_shieldbearer",
+    "_components": [
+      {
+        "$content": [],
+        "$t": "LocalizableGUID"
+      },
+      {
+        "$content": "Brute Shield-bearer Corpse",
+        "$t": "Name"
+      },
+      {
+        "$content": "ExcludeFromArmory,ExcludeFromBaseStoresSell,ExcludeFromBaseStoresTransfer",
+        "$t": "SItemMeta"
+      },
+      {
+        "$content": 1011.0,
+        "$t": "SortOrder"
+      }
+    ],
+    "$t": "4"
+  },
+  "$t": "15"
+}

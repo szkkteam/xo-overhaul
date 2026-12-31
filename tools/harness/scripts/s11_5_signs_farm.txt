@@ -1,0 +1,131 @@
+# Slice 11 A, the signs on the planned tiles: seen by day and night, close and far, on every ground? The number of the portrait on each? Gone after every way out?
+# Mod: _xo_next with the module squadmove. Look at every picture. "signs ground/number" counts what is really in the scene, not what the mod believes.
+# Night and grass; the ways out are in s11_3_signs.
+# needs: strategy
+cmd nogameover
+cmd hire soldier 8
+wait 2
+cmd seat *
+wait 1
+
+# ---------- day, farm
+cmd daylight day
+cmd landscape farm
+must mission ambush/ambush.tier1 400
+must cmd nowin on
+cmd kill alien:*
+cmd kill local:*
+wait 3
+# the whole map is known, or a click far off plans nothing
+cmd reveal
+wait 1
+cmd name man soldier:0
+cmd select man
+wait 1
+cmd xo_sq_near
+need assert xo_sq? chosen >= 6
+section farm: pictures 1
+cmd select man
+cmd tu soldier:* max
+# two who cannot get there in this turn
+cmd tu soldier:3 9
+cmd tu soldier:5 9
+cmd xo_sq_near
+cmd mark goal far:man:8
+cmd xo_sq_click mark:goal
+wait 2
+need assert xo_sq? frames >= 6
+assert xo_sq_signs? ground >= 6
+assert xo_sq_signs? number >= 6
+assert xo_sq_numbers?
+cmd zoom 2
+cmd focus mark:goal
+wait 1
+shot farm_1_normal
+cmd zoom 4
+cmd focus mark:goal
+wait 1
+shot farm_1_far
+cmd zoom 2
+cmd focus mark:goal
+wait 1
+cmd xo_sq_click mark:goal
+until 180 xo_sq_over?
+wait 0.5
+assert xo_sq_signs? ground == 0
+assert xo_sq_signs? number == 0
+section farm: pictures 2
+cmd select man
+cmd tu soldier:* max
+# two who cannot get there in this turn
+cmd tu soldier:3 9
+cmd tu soldier:5 9
+cmd xo_sq_near
+cmd mark goal far:man:12
+cmd xo_sq_click mark:goal
+wait 2
+need assert xo_sq? frames >= 6
+assert xo_sq_signs? ground >= 6
+assert xo_sq_signs? number >= 6
+assert xo_sq_numbers?
+cmd zoom 2
+cmd focus mark:goal
+wait 1
+shot farm_2_normal
+cmd zoom 4
+cmd focus mark:goal
+wait 1
+shot farm_2_far
+cmd zoom 2
+cmd focus mark:goal
+wait 1
+cmd xo_sq_end
+wait 0.5
+assert xo_sq_signs? ground == 0
+cmd endmission won
+wait strategy 240
+
+# ---------- night, farm
+cmd daylight night
+cmd landscape farm
+must mission ambush/ambush.tier1 400
+must cmd nowin on
+cmd kill alien:*
+cmd kill local:*
+wait 3
+# the whole map is known, or a click far off plans nothing
+cmd reveal
+wait 1
+cmd name man soldier:0
+cmd select man
+wait 1
+cmd xo_sq_near
+need assert xo_sq? chosen >= 6
+section farmnight: pictures 1
+cmd select man
+cmd tu soldier:* max
+# two who cannot get there in this turn
+cmd tu soldier:3 9
+cmd tu soldier:5 9
+cmd xo_sq_near
+cmd mark goal far:man:8
+cmd xo_sq_click mark:goal
+wait 2
+need assert xo_sq? frames >= 6
+assert xo_sq_signs? ground >= 6
+assert xo_sq_signs? number >= 6
+assert xo_sq_numbers?
+cmd zoom 2
+cmd focus mark:goal
+wait 1
+shot farmnight_1_normal
+cmd zoom 4
+cmd focus mark:goal
+wait 1
+shot farmnight_1_far
+cmd zoom 2
+cmd focus mark:goal
+wait 1
+cmd xo_sq_end
+wait 0.5
+assert xo_sq_signs? ground == 0

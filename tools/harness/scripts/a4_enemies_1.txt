@@ -1,0 +1,269 @@
+# A4, part 1: does the Caller bring in his reserve, and does each of these enemies stand, move, attack, die and leave its corpse: Caller, Psion Master, Secton Warden, Swarm Drone, Gundrone, Scuttler, Brood Mother and her Broodlings?
+# Mod: _xo_slice5 alone. Lines with crew?, placed?, crewpick, did?, corpse?, tu soldier:* need docs/live-tests.md, "Commands wanted", block A3-A8.
+# The enemy stands 2 tiles from a soldier on open ground, alone on his side: what is hurt was hurt by him. Our side has no time units, so nobody reacts.
+# needs: strategy
+cmd hire soldier 8
+cmd crewpick psyon
+must mission terror/terror.tier0
+must cmd nowin on
+cmd kill local:*
+# The Caller only calls in a mission that starts with him: 20 units, 4 of them held back; he calls in round 2 and two of them arrive in round 3 (caller.json; the next call is in round 5).
+assert exists? "^Psyon Caller"
+cmd name crewcaller "^Psyon Caller"
+assert total? alien == 16
+cmd heal
+cmd tu soldier:* 0
+endturn 1 300
+cmd heal
+cmd tu soldier:* 0
+endturn 1 300
+cmd heal
+cmd tu soldier:* 0
+endturn 1 300
+cmd heal
+cmd tu soldier:* 0
+endturn 1 300
+assert alive? crewcaller
+assert total? alien == 18
+assert placed? alien
+shot called
+cmd kill alien:*
+wait 3
+cmd mark arena free:soldier:0:5
+cmd mark post mark:arena+2,0
+
+# ---- psyon/default/engineer/default psyon^default^xo_caller^default
+cmd name man soldier:0
+cmd put man mark:arena
+cmd spawn psyon/default/engineer/default alien mark:post as caller loadout=^psyon.default.xo_caller.default$
+assert side? caller alien
+assert onboard? caller
+assert placed? alien
+assert hand? caller alien_plasma_pistol
+cmd info caller
+cmd face man caller
+cmd focus caller
+wait 1
+assert visible? caller
+shot caller
+cmd tu caller max
+move caller free:caller
+assert arrived?
+assert moved? >= 1
+cmd heal
+cmd tu soldier:* 0
+endturn 1 200
+cmd info man
+assert did? caller attack >= 1
+cmd kill caller
+wait 1
+assert !alive? caller
+assert corpse? caller corpse_psyon_soldier
+
+# ---- psyon/default/general/default psyon^default^general^default
+cmd name man soldier:0
+cmd put man mark:arena
+cmd spawn psyon/default/general/default alien mark:post as master loadout=^psyon.default.general.default$
+assert side? master alien
+assert onboard? master
+assert placed? alien
+assert hand? master alien_fusion_rifle
+cmd info master
+cmd face man master
+cmd focus master
+wait 1
+assert visible? master
+shot master
+cmd tu master max
+move master free:master
+assert arrived?
+assert moved? >= 1
+cmd heal
+cmd tu soldier:* 0
+endturn 1 200
+cmd info man
+assert did? master attack >= 1
+cmd kill master
+wait 1
+assert !alive? master
+assert corpse? master corpse_xo_psion_master
+
+# ---- secton/default/guard/default secton^default^xo_warden^default
+cmd name man soldier:0
+cmd put man mark:arena
+cmd spawn secton/default/guard/default alien mark:post as warden loadout=^secton.default.xo_warden.default$
+assert side? warden alien
+assert onboard? warden
+assert placed? alien
+assert hand? warden alien_magnetic_pistol
+cmd info warden
+cmd face man warden
+cmd focus warden
+wait 1
+assert visible? warden
+shot warden
+cmd tu warden max
+move warden free:warden
+assert arrived?
+assert moved? >= 1
+cmd heal
+cmd tu soldier:* 0
+endturn 1 200
+cmd info man
+assert did? warden attack >= 1
+cmd kill warden
+wait 1
+assert !alive? warden
+assert corpse? warden corpse_secton
+
+# ---- drone/default/drone/default drone^default^drone^default
+cmd name man soldier:0
+cmd put man mark:arena
+cmd spawn drone/default/drone/default alien mark:post as swarm loadout=^drone.default.drone.default$
+assert side? swarm alien
+assert onboard? swarm
+assert placed? alien
+assert hand? swarm xo_swarm_arc
+cmd info swarm
+cmd face man swarm
+cmd focus swarm
+wait 1
+assert visible? swarm
+shot swarm
+cmd tu swarm max
+move swarm free:swarm
+assert arrived?
+assert moved? >= 1
+cmd heal
+cmd tu soldier:* 0
+endturn 1 200
+cmd info man
+assert did? swarm attack >= 1
+cmd kill swarm
+wait 1
+assert !alive? swarm
+assert corpse? swarm corpse_xo_swarm_drone
+
+# ---- drone/default/gundrone/default drone^default^gundrone^default
+cmd name man soldier:0
+cmd put man mark:arena
+cmd spawn drone/default/gundrone/default alien mark:post as gundrone loadout=^drone.default.gundrone.default$
+assert side? gundrone alien
+assert onboard? gundrone
+assert placed? alien
+assert hand? gundrone xo_gundrone
+cmd info gundrone
+cmd face man gundrone
+cmd focus gundrone
+wait 1
+assert visible? gundrone
+shot gundrone
+cmd tu gundrone max
+move gundrone free:gundrone
+assert arrived?
+assert moved? >= 1
+cmd heal
+cmd tu soldier:* 0
+endturn 1 200
+cmd info man
+assert did? gundrone attack >= 1
+cmd kill gundrone
+wait 1
+assert !alive? gundrone
+assert corpse? gundrone corpse_xo_gundrone
+
+# ---- servitor/default/elite/default servitor^default^elite^default
+cmd name man soldier:0
+cmd put man mark:arena
+cmd spawn servitor/default/elite/default alien mark:post as scuttler loadout=^servitor.default.elite.default$
+assert side? scuttler alien
+assert onboard? scuttler
+assert placed? alien
+assert hand? scuttler xo_scuttler_gun
+cmd info scuttler
+cmd face man scuttler
+cmd focus scuttler
+wait 1
+assert visible? scuttler
+shot scuttler
+cmd tu scuttler max
+move scuttler free:scuttler
+assert arrived?
+assert moved? >= 1
+cmd heal
+cmd tu soldier:* 0
+endturn 1 200
+cmd info man
+assert did? scuttler attack >= 1
+cmd kill scuttler
+wait 1
+assert !alive? scuttler
+assert corpse? scuttler corpse_xo_scuttler
+
+# ---- reaper/default/elite/default reaper^default^elite^default
+cmd name man soldier:0
+cmd put man mark:arena
+cmd spawn reaper/default/elite/default alien mark:post as mother loadout=^reaper.default.elite.default$
+assert side? mother alien
+assert onboard? mother
+assert placed? alien
+assert hand? mother alien_reaper_alpha_melee
+cmd info mother
+cmd face man mother
+cmd focus mother
+wait 1
+assert visible? mother
+shot mother
+cmd tu mother max
+move mother free:mother
+assert arrived?
+assert moved? >= 1
+cmd heal
+cmd tu soldier:* 0
+endturn 1 200
+cmd info man
+assert did? mother attack >= 1
+cmd kill mother
+wait 1
+assert !alive? mother
+assert corpse? mother corpse_xo_brood
+# her death leaves up to three Broodlings (fewer without room, accepted), which attack in their next turn
+wait 2
+assert named? "^Broodling" >= 1
+assert placed? alien
+cmd name brood "^Broodling"
+cmd name man soldier:0
+cmd face man brood
+cmd focus brood
+wait 1
+shot broodlings
+
+# ---- biter/default/soldier/default
+cmd name man soldier:0
+cmd put man mark:arena
+assert side? brood alien
+assert onboard? brood
+assert placed? alien
+assert hand? brood alien_biter_melee
+cmd info brood
+cmd face man brood
+cmd focus brood
+wait 1
+assert visible? brood
+shot brood
+cmd tu brood max
+move brood free:brood
+assert arrived?
+assert moved? >= 1
+cmd heal
+cmd tu soldier:* 0
+endturn 1 200
+cmd info man
+assert did? brood attack >= 1
+cmd kill brood
+wait 1
+assert !alive? brood
+assert corpse? brood corpse_xo_broodling
+
+assert nofail?
+quit

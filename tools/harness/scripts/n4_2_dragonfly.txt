@@ -1,0 +1,86 @@
+# A Dragonfly with 20 aboard is shot down. In the plain game it alone of the three dropships leaves no wreck (its file has no GenerateWreckageSite) and the whole crew dies; the mod adds the wreck from 1.10.21 on.
+# Proves: all 20 are in the wreck, nobody is lost, all 20 are home after its day. Control: with 10u or older this script has to fail at mm.wreck? and mm.lost?. Guns (8 rifles, 4 of them worn) also across a save and load on the day of the wreck; ten days later the replaced Dragonfly takes 20 men and flies again.
+# Gear: mm.gear? = stores and men together, so neither lost nor doubled; store? = the stores alone, so the rest is on the men; suit.count? = everything else too (clips, grenades, belts), the log names what differs.
+# Script fault or mod fault: a failed must/need line or "no closed ..", "cannot be pressed", "no window" = the script did not get there. A failed lost?, away?, wreck? line = the game lost somebody: that is the mod until shown otherwise.
+# needs: strategy
+cmd regions.hold
+cmd cash 9000000
+cmd hire soldier 15
+wait 1
+cmd hire soldier 15
+wait 1
+cmd hangar 1
+wait 1
+must cmd air.build 1 profiles/xenonaut/dropship_tier2
+days 1
+must assert mm.ship? Dragonfly == 1
+must cmd mm.fill Dragonfly 20
+must cmd give weapon/laser_rifle(\.|$) 8
+wait 0.5
+must cmd mm.dress Dragonfly last:4 primary weapon/laser_rifle(\.|$)
+wait 0.5
+cmd mm.men
+cmd mm.gear weapon/laser_rifle(\.|$)
+cmd suit.count
+assert store? weapon/laser_rifle(\.|$) == 4
+must assert mm.aboard? Dragonfly == 20
+must cmd mm.new abduction/abduction^tier4
+wait 1
+cmd clock stop
+must cmd mm.fly Dragonfly
+wait 1
+must assert mm.away? == 20
+must cmd air.ufo 3
+wait 1
+wait strategy 30
+must cmd air.meet ufo
+must until 20 mm.see? AirUFOIntercepted
+must cmd air.fight
+must until 60 air.ui? AirMissionResult
+wait 1
+shot shot_down
+must cmd air.done
+wait 2
+wait strategy 60
+assert mm.wreck? == 20
+assert mm.lost? == 0
+assert mm.away? == 20
+assert exceptions? == 0
+# save and load on the day of the wreck (reviewer of 1.17.14)
+assert mm.gear? weapon/laser_rifle(\.|$) ==
+assert store? weapon/laser_rifle(\.|$) == 4
+assert suit.count?
+must save wreck_day
+must load wreck_day
+wait strategy 60
+assert mm.wreck? == 20
+assert mm.away? == 20
+assert mm.gear? weapon/laser_rifle(\.|$) ==
+assert store? weapon/laser_rifle(\.|$) == 4
+assert suit.count?
+assert exceptions? == 0
+days 2
+assert !mm.wreck? >= 0
+assert mm.lost? == 0
+assert mm.away? == 0
+assert mm.gear? weapon/laser_rifle(\.|$) ==
+assert store? weapon/laser_rifle(\.|$) == 8
+assert suit.count?
+assert exceptions? == 0
+# the game replaces a lost Dragonfly in 10 days: does the new one take a crew and fly?
+days 9
+must assert air.state? Dragonfly Grounded
+assert mm.ship? Dragonfly == 1
+assert mm.lost? == 0
+must cmd mm.fill Dragonfly 20
+wait 0.5
+assert mm.gear? weapon/laser_rifle(\.|$) ==
+must cmd mm.new abduction/abduction^tier4
+wait 1
+cmd clock stop
+must cmd mm.fly Dragonfly
+wait 1
+assert mm.away? == 20
+assert exceptions? == 0
+assert nofail?
+quit

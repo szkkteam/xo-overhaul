@@ -1,0 +1,39 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/items/weapon_primary.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_antimatter_shotgun_mk3",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "AntiMatter Shotgun MK3",
+    "$t": "Name"
+   },
+   {
+    "$content": 1062.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": 168000.0,
+    "$t": "SellPrice"
+   },
+   {
+    "$content": 21000.0,
+    "$t": "SellPriceTransactionDelta"
+   },
+   {
+    "$content": "ST-::-item/ammo/xo_antimatter_cell_shotgun.json",
+    "$valuetypekey": "ar_Template",
+    "$t": "DefaultAmmo"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

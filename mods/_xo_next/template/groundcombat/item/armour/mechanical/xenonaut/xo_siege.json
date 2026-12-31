@@ -1,0 +1,195 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-masters/item/armour/armour_mechanical.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_siege",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Siege Hull Armour",
+    "$t": "Name"
+   },
+   {
+    "$content": "The standard armour of the Siege. It turns aside 85% of kinetic damage and 85% of energy damage, and 20% of thermal damage such as rockets and fire. EMP still does full damage.",
+    "$t": "Description"
+   },
+   {
+    "_min": 0.0,
+    "_val": 45.0,
+    "_max": 45.0,
+    "$t": "HitPoints"
+   },
+   {
+    "kinetic": {
+     "_min": 0.0,
+     "_val": 85.0,
+     "_max": 100.0
+    },
+    "shock": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "chemical": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "default": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "thermal": {
+     "_min": 0.0,
+     "_val": 20.0,
+     "_max": 100.0
+    },
+    "gas": {
+     "_min": 0.0,
+     "_val": 100.0,
+     "_max": 100.0
+    },
+    "psionic": {
+     "_min": 0.0,
+     "_val": 100.0,
+     "_max": 100.0
+    },
+    "suppression": {
+     "_min": 0.0,
+     "_val": 100.0,
+     "_max": 100.0
+    },
+    "alien_atmosphere": {
+     "_min": 0.0,
+     "_val": 100.0,
+     "_max": 100.0
+    },
+    "energy": {
+     "_min": 0.0,
+     "_val": 85.0,
+     "_max": 100.0
+    },
+    "$t": "Resistances"
+   },
+   {
+    "_min": 0.0,
+    "_val": 15.0,
+    "_max": 100.0,
+    "$t": "ArmourPenetrationReduction"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/armour/mechanical/xenonaut/xo_siege.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   },
+   {
+    "$content": "xo_siege",
+    "$t": "ArmorID"
+   },
+   {
+    "$content": "GC-::-ui/item/armor/basic.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Prerequisite": {
+       "Forward": "Slot",
+       "Delegate": {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "OneComponent": "Xenonauts.Common.Components.Item.InventorySlotOwnerLink",
+         "$t": "OneEntitySe"
+        },
+        "prerequisites": [
+         {
+          "Species": {
+           "Value": "mechanical",
+           "IsSet": true
+          },
+          "Group": {
+           "Value": null,
+           "IsSet": false
+          },
+          "Ethnicity": {
+           "Value": null,
+           "IsSet": false
+          },
+          "Gender": {
+           "Value": null,
+           "IsSet": false
+          },
+          "Variant": "Unlocks",
+          "$t": "BodyIDPq"
+         },
+         {
+          "Target": {
+           "$content": "xo_tank",
+           "$t": "Rank"
+          },
+          "Variant": "Unlocks",
+          "$t": "ComponentPq"
+         },
+         {
+          "ComponentType": "Common.Components.UnmodifiedHitPoints",
+          "RangeFieldType": "Maximum",
+          "Value": 235.0,
+          "ComparisonOperatorType": "GreaterThan",
+          "Variant": "Unlocks",
+          "$t": "RangeComparisonOperatorPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       "Variant": "Unlocks",
+       "$t": "ForwardInventorySlotPq"
+      },
+      "Variant": "Unlocks",
+      "$t": "IgnoreInTestWrapperPq"
+     }
+    ],
+    "$t": "InventorySlotAddPrerequisites"
+   },
+   {
+    "$content": "NL-::-ui/tooltip/concept/tooltip_concept.prefab",
+    "$valuetypekey": "ar_GameObject",
+    "$t": "TooltipReference"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

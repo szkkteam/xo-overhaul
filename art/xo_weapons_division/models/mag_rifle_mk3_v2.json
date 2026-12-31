@@ -1,0 +1,57 @@
+{
+  "name": "MAG Rifle MK-3",
+  "units": "metres",
+  "objects": [
+    "mag_rifle_mk3_v2",
+    "mag_rifle_mk3_v2_mag"
+  ],
+  "triangles": {
+    "mag_rifle_mk3_v2": 5514,
+    "mag_rifle_mk3_v2_mag": 206
+  },
+  "dimensions_m": {
+    "length": 1.033,
+    "width": 0.0764,
+    "height": 0.2717
+  },
+  "origin": "grip",
+  "blender_axes": "-Y forward, +Z up",
+  "uv": {
+    "size_px": [
+      1024,
+      1024
+    ],
+    "overlap_pairs": 0,
+    "coverage_percent": 61.86
+  },
+  "sockets_blender_m": {
+    "muzzle": [
+      0,
+      -0.752,
+      0.116
+    ],
+    "left_handler": [
+      0,
+      -0.285,
+      0.05
+    ]
+  },
+  "sockets_unity_local_m": {
+    "muzzle": [
+      0,
+      0.116,
+      0.752
+    ],
+    "left_handler": [
+      0,
+      0.05,
+      0.285
+    ]
+  },
+  "textures": [
+    "../textures/mag_rifle_mk3_v2_d.png",
+    "../textures/mag_rifle_mk3_v2_e.png"
+  ],
+  "material": "m_mag_rifle_mk3_v2",
+  "reference": "../refs/xo_mag_rifle_mk3_x3.png"
+}

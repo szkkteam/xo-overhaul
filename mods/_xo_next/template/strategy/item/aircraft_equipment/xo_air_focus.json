@@ -1,0 +1,122 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/items/aircraft/lance.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_air_focus",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Focus Lance",
+    "$t": "Name"
+   },
+   {
+    "$content": "Two shots, then it is empty. Each one does 140 to 180 damage, burns away 25 armour, and armour stops 50 points less of it. It reaches only as far as a cannon, range 3, in a narrow arc straight ahead.\n\nMade for the largest UFOs. Agile fighters roll away from it.",
+    "$t": "Description"
+   },
+   {
+    "_min": 0.0,
+    "_val": 2.0,
+    "_max": 2.0,
+    "$t": "ACAmmo"
+   },
+   {
+    "$content": "TargetEnemy",
+    "$t": "ACAttackMode"
+   },
+   {
+    "$content": "ST-::-ui/aircombat/weapons/xo_air_focus.png",
+    "$t": "ACUIPortrait"
+   },
+   {
+    "$content": "ST-::-ui/aircraft_weapons/xo_air_focus.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": 12,
+    "$t": "ACWeaponArc"
+   },
+   {
+    "_min": 140.0,
+    "_val": 160.0,
+    "_max": 180.0,
+    "$t": "ACWeaponDamage"
+   },
+   {
+    "_min": 25.0,
+    "_val": 25.0,
+    "_max": 25.0,
+    "$t": "ArmourDestruction"
+   },
+   {
+    "_min": 50.0,
+    "_val": 50.0,
+    "_max": 50.0,
+    "$t": "ArmourPenetration"
+   },
+   {
+    "$content": 3.0,
+    "$t": "ACWeaponRange"
+   },
+   {
+    "$content": 1.5,
+    "$t": "ACWeaponReloadTime"
+   },
+   {
+    "_min": 8.0,
+    "_val": 8.0,
+    "_max": 8.0,
+    "$t": "PowerUsage"
+   },
+   {
+    "$content": "xo_air_focus",
+    "$t": "AircraftEquipmentID"
+   },
+   {
+    "$content": [
+     {
+      "ConsumesAmmo": true,
+      "Shots": 1,
+      "ShotsDelay": 0.0,
+      "EvasiveRollSimulationDamageModifier": 0.25,
+      "Name": "Use Cannon",
+      "Interactive": true,
+      "AutoActivates": true,
+      "CastWhileRetreatActive": false,
+      "CastWhileAfterBurnerActive": false,
+      "StartEffects": [],
+      "FinishEffects": [],
+      "$t": "77"
+     }
+    ],
+    "$t": "ACAbilityDefinitions"
+   },
+   {
+    "single": [
+     "ST-::-sfx/aircombat/fire/aircombat_lance_t3_01.ogg",
+     "ST-::-sfx/aircombat/fire/aircombat_lance_t3_02.ogg",
+     "ST-::-sfx/aircombat/fire/aircombat_lance_t3_03.ogg",
+     "ST-::-sfx/aircombat/fire/aircombat_lance_t3_04.ogg"
+    ],
+    "burst": [],
+    "empty": [],
+    "reload": [],
+    "meleeHit": [],
+    "meleeMiss": [],
+    "$t": "FireSounds"
+   },
+   {
+    "amount": 1.0,
+    "duration": "00:30:00",
+    "$t": "WeaponRearm"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

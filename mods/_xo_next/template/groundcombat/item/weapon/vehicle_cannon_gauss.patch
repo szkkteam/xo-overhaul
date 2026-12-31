@@ -1,0 +1,16 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/weapon/vehicle_cannon_gauss.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Damage>/_val",
+   "value": 120.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Damage>/_val",
+   "value": 110.0
+  }
+ ]
+}

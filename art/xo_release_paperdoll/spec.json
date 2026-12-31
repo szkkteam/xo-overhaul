@@ -1,0 +1,7 @@
+{
+ "item": "soldier screen pictures of the ten xo armours (paperdoll 1500x2000, torso 500x500) and Jackal's battle texture",
+ "vanilla": "unity_extract.py textures 'ui/(paperdoll/armour|portraits/torso)/(tactical|combat|guardian|warden|colossus|exosuit|hazard)' and 'human/new/combat/t_combatsolider_clothing_d' into tmp/",
+ "rebuild": "src/paint.py, src/link.py, src/sim.py <out.png> <names>",
+ "how_the_game_layers": "vanilla ArmorID layers first, then the item's PortraitAndPaperdollLayers, stably sorted by filename suffix; SpriteMerger stretches every paperdoll layer to the largest canvas; *mask layers erase",
+ "review": "../release_review/armour_after.png, renders/extra_female.png, renders/jackal_texture.png"
+}

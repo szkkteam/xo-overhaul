@@ -1,0 +1,54 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-item/aircraft_equipment/ufo_interceptor_beam.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_ufo_interceptor_beam_4",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Interceptor Blaster IV",
+    "$t": "Name"
+   },
+   {
+    "_min": 8.6,
+    "_val": 11.5,
+    "_max": 14.4,
+    "$t": "ACWeaponDamage"
+   },
+   {
+    "_min": 7.0,
+    "_val": 7.0,
+    "_max": 7.0,
+    "$t": "ArmourDestruction"
+   },
+   {
+    "_min": 42.0,
+    "_val": 42.0,
+    "_max": 42.0,
+    "$t": "ArmourPenetration"
+   },
+   {
+    "_min": 42.0,
+    "_val": 42.0,
+    "_max": 42.0,
+    "$t": "ACArmorPenetration"
+   },
+   {
+    "$content": 0.25,
+    "$t": "ACWeaponReloadTime"
+   },
+   {
+    "$content": 3.5,
+    "$t": "ACWeaponRange"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

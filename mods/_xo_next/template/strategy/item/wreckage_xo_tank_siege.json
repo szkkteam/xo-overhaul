@@ -1,0 +1,40 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/items/default.json",
+   "$t": "ar_Template"
+  },
+  "Name": "wreckage_xo_tank_siege",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Siege Wreck",
+    "$t": "Name"
+   },
+   {
+    "$content": 50000.0,
+    "$t": "SellPrice"
+   },
+   {
+    "$content": 2106.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "ExcludeFromArmory,Transferable,Sellable",
+    "$t": "SItemMeta"
+   },
+   {
+    "_min": 1.0,
+    "_val": 1.0,
+    "_max": 1.0,
+    "$t": "Weight"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

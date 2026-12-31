@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_antimatter_tech_ancient",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Ancient AntiMatter Weaponry",
+    "$t": "Name"
+   },
+   {
+    "$content": "The oldest files in the armoury index describe a weapon that nobody alive has built, in a script that even our prisoners read slowly. We have built it, and we would rather not explain how it works. The MK4 AntiMatter weapons never need reloading, and each of them takes one AntiMatter Core and one Singularity Core.\n\nUnlocks: AntiMatter Cannon, Machinegun, Minigun, Pistol, Rifle, SMG, Shotgun and Sniper Rifle MK4\nUnlimited supply: the ammunition for these weapons",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_antimatter_tech_ancient.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_antimatter_tech_ancient.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 285.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_xenonaut_weapons.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

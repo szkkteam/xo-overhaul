@@ -1,0 +1,14 @@
+{
+ "$version": 1,
+ "target": "template/strategy/projects/research/weapon_lasers.json",
+ "operations": [
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "$content": 5.0,
+    "$t": "SortOrder"
+   }
+  }
+ ]
+}

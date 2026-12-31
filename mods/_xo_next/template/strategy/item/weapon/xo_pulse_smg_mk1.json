@@ -1,0 +1,39 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/items/weapon_secondary.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_pulse_smg_mk1",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Pulse SMG MK1",
+    "$t": "Name"
+   },
+   {
+    "$content": 1379.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": 82000.0,
+    "$t": "SellPrice"
+   },
+   {
+    "$content": 10250.0,
+    "$t": "SellPriceTransactionDelta"
+   },
+   {
+    "$content": "ST-::-item/ammo/xo_pulse_smg_mk1_clip.json",
+    "$valuetypekey": "ar_Template",
+    "$t": "DefaultAmmo"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

@@ -1,0 +1,21 @@
+{
+ "$version": 1,
+ "target": "template/strategy/aircraft/profiles/alien/cruiser.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<ACArmor>/_max",
+   "value": 40.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<ACArmor>/_val",
+   "value": 71.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<ACArmor>/_max",
+   "value": 71.0
+  }
+ ]
+}

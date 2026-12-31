@@ -1,0 +1,49 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/weapon/grenade_proximity.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Damage>/_val",
+   "value": 50.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<DamageVector>/Range",
+   "value": 4.5
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Damage>/_val",
+   "value": 70.0
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "_min": 0.0,
+    "_val": 3.0,
+    "_max": 100.0,
+    "$t": "ArmourDestruction"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "_min": 0.0,
+    "_val": 35.0,
+    "_max": 3.402823e+38,
+    "$t": "SuppressionDamage"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "$content": "A grenade that waits. It is armed at the end of your turn. After that, an enemy who moves within two tiles of it sets it off. Your own soldiers never do, but the blast reaches four tiles and hurts everybody in it.",
+    "$t": "Description"
+   }
+  }
+ ]
+}

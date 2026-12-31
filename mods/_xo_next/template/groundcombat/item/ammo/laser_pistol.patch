@@ -1,0 +1,21 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/ammo/laser_pistol.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Shots>/_val",
+   "value": 5.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Shots>/_val",
+   "value": 8.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Shots>/_max",
+   "value": 8.0
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+  "version": "0.1.0",
+  "asset": {
+    "Parent": {
+      "$content": "GC-::-item/corpse/corpse_sebillian_large.json",
+      "$t": "ar_Template"
+    },
+    "Name": "corpse_xo_shieldbearer",
+    "_components": [
+      {
+        "$content": [],
+        "$t": "LocalizableGUID"
+      },
+      {
+        "$content": "Brute Shield-bearer Corpse",
+        "$t": "Name"
+      },
+      {
+        "$content": "GC-::-ui/item/corpse/brute^default^xo_shieldbearer^dead^default^default.png",
+        "$t": "Portrait"
+      },
+      {
+        "$content": [
+          {
+            "Elements": [
+              [
+                1.0,
+                {
+                  "Value": {
+                    "Parent": {
+                      "$content": "ST-::-item/corpse/corpse_sebillian_large.json",
+                      "$t": "ar_Template"
+                    },
+                    "_components": [
+                      {
+                        "_min": 0.0,
+                        "_val": 1.0,
+                        "_max": Infinity,
+                        "$t": "Quantity"
+                      }
+                    ]
+                  },
+                  "$t": "0"
+                }
+              ]
+            ]
+          },
+          {
+            "Elements": [
+              [
+                1.0,
+                {
+                  "Value": {
+                    "Parent": {
+                      "$content": "ST-::-item/corpse/corpse_xo_shieldbearer.json",
+                      "$t": "ar_Template"
+                    },
+                    "_components": [
+                      {
+                        "_min": 0.0,
+                        "_val": 1.0,
+                        "_max": Infinity,
+                        "$t": "Quantity"
+                      }
+                    ]
+                  },
+                  "$t": "0"
+                }
+              ]
+            ]
+          }
+        ],
+        "$t": "RecoveredItems"
+      }
+    ],
+    "$t": "4"
+  },
+  "$t": "15"
+}

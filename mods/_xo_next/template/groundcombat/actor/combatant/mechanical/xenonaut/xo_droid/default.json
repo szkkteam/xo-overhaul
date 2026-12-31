@@ -1,0 +1,90 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-masters/actor/combatant/mechanical/xenonaut/vehicle.json",
+   "$t": "ar_Template"
+  },
+  "Name": "default",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Combat Droid",
+    "$t": "Name"
+   },
+   {
+    "$content": "xo_droid",
+    "$t": "Rank"
+   },
+   {
+    "species": "mechanical",
+    "group": "xenonaut",
+    "ethnicity": "default",
+    "gender": "default",
+    "$t": "BodyID"
+   },
+   {
+    "$content": "Move,Turn,Interact,EMPVulnerable,PsionicInvulnerable,InvisibleInventory,InjuryImmune",
+    "$t": "GCCombatantMeta"
+   },
+   {
+    "_min": 0.0,
+    "_val": 50.0,
+    "_max": 3.402823e+38,
+    "$t": "Accuracy"
+   },
+   {
+    "_min": 0.0,
+    "_val": 100.0,
+    "_max": 3.402823e+38,
+    "$t": "Bravery"
+   },
+   {
+    "_min": 0.0,
+    "_val": 80.0,
+    "_max": 80.0,
+    "$t": "HitPoints"
+   },
+   {
+    "_min": 0.0,
+    "_val": 55.0,
+    "_max": 55.0,
+    "$t": "Strength"
+   },
+   {
+    "_min": 0.0,
+    "_val": 52.0,
+    "_max": 52.0,
+    "$t": "TimeUnits"
+   },
+   {
+    "$content": [
+     "ST-::-ui/portraits/character/xo_droid^head.png"
+    ],
+    "$t": "PortraitLayers"
+   },
+   {
+    "$content": [
+     "Common.Validation.TemplateValidators.PrototypeComponentValidator"
+    ],
+    "$t": "IgnoredValidators"
+   },
+   {
+    "Dead": {
+     "$content": "GC-::-item/corpse/corpse_xo_droid.json",
+     "$t": "ar_Template"
+    },
+    "Unconscious": {
+     "$content": "GC-::-item/corpse/corpse_xo_droid.json",
+     "$t": "ar_Template"
+    },
+    "$t": "RecoveredBody"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

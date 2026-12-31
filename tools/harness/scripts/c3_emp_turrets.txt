@@ -1,0 +1,172 @@
+# EMP and the cloud turrets of vehicles: grenade, HEVY round and turret against machines, with living men beside them; the chemical turret; the fusion rockets
+# Proves: the EMP Grenade does 100 to the machine it hits, 50 at three tiles, nothing at five, nothing to the living, and hurts our own tank too; the EMP cloud (HEVY round, turret) burns machines on landing and at the
+#   end of the turn and leaves men alone; the turrets hold 3 and 2 rockets; the chemical turret does 10 on landing; the fusion rockets do their 96, and one salvo takes three of six rockets.
+# Does not prove: the turrets built and mounted at home (that is done here with `cmd arm`), nor their looks.
+# Mod fault: DEALT lines with other numbers than in the asserts. Script fault: the shot missed (no cloud at all), or a unit stands in the way: an EMP blast stops behind a unit, vanilla rule.
+# needs: strategy, DLL next_clouds. About 7 minutes, --timeout 700.
+cmd nogameover
+cmd daylight day
+must mission terror/terror.tier0
+must cmd nowin on
+cmd kill alien:*
+cmd reveal
+cmd calm soldier:*
+cmd freeze local:*
+cmd name one soldier:0
+cmd name man soldier:1
+must cmd lane L one 8
+must cmd along K3 L 3 0
+must cmd along K5 L 5 0
+must cmd along K6 L 6 0
+must cmd along K8 L 8 1
+must cmd along S3 L 3 1
+must cmd along T3 L 3 -1
+must cmd along S6 L 6 1
+must cmd along T6 L 6 -1
+must cmd put one mark:L.from
+must cmd put man mark:S3
+must cmd spawn mechanical^xenonaut^default^mars soldier mark:T3 as tank
+must cmd spawn ^andron.default.soldier.default$ alien mark:K3 as near
+must cmd spawn ^andron.default.soldier.default$ alien mark:K6 as edge
+must cmd spawn ^andron.default.soldier.default$ alien mark:K8 as far
+cmd freeze alien:*
+cmd tu alien:* 0
+cmd hp near 900
+cmd hp edge 900
+cmd hp far 900
+cmd hp tank 900
+wait 1
+section grenade
+need cmd s8.give one xo_grenade_emp
+cmd tu one max
+need cmd dealt on
+need cmd throw one xo_grenade_emp mark:K3
+need until 20 dealt? near xo_grenade_emp times >= 1
+wait 1
+assert dealt? near xo_grenade_emp hp == 100
+assert dealt? edge xo_grenade_emp hp >= 45
+assert dealt? edge xo_grenade_emp hp <= 55
+assert dealt? far xo_grenade_emp hp == 0
+assert dealt? tank xo_grenade_emp hp >= 45
+# the living: the man beside it and the thrower three tiles off
+assert dealt? man xo_grenade_emp hp == 0
+assert dealt? man xo_grenade_emp stun == 0
+assert dealt? one xo_grenade_emp hp == 0
+section hevy_emp
+need cmd put edge free:mark:L.side2
+need cmd put near mark:K6
+need cmd put man mark:S6
+need cmd put tank mark:T6
+need cmd arm one hevy clip=xo_hevy_emp
+cmd tu alien:* 0
+cmd face one near
+wait 0.5
+cmd tu one max
+cmd aim one 400
+cmd dealt on
+need fire one near "Aimed Shot"
+assert ammoused? == 1
+need until 20 s8.effects? xo_cloud_emp >= 1
+wait 1
+need assert s8.covers? xo_cloud_emp near
+need assert s8.covers? xo_cloud_emp man
+need assert s8.covers? xo_cloud_emp tank
+cmd focus near
+wait 1
+shot emp_cloud new
+# 10 on landing and 30 at the end, each times a roll from 0.5 to 1.5; armour does not count
+assert dealt? near xo_cloud_emp hp >= 5
+assert dealt? near xo_cloud_emp hp <= 15
+assert dealt? tank xo_cloud_emp hp >= 5
+assert dealt? man xo_cloud_emp hp == 0
+assert dealt? man xo_cloud_emp stun == 0
+assert dealt? far xo_cloud_emp times == 0
+need cmd cloud EMP xo_cloud_emp
+cmd dealt clear
+endturn 1
+assert dealt? near xo_cloud_emp hp >= 15
+assert dealt? near xo_cloud_emp hp <= 45
+assert dealt? tank xo_cloud_emp hp >= 15
+assert dealt? man xo_cloud_emp times >= 1
+assert dealt? man xo_cloud_emp hp == 0
+endturn 2
+assert cloud? EMP < 100
+section emp_turret
+need cmd put one mark:L.side
+need cmd put near free:mark:L.side2
+need cmd put tank mark:L.from
+need cmd put edge mark:K6
+need cmd put man mark:S6
+need cmd arm tank xo_vehicle_rocket_emp clip=xo_vehicle_rocket_emp
+need assert ammo? tank == 3
+cmd tu alien:* 0
+cmd face tank edge
+wait 0.5
+cmd tu tank max
+cmd aim tank 400
+cmd dealt on
+need fire tank edge "Normal Shot"
+assert ammo? tank == 2
+need until 20 s8.effects? xo_cloud_emp >= 1
+wait 1
+assert dealt? edge xo_cloud_emp hp >= 5
+assert dealt? edge xo_cloud_emp hp <= 15
+assert dealt? man xo_cloud_emp hp == 0
+section chem_turret
+need cmd put tank mark:L.from
+need cmd put edge free:mark:L.side2
+need cmd put man free:mark:L.side
+need cmd spawn sebillian/default/soldier/default alien mark:K6 as foe
+cmd freeze foe
+cmd hp foe 300
+need cmd arm tank xo_vehicle_rocket_chem clip=xo_vehicle_rocket_chem
+need assert ammo? tank == 2
+cmd tu alien:* 0
+cmd face tank foe
+wait 0.5
+cmd tu tank max
+cmd aim tank 400
+cmd dealt on
+need fire tank foe "Normal Shot"
+assert ammo? tank == 1
+need until 20 s8.effects? xo_cloud_chem >= 1
+wait 1
+assert dealt? foe xo_cloud_chem hp == 10
+assert dealt? foe xo_vehicle_rocket_chem hp == 0
+section fusion_rockets
+need cmd put tank mark:L.from
+cmd put foe free:mark:L.side2
+need cmd spawn ^andron.default.alpha.default$ alien mark:K6 as big
+cmd freeze big
+cmd hp big 3000
+need cmd arm tank vehicle_rocket_standard clip=vehicle_rocket_standard
+cmd tu alien:* 0
+cmd face tank big
+wait 0.5
+cmd tu tank max
+cmd aim tank 400
+cmd dealt on
+need fire tank big "Normal Shot"
+# the control: the rockets everybody has
+assert dealt.as? big vehicle_rocket_standard 36 0
+need cmd arm tank vehicle_rocket_fusion clip=vehicle_rocket_fusion
+need assert ammo? tank == 6
+cmd face tank big
+wait 0.5
+cmd tu tank max
+cmd aim tank 400
+cmd dealt clear
+need fire tank big "Normal Shot"
+assert dealt.as? big vehicle_rocket_fusion 96 0
+assert dealt? big vehicle_rocket_fusion hp >= 40
+assert dealt? big vehicle_rocket_fusion armour >= 20
+assert ammo? tank == 5
+cmd rounds tank 6
+cmd tu tank max
+cmd aim tank 400
+cmd face tank big
+need fire tank big "Salvo Fire"
+assert ammoused? == 3
+assert ammo? tank == 3
+assert nofail?
+quit

@@ -1,0 +1,78 @@
+{
+ "$version": 1,
+ "target": "data/strategy/mission_definitions/ufo/ufo^ground_attack_destroyer_1defender.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/Participants/Value/Value/value/0/Value/Value/value/Elements/0/1/Value/value",
+   "value": [
+    {
+     "$content": "Xenonauts.GameScreens.Strategy-::-destroyer^psyon.json",
+     "$t": "ar_ITemplateProducer"
+    },
+    {
+     "$content": "Xenonauts.GameScreens.Strategy-::-defender^escort^psyon.json",
+     "$t": "ar_ITemplateProducer"
+    }
+   ]
+  },
+  {
+   "op": "test",
+   "path": "/Participants/Value/Value/value/0/Value/Value/value/Elements/1/1/Value/value",
+   "value": [
+    {
+     "$content": "Xenonauts.GameScreens.Strategy-::-destroyer^sebillian.json",
+     "$t": "ar_ITemplateProducer"
+    },
+    {
+     "$content": "Xenonauts.GameScreens.Strategy-::-defender^escort^psyon.json",
+     "$t": "ar_ITemplateProducer"
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "path": "/Participants/Value/Value/value/0/Value/Value/value/Elements/0/1/Value/value",
+   "value": [
+    {
+     "$content": "Xenonauts.GameScreens.Strategy-::-destroyer^psyon.json",
+     "$t": "ar_ITemplateProducer"
+    },
+    {
+     "$content": "Xenonauts.GameScreens.Strategy-::-xo_fighter_2^escort^psyon.json",
+     "$t": "ar_ITemplateProducer"
+    },
+    {
+     "$content": "Xenonauts.GameScreens.Strategy-::-xo_fighter_2^escort^psyon.json",
+     "$t": "ar_ITemplateProducer"
+    },
+    {
+     "$content": "Xenonauts.GameScreens.Strategy-::-xo_fighter_2^escort^psyon.json",
+     "$t": "ar_ITemplateProducer"
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "path": "/Participants/Value/Value/value/0/Value/Value/value/Elements/1/1/Value/value",
+   "value": [
+    {
+     "$content": "Xenonauts.GameScreens.Strategy-::-destroyer^sebillian.json",
+     "$t": "ar_ITemplateProducer"
+    },
+    {
+     "$content": "Xenonauts.GameScreens.Strategy-::-xo_fighter_2^escort^psyon.json",
+     "$t": "ar_ITemplateProducer"
+    },
+    {
+     "$content": "Xenonauts.GameScreens.Strategy-::-xo_fighter_2^escort^psyon.json",
+     "$t": "ar_ITemplateProducer"
+    },
+    {
+     "$content": "Xenonauts.GameScreens.Strategy-::-xo_fighter_2^escort^psyon.json",
+     "$t": "ar_ITemplateProducer"
+    }
+   ]
+  }
+ ]
+}

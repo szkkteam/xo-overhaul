@@ -1,0 +1,113 @@
+# The Vehicle Mortar, mounted on MARS in the armoury and fired in a mission, and the strafing run: who is hit in the zone, and that nobody beside it is
+# Proves: the mortar goes into the second slot at home, has four rounds, costs 28 time units, its marker becomes a zone and one round later up to three shells, which hurt a target under one by 40 (less his armour) and
+#   leave a man outside the zone alone; a strafing shell does 45 and pins whoever lives, the man one tile beside the line is not touched.
+# Does not prove: the choice of the shells' tiles (we put the target under one: they are random in the zone), the mortar below ground.
+# Mod fault: DEALT lines with other numbers, no zone, no shells. Script fault: `must cmd dress`, `pickgun` or `aim`.
+# needs: strategy, DLL next_clouds. About 6 minutes, --timeout 600.
+cmd nogameover
+cmd cash 9000000
+must cmd project.force engineering/vehicle_mars
+cmd project.force research/xo_fs_heavy_battery
+cmd project.force engineering/xo_vehicle_mortar
+wait 2
+must assert own? mars == 1
+assert store? ^item/weapon/xo_vehicle_mortar(\.|$) >= 1
+cmd clock stop
+cmd unseat 4
+wait 0.5
+must cmd seat ^MARS
+wait 0.5
+must cmd dress ^MARS secondary weapon/xo_vehicle_mortar\.json$
+wait 0.5
+must assert mag? ^MARS secondary == 1
+cmd daylight day
+must mission terror/terror.tier0
+must cmd nowin on
+cmd kill alien:*
+cmd reveal
+cmd calm soldier:*
+cmd freeze local:*
+cmd name tank ^MARS
+cmd name one soldier:0
+cmd name out soldier:1
+cmd hp out 300
+section mortar
+need cmd lane L tank 10
+need cmd along K4 L 4 0
+need cmd put tank mark:L.from
+need cmd spawn sebillian/default/soldier/default alien mark:L.to as foe
+cmd freeze foe
+cmd tu foe 0
+cmd hp foe 900
+cmd select tank
+wait 1
+need cmd pickgun tank secondary
+need until 10 hand? tank xo_vehicle_mortar
+need assert ammo? tank == 4
+cmd face tank foe
+wait 0.5
+shot mortar_in_use new
+cmd tu tank max
+cmd aim tank 400
+cmd dealt on
+need fire tank foe "Aimed Shot"
+assert firecost? == 28
+assert ammo? tank == 3
+need until 20 s8.effects? xo_mark_mortar == 1
+# the marker itself hurts nobody
+assert dealt? foe . hp == 0
+endturn 1
+need assert s8.effects? xo_zone_mortar >= 1
+need assert s8.effects? xo_shell_mortar >= 1
+assert s8.effects? xo_shell_mortar <= 3
+assert s8.under? mortar
+assert s8.warned?
+assert s8.rounds? mortar == 1
+cmd focus mark:L.to
+wait 1
+shot mortar_zone new
+need cmd s8.under foe xo_shell_mortar
+need cmd put out mark:K4
+need assert !s8.covers? xo_zone_mortar out
+cmd dealt clear
+endturn 1
+assert s8.effects? xo_shell_mortar == 0
+assert s8.effects? xo_zone_mortar == 0
+assert dealt? foe xo_shell_mortar times >= 1
+assert dealt.as? foe xo_shell_mortar 40 10
+assert dealt? foe xo_shell_mortar hp >= 25
+assert dealt? foe xo_shell_mortar sup >= 20
+assert dealt? out . times == 0
+section strafe
+cmd put tank free:mark:L.side
+cmd kill alien:*
+need cmd lane S one 8
+need cmd along BESIDE S 7 1
+need cmd put one mark:S.from
+need cmd s8.give one xo_marker_strafe
+cmd tu one 99
+need cmd throw one xo_marker_strafe mark:S.to
+need until 20 s8.effects? xo_mark_strafe == 1
+endturn 1
+need assert s8.effects? xo_zone_strafe >= 1
+assert s8.effects? xo_shell_strafe > 4
+need cmd spawn sebillian/default/soldier/default alien free:one as foe
+cmd freeze foe
+cmd tu foe 0
+cmd hp foe 900
+need cmd s8.under foe xo_shell_strafe
+need cmd put out mark:BESIDE
+need assert !s8.covers? xo_zone_strafe out
+need assert s8.covers? xo_zone_strafe foe
+cmd dealt on
+endturn 1
+assert s8.effects? xo_shell_ == 0
+assert dealt? foe xo_shell_strafe times == 1
+assert dealt.as? foe xo_shell_strafe 45 15
+assert dealt? foe xo_shell_strafe hp >= 25
+assert dealt? foe xo_shell_strafe sup >= 70
+assert pinned? foe
+assert dealt? out . times == 0
+assert dealt? one . times == 0
+assert nofail?
+quit

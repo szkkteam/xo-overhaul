@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_armour_devastator",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Devastator Armour",
+    "$t": "Name"
+   },
+   {
+    "$content": "The Devastator is less a suit than a small building with a soldier in it. Its ultradense plate gives more Armour than any other suit, and it cancels all the Armour Penetration of the Dark guns. Nothing on two legs is harder to stop, and few things are slower. Like the Colossus it is Suppression Immune.\n\nUnlocks: Devastator Battlesuit",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_armour_devastator.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_armour_devastator.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 289.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_xenonaut_armour.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

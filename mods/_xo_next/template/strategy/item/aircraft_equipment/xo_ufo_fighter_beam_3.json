@@ -1,0 +1,54 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-item/aircraft_equipment/ufo_fighter_beam.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_ufo_fighter_beam_3",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Fighter Blaster III",
+    "$t": "Name"
+   },
+   {
+    "_min": 6.8,
+    "_val": 9.0,
+    "_max": 11.2,
+    "$t": "ACWeaponDamage"
+   },
+   {
+    "_min": 3.0,
+    "_val": 3.0,
+    "_max": 3.0,
+    "$t": "ArmourDestruction"
+   },
+   {
+    "_min": 38.0,
+    "_val": 38.0,
+    "_max": 38.0,
+    "$t": "ArmourPenetration"
+   },
+   {
+    "_min": 38.0,
+    "_val": 38.0,
+    "_max": 38.0,
+    "$t": "ACArmorPenetration"
+   },
+   {
+    "$content": 0.3,
+    "$t": "ACWeaponReloadTime"
+   },
+   {
+    "$content": 3.0,
+    "$t": "ACWeaponRange"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

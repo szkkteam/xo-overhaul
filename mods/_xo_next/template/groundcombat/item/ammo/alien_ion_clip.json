@@ -1,0 +1,40 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-item/ammo/alien_plasma_cell.json",
+   "$t": "ar_Template"
+  },
+  "Name": "alien_ion_clip",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Alien Ion Cell",
+    "$t": "Name"
+   },
+   {
+    "$content": "alien_ion_clip",
+    "$t": "AmmoStandard"
+   },
+   {
+    "$content": "energy",
+    "$t": "DamageType"
+   },
+   {
+    "_min": 0.0,
+    "_val": 16.0,
+    "_max": 16.0,
+    "$t": "Shots"
+   },
+   {
+    "$content": "GC-::-ui/item/ammo/alien_ion_clip.png",
+    "$t": "Portrait"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

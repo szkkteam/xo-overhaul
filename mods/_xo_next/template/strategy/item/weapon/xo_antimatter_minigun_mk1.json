@@ -1,0 +1,39 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/items/weapon_primary.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_antimatter_minigun_mk1",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "AntiMatter Minigun MK1",
+    "$t": "Name"
+   },
+   {
+    "$content": 1086.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": 156000.0,
+    "$t": "SellPrice"
+   },
+   {
+    "$content": 19500.0,
+    "$t": "SellPriceTransactionDelta"
+   },
+   {
+    "$content": "ST-::-item/ammo/xo_antimatter_cell_minigun.json",
+    "$valuetypekey": "ar_Template",
+    "$t": "DefaultAmmo"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

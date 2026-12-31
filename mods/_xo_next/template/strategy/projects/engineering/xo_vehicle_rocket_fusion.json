@@ -1,0 +1,228 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/projects/engineering/engineering_duration2.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_vehicle_rocket_fusion",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 165.0,
+    "$t": "ProgressPoints"
+   },
+   {
+    "$content": "Heavy Fusion Rockets (Vehicles)",
+    "$t": "Name"
+   },
+   {
+    "$content": "The largest rockets a vehicle can carry. They break plates and walls, and one salvo empties half the rack. It replaces every older rocket turret we own.",
+    "$t": "Description"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/vehicle/xo_vehicle_rocket_fusion.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Operator": "All",
+      "Number": 0,
+      "selector": {
+       "Player": "xenonauts",
+       "$t": "PlayerSe"
+      },
+      "prerequisites": [
+       {
+        "value": 130000.0,
+        "Variant": "Cost",
+        "$t": "CashPq"
+       }
+      ],
+      "Variant": "Cost",
+      "$t": "ADelegatePq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/vehicle_mars.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_rocket_alenium.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     },
+     {
+      "Operator": "All",
+      "Number": 0,
+      "selector": {
+       "Target": null,
+       "$t": "MyGeoBaseSe"
+      },
+      "prerequisites": [
+       {
+        "Quantity": 24,
+        "Item": {
+         "$content": "ST-::-item/alenium.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": true,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Cost",
+        "$t": "ItemsPq"
+       },
+       {
+        "Quantity": 8,
+        "Item": {
+         "$content": "ST-::-item/alloys.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": true,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Cost",
+        "$t": "ItemsPq"
+       }
+      ],
+      "Variant": "Cost",
+      "$t": "ADelegatePq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/engineering/vehicle_weapon_rockets_plasma.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Cost",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 369.5,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "Cancellable,CompleteNotification,AvailableNotification",
+    "$t": "ProjectMeta"
+   },
+   {
+    "$content": [
+     {
+      "$content": "ST-::-sort_categories/project/engineering/vehicles.json",
+      "$t": "ar_Template"
+     }
+    ],
+    "$t": "SortCategoriesReference"
+   },
+   {
+    "TriggerEffects": {},
+    "EntryEffects": {
+     "Finished": [
+      {
+       "selector": {
+        "Player": "xenonauts",
+        "$t": "PlayerSe"
+       },
+       "effects": [
+        {
+         "From": {
+          "$content": "ST-::-item/weapon/vehicle_rocket_standard.json",
+          "$t": "ar_Template"
+         },
+         "To": {
+          "$content": "ST-::-item/weapon/vehicle_rocket_fusion.json",
+          "$t": "ar_Template"
+         },
+         "$t": "UpgradeItemsEffect"
+        },
+        {
+         "From": {
+          "$content": "ST-::-item/weapon/vehicle_rocket_alenium.json",
+          "$t": "ar_Template"
+         },
+         "To": {
+          "$content": "ST-::-item/weapon/vehicle_rocket_fusion.json",
+          "$t": "ar_Template"
+         },
+         "$t": "UpgradeItemsEffect"
+        },
+        {
+         "From": {
+          "$content": "ST-::-item/weapon/vehicle_rocket_plasma.json",
+          "$t": "ar_Template"
+         },
+         "To": {
+          "$content": "ST-::-item/weapon/vehicle_rocket_fusion.json",
+          "$t": "ar_Template"
+         },
+         "$t": "UpgradeItemsEffect"
+        },
+        {
+         "From": {
+          "$content": "ST-::-item/ammo/vehicle_rocket_standard.json",
+          "$t": "ar_Template"
+         },
+         "To": {
+          "$content": "ST-::-item/ammo/vehicle_rocket_fusion.json",
+          "$t": "ar_Template"
+         },
+         "$t": "UpgradeItemsEffect"
+        },
+        {
+         "From": {
+          "$content": "ST-::-item/ammo/vehicle_rocket_alenium.json",
+          "$t": "ar_Template"
+         },
+         "To": {
+          "$content": "ST-::-item/ammo/vehicle_rocket_fusion.json",
+          "$t": "ar_Template"
+         },
+         "$t": "UpgradeItemsEffect"
+        },
+        {
+         "From": {
+          "$content": "ST-::-item/ammo/vehicle_rocket_plasma.json",
+          "$t": "ar_Template"
+         },
+         "To": {
+          "$content": "ST-::-item/ammo/vehicle_rocket_fusion.json",
+          "$t": "ar_Template"
+         },
+         "$t": "UpgradeItemsEffect"
+        }
+       ],
+       "$t": "ADelegateEffect"
+      }
+     ]
+    },
+    "ExitEffects": {},
+    "Prerequisites": {},
+    "State": "Setup",
+    "$t": "ProjectFSM"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

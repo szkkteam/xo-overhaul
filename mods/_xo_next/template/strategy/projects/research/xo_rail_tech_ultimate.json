@@ -1,0 +1,394 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/projects/research/research_duration0.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_rail_tech_ultimate",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Rail Weaponry MK3",
+    "$t": "Name"
+   },
+   {
+    "$content": "The slug leaves faster if the field lets go in the right order. Only a leader could tell us that order, and we lost no more laboratories finding it. The MK3 Rail weapons hit harder still and need fewer Time Units per shot, but take more Accelerator Cores.\n\nYou can then build: Rail Cannon, Machinegun, Minigun, Pistol, Rifle, SMG, Shotgun and Sniper Rifle MK3",
+    "$t": "Description"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 6000.0,
+    "$t": "ProgressPoints"
+   },
+   {
+    "$content": [
+     {
+      "Operator": "Any",
+      "Number": 0,
+      "selector": {
+       "Player": "xenonauts",
+       "$t": "PlayerSe"
+      },
+      "prerequisites": [
+       {
+        "Selector": {
+         "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+         "$t": "GEntitySe"
+        },
+        "Quantity": 0,
+        "Item": {
+         "$content": "ST-::-item/weapon/alien_mass_weapon.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": false,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Unlocks",
+        "$t": "AggregateItemsPq"
+       },
+       {
+        "Selector": {
+         "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+         "$t": "GEntitySe"
+        },
+        "Quantity": 0,
+        "Item": {
+         "$content": "ST-::-item/datacore_cruiser.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": false,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Unlocks",
+        "$t": "AggregateItemsPq"
+       },
+       {
+        "Selector": {
+         "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+         "$t": "GEntitySe"
+        },
+        "Quantity": 0,
+        "Item": {
+         "$content": "ST-::-item/alien_antigrav_emitter.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": false,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Unlocks",
+        "$t": "AggregateItemsPq"
+       }
+      ],
+      "Variant": "Unlocks",
+      "$t": "ADelegatePq"
+     },
+     {
+      "Operator": "Any",
+      "Number": 0,
+      "Children": [
+       {
+        "Project": {
+         "$content": "ST-::-projects/research/xo_int_leader_sebillian.json",
+         "$t": "ar_Template"
+        },
+        "Status": "Finished",
+        "Variant": "Unlocks",
+        "$t": "ProjectPq"
+       },
+       {
+        "Project": {
+         "$content": "ST-::-projects/research/xo_int_leader_wraith.json",
+         "$t": "ar_Template"
+        },
+        "Status": "Finished",
+        "Variant": "Unlocks",
+        "$t": "ProjectPq"
+       },
+       {
+        "Project": {
+         "$content": "ST-::-projects/research/xo_int_leader_psyon.json",
+         "$t": "ar_Template"
+        },
+        "Status": "Finished",
+        "Variant": "Unlocks",
+        "$t": "ProjectPq"
+       }
+      ],
+      "Variant": "Unlocks",
+      "$t": "LogicPq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_rail_tech_advanced.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_dis_andron_elite.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_gauss_tech_ultimate.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "TriggerEffects": {},
+    "EntryEffects": {
+     "Finished": [
+      {
+       "selector": {
+        "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+        "$t": "GEntitySe"
+       },
+       "effects": [
+        {
+         "Quantity": Infinity,
+         "Rounding": "None",
+         "Item": {
+          "$content": "ST-::-item/ammo/xo_rail_cannon_mk3_clip.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "DeltaItemEffect"
+        },
+        {
+         "Quantity": Infinity,
+         "Rounding": "None",
+         "Item": {
+          "$content": "ST-::-item/ammo/xo_rail_heavy_mk3_clip.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "DeltaItemEffect"
+        },
+        {
+         "Quantity": Infinity,
+         "Rounding": "None",
+         "Item": {
+          "$content": "ST-::-item/ammo/xo_rail_minigun_mk3_clip.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "DeltaItemEffect"
+        },
+        {
+         "Quantity": Infinity,
+         "Rounding": "None",
+         "Item": {
+          "$content": "ST-::-item/ammo/xo_rail_pistol_mk3_clip.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "DeltaItemEffect"
+        },
+        {
+         "Quantity": Infinity,
+         "Rounding": "None",
+         "Item": {
+          "$content": "ST-::-item/ammo/xo_rail_rifle_mk3_clip.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "DeltaItemEffect"
+        },
+        {
+         "Quantity": Infinity,
+         "Rounding": "None",
+         "Item": {
+          "$content": "ST-::-item/ammo/xo_rail_shotgun_mk3_clip.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "DeltaItemEffect"
+        },
+        {
+         "Quantity": Infinity,
+         "Rounding": "None",
+         "Item": {
+          "$content": "ST-::-item/ammo/xo_rail_smg_mk3_clip.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "DeltaItemEffect"
+        },
+        {
+         "Quantity": Infinity,
+         "Rounding": "None",
+         "Item": {
+          "$content": "ST-::-item/ammo/xo_rail_sniper_mk3_clip.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "DeltaItemEffect"
+        }
+       ],
+       "$t": "AManyDelegateEffect"
+      },
+      {
+       "selector": {
+        "Tag": "Xenonauts.Common.CampaignTag",
+        "$t": "TaggedEntitySe"
+       },
+       "effects": [
+        {
+         "Quantity": Infinity,
+         "Item": {
+          "$content": "ST-::-item/ammo/xo_rail_cannon_mk3_clip.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "AddItemToGeoBaseRequisitionEffect"
+        },
+        {
+         "Quantity": Infinity,
+         "Item": {
+          "$content": "ST-::-item/ammo/xo_rail_heavy_mk3_clip.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "AddItemToGeoBaseRequisitionEffect"
+        },
+        {
+         "Quantity": Infinity,
+         "Item": {
+          "$content": "ST-::-item/ammo/xo_rail_minigun_mk3_clip.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "AddItemToGeoBaseRequisitionEffect"
+        },
+        {
+         "Quantity": Infinity,
+         "Item": {
+          "$content": "ST-::-item/ammo/xo_rail_pistol_mk3_clip.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "AddItemToGeoBaseRequisitionEffect"
+        },
+        {
+         "Quantity": Infinity,
+         "Item": {
+          "$content": "ST-::-item/ammo/xo_rail_rifle_mk3_clip.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "AddItemToGeoBaseRequisitionEffect"
+        },
+        {
+         "Quantity": Infinity,
+         "Item": {
+          "$content": "ST-::-item/ammo/xo_rail_shotgun_mk3_clip.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "AddItemToGeoBaseRequisitionEffect"
+        },
+        {
+         "Quantity": Infinity,
+         "Item": {
+          "$content": "ST-::-item/ammo/xo_rail_smg_mk3_clip.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "AddItemToGeoBaseRequisitionEffect"
+        },
+        {
+         "Quantity": Infinity,
+         "Item": {
+          "$content": "ST-::-item/ammo/xo_rail_sniper_mk3_clip.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "AddItemToGeoBaseRequisitionEffect"
+        }
+       ],
+       "$t": "ADelegateEffect"
+      }
+     ]
+    },
+    "ExitEffects": {},
+    "Prerequisites": {},
+    "State": "Setup",
+    "$t": "ProjectFSM"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

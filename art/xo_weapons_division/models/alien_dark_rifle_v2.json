@@ -1,0 +1,55 @@
+{
+  "name": "alien_dark_rifle_v2",
+  "units": "metres",
+  "objects": [
+    "alien_dark_rifle_v2"
+  ],
+  "triangles": {
+    "alien_dark_rifle_v2": 4921
+  },
+  "dimensions_m": {
+    "length": 0.801993,
+    "width": 0.0972,
+    "height": 0.255
+  },
+  "origin": "grip",
+  "blender_axes": "-Y forward, +Z up",
+  "uv": {
+    "size_px": [
+      1024,
+      1024
+    ],
+    "overlap_pairs": 0,
+    "coverage_percent": 34.42
+  },
+  "sockets_blender_m": {
+    "muzzle": [
+      0,
+      -0.52,
+      0.099
+    ],
+    "left_handler": [
+      0,
+      -0.235,
+      0.042
+    ]
+  },
+  "sockets_unity_local_m": {
+    "muzzle": [
+      0,
+      0.099,
+      0.52
+    ],
+    "left_handler": [
+      0,
+      0.042,
+      0.235
+    ]
+  },
+  "textures": [
+    "../textures/alien_dark_rifle_v2_d.png",
+    "../textures/alien_dark_rifle_v2_e.png"
+  ],
+  "material": "m_alien_dark_rifle_v2",
+  "reference": "../refs/alien_dark_rifle_x3.png"
+}

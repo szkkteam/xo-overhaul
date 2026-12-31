@@ -1,0 +1,51 @@
+{
+ "$version": 1,
+ "target": "template/strategy/projects/engineering/weapon_gauss_sniper_v2.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/Parent/$content",
+   "value": "ST-::-projects/engineering/weapon_gauss_sniper.json"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Prerequisites>/$content/2/prerequisites/0/value",
+   "value": 100000.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Prerequisites>/$content/3/prerequisites/0/Quantity",
+   "value": 10
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Prerequisites>/$content/3/prerequisites/1/Quantity",
+   "value": 10
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 230.0,
+    "$t": "ProgressPoints"
+   }
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Prerequisites>/$content/2/prerequisites/0/value",
+   "value": 55000.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Prerequisites>/$content/3/prerequisites/0/Quantity",
+   "value": 7
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Prerequisites>/$content/3/prerequisites/1/Quantity",
+   "value": 7
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+  "version": "0.1.0",
+  "asset": {
+    "Parent": {
+      "$content": "GC-::-actor/combatant/psyon/default/warrior/default.json",
+      "$t": "ar_Template"
+    },
+    "Name": "default",
+    "_components": [
+      {
+        "$content": [],
+        "$t": "LocalizableGUID"
+      },
+      {
+        "$content": "Psyon Caller",
+        "$t": "Name"
+      },
+      {
+        "$content": "engineer",
+        "$t": "Rank"
+      },
+      {
+        "_min": 0.0,
+        "_val": 90.0,
+        "_max": 90.0,
+        "$t": "HitPoints"
+      },
+      {
+        "_min": 0.0,
+        "_val": 54.0,
+        "_max": 3.402823e+38,
+        "$t": "Accuracy"
+      },
+      {
+        "Dead": {
+          "$content": "GC-::-item/corpse/corpse_psyon_soldier.json",
+          "$t": "ar_Template"
+        },
+        "$t": "RecoveredBody",
+        "Unconscious": {
+          "$content": "GC-::-item/corpse/captured_xo_psyon_caller.json",
+          "$t": "ar_Template"
+        }
+      },
+      {
+        "$content": [
+          "Common.Validation.TemplateValidators.PrototypeComponentValidator"
+        ],
+        "$t": "IgnoredValidators"
+      }
+    ],
+    "$t": "4"
+  },
+  "$t": "15"
+}

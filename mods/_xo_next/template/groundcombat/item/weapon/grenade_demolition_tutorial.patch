@@ -1,0 +1,30 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/weapon/grenade_demolition_tutorial.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/Parent/$content",
+   "value": "GC-::-item/weapon/grenade_demolition.json"
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "$content": [
+     {
+      "Name": "Throw",
+      "AbsoluteCostTimeUnits": 0,
+      "PercentageCostTimeUnits": 51.0,
+      "ImportanceScale": 1.0,
+      "Crosshair": "GC-::-ui/crosshairs/crosshair_grenade.prefab",
+      "Accuracy": 100,
+      "Tooltip": false,
+      "$t": "101"
+     }
+    ],
+    "$t": "GCAbilityDefinitions"
+   }
+  }
+ ]
+}

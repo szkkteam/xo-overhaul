@@ -1,0 +1,113 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/projects/engineering/engineering_duration0.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_grenade_smoke_dense",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 30.0,
+    "$t": "ProgressPoints"
+   },
+   {
+    "$content": "Dense Smoke Grenades (3)",
+    "$t": "Name"
+   },
+   {
+    "$content": "Produces three Dense Smoke Grenades. Each is used up when thrown. Black smoke, twice as thick as the ordinary kind. Targets stay visible, but shots hit less often: x0.6 through one tile, x0.2 through two, x0 through three. Unlike ordinary smoke, it does not stun our own men. A new cloud replaces a weaker one.",
+    "$t": "Description"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/xo_grenade_smoke_dense.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Operator": "All",
+      "Number": 0,
+      "selector": {
+       "Player": "xenonauts",
+       "$t": "PlayerSe"
+      },
+      "prerequisites": [
+       {
+        "value": 5000.0,
+        "Variant": "Cost",
+        "$t": "CashPq"
+       }
+      ],
+      "Variant": "Cost",
+      "$t": "ADelegatePq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_smoke_ladder.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "TriggerEffects": {},
+    "EntryEffects": {
+     "Finished": [
+      {
+       "selector": {
+        "Target": null,
+        "$t": "MyGeoBaseSe"
+       },
+       "effects": [
+        {
+         "Quantity": 3.0,
+         "Rounding": "None",
+         "Item": {
+          "$content": "ST-::-item/weapon/xo_grenade_smoke_dense.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "DeltaItemEffect"
+        }
+       ],
+       "$t": "ADelegateEffect"
+      }
+     ]
+    },
+    "ExitEffects": {},
+    "Prerequisites": {},
+    "State": "Setup",
+    "$t": "ProjectFSM"
+   },
+   {
+    "$content": [
+     {
+      "$content": "ST-::-sort_categories/project/engineering/soldier_equipment.json",
+      "$t": "ar_Template"
+     }
+    ],
+    "$t": "SortCategoriesReference"
+   },
+   {
+    "$content": 297.1,
+    "$t": "SortOrder"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

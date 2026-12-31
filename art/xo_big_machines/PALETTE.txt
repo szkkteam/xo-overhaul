@@ -1,0 +1,26 @@
+# One family: URSA walker and Mastiff APC. Albedo sRGB values as painted into the basecolor texture (judged in Unity, gamma).
+# Written by the mech artist (first to paint). The other machine follows it.
+
+olive (main armour)        94 103  62
+olive light (second tone) 139 144  96    # hatches, secondary plates; never more than about 30 percent of the armour
+dark mechanics             40  43  48    # joints, frames, recesses
+metal                      84  87  92    # pins, rams, hubs
+gun steel                  46  49  56
+glass                      16  40  52    # with a soft diagonal sheen 78 138 150; no glow
+glow teal                  64 196 200    # emission 50 170 180; ONLY reactor vents and sensors
+orange (markings)         226 110  28    # roundel ring, drum cap, joint caps; sparing
+hazard yellow             232 176  26    # diagonal stripes with 28 27 24, stripe pitch 0.13 m
+brass (ammunition)        168 126  50
+stencil ink               240 236 220    # numbers, font C:/Windows/Fonts/STENCIL.TTF
+dust                      150 126  94    # climbs from the ground to about 1.2 m, broken up by noise
+wear chips                176 172 158    # on convex edges of paint (bare metal 150 154 160 on steel)
+scratches / rust brown     66  50  36
+grime in inner corners     20  19  17
+streaks                    46  42  32    # down upright plates, weak
+
+Roundel: white edge 235 235 228, orange ring 238 112 22, dark disc 30 36 46, white cross (art/xo_slice6_units/src/lib.py roundel()).
+Metallic / smoothness (0-255): paint 30/90, dark 90/80, metal 170/120, gun 150/130, glass 110/225, worn edges 150/130, dust 0/30.
+Light baked into the colour: top-facing up to +2 percent, undersides -16 percent; ambient occlusion multiplies down to 45 percent.
+
+UNITY TONE: the game's light washes these values out. After all painting multiply the whole basecolor (not the glow) by 0.74;
+that matches the olive of the vanilla M.A.R.S. in a Unity render. (The values above are before this factor.)

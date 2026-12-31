@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_air_contrail",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Contrail Dogfighter",
+    "$t": "Name"
+   },
+   {
+    "$content": "The Contrail carries three full guns and turns quicker than anything else we fly. Its Focus Lance holds two shots that go through almost any hull, but only at very short range. A leader told us what the alien pilots fear, and we painted it on the nose.\n\nUnlocks: Contrail Interceptor and Focus Lance",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_air_contrail.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_air_contrail.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 316.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_xenonaut_aircraft.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

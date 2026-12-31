@@ -1,0 +1,31 @@
+{
+ "$version": 1,
+ "target": "template/strategy/item/weapon/module_insert_tier4.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Name>/$content",
+   "value": "Shielded Plates"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<SItemMeta>/$content",
+   "value": "ExcludeFromBaseStoresSell,ExcludeFromBaseStoresTransfer"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<LocalizableGUID>/$content",
+   "value": []
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Name>/$content",
+   "value": "Hardened Plates"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<SItemMeta>/$content",
+   "value": "ExcludeFromBaseStoresSell,Transferable"
+  }
+ ]
+}

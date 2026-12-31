@@ -1,0 +1,4 @@
+id,armour_vanilla,armour,note
+cruiser,40,71,"smallest value at which three Corsairs lose to an escorted Cruiser (win 6 %; at 70 it is 12 %). At 74 two torpedoes take less than 28 % of it, a gate"
+harvester,75,75,"vanilla; three Corsairs still beat an escorted one (day 334), from 109 on they lose and three Geminis win up to about 118"
+battleship,100,100,vanilla; three Corsairs already lose to an escorted one (day 319)

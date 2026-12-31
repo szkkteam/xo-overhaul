@@ -1,0 +1,65 @@
+id,name,status,side,built_from,width,power,dmg_min,dmg_mid,dmg_max,armour_wear,penetration,range,range_min,arc,reload,ammo,shots,shots_delay,attack_mode,targets,roll_modifier,projectile,research,day,price,note
+cannon_tier1,Autocannon,vanilla,xenonaut,,Full,5,4,4,4,0.5,1,3,0.1,20,0.25,200,1,0,TargetOrClosestEnemy,Aircraft,1,xenonaut_bullet,,1,,
+cannon_tier2,Accelerated Cannon,vanilla,xenonaut,,Full,5,6,6,6,1,5,3,0.1,20,0.25,200,1,0,TargetOrClosestEnemy,Aircraft,1,xenonaut_bullet,,7,250000,
+cannon_tier3,Gauss Blaster,vanilla,xenonaut,,Full,5,10,10,10,1.5,10,3,0.1,20,0.25,200,1,0,TargetOrClosestEnemy,Aircraft,1,xenonaut_bullet,,194,500000,
+cannon_tier4,Fusion Cannon,slice 5,xenonaut,,Full,5,25,25,25,4,5,3,0.1,20,0.25,200,1,0,TargetOrClosestEnemy,Aircraft,1,xenonaut_bullet,,274,700000,
+missile_tier1,Sidewinder,vanilla,xenonaut,,Half,2,15,20,25,1,0,12,0.2,75,3,2,1,0,TargetEnemy,Aircraft,1,xenonaut_missile_light,,30,250000,
+missile_tier2,Alenium Missile,vanilla,xenonaut,,Half,2,24,28,32,2,0,12,0.2,75,3,2,1,0,TargetEnemy,Aircraft,1,xenonaut_missile_light,,170,350000,
+missile_tier3,Fusion Missile,vanilla,xenonaut,,Half,2,35,40,45,3,0,12,0.2,75,3,2,1,0,TargetEnemy,Aircraft,1,xenonaut_missile_light,,207,750000,
+missile_tier4,Heavy Fusion Missile,slice 5,xenonaut,,Half,2,46,50,55,4,0,12,0.2,75,3,2,1,0,TargetEnemy,Aircraft,1,xenonaut_missile_light,,274,500000,
+torpedo_tier1,Skylance Torpedo,vanilla,xenonaut,,Half,4,35,45,55,10,15,12,0.2,75,1,1,1,0,TargetEnemy,Aircraft,0,xenonaut_missile_heavy,,30,with missile_tier1,
+torpedo_tier2,Alenium Torpedo,vanilla,xenonaut,,Half,4,60,68,76,20,25,12,0.2,75,1,1,1,0,TargetEnemy,Aircraft,0,xenonaut_missile_heavy,,170,with missile_tier2,
+torpedo_tier3,Fusion Torpedo,vanilla,xenonaut,,Half,4,82,90,100,35,35,12,0.2,75,1,1,1,0,TargetEnemy,Aircraft,0,xenonaut_missile_heavy,,207,with missile_tier3,
+torpedo_tier4,Heavy Fusion Torpedo,slice 5,xenonaut,,Half,4,125,140,155,40,45,12,0.2,75,1,1,1,0,TargetEnemy,Aircraft,0,xenonaut_missile_heavy,,274,700000,
+weapon_lance_1,Laser Lance,vanilla,xenonaut,,Full,6,12,15,18,3,0,6,0.2,12,1,100,1,0,TargetOrClosestEnemy,Aircraft,1,xenonaut_particle_beam,,45,300000,
+weapon_lance_2,Advanced Laser Lance,slice 7,xenonaut,weapon_lance_2,Full,6,16,19,22,4,0,6,0.2,12,1,100,1,0,TargetOrClosestEnemy,Aircraft,1,xenonaut_particle_beam,xo_laser_tech_ultimate,130,450000,"vanilla leaves it equal to the Laser Lance, so the build needs these numbers in a patch"
+weapon_lance_3,Fusion Lance,vanilla,xenonaut,,Full,6,35,40,45,8,0,6,0.2,12,1,100,1,0,TargetOrClosestEnemy,Aircraft,1,xenonaut_particle_beam,,274,750000,
+xo_air_pointdefence,Point Defence,slice 7,xenonaut,ufo_defender_antimissile,Half,2,4,5,6,1,0,5,0.2,60,1.5,12,1,0,TargetOrClosestEnemy,Missile,1,xo_point_defence_round,xo_air_antimissile,170,350000,"every missile projectile has 1 HP, so any hit kills it; the auto-resolve has no missiles and ignores the filter: there it scratches planes"
+xo_air_mines,Aerial Mines,slice 7,xenonaut,torpedo_tier2,Half,3,28,33,38,0,0,2.5,0.2,180,2,2,1,0,TargetOrClosestEnemy,Aircraft,0,xo_mine,xo_air_antimissile,170,350000,roll modifier 0: cannot hit an evading fighter in the auto-resolve; by hand it hits whoever flies into it. Lives 30 s. No penetration and no wear: with them mines beat escorted ships in the auto-resolve (gate in xo_airsim.py)
+xo_air_salvo,Salvo Rack,slice 7,xenonaut,missile_tier1,Half,3,5,7,9,1,20,8,0.2,110,0.5,6,1,0,RandomEnemy,Aircraft,1,xenonaut_missile_light,xo_air_corsair,130,300000,spread over the enemies in range; AllEnemies would hit only one per reload in a fight flown by hand; 8 to 12 let squads with nothing but racks beat every wing until day 214 for free
+xo_air_focus,Focus Lance,slice 7,xenonaut,weapon_lance_3,Full,8,140,160,180,25,50,3,0.2,12,1.5,2,1,0,TargetEnemy,Aircraft,0.25,,xo_air_contrail,274,700000,"two shots, then the plane has only its missile"
+ufo_abductor_beam,Abductor Beam,vanilla,alien,,Full,0,8,10,12,2,0,6,0.4,12,1,999,1,0,TargetOrClosestEnemy,Aircraft,0.5,alien_plasma,,,,
+ufo_abductor_cannon,Medium Beam,vanilla,alien,,Full,0,6,8,10,3,0,1.7,0.9,180,0.75,999,1,0,AllEnemies,Aircraft,0.5,alien_plasma,,,,
+ufo_adv_hk_missiles,Advanced Hunter Killer Drones,vanilla,alien,,Full,0,50,65,80,30,15,14,0.4,180,9,12,1,0,TargetOrClosestEnemy,Aircraft,0.5,alien_hunterkiller,,,,
+ufo_adv_hk_missiles_swarm,Advanced Hunter Killer Drones,vanilla,alien,,Full,0,50,65,80,30,15,5,1.25,80,12,4,2,0.75,TargetOrClosestEnemy,Aircraft,0.3,alien_hunterkiller,,,,
+ufo_battleship_beam,Battleship Beam,vanilla,alien,,Full,0,18,24,30,3,0,15,1.25,15,1,9999,1,0.25,TargetOrClosestEnemy,Aircraft,0.2,alien_bullet,,,,
+ufo_battleship_heavy_cannon,Heavy Repeater Cannon,vanilla,alien,,Full,0,14,19,24,5,0,9.5,1.25,20,8,999,5,0.25,RandomEnemy,Aircraft,0.2,alien_plasma,,,,
+ufo_bomber_beam,Point Defense Beam,vanilla,alien,,Full,0,6,8,10,2,0,5,0.5,10,1,999,1,0,TargetOrClosestEnemy,Aircraft,0.25,alien_plasma,,,,
+ufo_bomber_cannon,Fusion Artillery,vanilla,alien,,Full,0,10,14,18,5,0,10,0.6,20,3,99,3,0.4,RandomEnemy,Aircraft,0.25,alien_plasma,,,,
+ufo_cruiser_beam,Heavy Lance,vanilla,alien,,Full,0,20,20,30,4,0,12,0.35,5,2,999,1,0,TargetOrClosestEnemy,Aircraft,1,alien_plasma,,,,
+ufo_cruiser_cannon,Point Defense Cannon,vanilla,alien,,Full,0,10,15,20,3,0,4.5,0.35,120,1.25,999,1,0,AllEnemies,Aircraft,0.4,alien_plasma,,,,
+ufo_cruiser_heavy_cannon,Repeater Cannon,vanilla,alien,,Full,0,20,22,25,5,0,9.5,0.35,20,9,120,5,0.75,RandomEnemy,Aircraft,0.25,alien_plasma,,,,
+ufo_defender_antimissile,Defender Lance,vanilla,alien,,Full,0,24,28,32,9,0,6,0.2,40,4,999,1,0,TargetOrClosestEnemy,Aircraft|Missile,1,alien_antimissile,,,,
+ufo_defender_beam,Heavy Lance,vanilla,alien,,Full,0,3,5,6,1,0,3,0.2,8,0.3,999,1,0,TargetOrClosestEnemy,Aircraft,1,alien_bullet,,,,
+ufo_destroyer_beam,Light Cannon,vanilla,alien,,Full,0,8,11,14,4,0,10,0.5,25,1.5,999,1,0,TargetOrClosestEnemy,Aircraft,0.6,alien_plasma,,,,
+ufo_destroyer_cannon,Light Beam,vanilla,alien,,Full,0,3,4,5,2,0,2.75,0.5,40,0.75,999,1,0,TargetOrClosestEnemy,Aircraft,0,alien_plasma,,,,
+ufo_dreadnought_beam,Dreadnought Beam,vanilla,alien,,Full,0,15,15,15,0,0,4,0.2,180,0.2,999,1,0,TargetOrClosestEnemy,Aircraft,1,alien_plasma,,,,
+ufo_dreadnought_cannon,Dreadnought Cannon,vanilla,alien,,Full,0,40,40,40,0,0,7,0.2,180,1,999,1,0,TargetOrClosestEnemy,Aircraft,1,alien_plasma,,,,
+ufo_fighter_beam,Light Blaster,vanilla,alien,,Full,0,3,5,6,1,0,3,0.2,8,0.3,999,1,0,TargetOrClosestEnemy,Aircraft,1,alien_bullet,,,,
+ufo_fighter_missiles,Plasma Missiles,vanilla,alien,,Full,0,20,25,30,7,0,12,0.5,30,5,2,1,0,TargetOrClosestEnemy,Aircraft,0.25,alien_missile,,,,
+ufo_harvester_beam,Heavy Lance,vanilla,alien,,Full,0,12,15,18,4,0,7,0.95,60,1,999,1,0,TargetOrClosestEnemy,Aircraft,0.5,alien_plasma,,,,
+ufo_harvester_beam_shortrange,Wide Beam,vanilla,alien,,Full,0,12,15,18,2,0,2.5,0.95,180,0.5,999,1,0,TargetOrClosestEnemy,Aircraft,0.5,alien_plasma,,,,
+ufo_harvester_beam_turret,Point Defense Beam,vanilla,alien,,Full,0,6,8,10,2,0,5,0.95,12,0.75,999,1,0,TargetOrClosestEnemy,Aircraft,0.25,alien_plasma,,,,
+ufo_heavyfighter_beam,Heavy Fighter Laser,vanilla,alien,,Full,0,8,8,8,2,0,5.5,0.2,17,0.4,99,1,0,TargetOrClosestEnemy,Aircraft,1,alien_bullet,,,,
+ufo_heavyfighter_missiles,Heavy Fighter Missiles,vanilla,alien,,Full,0,40,45,50,0,0,5,0.5,30,1,2,1,0,TargetOrClosestEnemy,Aircraft,0.5,alien_missile,,,,
+ufo_hk_missiles,Hunter Killer Drones (x6),vanilla,alien,,Full,0,25,32,40,15,5,10,0.35,180,8,6,1,0,TargetOrClosestEnemy,Aircraft,0.5,alien_hunterkiller,,,,
+ufo_hk_missiles_3ammo,Hunter Killer Drones (x3),vanilla,alien,,Full,0,25,32,40,15,5,10,0.9,180,8,3,1,0,TargetOrClosestEnemy,Aircraft,0.5,alien_hunterkiller,,,,
+ufo_hk_missiles_double,Hunter Killer Drones (x6),vanilla,alien,,Full,0,25,32,40,15,5,10,0.35,180,9,10,2,2,RandomEnemy,Aircraft,0.5,alien_hunterkiller,,,,
+ufo_interceptor_beam,Heavy Blaster,vanilla,alien,,Full,0,4,6,7,1,0,3.5,0.2,15,0.25,999,1,0,TargetOrClosestEnemy,Aircraft,1,alien_bullet,,,,
+ufo_interceptor_missiles,Fusion Missiles,vanilla,alien,,Full,0,30,35,40,10,0,12,0.5,30,5,2,1,0,TargetOrClosestEnemy,Aircraft,0.25,alien_missile_advanced,,,,
+ufo_mimic_beam,Probe Beam,vanilla,alien,,Full,0,3,6,7,2,0,4,0.3,12,1,999,1,0,RandomEnemy,Aircraft,0.5,alien_plasma,,,,
+ufo_observer_beam,Light Lance,vanilla,alien,,Full,0,6,8,10,2,0,6,0.2,5,3,999,1,0,TargetOrClosestEnemy,Aircraft,1,alien_bullet,,,,
+ufo_observer_beam_front,Cutter Beam,vanilla,alien,,Full,0,6,8,9,1,0,8,0.5,15,1.25,999,1,0,TargetOrClosestEnemy,Aircraft,0.5,alien_plasma,,,,
+ufo_observer_beam_shortrange,Scout Beam,vanilla,alien,,Full,0,9,9,9,0,0,3,0.2,60,1,999,1,0,TargetOrClosestEnemy,Aircraft,1,alien_plasma,,,,
+ufo_probe_beam,Probe Beam,vanilla,alien,,Full,0,5,7,9,1,0,2,0.2,25,1.5,999,1,0,TargetOrClosestEnemy,Aircraft,0.5,alien_plasma,,,,
+ufo_scout_beam,Cutter Beam,vanilla,alien,,Full,0,6,8,10,2,0,7,0.4,20,1.25,999,1,0,TargetOrClosestEnemy,Aircraft,0.75,alien_plasma,,,,
+xo_ufo_fighter_beam_2,Fighter Blaster II,slice 7,alien,ufo_fighter_beam,Full,0,3.5,5,6.5,3,0,3,0.2,8,0.3,999,1,0,TargetOrClosestEnemy,Aircraft,1,alien_bullet,,137,,"escort variant, see escorts.csv"
+xo_ufo_fighter_missiles_2,Fighter Missiles II,slice 7,alien,ufo_fighter_missiles,Full,0,20,25,30,7,8,12,0.5,30,5,2,1,0,TargetOrClosestEnemy,Aircraft,0.25,alien_missile,,137,,"escort variant, see escorts.csv"
+xo_ufo_fighter_beam_3,Fighter Blaster III,slice 7,alien,ufo_fighter_beam,Full,0,6.8,9,11.2,3,38,3,0.2,8,0.3,999,1,0,TargetOrClosestEnemy,Aircraft,1,alien_bullet,,215,,"escort variant, see escorts.csv"
+xo_ufo_fighter_missiles_3,Fighter Missiles III,slice 7,alien,ufo_fighter_missiles,Full,0,27,32,37,7,28,12,0.5,30,5,2,1,0,TargetOrClosestEnemy,Aircraft,0.25,alien_missile,,215,,"escort variant, see escorts.csv"
+xo_ufo_interceptor_beam_3,Interceptor Blaster III,slice 7,alien,ufo_interceptor_beam,Full,0,13.5,18,22.5,6,40,3.5,0.2,15,0.25,999,1,0,TargetOrClosestEnemy,Aircraft,1,alien_bullet,,215,,"escort variant, see escorts.csv"
+xo_ufo_interceptor_beam_4,Interceptor Blaster IV,slice 7,alien,ufo_interceptor_beam,Full,0,8.6,11.5,14.4,7,42,3.5,0.2,15,0.25,999,1,0,TargetOrClosestEnemy,Aircraft,1,alien_bullet,,304,,"escort variant, see escorts.csv"
+xo_ufo_interceptor_missiles_4,Interceptor Missiles IV,slice 7,alien,ufo_interceptor_missiles,Full,0,27.5,30,32.5,10,57,12,0.5,30,5,2,1,0,TargetOrClosestEnemy,Aircraft,0.25,alien_missile_advanced,,304,,"escort variant, see escorts.csv"
+xo_ufo_defender_lance_3,Defender Lance III,slice 7,alien,ufo_defender_antimissile,Full,0,18.8,25,31.2,10,41,6,0.2,40,4,999,1,0,TargetOrClosestEnemy,Aircraft|Missile,1,alien_antimissile,,215,,"escort variant, see escorts.csv"
+xo_ufo_defender_lance_4,Defender Lance IV,slice 7,alien,ufo_defender_antimissile,Full,0,26.2,35,43.8,22,53,6,0.2,40,4,999,1,0,TargetOrClosestEnemy,Aircraft|Missile,1,alien_antimissile,,304,,"escort variant, see escorts.csv"
+xo_air_singularity,Singularity Torpedo,slice 9,xenonaut,torpedo_tier4,Half,4,143,160,177,45,45,12,0.2,75,1,1,1,0,TargetEnemy,Aircraft,0,xenonaut_missile_heavy,xo_singularity_weapons,300,500000,"upgrades every torpedo; keeps the equipment id torpedo_tier4, so the Angel H4 still takes two at most"

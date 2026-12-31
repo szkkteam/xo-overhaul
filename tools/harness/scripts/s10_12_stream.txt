@@ -1,0 +1,108 @@
+# Do aliens far away stream into the fight when they plan together, and does their turn take longer? One save on a crash site, twelve rounds of the game alone, then twelve with every plan. Rounds 1 and 2 have to look the same.
+# Read "TURN INFO aliens to the nearest of ours" (how many within 10/20/30 tiles), "TURN INFO far aliens" and "TURN INFO alien ...s: n of m acted" (seconds at normal speed).
+# The damage of a round is 3000 minus the hp in the lines of `cmd units xenonauts`; "aliens in the UFO" says who stays inside; FIGHT lines for table.py.
+# Our soldiers stand still and cannot be killed. No civilians. Mod: _xo_slice10h or later (code 1.17.0), aispeed on for both.
+# needs: strategy
+cmd nogameover
+must cmd xo_module aispeed on
+must cmd xo_module tactics on
+must mission crash_site/crash_site.cruiser 400
+must cmd nowin on
+cmd daylight day
+cmd kill local:*
+cmd hp soldier:* 3000
+wait 2
+must save s10_stream
+section without
+must load s10_stream
+wait gc 60
+must cmd nowin on
+cmd xo_tac_trace on
+cmd hits on
+cmd xo_tac_plans none
+cmd xo_seed 1
+cmd xo_fight crash.crew.stand.off.1
+cmd hp soldier:* 3000
+endturn 1 600
+cmd units xenonauts
+cmd hp soldier:* 3000
+endturn 1 600
+cmd units xenonauts
+cmd hp soldier:* 3000
+endturn 1 600
+cmd units xenonauts
+cmd hp soldier:* 3000
+endturn 1 600
+cmd units xenonauts
+cmd hp soldier:* 3000
+endturn 1 600
+cmd units xenonauts
+cmd hp soldier:* 3000
+endturn 1 600
+cmd units xenonauts
+cmd hp soldier:* 3000
+endturn 1 600
+cmd units xenonauts
+cmd hp soldier:* 3000
+endturn 1 600
+cmd units xenonauts
+cmd hp soldier:* 3000
+endturn 1 600
+cmd units xenonauts
+cmd hp soldier:* 3000
+endturn 1 600
+cmd units xenonauts
+cmd hp soldier:* 3000
+endturn 1 600
+cmd units xenonauts
+cmd hp soldier:* 3000
+endturn 1 600
+cmd units xenonauts
+assert xo_tac? vanilla == 0
+section with
+must load s10_stream
+wait gc 60
+must cmd nowin on
+cmd xo_tac_trace on
+cmd hits on
+cmd xo_tac_plans holdquiet poke pinandflank gatherandrush fallback search baitandambush strikerear
+cmd xo_seed 1
+cmd xo_fight crash.crew.stand.on.1
+cmd hp soldier:* 3000
+endturn 1 600
+cmd units xenonauts
+cmd hp soldier:* 3000
+endturn 1 600
+cmd units xenonauts
+cmd hp soldier:* 3000
+endturn 1 600
+cmd units xenonauts
+cmd hp soldier:* 3000
+endturn 1 600
+cmd units xenonauts
+cmd hp soldier:* 3000
+endturn 1 600
+cmd units xenonauts
+cmd hp soldier:* 3000
+endturn 1 600
+cmd units xenonauts
+cmd hp soldier:* 3000
+endturn 1 600
+cmd units xenonauts
+cmd hp soldier:* 3000
+endturn 1 600
+cmd units xenonauts
+cmd hp soldier:* 3000
+endturn 1 600
+cmd units xenonauts
+cmd hp soldier:* 3000
+endturn 1 600
+cmd units xenonauts
+cmd hp soldier:* 3000
+endturn 1 600
+cmd units xenonauts
+cmd hp soldier:* 3000
+endturn 1 600
+cmd units xenonauts
+assert xo_tac? vanilla == 0
+quit

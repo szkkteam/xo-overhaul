@@ -1,0 +1,109 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/actor/combatant/mechanical/xenonauts/mechanical.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_mech_ursa",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "xo_mech_big",
+    "$t": "Rank"
+   },
+   {
+    "$content": "GC-::-item/armour/mechanical/xenonaut/xo_ursa.json",
+    "$t": "DefaultArmour",
+    "$valuetypekey": "ar_Template"
+   },
+   {
+    "Target": "ST-::-loadout_profiles/xo_mech_ursa.json",
+    "$t": "DefaultLoadoutProfile",
+    "$valuetype": "Xenonauts.Strategy.Components.ReferencedDefaultLoadoutProfileStrategy"
+   },
+   {
+    "XO_URSA": 0,
+    "$t": "KeyedCounter"
+   },
+   {
+    "$content": "URSA-{XO_URSA}",
+    "$t": "NameFormatter"
+   },
+   {
+    "$content": [
+     "ST-::-ui/portraits/character/xo_ursa^head.png"
+    ],
+    "$t": "PortraitLayers"
+   },
+   {
+    "Dead": {
+     "$content": "GC-::-item/corpse/corpse_xo_mech_ursa.json",
+     "$t": "ar_Template"
+    },
+    "Unconscious": {
+     "$content": "GC-::-item/corpse/corpse_xo_mech_ursa.json",
+     "$t": "ar_Template"
+    },
+    "$t": "RecoveredBody"
+   },
+   {
+    "_min": 96.0,
+    "_val": 96.0,
+    "_max": 96.0,
+    "$t": "Accuracy"
+   },
+   {
+    "_min": 100.0,
+    "_val": 100.0,
+    "_max": 100.0,
+    "$t": "Bravery"
+   },
+   {
+    "_min": 480.0,
+    "_val": 480.0,
+    "_max": 480.0,
+    "$t": "HitPoints"
+   },
+   {
+    "_min": 60.0,
+    "_val": 60.0,
+    "_max": 60.0,
+    "$t": "Reflexes"
+   },
+   {
+    "_min": 100.0,
+    "_val": 100.0,
+    "_max": 100.0,
+    "$t": "Strength"
+   },
+   {
+    "_min": 90.0,
+    "_val": 90.0,
+    "_max": 90.0,
+    "$t": "TimeUnits"
+   },
+   {
+    "$content": 50000.0,
+    "$t": "Expense"
+   },
+   {
+    "$content": 262000.0,
+    "$t": "SellPrice"
+   },
+   {
+    "$content": 2087.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "Transferable,Sellable,Unique",
+    "$t": "SItemMeta"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

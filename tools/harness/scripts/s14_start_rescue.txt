@@ -1,0 +1,21 @@
+# Start of a mission with code 1.21.0 on rescue/rescue.soldiers: how many are ordered, rolled and placed (xo_more 0: 1 = 40 % more), is a scene in view, what do they do in round 1, does nobody shoot at us when we do nothing? Lines "[xo] moreenemies:" and "[xo] opening:".
+# needs: strategy
+cmd nogameover
+must cmd xo_more 0
+must mission rescue/rescue.soldiers 400
+must cmd nowin on
+cmd daylight day
+wait 3
+cmd units alien
+cmd units xenonauts
+shot start
+cmd hits on
+cmd xo_tac_trace on
+need cmd xo_fight start.rescue
+need endturn 1 600
+cmd xo_fight? start.rescue shots <= 0
+shot round2
+cmd units alien
+need endturn 1 600
+cmd units alien
+shot round3

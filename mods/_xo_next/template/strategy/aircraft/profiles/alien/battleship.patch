@@ -1,0 +1,21 @@
+{
+ "$version": 1,
+ "target": "template/strategy/aircraft/profiles/alien/battleship.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<InventoryTemplate>/Value/_components/<TemplateRelationships>/ManyLinkTemplates/Xenonauts.Common.Components.Item.InventorySlotsLink/0/Value/_components/<TemplateRelationships>/ManyLinkTemplates/Xenonauts.Common.Components.Item.InventoryLink/9/Value/_components/<ItemID>/$content",
+   "value": "ST-::-item/alien_singularity_core.json"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<InventoryTemplate>/Value/_components/<TemplateRelationships>/ManyLinkTemplates/Xenonauts.Common.Components.Item.InventorySlotsLink/0/Value/_components/<TemplateRelationships>/ManyLinkTemplates/Xenonauts.Common.Components.Item.InventoryLink/9/Value/_components/<Quantity>/_val",
+   "value": 1.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<InventoryTemplate>/Value/_components/<TemplateRelationships>/ManyLinkTemplates/Xenonauts.Common.Components.Item.InventorySlotsLink/0/Value/_components/<TemplateRelationships>/ManyLinkTemplates/Xenonauts.Common.Components.Item.InventoryLink/9/Value/_components/<Quantity>/_val",
+   "value": 6.0
+  }
+ ]
+}

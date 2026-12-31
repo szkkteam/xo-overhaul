@@ -1,0 +1,129 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-masters/item/grenade_gas.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_marker_battery",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Heavy Battery Marker",
+    "$t": "Name"
+   },
+   {
+    "$content": "Throw it where the shells should fall. The danger zone lights up at the end of the round, and two rounds later up to eight heavy shells land in it and break walls and roofs.\n\nAnybody in the zone can be hit, friend or foe. It is best for driving the enemy out of cover. The strike comes even if the caller dies. Its kills count for nobody. It can fire one strike per mission.",
+    "$t": "Description"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/xo_marker_battery.png",
+    "$t": "Portrait"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 3.402823e+38,
+    "$t": "Damage"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 3.402823e+38,
+    "$t": "StunDamage"
+   },
+   {
+    "$content": "gas",
+    "$t": "DamageType"
+   },
+   {
+    "Range": 0.6,
+    "Force": 500.0,
+    "NonDestructive": true,
+    "SpawnOnExplosion": [
+     {
+      "Chance": 100,
+      "Quantity": {
+       "Value": 0,
+       "IsSet": false
+      },
+      "Template": {
+       "$content": "GC-::-blueprints/common/common/simple/effect/environmental/strike/xo_mark_battery.json",
+       "$t": "ar_Template"
+      },
+      "SpawnStyles": {
+       "Value": [
+        "SpawnAsGas",
+        "SearchNeighboursForSpace"
+       ],
+       "IsSet": true
+      },
+      "AIWorth": 0.0
+     }
+    ],
+    "$t": "DamageVector",
+    "$valuetype": "Xenonauts.GroundCombat.Components.DamageVectorComponent+ExplosionVector"
+   },
+   {
+    "value": "GC-::-item/weapon/grenade_smoke.prefab",
+    "addColliders": false,
+    "dontInstantiate": true,
+    "pool": false,
+    "$t": "Prototype"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/weapon/xo_marker_battery.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   },
+   {
+    "$content": "grenade_smoke",
+    "$t": "WeaponID"
+   },
+   {
+    "$content": "CannotBeActive,NonDestructiveExplosion",
+    "$t": "GCItemMeta"
+   },
+   {
+    "$content": "NL-::-ui/tooltip/item/weapon/tooltip_grenade_gas_smoke.prefab",
+    "$t": "TooltipReference",
+    "$valuetypekey": "ar_GameObject"
+   },
+   {
+    "_min": 0.0,
+    "_val": 10.0,
+    "_max": 10.0,
+    "$t": "Weight"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

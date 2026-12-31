@@ -1,0 +1,103 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/weapon/ballistic_smg.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<SuppressionDamage>/_val",
+   "value": 8.0
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "$content": [
+     {
+      "FireMode": "snap",
+      "Trajectory": "Straight",
+      "NoMoveAccuracyBonus": false,
+      "Ik": true,
+      "ConsumesAmmo": true,
+      "Shots": 1,
+      "ShotsDelay": 0.1,
+      "Name": "Snap Shot",
+      "AbsoluteCostTimeUnits": 12,
+      "PercentageCostTimeUnits": 0.0,
+      "ImportanceScale": 1.0,
+      "Crosshair": "GC-::-ui/crosshairs/crosshair_snap",
+      "Accuracy": 38,
+      "Tooltip": false,
+      "$t": "114"
+     },
+     {
+      "FireMode": "aimed",
+      "Trajectory": "Straight",
+      "NoMoveAccuracyBonus": false,
+      "Ik": true,
+      "ConsumesAmmo": true,
+      "Shots": 1,
+      "ShotsDelay": 0.1,
+      "Name": "Aimed Shot",
+      "AbsoluteCostTimeUnits": 25,
+      "PercentageCostTimeUnits": 0.0,
+      "ImportanceScale": 1.0,
+      "Crosshair": "GC-::-ui/crosshairs/crosshair_aimed",
+      "Accuracy": 90,
+      "Tooltip": false,
+      "$t": "114"
+     },
+     {
+      "FireMode": "burst",
+      "Trajectory": "Straight",
+      "NoMoveAccuracyBonus": false,
+      "Ik": true,
+      "ConsumesAmmo": true,
+      "Shots": 4,
+      "ShotsDelay": 0.05,
+      "Name": "Short Burst",
+      "AbsoluteCostTimeUnits": 26,
+      "PercentageCostTimeUnits": 0.0,
+      "ImportanceScale": 0.57,
+      "Crosshair": "GC-::-ui/crosshairs/crosshair_burst",
+      "Accuracy": 34,
+      "Tooltip": false,
+      "$t": "114"
+     },
+     {
+      "FireMode": "burst10",
+      "Trajectory": "Straight",
+      "NoMoveAccuracyBonus": false,
+      "Ik": true,
+      "ConsumesAmmo": true,
+      "Shots": 12,
+      "ShotsDelay": 0.05,
+      "Name": "Long Burst",
+      "AbsoluteCostTimeUnits": 31,
+      "PercentageCostTimeUnits": 0.0,
+      "ImportanceScale": 0.33,
+      "Crosshair": "GC-::-ui/crosshairs/crosshair_burst10.prefab",
+      "Accuracy": 15,
+      "Tooltip": false,
+      "$t": "114"
+     }
+    ],
+    "$t": "GCAbilityDefinitions"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "_min": 0.0,
+    "_val": 0.1,
+    "_max": 1.0,
+    "$t": "Recoil"
+   }
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<SuppressionDamage>/_val",
+   "value": 4.0
+  }
+ ]
+}

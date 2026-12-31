@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_field_workshop",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Field Workshop",
+    "$t": "Name"
+   },
+   {
+    "$content": "A burnt-out hull is still most of a tank, if somebody drags it home. With spare modules and an Andron's habit of mending itself, the workshop can now rebuild the wrecks of our tanks, mechs and the Mastiff for half of what it cost before. Combat droids still cost the full rebuild price. The mechanics have already named the first repair arm.\n\nUnlocks: Hunter Scout Tank, Mastiff APC, Scimitar Support Tank, Siege Heavy Tank, Spiritwolf Mech, Timberwolf Mech and URSA Assault Mech (Workshop)",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_field_workshop.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_field_workshop.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 313.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_xenonaut_vehicles.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

@@ -1,0 +1,29 @@
+{
+ "$version": 1,
+ "target": "template/strategy/item/weapon/vehicle_lmg_plasma.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Name>/$content",
+   "value": "Plasma Heavy Machinegun"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<LocalizableGUID>/$content",
+   "value": []
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Name>/$content",
+   "value": "Fusion Heavy Machinegun"
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "$content": "ExcludeFromBaseStoresSell,ShowAmmoInArmory,Transferable",
+    "$t": "SItemMeta"
+   }
+  }
+ ]
+}

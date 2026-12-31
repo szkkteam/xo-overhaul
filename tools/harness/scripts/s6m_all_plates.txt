@@ -1,0 +1,239 @@
+# Every armour of ours on every machine it fits, and back, out of the stores as in the armoury. Up to code 1.14.0 nine of the eleven machines close the game here:
+# "No inventory slot found of type: CombatantSlots:Secondary". A swap is proven by the stores: the new one gone, the old one back, nothing twice. Mod: from code 1.14.1 on.
+# needs: strategy
+cmd nogameover
+cmd project.force engineering/xo_tank_hunter
+cmd project.force engineering/xo_tank_scimitar
+cmd project.force engineering/xo_tank_siege
+cmd project.force engineering/xo_mech_spiritwolf
+cmd project.force engineering/xo_mech_timberwolf
+cmd project.force engineering/xo_mech_ursa
+cmd project.force engineering/xo_apc_mastiff
+cmd project.force engineering/xo_droid_mk1
+cmd project.force engineering/xo_droid_mk2
+cmd project.force engineering/xo_droid_mk3
+cmd project.force engineering/xo_droid_mk4
+wait 2
+must assert own? xo_tank_hunter == 1
+must assert own? xo_tank_scimitar == 1
+must assert own? xo_tank_siege == 1
+must assert own? xo_mech_spiritwolf == 1
+must assert own? xo_mech_timberwolf == 1
+must assert own? xo_mech_ursa == 1
+must assert own? xo_apc_mastiff == 1
+must assert own? xo_droid_mk1 == 1
+must assert own? xo_droid_mk2 == 1
+must assert own? xo_droid_mk3 == 1
+must assert own? xo_droid_mk4 == 1
+cmd clock stop
+section guard
+# the vanilla effect itself on machines without the slot: skipped, not thrown
+must assert xo_noslot? ^Hunter-
+must assert xo_noslot? ^Siege-
+must assert xo_noslot? ^Spiritwolf-
+must assert xo_noslot? ^Timberwolf-
+must assert xo_noslot? ^URSA-
+must assert xo_noslot? ^Droid\sMK1-
+must assert xo_noslot? ^Droid\sMK2-
+must assert xo_noslot? ^Droid\sMK3-
+must assert xo_noslot? ^Droid\sMK4-
+section own
+# at delivery a machine without a seat only asks for its armour, the item itself lies in the stores (the game's own way): first each puts on its own
+assert store? xo_hunter == 1
+cmd dress ^Hunter- armour /xo_hunter\.json$
+wait 0.1
+assert store? xo_hunter == 0
+assert store? xo_scimitar == 1
+cmd dress ^Scimitar- armour /xo_scimitar\.json$
+wait 0.1
+assert store? xo_scimitar == 0
+assert store? xo_siege == 1
+cmd dress ^Siege- armour /xo_siege\.json$
+wait 0.1
+assert store? xo_siege == 0
+assert store? xo_spiritwolf == 1
+cmd dress ^Spiritwolf- armour /xo_spiritwolf\.json$
+wait 0.1
+assert store? xo_spiritwolf == 0
+assert store? xo_timberwolf == 1
+cmd dress ^Timberwolf- armour /xo_timberwolf\.json$
+wait 0.1
+assert store? xo_timberwolf == 0
+assert store? xo_ursa == 1
+cmd dress ^URSA- armour /xo_ursa\.json$
+wait 0.1
+assert store? xo_ursa == 0
+assert store? xo_mastiff == 1
+cmd dress ^Mastiff- armour /xo_mastiff\.json$
+wait 0.1
+assert store? xo_mastiff == 0
+assert store? xo_droid == 1
+cmd dress ^Droid\sMK1- armour /xo_droid\.json$
+wait 0.1
+assert store? xo_droid == 0
+assert store? xo_droid_mk2 == 1
+cmd dress ^Droid\sMK2- armour /xo_droid_mk2\.json$
+wait 0.1
+assert store? xo_droid_mk2 == 0
+assert store? xo_droid_mk3 == 1
+cmd dress ^Droid\sMK3- armour /xo_droid_mk3\.json$
+wait 0.1
+assert store? xo_droid_mk3 == 0
+assert store? xo_droid_mk4 == 1
+cmd dress ^Droid\sMK4- armour /xo_droid_mk4\.json$
+wait 0.1
+assert store? xo_droid_mk4 == 0
+section machines
+cmd give xo_hunter_composite 1
+cmd give xo_scimitar_composite 1
+cmd give xo_siege_composite 1
+cmd give xo_spiritwolf_composite 1
+cmd give xo_timberwolf_composite 1
+cmd give xo_ursa_composite 1
+cmd give xo_ursa_plate_full 1
+cmd give xo_mastiff_composite 1
+wait 0.5
+assert store? xo_hunter == 0
+cmd dress ^Hunter- armour /xo_hunter_composite\.json$
+wait 0.1
+assert store? xo_hunter_composite == 0
+assert store? xo_hunter == 1
+cmd dress ^Hunter- armour /xo_hunter\.json$
+wait 0.1
+assert store? xo_hunter == 0
+assert store? xo_hunter_composite == 1
+assert store? xo_scimitar == 0
+cmd dress ^Scimitar- armour /xo_scimitar_composite\.json$
+wait 0.1
+assert store? xo_scimitar_composite == 0
+assert store? xo_scimitar == 1
+cmd dress ^Scimitar- armour /xo_scimitar\.json$
+wait 0.1
+assert store? xo_scimitar == 0
+assert store? xo_scimitar_composite == 1
+assert store? xo_siege == 0
+cmd dress ^Siege- armour /xo_siege_composite\.json$
+wait 0.1
+assert store? xo_siege_composite == 0
+assert store? xo_siege == 1
+cmd dress ^Siege- armour /xo_siege\.json$
+wait 0.1
+assert store? xo_siege == 0
+assert store? xo_siege_composite == 1
+assert store? xo_spiritwolf == 0
+cmd dress ^Spiritwolf- armour /xo_spiritwolf_composite\.json$
+wait 0.1
+assert store? xo_spiritwolf_composite == 0
+assert store? xo_spiritwolf == 1
+cmd dress ^Spiritwolf- armour /xo_spiritwolf\.json$
+wait 0.1
+assert store? xo_spiritwolf == 0
+assert store? xo_spiritwolf_composite == 1
+assert store? xo_timberwolf == 0
+cmd dress ^Timberwolf- armour /xo_timberwolf_composite\.json$
+wait 0.1
+assert store? xo_timberwolf_composite == 0
+assert store? xo_timberwolf == 1
+cmd dress ^Timberwolf- armour /xo_timberwolf\.json$
+wait 0.1
+assert store? xo_timberwolf == 0
+assert store? xo_timberwolf_composite == 1
+assert store? xo_ursa == 0
+cmd dress ^URSA- armour /xo_ursa_composite\.json$
+wait 0.1
+assert store? xo_ursa_composite == 0
+assert store? xo_ursa == 1
+cmd dress ^URSA- armour /xo_ursa_plate_full\.json$
+wait 0.1
+assert store? xo_ursa_plate_full == 0
+assert store? xo_ursa_composite == 1
+cmd dress ^URSA- armour /xo_ursa\.json$
+wait 0.1
+assert store? xo_ursa == 0
+assert store? xo_ursa_plate_full == 1
+assert store? xo_mastiff == 0
+cmd dress ^Mastiff- armour /xo_mastiff_composite\.json$
+wait 0.1
+assert store? xo_mastiff_composite == 0
+assert store? xo_mastiff == 1
+cmd dress ^Mastiff- armour /xo_mastiff\.json$
+wait 0.1
+assert store? xo_mastiff == 0
+assert store? xo_mastiff_composite == 1
+section droids
+# each of the four wears each of the four, its own last; one spare set of each kind lies in the stores
+cmd give xo_droid 1
+cmd give xo_droid_mk2 1
+cmd give xo_droid_mk3 1
+cmd give xo_droid_mk4 1
+wait 0.5
+cmd dress ^Droid\sMK1- armour /xo_droid_mk2\.json$
+wait 0.1
+assert store? xo_droid_mk2 == 0
+assert store? xo_droid == 2
+cmd dress ^Droid\sMK1- armour /xo_droid_mk3\.json$
+wait 0.1
+assert store? xo_droid_mk3 == 0
+assert store? xo_droid_mk2 == 1
+cmd dress ^Droid\sMK1- armour /xo_droid_mk4\.json$
+wait 0.1
+assert store? xo_droid_mk4 == 0
+assert store? xo_droid_mk3 == 1
+cmd dress ^Droid\sMK1- armour /xo_droid\.json$
+wait 0.1
+assert store? xo_droid == 1
+assert store? xo_droid_mk4 == 1
+cmd dress ^Droid\sMK2- armour /xo_droid\.json$
+wait 0.1
+assert store? xo_droid == 0
+assert store? xo_droid_mk2 == 2
+cmd dress ^Droid\sMK2- armour /xo_droid_mk3\.json$
+wait 0.1
+assert store? xo_droid_mk3 == 0
+assert store? xo_droid == 1
+cmd dress ^Droid\sMK2- armour /xo_droid_mk4\.json$
+wait 0.1
+assert store? xo_droid_mk4 == 0
+assert store? xo_droid_mk3 == 1
+cmd dress ^Droid\sMK2- armour /xo_droid_mk2\.json$
+wait 0.1
+assert store? xo_droid_mk2 == 1
+assert store? xo_droid_mk4 == 1
+cmd dress ^Droid\sMK3- armour /xo_droid\.json$
+wait 0.1
+assert store? xo_droid == 0
+assert store? xo_droid_mk3 == 2
+cmd dress ^Droid\sMK3- armour /xo_droid_mk2\.json$
+wait 0.1
+assert store? xo_droid_mk2 == 0
+assert store? xo_droid == 1
+cmd dress ^Droid\sMK3- armour /xo_droid_mk4\.json$
+wait 0.1
+assert store? xo_droid_mk4 == 0
+assert store? xo_droid_mk2 == 1
+cmd dress ^Droid\sMK3- armour /xo_droid_mk3\.json$
+wait 0.1
+assert store? xo_droid_mk3 == 1
+assert store? xo_droid_mk4 == 1
+cmd dress ^Droid\sMK4- armour /xo_droid\.json$
+wait 0.1
+assert store? xo_droid == 0
+assert store? xo_droid_mk4 == 2
+cmd dress ^Droid\sMK4- armour /xo_droid_mk2\.json$
+wait 0.1
+assert store? xo_droid_mk2 == 0
+assert store? xo_droid == 1
+cmd dress ^Droid\sMK4- armour /xo_droid_mk3\.json$
+wait 0.1
+assert store? xo_droid_mk3 == 0
+assert store? xo_droid_mk2 == 1
+cmd dress ^Droid\sMK4- armour /xo_droid_mk4\.json$
+wait 0.1
+assert store? xo_droid_mk4 == 1
+assert store? xo_droid_mk3 == 1
+assert store? xo_droid == 1
+assert store? xo_droid_mk2 == 1
+assert store? xo_droid_mk3 == 1
+assert store? xo_droid_mk4 == 1
+assert nofail?
+quit

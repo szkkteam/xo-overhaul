@@ -1,0 +1,216 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/projects/engineering/engineering_duration5.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_tank_siege",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 1350.0,
+    "$t": "ProgressPoints"
+   },
+   {
+    "$content": "Siege Heavy Tank",
+    "$t": "Name"
+   },
+   {
+    "$content": "Produces one Siege Heavy Tank. It has 300 Health and 65 Time Units and comes with your current cannon. Its armour is heavier than that of any other tank of its day and it breaks through walls, but it is slow. EMP hurts it badly. Upkeep: $35,000 a month.",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/engineering/xo_tank_siege.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Operator": "All",
+      "Number": 0,
+      "selector": {
+       "Player": "xenonauts",
+       "$t": "PlayerSe"
+      },
+      "prerequisites": [
+       {
+        "value": 500000.0,
+        "Variant": "Cost",
+        "$t": "CashPq"
+       }
+      ],
+      "Variant": "Cost",
+      "$t": "ADelegatePq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_tank_siege.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     },
+     {
+      "Operator": "All",
+      "Number": 0,
+      "selector": {
+       "Target": null,
+       "$t": "MyGeoBaseSe"
+      },
+      "prerequisites": [
+       {
+        "Quantity": 2,
+        "Item": {
+         "$content": "ST-::-item/alloys_hardened.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": true,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Cost",
+        "$t": "ItemsPq"
+       },
+       {
+        "Quantity": 40,
+        "Item": {
+         "$content": "ST-::-item/alloys.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": true,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Cost",
+        "$t": "ItemsPq"
+       },
+       {
+        "Quantity": 20,
+        "Item": {
+         "$content": "ST-::-item/alenium.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": true,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Cost",
+        "$t": "ItemsPq"
+       },
+       {
+        "Quantity": 1,
+        "Item": {
+         "$content": "ST-::-item/corpse/corpse_xo_goliath.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": true,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Cost",
+        "$t": "ItemsPq"
+       }
+      ],
+      "Variant": "Cost",
+      "$t": "ADelegatePq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "TriggerEffects": {},
+    "EntryEffects": {
+     "Finished": [
+      {
+       "selector": {
+        "Target": null,
+        "$t": "MyGeoBaseSe"
+       },
+       "effects": [
+        {
+         "Quantity": 1.0,
+         "Rounding": "None",
+         "Item": {
+          "$content": "ST-::-item/armour/mechanical/xenonaut/xo_siege.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "DeltaItemEffect"
+        }
+       ],
+       "$t": "ADelegateEffect"
+      },
+      {
+       "Arg0Selector": {
+        "Player": "xenonauts",
+        "$t": "PlayerSe"
+       },
+       "Arg1Selector": {
+        "Target": null,
+        "$t": "MyGeoBaseSe"
+       },
+       "Effect": {
+        "Quantity": {
+         "_min": 1.0,
+         "_val": 1.0,
+         "_max": 1.0
+        },
+        "TemplateRef": {
+         "$content": "ST-::-actor/combatant/mechanical/xenonauts/xo_tank_siege.json",
+         "$t": "ar_Template"
+        },
+        "IgnoreCost": true,
+        "Delayed": false,
+        "Randomize": true,
+        "$t": "GenerateAndRecruitActorEffect"
+       },
+       "$t": "BinaryArgsDelegateEffect"
+      }
+     ]
+    },
+    "ExitEffects": {},
+    "Prerequisites": {},
+    "State": "Setup",
+    "$t": "ProjectFSM"
+   },
+   {
+    "$content": [
+     {
+      "$content": "ST-::-sort_categories/project/engineering/vehicles.json",
+      "$t": "ar_Template"
+     }
+    ],
+    "$t": "SortCategoriesReference"
+   },
+   {
+    "$content": 286.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "Repeatable,Stackable,Cancellable,CompleteNotification,AvailableNotification",
+    "$t": "ProjectMeta"
+   },
+   {
+    "$content": "NL-::-ui/tooltip/concept/tooltip_concept.prefab",
+    "$valuetypekey": "ar_GameObject",
+    "$t": "TooltipReference"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

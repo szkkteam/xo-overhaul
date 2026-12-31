@@ -1,0 +1,21 @@
+{
+ "$version": 1,
+ "target": "template/strategy/item/weapon/module_move_tier1.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<LocalizableGUID>/$content/0/GUID",
+   "value": "83d67553-bd1e-47ae-82d6-30e782b33c16"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<LocalizableGUID>/$content",
+   "value": []
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Name>/$content",
+   "value": "Field Webbing"
+  }
+ ]
+}

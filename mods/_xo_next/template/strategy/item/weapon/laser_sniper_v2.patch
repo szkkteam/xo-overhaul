@@ -1,0 +1,27 @@
+{
+ "$version": 1,
+ "target": "template/strategy/item/weapon/laser_sniper_v2.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/Parent/$content",
+   "value": "ST-::-item/weapon/laser_sniper.json"
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "$content": 80000.0,
+    "$t": "SellPrice"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "$content": 10000.0,
+    "$t": "SellPriceTransactionDelta"
+   }
+  }
+ ]
+}

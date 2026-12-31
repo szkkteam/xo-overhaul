@@ -1,0 +1,78 @@
+{
+ "$version": 1,
+ "target": "data/strategy/mission_definitions/air_terror/air_terror^destroyer_tier3_fighter_defender.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/Participants/&v/Value/value/0/Value/Value/value/Elements/1/1/Value/value",
+   "value": [
+    {
+     "$content": "ST-::-destroyer^sebillian.json",
+     "$t": "ar_ITemplateProducer"
+    },
+    {
+     "$content": "ST-::-fighter^escort^psyon.json",
+     "$t": "ar_ITemplateProducer"
+    },
+    {
+     "$content": "ST-::-fighter^escort^psyon.json",
+     "$t": "ar_ITemplateProducer"
+    }
+   ]
+  },
+  {
+   "op": "test",
+   "path": "/Participants/&v/Value/value/0/Value/Value/value/Elements/2/1/Value/value",
+   "value": [
+    {
+     "$content": "ST-::-destroyer^wraith.json",
+     "$t": "ar_ITemplateProducer"
+    },
+    {
+     "$content": "ST-::-defender^escort^psyon.json",
+     "$t": "ar_ITemplateProducer"
+    },
+    {
+     "$content": "ST-::-fighter^escort^psyon.json",
+     "$t": "ar_ITemplateProducer"
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "path": "/Participants/&v/Value/value/0/Value/Value/value/Elements/1/1/Value/value",
+   "value": [
+    {
+     "$content": "ST-::-destroyer^sebillian.json",
+     "$t": "ar_ITemplateProducer"
+    },
+    {
+     "$content": "ST-::-xo_fighter_2^escort^psyon.json",
+     "$t": "ar_ITemplateProducer"
+    },
+    {
+     "$content": "ST-::-xo_fighter_2^escort^psyon.json",
+     "$t": "ar_ITemplateProducer"
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "path": "/Participants/&v/Value/value/0/Value/Value/value/Elements/2/1/Value/value",
+   "value": [
+    {
+     "$content": "ST-::-destroyer^wraith.json",
+     "$t": "ar_ITemplateProducer"
+    },
+    {
+     "$content": "ST-::-defender^escort^psyon.json",
+     "$t": "ar_ITemplateProducer"
+    },
+    {
+     "$content": "ST-::-xo_fighter_2^escort^psyon.json",
+     "$t": "ar_ITemplateProducer"
+    }
+   ]
+  }
+ ]
+}

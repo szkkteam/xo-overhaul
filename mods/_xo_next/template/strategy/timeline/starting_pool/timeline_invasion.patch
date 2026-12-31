@@ -1,0 +1,411 @@
+{
+ "$version": 1,
+ "target": "template/strategy/timeline/starting_pool/timeline_invasion.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Timeline>/$content/41/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/0/1/DefinitionRef/$content",
+   "value": "ST-::-air_superiority/air_superiority^fighter_escorts2"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Timeline>/$content/41/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/0/0",
+   "value": 1.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Timeline>/$content/41/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/1/1/DefinitionRef/$content",
+   "value": "ST-::-air_superiority/air_superiority^fighter_2mimic"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Timeline>/$content/41/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/1/0",
+   "value": 1.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Timeline>/$content/41/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/2/1/DefinitionRef/$content",
+   "value": "ST-::-air_superiority/air_superiority^fighter_1defender"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Timeline>/$content/41/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/2/0",
+   "value": 1.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Timeline>/$content/49/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/0/1/DefinitionRef/$content",
+   "value": "ST-::-air_superiority/air_superiority^fighter_escorts2"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Timeline>/$content/49/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/0/0",
+   "value": 1.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Timeline>/$content/49/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/1/1/DefinitionRef/$content",
+   "value": "ST-::-air_superiority/air_superiority^fighter_2mimic"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Timeline>/$content/49/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/1/0",
+   "value": 1.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Timeline>/$content/49/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/2/1/DefinitionRef/$content",
+   "value": "ST-::-air_superiority/air_superiority^fighter_1defender"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Timeline>/$content/49/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/2/0",
+   "value": 1.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Timeline>/$content/57/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/0/1/DefinitionRef/$content",
+   "value": "ST-::-air_superiority/air_superiority^fighter_escorts"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Timeline>/$content/57/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/0/0",
+   "value": 1.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Timeline>/$content/57/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/2/1/DefinitionRef/$content",
+   "value": "ST-::-air_superiority/air_superiority^defender_escorts"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Timeline>/$content/57/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/2/0",
+   "value": 1.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Timeline>/$content/64/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/2/1/DefinitionRef/$content",
+   "value": "ST-::-air_superiority/air_superiority^defender_escorts"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Timeline>/$content/64/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/2/0",
+   "value": 1.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Timeline>/$content/68/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/0/1/DefinitionRef/$content",
+   "value": "ST-::-air_superiority/air_superiority^interceptor_2fighters"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Timeline>/$content/68/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/0/0",
+   "value": 1.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Timeline>/$content/68/SuccessEffects/0/TemplateRef/Value/_components/1/$content/4/SuccessEffects/0/Value/Elements/0/1/DefinitionRef/$content",
+   "value": "ST-::-air_superiority/air_superiority^interceptor_2fighters"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Timeline>/$content/68/SuccessEffects/0/TemplateRef/Value/_components/1/$content/4/SuccessEffects/0/Value/Elements/0/0",
+   "value": 1.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Timeline>/$content/70/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/1/1/DefinitionRef/$content",
+   "value": "ST-::-air_superiority/air_superiority^defender_escorts"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Timeline>/$content/70/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/1/0",
+   "value": 1.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Timeline>/$content/70/SuccessEffects/0/TemplateRef/Value/_components/1/$content/1/SuccessEffects/0/Value/Elements/1/1/DefinitionRef/$content",
+   "value": "ST-::-air_superiority/air_superiority^interceptor_2fighters"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Timeline>/$content/70/SuccessEffects/0/TemplateRef/Value/_components/1/$content/1/SuccessEffects/0/Value/Elements/1/0",
+   "value": 1.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Timeline>/$content/70/SuccessEffects/0/TemplateRef/Value/_components/1/$content/3/SuccessEffects/0/Value/Elements/1/1/DefinitionRef/$content",
+   "value": "ST-::-air_superiority/air_superiority^interceptor_2fighters"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Timeline>/$content/70/SuccessEffects/0/TemplateRef/Value/_components/1/$content/3/SuccessEffects/0/Value/Elements/1/0",
+   "value": 1.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Timeline>/$content/72/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/0/1/DefinitionRef/$content",
+   "value": "ST-::-air_superiority/air_superiority^interceptor_escorts"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Timeline>/$content/72/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/0/0",
+   "value": 1.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Timeline>/$content/80/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/0/1/DefinitionRef/$content",
+   "value": "ST-::-air_superiority/air_superiority^interceptor_escorts2"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Timeline>/$content/80/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/0/0",
+   "value": 1.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Timeline>/$content/41/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/0/0",
+   "value": 0.75
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Timeline>/$content/41/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/1/0",
+   "value": 0.75
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Timeline>/$content/41/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/2/0",
+   "value": 0.75
+  },
+  {
+   "op": "add",
+   "path": "/_components/<Timeline>/$content/41/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/-",
+   "value": [
+    0.75,
+    {
+     "DefinitionRef": {
+      "$content": "ST-::-air_superiority/xo_hunters_150",
+      "$t": "ar_MissionDefinition"
+     },
+     "SpawnRuleOverride": false,
+     "$t": "CreateMissionEffect"
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Timeline>/$content/49/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/0/0",
+   "value": 0.75
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Timeline>/$content/49/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/1/0",
+   "value": 0.75
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Timeline>/$content/49/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/2/0",
+   "value": 0.75
+  },
+  {
+   "op": "add",
+   "path": "/_components/<Timeline>/$content/49/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/-",
+   "value": [
+    0.75,
+    {
+     "DefinitionRef": {
+      "$content": "ST-::-air_superiority/xo_hunters_150",
+      "$t": "ar_MissionDefinition"
+     },
+     "SpawnRuleOverride": false,
+     "$t": "CreateMissionEffect"
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Timeline>/$content/57/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/0/0",
+   "value": 0.6667
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Timeline>/$content/57/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/2/0",
+   "value": 0.6667
+  },
+  {
+   "op": "add",
+   "path": "/_components/<Timeline>/$content/57/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/-",
+   "value": [
+    0.6667,
+    {
+     "DefinitionRef": {
+      "$content": "ST-::-air_superiority/xo_hunters_150",
+      "$t": "ar_MissionDefinition"
+     },
+     "SpawnRuleOverride": false,
+     "$t": "CreateMissionEffect"
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Timeline>/$content/64/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/2/0",
+   "value": 0.5
+  },
+  {
+   "op": "add",
+   "path": "/_components/<Timeline>/$content/64/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/-",
+   "value": [
+    0.5,
+    {
+     "DefinitionRef": {
+      "$content": "ST-::-air_superiority/xo_hunters_150",
+      "$t": "ar_MissionDefinition"
+     },
+     "SpawnRuleOverride": false,
+     "$t": "CreateMissionEffect"
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Timeline>/$content/68/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/0/0",
+   "value": 0.5
+  },
+  {
+   "op": "add",
+   "path": "/_components/<Timeline>/$content/68/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/-",
+   "value": [
+    0.5,
+    {
+     "DefinitionRef": {
+      "$content": "ST-::-air_superiority/xo_hunters_241",
+      "$t": "ar_MissionDefinition"
+     },
+     "SpawnRuleOverride": false,
+     "$t": "CreateMissionEffect"
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Timeline>/$content/68/SuccessEffects/0/TemplateRef/Value/_components/1/$content/4/SuccessEffects/0/Value/Elements/0/0",
+   "value": 0.5
+  },
+  {
+   "op": "add",
+   "path": "/_components/<Timeline>/$content/68/SuccessEffects/0/TemplateRef/Value/_components/1/$content/4/SuccessEffects/0/Value/Elements/-",
+   "value": [
+    0.5,
+    {
+     "DefinitionRef": {
+      "$content": "ST-::-air_superiority/xo_hunters_241",
+      "$t": "ar_MissionDefinition"
+     },
+     "SpawnRuleOverride": false,
+     "$t": "CreateMissionEffect"
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Timeline>/$content/70/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/1/0",
+   "value": 0.5
+  },
+  {
+   "op": "add",
+   "path": "/_components/<Timeline>/$content/70/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/-",
+   "value": [
+    0.5,
+    {
+     "DefinitionRef": {
+      "$content": "ST-::-air_superiority/xo_hunters_241",
+      "$t": "ar_MissionDefinition"
+     },
+     "SpawnRuleOverride": false,
+     "$t": "CreateMissionEffect"
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Timeline>/$content/70/SuccessEffects/0/TemplateRef/Value/_components/1/$content/1/SuccessEffects/0/Value/Elements/1/0",
+   "value": 0.5
+  },
+  {
+   "op": "add",
+   "path": "/_components/<Timeline>/$content/70/SuccessEffects/0/TemplateRef/Value/_components/1/$content/1/SuccessEffects/0/Value/Elements/-",
+   "value": [
+    0.5,
+    {
+     "DefinitionRef": {
+      "$content": "ST-::-air_superiority/xo_hunters_241",
+      "$t": "ar_MissionDefinition"
+     },
+     "SpawnRuleOverride": false,
+     "$t": "CreateMissionEffect"
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Timeline>/$content/70/SuccessEffects/0/TemplateRef/Value/_components/1/$content/3/SuccessEffects/0/Value/Elements/1/0",
+   "value": 0.5
+  },
+  {
+   "op": "add",
+   "path": "/_components/<Timeline>/$content/70/SuccessEffects/0/TemplateRef/Value/_components/1/$content/3/SuccessEffects/0/Value/Elements/-",
+   "value": [
+    0.5,
+    {
+     "DefinitionRef": {
+      "$content": "ST-::-air_superiority/xo_hunters_241",
+      "$t": "ar_MissionDefinition"
+     },
+     "SpawnRuleOverride": false,
+     "$t": "CreateMissionEffect"
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Timeline>/$content/72/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/0/0",
+   "value": 0.5
+  },
+  {
+   "op": "add",
+   "path": "/_components/<Timeline>/$content/72/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/-",
+   "value": [
+    0.5,
+    {
+     "DefinitionRef": {
+      "$content": "ST-::-air_superiority/xo_hunters_241",
+      "$t": "ar_MissionDefinition"
+     },
+     "SpawnRuleOverride": false,
+     "$t": "CreateMissionEffect"
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Timeline>/$content/80/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/0/0",
+   "value": 0.5
+  },
+  {
+   "op": "add",
+   "path": "/_components/<Timeline>/$content/80/SuccessEffects/0/TemplateRef/Value/_components/1/$content/0/SuccessEffects/0/Value/Elements/-",
+   "value": [
+    0.5,
+    {
+     "DefinitionRef": {
+      "$content": "ST-::-air_superiority/xo_hunters_241",
+      "$t": "ar_MissionDefinition"
+     },
+     "SpawnRuleOverride": false,
+     "$t": "CreateMissionEffect"
+    }
+   ]
+  }
+ ]
+}

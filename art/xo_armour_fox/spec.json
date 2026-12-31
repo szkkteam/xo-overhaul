@@ -1,0 +1,17 @@
+{
+ "item": "xo_fox battlefield look (tier: loose albedo textures on vanilla bodies, mods/_xo_next looks.json)",
+ "design": "mods/_xo_next/texture/strategy/ui/engineering/soldier_armour_xo_fox.png",
+ "vanilla": "texture/groundcombat/actor/combatant/human/new/{tactical,combat}/t_*solider_clothing_{d,n,ao}",
+ "shipped": "mods/_xo_next/texture/groundcombat/actor/combatant/human/xo_fox/xo_fox_{tactical,combat}_clr.png (2048, alpha = vanilla)",
+ "rebuild": [
+  "unity_extract.py textures 'human/new/(tactical|combat)/' and faces into tmp/, then copy t_*.png to tmp/",
+  "unity_extract.py mesh 'Xeno_(Tactical_Body|Head_Male|Head_Female|Fingers|Combat)' --out tmp",
+  "src/joints.py, src/posmap.py, src/build.py, src/review.py"
+ ],
+ "review": "renders/fox_vs_tactical.png (+ _skin, _actualsize); before_codex.png = before the Codex pass",
+ "more": {
+  "xo_buzzard": "warden body: src/build_buzzard.py -> xo_buzzard/xo_buzzard_warden_clr.png",
+  "xo_direwolf": "guardian body: src/build_direwolf.py -> xo_direwolf/xo_direwolf_guardian_clr.png",
+  "rebuild": "textures t_warden_*, t_guardiansoldier_*, jetpack_MainTex.png in tmp/; meshes; src/posmap.py warden guardian; build_*; review2.py"
+ }
+}

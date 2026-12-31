@@ -1,0 +1,17 @@
+# Starting places (module opening, code 1.20.0) on alien_base/alien_base.small: does the mission begin, who was in reach before and after, do they stand where they were put, does a round pass without a shot at us when nobody of ours moves? Read the lines "[xo] opening:" and "OPENING".
+# needs: strategy
+cmd nogameover
+must mission alien_base/alien_base.small 400
+must cmd nowin on
+cmd daylight day
+wait 3
+cmd xo_opening look
+cmd units alien
+cmd units xenonauts
+shot start
+cmd hits on
+cmd xo_tac_trace on
+need cmd xo_fight open.base
+need endturn 1 600
+cmd xo_fight? open.base shots <= 0
+cmd xo_opening look

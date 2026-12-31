@@ -1,0 +1,66 @@
+# T1: our own aircraft in the auto-resolve, after a save and load in the air, then a fight won
+# needs: strategy, mod _xo_next from 1.10.0 on
+cmd cash 9000000
+cmd clock stop          # else the squadron flies on and the game opens its own interception window
+must cmd hangar 1
+wait 0.1
+cmd give alloys 300
+cmd give alenium 300
+must cmd project.force research/xo_air_corsair
+wait 1
+must cmd air.construct
+wait 1
+cmd air.finish
+wait 1
+must assert air.state? Corsair Grounded
+must cmd air.ufo 1 destroyer^psyon
+wait 1
+wait strategy 30        # closes the "UFO detected" window, it opens by itself
+must cmd air.launch 1 Corsair   # no window
+wait 1
+wait strategy 30
+assert air.squad? 1
+assert air.state? Corsair Airborne
+save t1air
+must load t1air
+wait 2
+assert air.squad? 1
+assert air.state? Corsair Airborne
+must cmd air.engage auto         # no window
+until 60 air.ui? AirMissionResult
+wait 1
+assert air.rows? 1
+shot auto_result
+cmd air.done
+wait 2
+wait strategy 30
+assert air.own? Corsair 1
+must load t1air
+wait 2
+must cmd air.engage
+must until 60 air.phase? Deploy
+wait 2
+assert air.look? ac_combatant_xo_corsair
+cmd air.begin 1
+wait 1
+cmd air.kill alien 1
+until 45 air.ui? AirMissionResult
+wait 1
+shot won_result
+cmd air.done
+wait 2
+wait strategy 30
+assert air.own? Corsair 1
+
+# the interception window last: a fault in it must not block the fight
+must load t1air
+wait 2
+cmd air.meet
+until 15 air.ui? AirUFOIntercepted
+wait 1
+assert air.filled? 1
+shot interception_window
+cmd air.close
+wait 1
+assert nofail?
+quit

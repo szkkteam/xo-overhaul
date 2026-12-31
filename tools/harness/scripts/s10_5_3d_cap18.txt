@@ -1,0 +1,83 @@
+# Ten rounds from save 3: cap18. Compare the lines "[xo] test: fight" of the three scripts b, c, d. From s10_5_flank
+# needs: menu
+cmd xo_module tactics on
+must load s10_flank3
+wait gc 60
+cmd xo_tac_trace on
+cmd xo_tac_cap 18
+cmd xo_tac_plans pinandflank
+cmd xo_tac_run first
+cmd zoom 4
+cmd xo_fight cap18
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+assert xo_tac_order? first planned
+cmd focus mark:arena
+wait 1
+shot cap18_r1
+cmd xo_tac_plans pinandflank poke
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+cmd focus mark:arena
+wait 1
+shot cap18_r2
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+cmd focus mark:arena
+wait 1
+shot cap18_r3
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+cmd focus mark:arena
+wait 1
+shot cap18_r4
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+cmd focus mark:arena
+wait 1
+shot cap18_r5
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+cmd focus mark:arena
+wait 1
+shot cap18_r6
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+cmd focus mark:arena
+wait 1
+shot cap18_r7
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+cmd focus mark:arena
+wait 1
+shot cap18_r8
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+cmd focus mark:arena
+wait 1
+shot cap18_r9
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+cmd focus mark:arena
+wait 1
+shot cap18_r10
+assert xo_fight? cap18 rounds >= 3
+assert xo_fight? cap18 round >= 0
+assert xo_fight? cap18 side >= 0
+assert xo_fight? cap18 idle >= 0
+assert xo_fight? cap18 passed >= 0
+assert xo_fight? cap18 round >= 45
+assert xo_tac? vanilla == 0
+cmd nowin off
+assert nofail?
+quit

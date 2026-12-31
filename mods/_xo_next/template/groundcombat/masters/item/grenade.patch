@@ -1,0 +1,21 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/masters/item/grenade.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/PercentageCostTimeUnits",
+   "value": 51.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/PercentageCostTimeUnits",
+   "value": 0.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/AbsoluteCostTimeUnits",
+   "value": 31
+  }
+ ]
+}

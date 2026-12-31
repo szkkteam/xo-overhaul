@@ -1,0 +1,65 @@
+{
+  "name": "Division Rifle MK-1 V2",
+  "units": "metres",
+  "objects": [
+    "division_rifle_mk1_v2",
+    "division_rifle_mk1_v2_mag"
+  ],
+  "triangles": {
+    "division_rifle_mk1_v2": 4443,
+    "division_rifle_mk1_v2_mag": 188
+  },
+  "dimensions_m": {
+    "length": 1.009,
+    "width": 0.066,
+    "height": 0.274
+  },
+  "origin": "grip",
+  "blender_axes": "-Y forward, +Z up",
+  "uv": {
+    "size_px": [
+      512,
+      512
+    ],
+    "overlap_pairs": 0,
+    "coverage_percent": 56.48
+  },
+  "sockets_blender_m": {
+    "muzzle": [
+      0,
+      -0.717,
+      0.09
+    ],
+    "left_handler": [
+      -0.005,
+      -0.32,
+      0.066
+    ]
+  },
+  "sockets_unity_local_m": {
+    "muzzle": [
+      0,
+      0.09,
+      0.717
+    ],
+    "left_handler": [
+      0.005,
+      0.066,
+      0.32
+    ]
+  },
+  "textures": [
+    "../textures/division_rifle_mk1_v2_d.png"
+  ],
+  "material": "m_division_rifle_mk1_v2",
+  "reference": {
+    "mesh": "ballistic_rifle_obj__6.obj",
+    "magazine": "ballistic_rifle_mag_obj.obj",
+    "icon_px": [
+      560,
+      224
+    ],
+    "prefab_model_scale": 0.66,
+    "axes": "Unity +Z forward, +Y up, unscaled local sockets"
+  }
+}

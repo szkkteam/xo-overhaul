@@ -1,0 +1,374 @@
+# The four combat droids in a mission, from the workshop: seat in the dropship, arrival with their own shell, gun and full magazine, a walk, both fire modes (5 and 15 rounds) at an alien that is hurt by them,
+# two short bursts in one turn for the MK3 and not for the MK1, hits of an alien lance (four shots) that cost armour and health and never pin, an EMP grenade that hurts the droid and not the man beside it, 20 health
+# a turn for the MK4 and not for the MK3, no medikit for droids. MK1 is destroyed: wreck on the ground, wreck in the stores after the mission, rebuilt for $45,000. MK2 comes home hurt and is repaired on landing.
+# Not proven: that droids fight well, looks (pictures droid_mk1..4), the price of MK2 to MK4 rebuilds. The alien shoots in our turn by order of the script, his own decisions are not tested.
+# Mod: _xo_slice10q or later. --dll tools/harness/next11/XoAutoTest.dll. About 11 minutes.
+# Script fault, not the mod: a line of `must`/`need`, "no straight free line", "no closed door", "no other floor", "the weapon panels do not show", "no row of".
+# Mod fault: an assert behind a `fire`, a drag or a choice that went through.
+# needs: strategy
+cmd nogameover
+cmd xo_module tactics off
+cmd cash 5000000
+cmd hire engineer 5
+cmd project.force research/xo_droid_mk1
+cmd project.force engineering/xo_droid_mk1
+cmd project.force research/xo_droid_mk2
+cmd project.force engineering/xo_droid_mk2
+cmd project.force research/xo_droid_mk3
+cmd project.force engineering/xo_droid_mk3
+cmd project.force research/xo_droid_mk4
+cmd project.force engineering/xo_droid_mk4
+cmd give alloys 20
+wait 2
+must assert own? xo_droid_mk1 == 1
+must assert own? xo_droid_mk2 == 1
+must assert own? xo_droid_mk3 == 1
+must assert own? xo_droid_mk4 == 1
+cmd unseat 6
+wait 0.5
+must cmd seat ^Droid\sMK1-
+must cmd seat ^Droid\sMK2-
+must cmd seat ^Droid\sMK3-
+must cmd seat ^Droid\sMK4-
+wait 0.5
+cmd daylight day
+must mission terror/terror.tier0 400
+must cmd nowin on
+must cmd name mk1 ^Droid\sMK1-
+must cmd name mk2 ^Droid\sMK2-
+must cmd name mk3 ^Droid\sMK3-
+must cmd name mk4 ^Droid\sMK4-
+must cmd name man soldier:0
+must cmd name man2 soldier:1
+section arrival
+assert placed? soldier
+assert hp? mk1 == 80
+assert armour? mk1 == 18
+assert wears? mk1 /xo_droid\.json$
+assert hand? mk1 xo_droid_lmg_ballistic
+assert ammo? mk1 == 150
+assert hp? mk2 == 120
+assert armour? mk2 == 25
+assert wears? mk2 /xo_droid_mk2\.json$
+assert hand? mk2 xo_droid_lmg_gauss
+assert ammo? mk2 == 150
+assert hp? mk3 == 160
+assert armour? mk3 == 32
+assert wears? mk3 /xo_droid_mk3\.json$
+assert hand? mk3 xo_droid_lmg_plasma
+assert ammo? mk3 == 150
+assert hp? mk4 == 200
+assert armour? mk4 == 40
+assert wears? mk4 /xo_droid_mk4\.json$
+assert hand? mk4 xo_droid_lmg_rail
+assert ammo? mk4 == 150
+# from here on nobody but the units of the script acts
+cmd kill alien:*
+cmd kill local:*
+wait 4
+
+# ---- mk1: walk, both modes
+section mk1
+need cmd wayspot way_mk1 mk1 mk1 2 5
+need cmd put mk1 mark:way_mk1.from
+wait 0.5
+cmd tu mk1 max
+move mk1 mark:way_mk1.to
+assert arrived?
+assert movecost? > 0
+assert moved? >= 1
+need cmd lane l_mk1 mk1 5
+need cmd put mk1 mark:l_mk1.from
+need cmd spawn sebillian/default/soldier/default alien mark:l_mk1.to as t_mk1 loadout=^sebillian.default.soldier.default$
+wait 1
+cmd hp t_mk1 3000
+cmd tu t_mk1 0
+cmd face mk1 t_mk1
+wait 0.5
+cmd tu mk1 max
+fire mk1 t_mk1 "Short Burst"
+assert fired?
+assert ammoused? == 5
+cmd tu mk1 max
+fire mk1 t_mk1 "Long Burst"
+assert fired?
+assert ammoused? == 15
+# both bursts and one more long one: a single burst may miss
+cmd tu mk1 max
+fire mk1 t_mk1 "Long Burst"
+assert hp? t_mk1 < 3000
+# 52 time units, a short burst costs 27
+cmd tu mk1 max
+fire mk1 t_mk1 "Short Burst"
+assert fired?
+cmd tryfire mk1 t_mk1 "Short Burst"
+assert !fired?
+cmd focus mk1
+wait 1
+assert visible? mk1
+shot droid_mk1 new
+cmd kill t_mk1
+wait 3
+
+# ---- mk2: walk, both modes
+section mk2
+need cmd wayspot way_mk2 mk2 mk2 2 5
+need cmd put mk2 mark:way_mk2.from
+wait 0.5
+cmd tu mk2 max
+move mk2 mark:way_mk2.to
+assert arrived?
+assert movecost? > 0
+assert moved? >= 1
+need cmd lane l_mk2 mk2 5
+need cmd put mk2 mark:l_mk2.from
+need cmd spawn sebillian/default/soldier/default alien mark:l_mk2.to as t_mk2 loadout=^sebillian.default.soldier.default$
+wait 1
+cmd hp t_mk2 3000
+cmd tu t_mk2 0
+cmd face mk2 t_mk2
+wait 0.5
+cmd tu mk2 max
+fire mk2 t_mk2 "Short Burst"
+assert fired?
+assert ammoused? == 5
+cmd tu mk2 max
+fire mk2 t_mk2 "Long Burst"
+assert fired?
+assert ammoused? == 15
+# both bursts and one more long one: a single burst may miss
+cmd tu mk2 max
+fire mk2 t_mk2 "Long Burst"
+assert hp? t_mk2 < 3000
+cmd focus mk2
+wait 1
+assert visible? mk2
+shot droid_mk2 new
+cmd kill t_mk2
+wait 3
+
+# ---- mk3: walk, both modes
+section mk3
+need cmd wayspot way_mk3 mk3 mk3 2 5
+need cmd put mk3 mark:way_mk3.from
+wait 0.5
+cmd tu mk3 max
+move mk3 mark:way_mk3.to
+assert arrived?
+assert movecost? > 0
+assert moved? >= 1
+need cmd lane l_mk3 mk3 5
+need cmd put mk3 mark:l_mk3.from
+need cmd spawn sebillian/default/soldier/default alien mark:l_mk3.to as t_mk3 loadout=^sebillian.default.soldier.default$
+wait 1
+cmd hp t_mk3 3000
+cmd tu t_mk3 0
+cmd face mk3 t_mk3
+wait 0.5
+cmd tu mk3 max
+fire mk3 t_mk3 "Short Burst"
+assert fired?
+assert ammoused? == 5
+cmd tu mk3 max
+fire mk3 t_mk3 "Long Burst"
+assert fired?
+assert ammoused? == 15
+# both bursts and one more long one: a single burst may miss
+cmd tu mk3 max
+fire mk3 t_mk3 "Long Burst"
+assert hp? t_mk3 < 3000
+# 62 time units, a short burst costs 27
+cmd tu mk3 max
+fire mk3 t_mk3 "Short Burst"
+assert fired?
+cmd tryfire mk3 t_mk3 "Short Burst"
+assert fired?
+cmd focus mk3
+wait 1
+assert visible? mk3
+shot droid_mk3 new
+cmd kill t_mk3
+wait 3
+
+# ---- mk4: walk, both modes
+section mk4
+need cmd wayspot way_mk4 mk4 mk4 2 5
+need cmd put mk4 mark:way_mk4.from
+wait 0.5
+cmd tu mk4 max
+move mk4 mark:way_mk4.to
+assert arrived?
+assert movecost? > 0
+assert moved? >= 1
+need cmd lane l_mk4 mk4 5
+need cmd put mk4 mark:l_mk4.from
+need cmd spawn sebillian/default/soldier/default alien mark:l_mk4.to as t_mk4 loadout=^sebillian.default.soldier.default$
+wait 1
+cmd hp t_mk4 3000
+cmd tu t_mk4 0
+cmd face mk4 t_mk4
+wait 0.5
+cmd tu mk4 max
+fire mk4 t_mk4 "Short Burst"
+assert fired?
+assert ammoused? == 5
+cmd tu mk4 max
+fire mk4 t_mk4 "Long Burst"
+assert fired?
+assert ammoused? == 15
+# both bursts and one more long one: a single burst may miss
+cmd tu mk4 max
+fire mk4 t_mk4 "Long Burst"
+assert hp? t_mk4 < 3000
+cmd focus mk4
+wait 1
+assert visible? mk4
+shot droid_mk4 new
+cmd kill t_mk4
+wait 3
+
+section hit_mk1
+need cmd lane hit_mk1 mk1 3
+need cmd put mk1 mark:hit_mk1.from
+need cmd spawn sebillian/default/soldier/default alien mark:hit_mk1.to as g1 loadout=^sebillian.default.soldier.xo_lance$
+wait 1
+cmd tu soldier:* 0
+cmd face g1 mk1
+cmd hp mk1 3000
+need assert armour? mk1 == 18
+cmd tu g1 max
+fire g1 mk1 "Aimed Shot"
+assert fired?
+cmd tu g1 max
+fire g1 mk1 "Aimed Shot"
+cmd tu g1 max
+fire g1 mk1 "Aimed Shot"
+cmd tu g1 max
+fire g1 mk1 "Aimed Shot"
+assert armour? mk1 < 18
+assert hp? mk1 < 3000
+assert suppression? mk1 == 0
+# control: the same shot at a man
+cmd hp man 3000
+need cmd lane ctl man 3
+need cmd put man mark:ctl.from
+need cmd put g1 mark:ctl.to
+cmd face g1 man
+cmd tu man 0
+cmd tu g1 max
+fire g1 man "Aimed Shot"
+assert suppression? man > 0
+section hit_mk4
+need cmd lane hit_mk4 mk4 3
+need cmd put mk4 mark:hit_mk4.from
+need cmd spawn sebillian/default/soldier/default alien mark:hit_mk4.to as g4 loadout=^sebillian.default.soldier.xo_lance$
+wait 1
+cmd tu soldier:* 0
+cmd face g4 mk4
+cmd hp mk4 3000
+need assert armour? mk4 == 40
+cmd tu g4 max
+fire g4 mk4 "Aimed Shot"
+assert fired?
+cmd tu g4 max
+fire g4 mk4 "Aimed Shot"
+cmd tu g4 max
+fire g4 mk4 "Aimed Shot"
+cmd tu g4 max
+fire g4 mk4 "Aimed Shot"
+assert armour? mk4 < 40
+assert hp? mk4 < 3000
+assert suppression? mk4 == 0
+
+# ---- EMP grenade between the droid and a man
+section emp
+cmd tu soldier:* 0
+cmd tu alien:* 0
+cmd freeze alien:*
+need cmd lane emp mk3 6
+need cmd put mk3 mark:emp.to
+need cmd put man2 free:mk3
+need cmd put man mark:emp.from
+cmd strip man
+need cmd stow man weapon xo_grenade_emp belt
+cmd hp mk3 160
+cmd hp man2 50
+wait 1
+cmd tu man max
+cmd face man mk3
+need cmd throw man xo_grenade_emp mk3
+wait 6
+assert hp? mk3 < 160
+assert hp? man2 == 50
+# ---- repaired, not healed
+section medikit
+cmd strip man
+need cmd stow man weapon medikit belt
+cmd hp mk2 60
+need cmd put mk2 free:man
+wait 1
+cmd tu man max
+assert cantreat? man man2
+assert !cantreat? man mk2
+# ---- the MK4 repairs itself at the end of our turn, the MK3 does not
+section selfrepair
+cmd hp mk4 100
+cmd hp mk3 100
+cmd freeze alien:*
+cmd tu soldier:* 0
+endturn 1 400
+assert hp? mk4 == 120
+assert hp? mk3 == 100
+# ---- MK1 is lost
+section lost
+need cmd lane end mk1 3
+need cmd put mk1 mark:end.from
+need cmd put g1 mark:end.to
+cmd face g1 mk1
+cmd tu soldier:* 0
+cmd hp mk1 1
+cmd tu g1 max
+fire g1 mk1 "Aimed Shot"
+wait 3
+cmd tu g1 max
+cmd tryfire g1 mk1 "Aimed Shot"
+wait 3
+cmd tu g1 max
+cmd tryfire g1 mk1 "Aimed Shot"
+wait 5
+assert !alive? mk1
+assert corpse? mk1 corpse_xo_droid
+cmd focus mk1
+wait 1
+shot wreck_mk1 new
+section home
+cmd hp mk2 60
+wait 0.5
+must win
+assert won? == 1
+cmd homehp? ^Droid\sMK2- < 120
+days 1
+assert athome? ^Droid\sMK1- == 0
+assert athome? ^Droid\sMK2- == 1
+assert homehp? ^Droid\sMK2- == 120
+# 3000 = his full health here: the lance test raised his maximum
+assert homehp? ^Droid\sMK4- == 3000
+assert own? xo_droid_mk1 == 0
+assert store? wreckage_xo_droid == 1
+
+section rebuild
+need assert project? engineering/xo_droid_mk1_wreckage open
+cmd clock stop
+cmd cashnote
+need cmd project.start engineering/xo_droid_mk1_wreckage
+wait 0.5
+assert cashdrop? == 45000
+cmd clock go
+cmd research
+wait 2
+assert own? xo_droid_mk1 == 1
+assert store? wreckage_xo_droid == 0
+assert athome? ^Droid\sMK1- == 1
+section end
+assert nofail?
+quit

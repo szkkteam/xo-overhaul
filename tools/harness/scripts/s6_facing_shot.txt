@@ -1,0 +1,20 @@
+# Slice 6, facing: a whole turn with machines on both sides under real fire, so that nothing in the damage path breaks. Mod: _xo_next
+# needs: strategy
+cmd daylight day
+must mission terror/terror.tier0
+cmd reveal
+cmd name man soldier:0
+must cmd spawn mechanical/xenonaut/mars/default soldier free:man:3 as tank
+cmd spawn ^drone.default.cyberdrone.default alien free:man:4 as drone
+wait 1
+endturn 1
+shot after_turn_1
+endturn 2
+shot after_turn_3
+assert exceptions? == 0
+assert nofail?
+save s6_facing
+load s6_facing
+endturn 1
+assert nofail?
+quit

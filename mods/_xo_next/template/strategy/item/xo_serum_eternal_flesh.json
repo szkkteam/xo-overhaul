@@ -1,0 +1,45 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/items/default.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_serum_eternal_flesh",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Serum: Eternal Flesh",
+    "$t": "Name"
+   },
+   {
+    "$content": "Effect: +10 Health at the start of each of his turns.\nDrawback: -10% maximum Health.\nChanges one soldier for good. Site: Chest.",
+    "$t": "Description"
+   },
+   {
+    "$content": 96.1,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "ExcludeFromArmory,ExcludeFromBaseStoresSell,Transferable",
+    "$t": "SItemMeta"
+   },
+   {
+    "_min": 0.1,
+    "_val": 0.1,
+    "_max": 0.1,
+    "$t": "Weight"
+   },
+   {
+    "$content": "NL-::-ui/tooltip/concept/tooltip_concept.prefab",
+    "$valuetypekey": "ar_GameObject",
+    "$t": "TooltipReference"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

@@ -1,0 +1,88 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-item/ammo/ballistic_grenadelauncher_tier1.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_hevy_incendiary",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "HEVY Incendiary Rounds",
+    "$t": "Name"
+   },
+   {
+    "$content": "Sets most of the blast area on fire. Fire burns everybody who stands in it or walks through it, and armour does not help much. It spreads over anything that can burn, so keep our own people away from it.",
+    "$t": "Description"
+   },
+   {
+    "$content": "GC-::-ui/item/ammo/xo_hevy_incendiary.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": "thermal",
+    "$t": "DamageType"
+   },
+   {
+    "Range": 2.5,
+    "Force": 500.0,
+    "NonDestructive": false,
+    "SpawnOnExplosion": [
+     {
+      "Chance": 60,
+      "Quantity": false,
+      "Template": {
+       "$content": "GC-::-blueprints/common/common/simple/effect/environmental/fire_spreading_1x1.json",
+       "$t": "ar_Template"
+      },
+      "SpawnStyles": false,
+      "AIWorth": 0.0
+     }
+    ],
+    "$t": "DamageVector",
+    "$valuetype": "Xenonauts.GroundCombat.Components.DamageVectorComponent+ExplosionVector"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/ammo/xo_hevy_incendiary.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.8,
+    "_max": 3.402823e+38,
+    "$t": "DamageModifier"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

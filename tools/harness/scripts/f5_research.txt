@@ -1,0 +1,165 @@
+# Our longest research texts where the player reads them: in the row of the list. Each project is really on offer; the picture must show its whole text.
+# The first one is vanilla, for scale. Fails when the text is hidden, cut or covered, and when a picture repeats an earlier one. Needs next8 or newer.
+# written by tools/xo_livetest.py --texts from _xo_slice10p, do not edit
+# needs: strategy
+cmd nogameover
+section weapon_lasers
+cmd project.force research/building_alenium_generator
+wait 1
+wait strategy 60
+assert project? research/weapon_lasers open
+cmd screen ResearchQueue
+wait 2
+cmd project.pick research/weapon_lasers
+wait 1
+assert project.seen? research/weapon_lasers
+shot weapon_lasers new
+cmd screen GeoscapeMain
+wait 1
+section xo_hardpoint_airframes
+cmd give datacore_destroyer 1
+cmd project.force research/aircraft_interceptor_tier2
+cmd give datacore_mimic 1
+cmd project.force research/resource_alien_alloys
+cmd project.force research/xo_flight_computers
+section xo_black_market
+cmd give objective_cleaner_data 1
+cmd give captured_commander 1
+cmd project.force research/cleaner_2
+cmd project.force research/xo_int_cleaner_command
+cmd give corpse_cleaner_agent 1
+cmd project.force research/xo_cleaner_arsenal
+cmd give corpse_cleaner_soldier 1
+cmd project.force research/xo_perimeter_study
+cmd project.force research/xo_salvage_protocol
+cmd give alien_magnetic_weapon 1
+cmd project.force research/alien_weapons_magnetic
+cmd project.force research/xo_division_tech
+cmd project.force research/xo_field_webbing
+wait 1
+wait strategy 60
+assert project? research/xo_black_market open
+cmd screen ResearchQueue
+wait 2
+cmd project.pick research/xo_black_market
+wait 1
+assert project.seen? research/xo_black_market
+shot xo_black_market new
+cmd screen GeoscapeMain
+wait 1
+cmd project.force research/xo_black_market
+cmd project.force research/xo_signal_intercept
+cmd give captured_psyon_officer 1
+cmd project.force research/interrogation_psyon
+cmd project.force research/xo_int_officer_psyon
+cmd project.force research/abstract_ufo_hull_plating
+cmd project.force research/xo_alloy_fabrication
+cmd give alenium 1
+cmd project.force research/xo_alenium_handling
+cmd project.force research/xo_alien_reactor
+wait 1
+wait strategy 60
+assert project? research/xo_hardpoint_airframes open
+cmd screen ResearchQueue
+wait 2
+cmd project.pick research/xo_hardpoint_airframes
+wait 1
+assert project.seen? research/xo_hardpoint_airframes
+shot xo_hardpoint_airframes new
+cmd screen GeoscapeMain
+wait 1
+section xo_suppression_study
+cmd give datacore_scout 1
+wait 1
+wait strategy 60
+assert project? research/xo_suppression_study open
+cmd screen ResearchQueue
+wait 2
+cmd project.pick research/xo_suppression_study
+wait 1
+assert project.seen? research/xo_suppression_study
+shot xo_suppression_study new
+cmd screen GeoscapeMain
+wait 1
+section xo_fs_artillery
+cmd project.force research/xo_suppression_study
+cmd give corpse_reaper 1
+cmd project.force research/xo_division_tech_advanced
+cmd give alien_plasma_weapon 1
+cmd project.force research/xo_division_tech_ultimate
+cmd project.force research/xo_ballistics_lab
+cmd project.force research/xo_terror_afteraction
+wait 1
+wait strategy 60
+assert project? research/xo_fs_artillery open
+cmd screen ResearchQueue
+wait 2
+cmd project.pick research/xo_fs_artillery
+wait 1
+assert project.seen? research/xo_fs_artillery
+shot xo_fs_artillery new
+cmd screen GeoscapeMain
+wait 1
+section xo_fs_airstrike
+cmd give datacore_fighter 1
+cmd project.force research/xo_fs_artillery
+cmd project.force research/xo_hardpoint_airframes
+cmd give corpse_xo_chieftain 1
+cmd project.force research/autopsy_sebillian
+cmd give corpse_secton 1
+cmd project.force research/autopsy_secton
+cmd project.force research/xo_autopsy_secton_warden
+cmd project.force research/xo_chieftain_study
+cmd project.force research/xo_rally_doctrine
+cmd project.force research/xo_liaison
+wait 1
+wait strategy 60
+assert project? research/xo_fs_airstrike open
+cmd screen ResearchQueue
+wait 2
+cmd project.pick research/xo_fs_airstrike
+wait 1
+assert project.seen? research/xo_fs_airstrike
+shot xo_fs_airstrike new
+cmd screen GeoscapeMain
+wait 1
+section xo_alloy_hardening
+cmd give alloys_hardened 1
+cmd project.force research/abstract_advanced_alloys
+wait 1
+wait strategy 60
+assert project? research/xo_alloy_hardening open
+cmd screen ResearchQueue
+wait 2
+cmd project.pick research/xo_alloy_hardening
+wait 1
+assert project.seen? research/xo_alloy_hardening
+shot xo_alloy_hardening new
+cmd screen GeoscapeMain
+wait 1
+section tooltip
+# what hovering shows in the workshop (serum) and in the armoury (all but the serum); until 10p these had no text or only Placeholder
+cmd give xo_serum_eternal_flesh 1
+wait 0.5
+cmd tip xo_serum_eternal_flesh
+wait 3
+assert tip.seen?
+shot tip_serum new
+cmd tip off
+cmd give xo_hunter_composite 1
+wait 0.5
+cmd tip xo_hunter_composite
+wait 3
+assert tip.seen?
+shot tip_plates new
+cmd tip off
+cmd give xo_mind_shield_mk2 1
+wait 0.5
+cmd tip xo_mind_shield_mk2
+wait 3
+assert tip.seen?
+shot tip_mind_shield new
+cmd tip off
+assert exceptions? == 0
+assert nofail?
+quit

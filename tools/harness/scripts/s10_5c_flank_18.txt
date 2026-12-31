@@ -1,0 +1,57 @@
+# Slice 10, step 3: ten rounds, a squad behind cover against five aliens, always from the save s10_flank. Three scripts, one start each: a = the game alone (makes the save), b = plans, c = plans with 18 points for flankers.
+# b and c need the profile of a and --keep-saves. Compare the lines "[xo] test: fight" of the three logs: shots from the side or rear, turns ended in cover, idle ones, losses, degrees the flankers got round. One fight each says little about losses.
+# Mod: the same copy for all three, code 1.16.1 or later.
+# needs: strategy
+cmd nogameover
+must cmd xo_module tactics on
+must load s10_flank
+wait gc 60
+must cmd nowin on
+cmd xo_tac_trace on
+cmd xo_tac_cap 18
+cmd xo_tac_plans pinandflank
+cmd xo_fight on18
+cmd xo_tac_run first
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+assert xo_tac_order? first planned
+# from now on the group may turn to shoot and hide when the flank fails
+cmd xo_tac_plans pinandflank poke
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+assert xo_fight? on18 rounds >= 3
+assert xo_fight? on18 round >= 45
+assert xo_tac? planned >= 70
+assert xo_tac? changed >= 40
+assert xo_tac? vanilla == 0
+cmd xo_tac_cap 10
+cmd nowin off
+win
+wait strategy 240
+assert nofail?

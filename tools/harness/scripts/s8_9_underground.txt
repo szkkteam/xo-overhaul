@@ -1,0 +1,111 @@
+# No strike below ground: neither markers nor beacons can be thrown in an alien base, in Atlas Base, aboard the station and in our own base; under open sky both still work
+# Mod: _xo_next from code 1.11.1 (s8.sky?, s8.raid). Run with --timeout 1500: five missions in one go.
+# needs: strategy
+cmd nogameover
+cmd cash 9000000
+# the control: open sky, with the same throw at a free tile beside the thrower
+section terror
+cmd daylight day
+need mission terror/terror.tier0
+need cmd nowin on
+assert s8.sky? open
+cmd tu alien:* 0
+cmd name one soldier:0
+# an officer who carries the beacon himself: alien:0 may be a beast without a belt
+need cmd spawn sebillian/default/alpha/default alien far:one:10 as foe loadout=^sebillian.default.alpha.xo_beacon_mass$
+need cmd lane L one 8
+cmd put one mark:L.from
+cmd put foe mark:L.side
+wait 1
+need cmd s8.give one xo_marker_artillery 1
+need assert s8.has? others alien_beacon >= 1
+cmd tu one 99
+cmd trythrow one xo_marker_artillery free:one
+assert !refused?
+wait 5
+assert s8.left? artillery == 3
+cmd tu foe 99
+cmd trythrow foe alien_beacon free:foe
+assert !refused?
+wait 5
+assert s8.effects? xo_zone_lance > 0
+cmd nowin off
+win
+wait strategy 60
+section alien_base
+must load batchbase
+wait strategy 60
+cmd nogameover
+need mission alien_base/alien_base.small 400
+need cmd nowin on
+assert s8.sky? closed
+cmd name two soldier:0
+cmd hp soldier:* 3000
+need cmd spawn sebillian/default/alpha/default alien far:two:10 as foe2 loadout=^sebillian.default.alpha.xo_beacon_mass$
+need cmd s8.give two xo_marker_artillery 1
+need assert s8.has? others alien_beacon >= 1
+cmd tu two 99
+cmd trythrow two xo_marker_artillery free:two
+assert refused?
+assert s8.left? artillery == 4
+assert s8.has? ours xo_marker_artillery == 1
+cmd tu foe2 99
+cmd trythrow foe2 alien_beacon free:foe2
+assert refused?
+cmd select two
+wait 1
+shot marker_below_ground
+# should one land all the same: ours is cleared away with the message and is not counted, theirs without a word
+cmd s8.drop xo_marker_artillery free:two
+wait 2
+assert s8.effects? xo_ == 0
+assert s8.left? artillery == 4
+shot message_below_ground
+cmd s8.drop alien_beacon free:two
+wait 2
+assert s8.effects? xo_ == 0
+# the officer fights on with the beacon on his belt
+endturn 2 400
+assert s8.effects? xo_ == 0
+save s8_below
+load s8_below
+wait gc 60
+assert s8.sky? closed
+cmd nowin off
+win
+wait strategy 60
+section atlas
+must load batchbase
+wait strategy 60
+cmd nogameover
+need mission alien_raid/raid.atlas_reclaim 400
+assert s8.sky? closed
+win
+wait strategy 60
+section station
+must load batchbase
+wait strategy 60
+cmd nogameover
+need mission wave_defense/wave_defense.uoo_bridge 400
+assert s8.sky? closed
+win
+wait strategy 60
+# our own base, attacked by the crew of a Destroyer
+section base_defence
+must load batchbase
+wait strategy 60
+cmd nogameover
+need cmd air.ufo 1 destroyer^psyon
+wait 1
+wait strategy 30
+need cmd s8.raid
+wait 1
+# the raid opens the armoury and waits for a click: start it with its own team instead
+need mission Xenonaut.?Base 400 team
+assert s8.sky? closed
+cmd name three soldier:0
+need cmd s8.give three xo_marker_artillery 1
+cmd tu three 99
+cmd trythrow three xo_marker_artillery free:three
+assert refused?
+shot base_defence

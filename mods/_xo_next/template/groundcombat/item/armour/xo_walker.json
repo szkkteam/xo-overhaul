@@ -1,0 +1,105 @@
+{
+  "version": "0.1.0",
+  "asset": {
+    "Parent": {
+      "$content": "GC-::-masters/item/armour/armour_alien_andron.json",
+      "$t": "ar_Template"
+    },
+    "Name": "xo_walker",
+    "_components": [
+      {
+        "$content": [],
+        "$t": "LocalizableGUID"
+      },
+      {
+        "$content": "Walker Plating",
+        "$t": "Name"
+      },
+      {
+        "$content": "andron_tier2_large",
+        "$t": "ArmorID"
+      },
+      {
+        "_min": 0.0,
+        "_val": 45.0,
+        "_max": 45.0,
+        "$t": "HitPoints"
+      },
+      {
+        "_min": 0.0,
+        "_val": 15.0,
+        "_max": 100.0,
+        "$t": "ArmourPenetrationReduction"
+      },
+      {
+        "kinetic": {
+          "_min": 0.0,
+          "_val": 25.0,
+          "_max": 100.0
+        },
+        "shock": {
+          "_min": 0.0,
+          "_val": 0.0,
+          "_max": 100.0
+        },
+        "chemical": {
+          "_min": 0.0,
+          "_val": 0.0,
+          "_max": 100.0
+        },
+        "default": {
+          "_min": 0.0,
+          "_val": 0.0,
+          "_max": 100.0
+        },
+        "thermal": {
+          "_min": 0.0,
+          "_val": 30.0,
+          "_max": 100.0
+        },
+        "gas": {
+          "_min": 0.0,
+          "_val": 0.0,
+          "_max": 100.0
+        },
+        "psionic": {
+          "_min": 0.0,
+          "_val": 0.0,
+          "_max": 100.0
+        },
+        "suppression": {
+          "_min": 0.0,
+          "_val": 0.0,
+          "_max": 100.0
+        },
+        "alien_atmosphere": {
+          "_min": 0.0,
+          "_val": 0.0,
+          "_max": 100.0
+        },
+        "energy": {
+          "_min": 0.0,
+          "_val": 58.0,
+          "_max": 100.0
+        },
+        "fall": {
+          "_min": 0.0,
+          "_val": 0.0,
+          "_max": 100.0
+        },
+        "heal": {
+          "_min": 0.0,
+          "_val": 0.0,
+          "_max": 100.0
+        },
+        "$t": "Resistances"
+      },
+      {
+        "$content": "GC-::-ui/item/armor/placeholder.png",
+        "$t": "Portrait"
+      }
+    ],
+    "$t": "4"
+  },
+  "$t": "15"
+}

@@ -1,0 +1,21 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/weapon/alien_plasma_shotgun.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<ItemAnimationSetID>/$content",
+   "value": "lmg"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<ItemAnimationSetID>/$content",
+   "value": "rifle"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Portrait>/$content",
+   "value": "GC-::-ui/item/weapon/alien_plasma_shotgun.png"
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+# W2: Point Defence is fired by a Lancer in a real air fight (Salvo Rack and Aerial Mines: w2b_rack_mines)
+# Proves: Point Defence destroys enemy missiles and never touches an aircraft. Controls: the Lancer with Point Defence alone hurts no UFO,
+#   and an Angel with its cannon destroys no missile against the same wing (so destroyed missiles are the work of Point Defence).
+# Does not prove: how much Point Defence saves (the tally shows it for one fight each, that is no measurement), balance, auto fights.
+# How to read a failure: a `need` line failing (mount, launch, pick, engage, Deploy) = the scene did not come about, a fault of the script.
+#   `aw.fired? ... > 0` failing = the weapon never fired: range and arc are small, so first look whether the plane ever came near (tally line, picture).
+#   fired, but `aw.hits?` or `aw.harm?` failing = its rounds do nothing: a fault of the mod (damage, collision matrix, projectile).
+# The tally counts in the game's own firing and damage code, per weapon; the plane carries only the weapon named, so no other gun can take its place.
+# Our plane is repaired at half health (air.keep): the test is what ITS weapon does, not whether it survives. Nothing is said about balance.
+# needs: strategy
+cmd cash 50000000
+cmd nogameover
+cmd clock stop
+must cmd hangar 1
+cmd give alloys 900
+cmd give alenium 900
+must cmd project.force research/xo_air_lancer
+wait 1
+must cmd air.construct xo_air_lancer
+wait 1
+cmd air.finish
+wait 1
+must assert air.state? Lancer Grounded
+must assert air.ready? >= 2
+must cmd give aircraft_equipment/xo_air_pointdefence 2
+wait 1
+wait strategy 30
+must save airbase
+
+section defence
+cmd air.over alien
+wait 5
+wait strategy 30
+need load airbase
+wait 2
+wait strategy 30
+cmd clock stop
+need cmd air.hangar Lancer
+wait 3
+need cmd aw.mount xo_air_pointdefence 2
+shot defence_mounted new
+cmd air.map
+wait 1
+need cmd air.ready
+need cmd air.ufo 2 fighter^psyon
+wait 1
+wait strategy 30
+need cmd air.launch
+need until 15 air.ui? AirLaunchControl
+wait 1
+need cmd air.pick 1 Lancer
+need cmd air.go
+wait 1
+wait strategy 30
+cmd aw.forget
+need cmd air.engage
+need until 60 air.phase? Deploy
+wait 1
+cmd air.begin 1
+cmd air.attack
+cmd air.keep 1
+cmd air.speed 3
+need until 60 aw.fired? "alien/.*Missiles" > 0
+need until 60 aw.missiles? "ours/Point Defence" > 0
+shot defence_shoots new
+wait 8
+assert aw.hits? "ours/Point Defence" == 0
+assert aw.harm? "ours/" == 0
+assert air.hurt? alien == 0
+cmd air.speed 1
+cmd aw.tally
+cmd air.report
+cmd air.over alien
+need until 45 air.ui? AirMissionResult
+wait 1
+cmd air.done
+wait 2
+wait strategy 30
+
+section no_defence
+cmd air.over alien
+wait 5
+wait strategy 30
+need load airbase
+wait 2
+wait strategy 30
+cmd clock stop
+need cmd air.ready
+need cmd air.ufo 2 fighter^psyon
+wait 1
+wait strategy 30
+need cmd air.launch
+need until 15 air.ui? AirLaunchControl
+wait 1
+need cmd air.pick 1 Angel
+need cmd air.go
+wait 1
+wait strategy 30
+cmd aw.forget
+need cmd air.engage
+need until 60 air.phase? Deploy
+wait 1
+cmd air.begin 1
+cmd air.attack
+cmd air.keep 1
+cmd air.speed 3
+need until 60 aw.fired? "alien/.*Missiles" > 1
+need until 60 aw.fired? "ours/Autocannon" > 0
+wait 8
+assert aw.missiles? "ours/" == 0
+cmd air.speed 1
+cmd aw.tally
+cmd air.report
+cmd air.over alien
+need until 45 air.ui? AirMissionResult
+wait 1
+cmd air.done
+wait 2
+wait strategy 30
+
+section end
+assert exceptions? == 0
+assert nofail?
+quit

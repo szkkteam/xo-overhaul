@@ -1,0 +1,9 @@
+{
+  "_doc": "The Praetor. species and rank are how the code knows him: no other Brute is a general. While he is conscious, no alien within withinTiles can be pinned or panics. When he falls, dead or stunned, each of them loses moraleLoss at once (from 100; below 50 they may panic). except: units he has no effect on. The Psion Master is there because pinning him is how a soldier he controls is freed.",
+  "schema": 1,
+  "species": "brute",
+  "rank": "general",
+  "withinTiles": 8,
+  "moraleLoss": 40,
+  "except": [{ "species": "psyon", "rank": "general" }]
+}

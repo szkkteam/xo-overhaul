@@ -1,0 +1,121 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/masters/item/weapon/weapon_primary_alien_rifle.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/Shots",
+   "value": 1
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/Accuracy",
+   "value": 80
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/PercentageCostTimeUnits",
+   "value": 36.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/1/Shots",
+   "value": 1
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/1/Accuracy",
+   "value": 120
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/1/PercentageCostTimeUnits",
+   "value": 51.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<SuppressionDamage>/_val",
+   "value": 15.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<GCAbilityDefinitions>/$content",
+   "value": [
+    {
+     "FireMode": "snap",
+     "Trajectory": "Straight",
+     "NoMoveAccuracyBonus": {
+      "Value": null,
+      "IsSet": false
+     },
+     "Ik": true,
+     "ConsumesAmmo": true,
+     "Shots": 1,
+     "ShotsDelay": 0.1,
+     "Name": "Snap Shot",
+     "AbsoluteCostTimeUnits": 23,
+     "PercentageCostTimeUnits": 0.0,
+     "ImportanceScale": 1.0,
+     "Crosshair": "GC-::-ui/crosshairs/crosshair_snap",
+     "Accuracy": 80,
+     "Tooltip": {
+      "Value": null,
+      "IsSet": false
+     },
+     "$t": "114"
+    },
+    {
+     "FireMode": "normal",
+     "Trajectory": "Straight",
+     "NoMoveAccuracyBonus": {
+      "Value": null,
+      "IsSet": false
+     },
+     "Ik": true,
+     "ConsumesAmmo": true,
+     "Shots": 1,
+     "ShotsDelay": 0.1,
+     "Name": "Normal Shot",
+     "AbsoluteCostTimeUnits": 31,
+     "PercentageCostTimeUnits": 0.0,
+     "ImportanceScale": 1.0,
+     "Crosshair": "GC-::-ui/crosshairs/crosshair_normal",
+     "Accuracy": 120,
+     "Tooltip": {
+      "Value": null,
+      "IsSet": false
+     },
+     "$t": "114"
+    },
+    {
+     "FireMode": "burst3",
+     "Trajectory": "Straight",
+     "NoMoveAccuracyBonus": {
+      "Value": null,
+      "IsSet": false
+     },
+     "Ik": true,
+     "ConsumesAmmo": true,
+     "Shots": 3,
+     "ShotsDelay": 0.1,
+     "Name": "Short Burst",
+     "AbsoluteCostTimeUnits": 30,
+     "PercentageCostTimeUnits": 0.0,
+     "ImportanceScale": 0.9,
+     "Crosshair": "GC-::-ui/crosshairs/crosshair_burst3.prefab",
+     "Accuracy": 33,
+     "Tooltip": {
+      "Value": null,
+      "IsSet": false
+     },
+     "$t": "114"
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<SuppressionDamage>/_val",
+   "value": 6.0
+  }
+ ]
+}

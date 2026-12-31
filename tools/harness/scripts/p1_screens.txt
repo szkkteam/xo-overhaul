@@ -1,0 +1,196 @@
+# Pictures of the screens at home: weapons under a plane in the hangar, the turret of a tank, the paper dolls of our ten armours. Look at the pictures.
+# Mod: from _xo_slice10k on (own paper doll colours, tank turrets, plane weapons, magazine pictures)
+# needs: strategy
+cmd nogameover
+cmd clock stop
+must cmd hangar 4
+wait 0.1
+cmd air.build 1
+wait 1
+section plane
+cmd give aircraft_equipment/cannon_tier4 2
+cmd give aircraft_equipment/missile_tier4 2
+cmd give aircraft_equipment/torpedo_tier4 2
+wait 0.5
+cmd air.hangar Angel
+wait 3
+shot plane_before
+cmd mount empty
+wait 0.5
+cmd mount 1 cannon_tier4
+wait 1.5
+shot plane_fusion_cannon
+cmd mount empty
+wait 0.5
+cmd mount 2 missile_tier4
+wait 1.5
+shot plane_missile_4
+cmd mount empty
+wait 0.5
+cmd mount 2 torpedo_tier4
+wait 1.5
+shot plane_torpedo_4
+cmd air.map
+wait 1
+section tank
+cmd project.force engineering/vehicle_mars
+wait 2
+cmd give weapon/xo_vehicle_cannon_mag 1
+cmd give weapon/xo_vehicle_cannon_rail 1
+wait 0.5
+cmd screen GeoscapeMain
+wait 0.5
+cmd soldier ^MARS
+wait 1.5
+shot tank_before
+cmd dress ^MARS primary weapon/xo_vehicle_cannon_mag
+wait 0.5
+cmd screen GeoscapeMain
+wait 0.5
+cmd soldier ^MARS
+wait 1.5
+shot tank_mag
+cmd dress ^MARS primary weapon/xo_vehicle_cannon_rail
+wait 0.5
+cmd screen GeoscapeMain
+wait 0.5
+cmd soldier ^MARS
+wait 1.5
+shot tank_rail
+section dolls
+cmd give armour/human/xenonaut/xo_sentinel 2
+cmd give armour/human/xenonaut/xo_warder 2
+cmd give armour/human/xenonaut/xo_jackal 2
+cmd give armour/human/xenonaut/xo_buzzard 2
+cmd give armour/human/xenonaut/xo_ripper 2
+cmd give armour/human/xenonaut/xo_paragon 2
+cmd give armour/human/xenonaut/xo_alphawolf 2
+cmd give armour/human/xenonaut/xo_direwolf 2
+cmd give armour/human/xenonaut/xo_devastator 2
+cmd give armour/human/xenonaut/xo_fox 2
+wait 0.5
+cmd screen GeoscapeMain
+wait 0.5
+cmd soldier a_man
+wait 1
+shot man_plain
+cmd dress a_man armour armour/human/xenonaut/xo_sentinel\.json$
+wait 0.5
+cmd screen GeoscapeMain
+wait 0.5
+cmd soldier a_man
+wait 1.5
+shot man_sentinel
+cmd dress a_man armour armour/human/xenonaut/xo_warder\.json$
+wait 0.5
+cmd screen GeoscapeMain
+wait 0.5
+cmd soldier a_man
+wait 1.5
+shot man_warder
+cmd dress a_man armour armour/human/xenonaut/xo_jackal\.json$
+wait 0.5
+cmd screen GeoscapeMain
+wait 0.5
+cmd soldier a_man
+wait 1.5
+shot man_jackal
+cmd dress a_man armour armour/human/xenonaut/xo_buzzard\.json$
+wait 0.5
+cmd screen GeoscapeMain
+wait 0.5
+cmd soldier a_man
+wait 1.5
+shot man_buzzard
+cmd dress a_man armour armour/human/xenonaut/xo_ripper\.json$
+wait 0.5
+cmd screen GeoscapeMain
+wait 0.5
+cmd soldier a_man
+wait 1.5
+shot man_ripper
+cmd dress a_man armour armour/human/xenonaut/xo_paragon\.json$
+wait 0.5
+cmd screen GeoscapeMain
+wait 0.5
+cmd soldier a_man
+wait 1.5
+shot man_paragon
+cmd dress a_man armour armour/human/xenonaut/xo_alphawolf\.json$
+wait 0.5
+cmd screen GeoscapeMain
+wait 0.5
+cmd soldier a_man
+wait 1.5
+shot man_alphawolf
+cmd dress a_man armour armour/human/xenonaut/xo_direwolf\.json$
+wait 0.5
+cmd screen GeoscapeMain
+wait 0.5
+cmd soldier a_man
+wait 1.5
+shot man_direwolf
+cmd dress a_man armour armour/human/xenonaut/xo_devastator\.json$
+wait 0.5
+cmd screen GeoscapeMain
+wait 0.5
+cmd soldier a_man
+wait 1.5
+shot man_devastator
+cmd dress a_man armour armour/human/xenonaut/xo_fox\.json$
+wait 0.5
+cmd screen GeoscapeMain
+wait 0.5
+cmd soldier a_man
+wait 1.5
+shot man_fox
+cmd dress a_woman armour armour/human/xenonaut/xo_sentinel\.json$
+wait 0.5
+cmd screen GeoscapeMain
+wait 0.5
+cmd soldier a_woman
+wait 1.5
+shot woman_sentinel
+cmd dress a_woman armour armour/human/xenonaut/xo_fox\.json$
+wait 0.5
+cmd screen GeoscapeMain
+wait 0.5
+cmd soldier a_woman
+wait 1.5
+shot woman_fox
+section magazines
+cmd screen GeoscapeMain
+wait 1
+cmd give weapon/xo_division_rifle_mk1 2
+cmd give ammo/xo_division_rifle_mk1_clip 4
+cmd give weapon/xo_division_rifle_mk2 2
+cmd give ammo/xo_division_rifle_mk2_clip 4
+cmd give weapon/xo_division_rifle_mk3 2
+cmd give ammo/xo_division_rifle_mk3_clip 4
+wait 0.5
+cmd soldier a_man
+wait 2
+cmd armlist xo_division_rifle_mk1
+wait 1
+shot magazines_mk1
+cmd armlist xo_division_rifle_mk3
+wait 1
+shot magazines_mk3
+section pages
+cmd pages.unlock xo_division_tech\b|xo_air_plasma_weapons
+cmd screen XenopediaBrowser
+wait 2
+cmd page xo_division_tech\.json
+wait 1.5
+shot page_division
+cmd page xo_air_plasma_weapons
+wait 1.5
+shot page_air_fusion
+cmd screen EngineeringQueue
+wait 2
+cmd project.show engineering/xo_droid_mk1_wreckage
+wait 1.5
+shot project_droid_rebuild
+assert exceptions? == 0
+assert nofail?
+quit

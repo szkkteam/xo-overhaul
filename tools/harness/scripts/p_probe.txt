@@ -1,0 +1,36 @@
+# Every new or changed harness command once, in about two minutes. First in a batch, with --gate: a broken command then costs minutes and not the slot
+# Mod: any copy of the overhaul. Change the list when commands change (project.start for research, landscape, spawn of our machines, fire on a named shot)
+# needs: strategy
+cmd nogameover
+cmd cash 20000000
+cmd project.force research/autopsy_secton
+cmd give corpse_secton 1
+wait 0.5
+cmd research
+wait 1
+wait strategy 60
+must cmd project.start research/xo_autopsy_secton_warden
+wait 0.2
+cmd research
+wait 1
+assert project? research/xo_autopsy_secton_warden done
+cmd daylight day
+cmd landscape farm
+must mission ambush/ambush.tier1
+must cmd nowin on
+cmd kill alien:*
+cmd name one soldier:0
+must cmd mark spot free:one:5
+must cmd spawn mechanical^xenonaut^default^xo_apc_mastiff soldier mark:spot as apc
+must cmd spawn mechanical/xenonaut/mars/default soldier free:one:3 as tank
+wait 1
+assert xo_tiles? apc == 9
+must cmd arm one xo_antimatter_rifle_mk1 clip=xo_antimatter_cell_rifle
+must cmd spawn ^sebillian.default.leader.default$ alien far:one:2 as t
+cmd tu one max
+fire one t
+assert fired?
+cmd zoom 2
+cmd focus apc
+wait 1
+shot probe

@@ -1,0 +1,384 @@
+# In a campaign saved with slice 1 the game itself offers and starts one project of each later slice, down its whole chain, in the normal queue
+# Mod: the release candidate, --profile old1, after --before xo_overhaul:m1_1_save.txt (or --keep-saves with that save)
+# Finds are handed out (shortcut) and lab time is finished by `research`; the gates are not touched: no project.force. Without these two gifts: c1_honest
+# Mod fault: '... is locked, missing: ...' or 'cannot be started'. The first one counts, all behind it in the chain fail with it. Script fault: 'no such item', 'no project', 'the lab still works on'
+must load m1_old
+wait strategy 60
+cmd mods
+assert exceptions? == 0
+assert project? research/xo_trauma_kit locked
+assert project? research/xo_droid_mk1 locked
+assert project? research/xo_air_corsair locked
+assert project? research/xo_fs_artillery locked
+assert project? research/xo_apc_mastiff locked
+assert project? research/xo_antimatter_tech locked
+assert project? research/xo_singularity_weapons locked
+# to xo_field_webbing
+cmd evidence item/corpse/corpse_cleaner_soldier
+wait 0.5
+assert !project? research/xo_field_webbing locked
+cmd honest.start research/xo_field_webbing
+wait 0.3
+cmd research
+days 0.1
+assert project? research/xo_field_webbing done
+# to xo_trauma_kit
+cmd evidence item/token_atlas_base
+wait 0.5
+assert !project? research/abstract_waveform_analysis locked
+cmd honest.start research/abstract_waveform_analysis
+wait 0.3
+cmd research
+days 0.1
+assert project? research/abstract_waveform_analysis done
+cmd evidence item/corpse/corpse_secton
+wait 0.5
+assert !project? research/abstract_xenobiology locked
+cmd honest.start research/abstract_xenobiology
+wait 0.3
+cmd research
+days 0.1
+assert project? research/abstract_xenobiology done
+cmd evidence item/corpse/corpse_secton
+wait 0.5
+days 0.1
+assert project? research/autopsy_secton done
+cmd evidence item/corpse/corpse_secton
+wait 0.5
+assert !project? research/xo_autopsy_secton_warden locked
+cmd honest.start research/xo_autopsy_secton_warden
+wait 0.3
+cmd research
+days 0.1
+assert project? research/xo_autopsy_secton_warden done
+cmd evidence item/alloys
+wait 0.5
+assert !project? research/armour_soldier_warden locked
+cmd honest.start research/armour_soldier_warden
+wait 0.3
+cmd research
+days 0.1
+assert project? research/armour_soldier_warden done
+cmd evidence item/corpse/corpse_cleaner_soldier
+wait 0.5
+assert !project? research/xo_armour_jackal locked
+cmd honest.start research/xo_armour_jackal
+wait 0.3
+cmd research
+days 0.1
+assert project? research/xo_armour_jackal done
+cmd evidence item/corpse/captured_secton
+wait 0.5
+assert !project? research/xo_trauma_kit locked
+cmd honest.start research/xo_trauma_kit
+wait 0.3
+cmd research
+days 0.1
+assert project? research/xo_trauma_kit done
+# to xo_droid_mk1
+cmd evidence item/corpse/captured_psyon
+wait 0.5
+assert !project? research/interrogation_psyon locked
+cmd honest.start research/interrogation_psyon
+wait 0.3
+cmd research
+days 0.1
+assert project? research/interrogation_psyon done
+cmd evidence item/corpse/captured_psyon_officer
+wait 0.5
+days 0.1
+assert project? research/xo_int_officer_psyon done
+cmd evidence item/alien_electronics
+wait 0.5
+assert !project? research/abstract_alien_electronics locked
+cmd honest.start research/abstract_alien_electronics
+wait 0.3
+cmd research
+days 0.1
+assert project? research/abstract_alien_electronics done
+cmd evidence item/alloys
+wait 0.5
+days 0.1
+assert project? research/resource_alien_alloys done
+cmd evidence item/datacore_mimic
+wait 0.5
+assert !project? research/xo_flight_computers locked
+cmd honest.start research/xo_flight_computers
+wait 0.3
+cmd research
+days 0.1
+assert project? research/xo_flight_computers done
+cmd evidence item/corpse/corpse_xo_swarm_drone
+wait 0.5
+days 0.1
+assert project? research/xo_dis_swarm_drone done
+cmd evidence item/corpse/corpse_andron
+wait 0.5
+days 0.1
+assert project? research/xo_dis_andron_frame done
+cmd evidence item/corpse/corpse_xo_andron_warrior
+wait 0.5
+days 0.1
+assert project? research/xo_dis_andron_warrior done
+cmd evidence item/alenium
+wait 0.5
+assert !project? research/building_alenium_generator locked
+cmd honest.start research/building_alenium_generator
+wait 0.3
+cmd research
+days 0.1
+assert project? research/building_alenium_generator done
+cmd evidence item/datacore_destroyer
+wait 0.5
+assert !project? research/xo_signal_intercept locked
+cmd honest.start research/xo_signal_intercept
+wait 0.3
+cmd research
+days 0.1
+assert project? research/xo_signal_intercept done
+cmd evidence item/alenium
+wait 0.5
+assert !project? research/xo_alenium_handling locked
+cmd honest.start research/xo_alenium_handling
+wait 0.3
+cmd research
+days 0.1
+assert project? research/xo_alenium_handling done
+cmd evidence item/datacore_destroyer
+wait 0.5
+assert !project? research/abstract_ufo_hull_plating locked
+cmd honest.start research/abstract_ufo_hull_plating
+wait 0.3
+cmd research
+days 0.1
+assert project? research/abstract_ufo_hull_plating done
+cmd evidence item/alloys
+wait 0.5
+assert !project? research/xo_alloy_fabrication locked
+cmd honest.start research/xo_alloy_fabrication
+wait 0.3
+cmd research
+days 0.1
+assert project? research/xo_alloy_fabrication done
+cmd evidence item/alien_hyperdrive
+wait 0.5
+assert !project? research/xo_alien_reactor locked
+cmd honest.start research/xo_alien_reactor
+wait 0.3
+cmd research
+days 0.1
+assert project? research/xo_alien_reactor done
+cmd evidence item/alien_electronics
+wait 0.5
+assert !project? research/xo_control_hub locked
+cmd honest.start research/xo_control_hub
+wait 0.3
+cmd research
+days 0.1
+assert project? research/xo_control_hub done
+cmd evidence item/datacore_scout
+wait 0.5
+assert !project? research/xo_suppression_study locked
+cmd honest.start research/xo_suppression_study
+wait 0.3
+cmd research
+days 0.1
+assert project? research/xo_suppression_study done
+cmd evidence item/weapon/alien_magnetic_weapon
+wait 0.5
+days 0.1
+assert project? research/xo_division_tech_advanced done
+cmd evidence item/weapon/alien_plasma_weapon
+wait 0.5
+assert !project? research/xo_division_tech_ultimate locked
+cmd honest.start research/xo_division_tech_ultimate
+wait 0.3
+cmd research
+days 0.1
+assert project? research/xo_division_tech_ultimate done
+cmd evidence item/weapon/alien_matergy_weapon
+wait 0.5
+assert !project? research/xo_mag_tech locked
+cmd honest.start research/xo_mag_tech
+wait 0.3
+cmd research
+days 0.1
+assert project? research/xo_mag_tech done
+cmd evidence item/weapon/alien_matergy_weapon
+wait 0.5
+days 0.1
+assert project? research/xo_mag_tech_advanced done
+cmd evidence item/corpse/corpse_andron
+wait 0.5
+assert !project? research/xo_droid_mk1 locked
+cmd honest.start research/xo_droid_mk1
+wait 0.3
+cmd research
+days 0.1
+assert project? research/xo_droid_mk1 done
+# to xo_air_corsair
+wait 0.5
+assert !project? research/aircraft_interceptor_tier2 locked
+cmd honest.start research/aircraft_interceptor_tier2
+wait 0.3
+cmd research
+days 0.1
+assert project? research/aircraft_interceptor_tier2 done
+cmd evidence item/datacore_destroyer
+wait 0.5
+assert !project? research/xo_hardpoint_airframes locked
+cmd honest.start research/xo_hardpoint_airframes
+wait 0.3
+cmd research
+days 0.1
+assert project? research/xo_hardpoint_airframes done
+cmd evidence item/datacore_mimic
+wait 0.5
+assert !project? research/aircraft_aerial_warfare locked
+cmd honest.start research/aircraft_aerial_warfare
+wait 0.3
+cmd research
+days 0.1
+assert project? research/aircraft_aerial_warfare done
+cmd evidence item/datacore_fighter
+wait 0.5
+assert !project? research/xo_escort_doctrine locked
+cmd honest.start research/xo_escort_doctrine
+wait 0.3
+cmd research
+days 0.1
+assert project? research/xo_escort_doctrine done
+cmd evidence item/datacore_fighter
+wait 0.5
+assert !project? research/xo_air_corsair locked
+cmd honest.start research/xo_air_corsair
+wait 0.3
+cmd research
+days 0.1
+assert project? research/xo_air_corsair done
+# to xo_fs_artillery
+cmd evidence item/weapon/alien_plasma_weapon
+wait 0.5
+assert !project? research/xo_ballistics_lab locked
+cmd honest.start research/xo_ballistics_lab
+wait 0.3
+cmd research
+days 0.1
+assert project? research/xo_ballistics_lab done
+cmd evidence item/corpse/corpse_reaper
+wait 0.5
+assert !project? research/xo_terror_afteraction locked
+cmd honest.start research/xo_terror_afteraction
+wait 0.3
+cmd research
+days 0.1
+assert project? research/xo_terror_afteraction done
+cmd evidence item/alien_signal_beacon
+wait 0.5
+assert !project? research/xo_fs_artillery locked
+cmd honest.start research/xo_fs_artillery
+wait 0.3
+cmd research
+days 0.1
+assert project? research/xo_fs_artillery done
+# to xo_apc_mastiff
+cmd evidence item/token_atlas_base
+wait 0.5
+assert !project? research/vehicle_mars locked
+cmd honest.start research/vehicle_mars
+wait 0.3
+cmd research
+days 0.1
+assert project? research/vehicle_mars done
+cmd evidence item/datacore_destroyer
+wait 0.5
+assert !project? research/xo_tank_hunter locked
+cmd honest.start research/xo_tank_hunter
+wait 0.3
+cmd research
+days 0.1
+assert project? research/xo_tank_hunter done
+cmd evidence item/datacore_destroyer
+wait 0.5
+assert !project? research/xo_apc_mastiff locked
+cmd honest.start research/xo_apc_mastiff
+wait 0.3
+cmd research
+days 0.1
+assert project? research/xo_apc_mastiff done
+# to xo_antimatter_tech
+cmd evidence item/alloys_hardened
+wait 0.5
+assert !project? research/abstract_advanced_alloys locked
+cmd honest.start research/abstract_advanced_alloys
+wait 0.3
+cmd research
+days 0.1
+assert project? research/abstract_advanced_alloys done
+cmd evidence item/alloys_hardened
+wait 0.5
+assert !project? research/xo_alloy_hardening locked
+cmd honest.start research/xo_alloy_hardening
+wait 0.3
+cmd research
+days 0.1
+assert project? research/xo_alloy_hardening done
+cmd evidence item/weapon/alien_mass_weapon
+wait 0.5
+assert !project? research/xo_rail_tech locked
+cmd honest.start research/xo_rail_tech
+wait 0.3
+cmd research
+days 0.1
+assert project? research/xo_rail_tech done
+cmd evidence item/datacore_cruiser
+wait 0.5
+assert !project? research/xo_fusion_reactor locked
+cmd honest.start research/xo_fusion_reactor
+wait 0.3
+cmd research
+days 0.1
+assert project? research/xo_fusion_reactor done
+cmd evidence item/datacore_harvester item/weapon/alien_dark_weapon
+wait 0.5
+assert !project? research/xo_antimatter_tech locked
+cmd honest.start research/xo_antimatter_tech
+wait 0.3
+cmd research
+days 0.1
+assert project? research/xo_antimatter_tech done
+# to xo_singularity_weapons
+cmd evidence item/corpse/captured_psyon_leader
+wait 0.5
+days 0.1
+assert project? research/xo_int_leader_psyon done
+cmd evidence item/alien_singularity_core
+wait 0.5
+assert !project? research/xo_singularity_harness locked
+cmd honest.start research/xo_singularity_harness
+wait 0.3
+cmd research
+days 0.1
+assert project? research/xo_singularity_harness done
+cmd evidence item/weapon/alien_dark_weapon
+wait 0.5
+days 0.1
+assert project? research/xo_antimatter_tech_advanced done
+cmd evidence item/alien_singularity_core
+wait 0.5
+assert !project? research/xo_singularity_weapons locked
+cmd honest.start research/xo_singularity_weapons
+wait 0.3
+cmd research
+days 0.1
+assert project? research/xo_singularity_weapons done
+# the days after it by the honest player: the lab goes on by itself, at real speed
+cmd honest on minutes=4
+days 1 400
+days 1 400
+days 1 400
+assert honest.stuck? == 0
+assert honest.lab?
+cmd honest.report full
+assert exceptions? == 0
+assert nofail?

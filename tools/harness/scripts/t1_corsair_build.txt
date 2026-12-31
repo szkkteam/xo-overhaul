@@ -1,0 +1,48 @@
+# T1: our own aircraft in the base: under construction, finished, hangar window, base view, save and load
+# needs: strategy, mod _xo_next from 1.10.0 on
+cmd cash 9000000
+cmd clock stop          # else the squadron flies on and the game opens its own interception window
+must cmd hangar 1
+wait 0.1
+cmd give alloys 300
+cmd give alenium 300
+must cmd project.force research/xo_air_corsair
+wait 1
+must cmd air.construct
+wait 1
+assert air.own? Corsair 1
+assert air.state? Corsair UnderConstruction
+cmd air.hangar Corsair
+wait 3
+assert air.ui? AircraftEditor
+assert air.doll? Corsair xo_corsair_constr
+shot hangar_under_construction
+cmd air.base
+wait 2
+shot base_under_construction
+cmd air.finish
+wait 1
+assert air.state? Corsair Grounded
+cmd air.ready          # weapons, plating and fuel full
+cmd air.map            # an open base view does not redraw a finished plane (vanilla)
+wait 1
+cmd air.base
+wait 2
+shot base_finished
+cmd air.hangar Corsair
+wait 3
+assert air.doll? Corsair xo_corsair
+shot hangar_finished
+cmd air.map
+wait 1
+save t1built
+load t1built
+wait 2
+assert air.own? Corsair 1
+assert air.state? Corsair Grounded
+cmd air.hangar Corsair
+wait 3
+assert air.doll? Corsair xo_corsair
+shot hangar_loaded
+assert nofail?
+quit

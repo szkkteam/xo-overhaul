@@ -1,0 +1,44 @@
+# Slice 6, facing: a machine loses more from the side than from the front, and more again from the rear; a creature does not. Mod: _xo_next
+# needs: strategy
+cmd daylight day
+must mission terror/terror.tier0
+cmd reveal
+cmd name man soldier:0
+must cmd spawn mechanical/xenonaut/mars/default soldier free:man:3 as tank
+wait 1
+# our side of the rule: an alien gun on our M.A.R.S.
+must cmd spawn ^brute.default.soldier.default alien far:man:2 as gunner
+wait 1
+cmd hp tank 100
+cmd xo_hit gunner tank front 70
+assert xo_lost? > 0
+cmd hp tank 100
+cmd xo_hit gunner tank 45 70
+assert xo_than? ==
+cmd hp tank 100
+cmd xo_hit gunner tank side 70
+assert xo_than? >
+cmd focus tank
+shot side_text
+cmd hp tank 100
+cmd xo_hit gunner tank rear 70
+assert xo_than? >
+wait 0.3
+shot rear_text
+cmd hp tank 100
+cmd xo_hit gunner tank 135 70
+assert xo_than? ==
+# the same rule for theirs: a soldier's gun on an Andron
+cmd spawn ^andron.default.elite.default alien free:man:4 as andron
+wait 1
+cmd xo_hit man andron front 60
+cmd hp andron 200
+cmd xo_hit man andron rear 60
+assert xo_than? >
+# no machine: the direction does not matter
+cmd xo_hit man gunner front 60
+cmd hp gunner 200
+cmd xo_hit man gunner rear 60
+assert xo_than? ==
+assert nofail?
+quit

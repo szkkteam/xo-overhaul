@@ -1,0 +1,31 @@
+# First half, with _xo_slice14a (2.4.0): abilities chosen the old way, one save at home and one in the middle of a mission.
+# needs: strategy
+policy dialogs none
+wait 3
+must cmd seat *
+must cmd man vet seat:1
+must cmd man two seat:2
+must cmd medal vet GoldenStar
+cmd history vet xo.medal.GoldenStar 2
+cmd history vet xo.pick.GoldenStar.quickdraw 1
+must cmd medal vet CrimsonHeart
+cmd history vet xo.medal.CrimsonHeart 2
+cmd history vet xo.pick.CrimsonHeart.run_for_your_life 1
+must cmd medal two DistinguishedServiceMedal
+cmd history two xo.medal.DistinguishedServiceMedal 2
+cmd history two xo.pick.DistinguishedServiceMedal.old_hand 1
+cmd history two xo.awardgot.old_hand_1.accuracy 1
+wait 1
+cmd soldier vet
+wait 2
+assert tip? portrait "Quickdraw"
+cmd screen GeoscapeMain
+wait 1
+save s16_home
+must mission terror/terror.tier0
+must cmd nowin on
+wait 2
+save s16_field
+assert exceptions? == 0
+assert nofail?
+quit

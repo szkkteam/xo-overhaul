@@ -1,0 +1,102 @@
+# Slice 10, step 5: strike the rear. Four aliens out of contact, a scout who has our man in sight. Not in the first three rounds; then they go round him together, unseen, and attack from his side or back.
+# Read "[xo] tactics" (StrikeRear, behind them, Raider), "[xo] test: baits ... raiders", "SCENE" (the place and the rehearsal) and "ATTACK" (each attack with the degrees off his front).
+# The place comes from `cmd scene` (mods/xo_autotest/src/Scenes): it plays the plan through on the map of this mission until a place works five times of five; tried on all 8 maps of terror.tier0.
+# The scout is a reaper (never joins a group) without time units: he only sees our man. No psyons: they take our only man over, and then nobody is left to find (live 12:55).
+# Mod: code 1.17.4 (_xo_slice10l). Harness: tools/harness/next11/XoAutoTest.dll or newer.
+# needs: strategy
+cmd nogameover
+must cmd xo_module tactics on
+must mission terror/terror.tier0 400
+must cmd nowin on
+cmd daylight day
+cmd kill local:*
+cmd kill alien:*
+cmd xo_squad 1
+wait 5
+cmd name man soldier:0
+cmd hp man 3000
+cmd rounds man 0
+must cmd spawn sebillian/default/leader/default alien far:man:18 as a1 loadout=^sebillian.default.leader.default$
+must cmd spawn sebillian/default/soldier/default alien free:a1:2 as a2 loadout=^sebillian.default.soldier.default$
+must cmd spawn sebillian/default/soldier/default alien free:a1:3 as a3 loadout=^sebillian.default.soldier.default$
+must cmd spawn sebillian/default/warrior/default alien free:a1:3 as a4 loadout=^sebillian.default.warrior.default$
+must cmd spawn reaper/default/reaper/default alien far:man:10 as scout loadout=^reaper.default.reaper.default$
+cmd hp scout 3000
+must cmd freeze scout
+must cmd calm man
+must cmd scene rear man a1,a2,a3,a4 scout
+cmd xo_tac_trace on
+wait 2
+# ---- rounds 1 to 3: too early, although nothing else is allowed
+cmd xo_tac_plans strikerear
+cmd heal
+cmd tu soldier:* 0
+endturn 1 400
+cmd heal
+cmd tu soldier:* 0
+endturn 1 400
+cmd heal
+cmd tu soldier:* 0
+endturn 1 400
+assert xo_tac_ever? raider == 0
+# ---- round 4: everybody back, and they go
+must cmd scene again
+wait 2
+save s10_rear
+cmd xo_tac_plans strikerear
+cmd heal
+cmd tu soldier:* 0
+endturn 1 400
+assert xo_tac_rounds? strikerear == 1
+assert xo_tac_roles? raider >= 3
+assert xo_land? unseen >= 3
+cmd heal
+cmd tu soldier:* 0
+endturn 1 400
+assert xo_tac_ever? raider >= 6
+assert xo_land? unseen >= 5
+shot s10_rear_behind
+# ---- behind him they may do what they like: the attack comes from there. He keeps looking where he looked (no time units)
+cmd attacks
+cmd xo_tac_plans strikerear pinandflank poke gatherandrush
+cmd heal
+cmd tu soldier:* 0
+endturn 1 400
+cmd heal
+cmd tu soldier:* 0
+endturn 1 400
+cmd heal
+cmd tu soldier:* 0
+endturn 1 400
+cmd heal
+cmd tu soldier:* 0
+endturn 1 400
+assert attacks? all > 0
+assert attacks? side > 0
+assert xo_tac? vanilla == 0
+# ---- after a load they choose anew, and nothing breaks
+must load s10_rear
+wait gc 60
+must cmd nowin on
+must cmd freeze scout
+must cmd calm man
+cmd xo_tac_plans strikerear
+cmd heal
+cmd tu soldier:* 0
+endturn 1 400
+assert xo_tac_rounds? strikerear == 1
+assert xo_tac_roles? raider >= 3
+cmd xo_tac_plans strikerear pinandflank poke gatherandrush search holdquiet fallback baitandambush
+cmd heal
+cmd tu soldier:* 0
+endturn 1 400
+cmd heal
+cmd tu soldier:* 0
+endturn 1 400
+assert xo_tac? planned >= 70
+assert xo_tac? own < 5
+assert xo_tac? vanilla == 0
+cmd nowin off
+win
+wait strategy 240
+assert nofail?

@@ -1,0 +1,25 @@
+{
+ "$version": 1,
+ "target": "template/common/tooltips/concepts/tu_strategy.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Description>/$content",
+   "value": "Units can spend {{_context.tooltips.concept filename:\"tu\" text:\"Time Units (TU)\"}} each turn in battle performing actions such as moving and firing weapons.\n\nAttacks generally have %-based TU costs, so soldiers with higher TU have greater mobility and utility but cannot perform more attacks."
+  },
+  {
+   "op": "test",
+   "path": "/_components/<LocalizableGUID>/$content/1/GUID",
+   "value": "e7892c14-83ae-458e-9acc-6231c3acd2b0"
+  },
+  {
+   "op": "remove",
+   "path": "/_components/<LocalizableGUID>/$content/1"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Description>/$content",
+   "value": "Units can spend {{_context.tooltips.concept filename:\"tu\" text:\"Time Units (TU)\"}} each turn in battle performing actions such as moving and firing weapons.\n\nFiring a gun has a fixed TU cost, so soldiers with higher TU can move farther and perform more attacks."
+  }
+ ]
+}

@@ -1,0 +1,157 @@
+# The special rounds of the HEVY launcher: stun gas, fusion (against the standard round), incendiary, dense smoke. One man shoots them the way a click does
+# Proves: the stun round puts a weakened alien to sleep without a scratch and does nothing to a machine; the fusion round does 50 and strips 50 armour where the standard round does 25 and strips 12;
+#   the incendiary round does 20 and sets many tiles on fire, which burn whoever ends his turn there; the smoke round lays three tiles of smoke in front of the target and one on him and takes his chance to be hit to 0.
+# Does not prove: that the rounds are built and loaded at home (the reload price is another group's).
+# Mod fault: DEALT, SMOKE and CLOUD lines with other numbers. Script fault: `need fire` refused, or no cloud because the round scattered (aim 400 = 100%).
+# needs: strategy, DLL next_clouds. About 6 minutes, --timeout 600.
+cmd nogameover
+cmd daylight day
+must mission terror/terror.tier0
+must cmd nowin on
+cmd kill alien:*
+cmd reveal
+cmd calm soldier:*
+cmd freeze local:*
+cmd name one soldier:0
+cmd name three soldier:1
+must cmd lane L one 8
+must cmd along K6 L 6 0
+must cmd along S6 L 6 1
+must cmd put one mark:L.from
+must cmd put three mark:L.side
+cmd hp three 300
+must cmd face one mark:L.to
+cmd dealt on
+section stun
+# first: stun gas does not go where there is fire or smoke
+need cmd arm one hevy clip=ballistic_grenadelauncher_stun
+need cmd spawn sebillian/default/soldier/default alien mark:K6 as sleepy
+need cmd spawn ^andron.default.soldier.default$ alien mark:S6 as steel
+cmd freeze alien:*
+cmd tu alien:* 0
+cmd hp sleepy 19
+wait 0.5
+cmd tu one max
+cmd aim one 400
+need fire one sleepy "Aimed Shot"
+need until 20 s8.effects? stungas >= 1
+wait 1
+need assert s8.covers? stungas sleepy
+need assert s8.covers? stungas steel
+cmd focus sleepy
+wait 1
+shot stun_cloud new
+# 8 on landing and 36 at the end, each times a roll from 0.5 to 1.5: 22 at least, he has 19 health
+assert dealt? sleepy stungas stun >= 4
+assert dealt? sleepy stungas stun <= 12
+assert conscious? sleepy
+endturn 1
+assert alive? sleepy
+assert !conscious? sleepy
+assert dealt? sleepy . hp == 0
+assert dealt? steel . stun == 0
+assert dealt? steel . hp == 0
+assert conscious? steel
+section fusion
+cmd kill alien:*
+need cmd arm one hevy clip=ballistic_grenadelauncher_tier1
+need cmd spawn ^andron.default.alpha.default$ alien mark:K6 as steel1
+cmd freeze steel1
+cmd tu steel1 0
+cmd hp steel1 900
+need assert armour? steel1 == 50
+cmd face one steel1
+wait 0.5
+cmd tu one max
+cmd aim one 400
+cmd dealt clear
+need fire one steel1 "Aimed Shot"
+wait 1
+# the control: the standard round, 25 and 12
+assert dealt? steel1 tier1 armour == 12
+assert armour? steel1 == 38
+assert dealt.as? steel1 tier1 25 0
+assert s8.tiles? fire_spreading <= 4
+cmd kill steel1
+need cmd arm one hevy clip=ballistic_grenadelauncher_tier4
+need cmd spawn ^andron.default.alpha.default$ alien mark:K6 as steel2
+cmd freeze steel2
+cmd tu steel2 0
+cmd hp steel2 900
+need assert armour? steel2 == 50
+cmd face one steel2
+wait 0.5
+cmd tu one max
+cmd aim one 400
+cmd dealt clear
+need fire one steel2 "Aimed Shot"
+wait 1
+assert dealt? steel2 tier4 armour == 50
+assert armour? steel2 == 0
+# the second one finds no armour any more: the whole 50 go through
+cmd tu one max
+cmd aim one 400
+cmd dealt clear
+need fire one steel2 "Aimed Shot"
+wait 1
+assert dealt.as? steel2 tier4 50 0
+assert dealt? steel2 tier4 hp >= 25
+section incendiary
+cmd kill alien:*
+need cmd arm one hevy clip=xo_hevy_incendiary
+need cmd spawn sebillian/default/soldier/default alien mark:K6 as burning
+cmd freeze burning
+cmd tu burning 0
+cmd hp burning 900
+cmd face one burning
+wait 0.5
+cmd tu one max
+cmd aim one 400
+cmd dealt clear
+need fire one burning "Aimed Shot"
+need until 20 s8.effects? fire_spreading >= 1
+wait 1
+assert dealt.as? burning xo_hevy_incendiary 20 0
+assert dealt? burning xo_hevy_incendiary hp >= 10
+# six in ten of 21 tiles; the standard round above set at most four on fire
+assert s8.tiles? fire_spreading >= 5
+cmd focus burning
+wait 1
+shot fire new
+need cmd s8.under burning fire_spreading
+cmd dealt clear
+endturn 1
+assert dealt? burning fire_spreading times >= 1
+assert dealt? burning fire_spreading hp >= 5
+assert dealt? three fire_spreading times == 0
+section smoke
+cmd kill alien:*
+need cmd put one mark:L.from
+need cmd arm one ballistic_rifle clip=ballistic_rifle
+need cmd spawn sebillian/default/soldier/default alien mark:K6 as foe
+cmd freeze foe
+cmd tu foe 0
+cmd hp foe 900
+cmd face one foe
+wait 0.5
+cmd aim one 40
+need cmd odds clear one foe "Aimed Shot"
+need cmd arm one hevy clip=xo_hevy_smoke_dense
+cmd face one foe
+wait 0.5
+cmd tu one max
+cmd aim one 400
+cmd dealt clear
+need fire one foe "Aimed Shot"
+need until 20 s8.effects? xo_smoke_dense >= 1
+wait 1
+assert dealt? foe . hp == 0
+# range 3 round K6: K3 to K6 are smoke, his own tile counted
+assert thick? one foe xo_smoke_dense == 4
+need cmd arm one ballistic_rifle clip=ballistic_rifle
+cmd face one foe
+wait 0.5
+cmd aim one 40
+assert odds? clear one foe "Aimed Shot" 0
+assert nofail?
+quit

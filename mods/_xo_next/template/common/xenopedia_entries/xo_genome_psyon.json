@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_genome_psyon",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Psyon Genome",
+    "$t": "Name"
+   },
+   {
+    "$content": "There is a region of the Psyon genome that does nothing until it is watched. The workshop can now make two serums from it: Calm Mind for braver soldiers with slower reflexes, and Closed Mind for soldiers whom no alien can reach, at the price of some Accuracy. Each changes one soldier for good.\n\nUnlocks: the serums Calm Mind and Closed Mind",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_genome_psyon.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_genome_psyon.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 277.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_alien_lifeforms.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

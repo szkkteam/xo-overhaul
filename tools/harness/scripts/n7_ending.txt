@@ -1,0 +1,75 @@
+# The end of the campaign, seen for the first time with our mod: both parts of the endgame won as the game wants it (part 1: everybody dead, part 2: the High Eternal dead), then film, victory page, statistics, credits, main menu, and a campaign loaded afterwards.
+# Proves: no victory by command anywhere (mm.finish and the shot only take health, the game has to end the mission itself), every page comes, has texts and can be left, the game is usable afterwards.
+# Does not prove: the way to the endgame through research, a lost endgame. Defeats and victories of the campaign stay switched on, so no cmd nogameover here.
+# Script fault or mod fault: a failed must/need line or "no closed ..", "cannot be pressed", "no window" = the script did not get there. A failed total?, placed?, crew?, lost?, rows?, same? line = the game lost, doubled or misplaced somebody: that is the mod until shown otherwise.
+# Ours have 3000 health while rounds pass (damage is not the subject), the aliens act freely.
+# needs: strategy
+cmd regions.hold
+cmd hire soldier 15
+wait 1
+must mission endgame/endgame.stage_1 400 team
+assert total? soldier == 24
+assert placed? soldier
+cmd hp soldier:* 3000
+endturn 1 600
+cmd mm.here
+must cmd mm.finish
+must until 400 mm.next?
+assert total? soldier == 24
+assert total? alien == 31
+assert placed? soldier
+assert placed? alien
+assert mm.foes? == 1 eternal
+shot part_2
+cmd hp soldier:* 3000
+must cmd mm.name he eternal
+cmd hp he 30000
+endturn 3 600
+assert turn? >= 4
+assert total? soldier == 24
+assert placed? soldier
+assert placed? alien
+# the others are alive: his death alone has to end it
+assert mm.foes? > 1
+# the High Eternal falls to a real shot: he is moved into a free line of fire and has one health left. If the shot misses, mm.fell kills him and warns
+cmd lane L soldier:0 3
+cmd put soldier:0 mark:L.from
+cmd put he mark:L.to
+wait 1
+cmd hp he 1
+cmd arm soldier:0 laser_rifle clip=laser_rifle
+cmd tu soldier:0 max
+cmd face soldier:0 he
+wait 1
+cmd tryfire soldier:0 he
+cmd mm.fell he
+must until 120 mm.see? Cinematic
+wait 6
+shot film_1 new
+wait 8
+shot film_2 new
+must until 400 mm.see? GameOverMain
+wait 2
+assert mm.field? nameText ENDGAME
+assert mm.filled? nameText outcomeText descriptionText
+shot victory new
+must cmd mm.press showCampaignStatsButton
+must until 30 mm.see? GameOverStats
+wait 1
+assert mm.filled? difficultText playTimeText victoryDateText alienAircraftDestroyedText groundCombatMissionWinsText groundCombatMissionLossesText alienCombatantsKilledText xenonautCombatantsLostText
+shot statistics new
+must cmd mm.press nextButton
+must until 30 mm.see? Credits
+wait 4
+shot credits new
+must cmd mm.press backButton
+must wait menu 120
+wait 2
+shot menu new
+assert exceptions? == 0
+must load batchbase
+wait strategy 60
+days 1
+assert exceptions? == 0
+assert nofail?
+quit

@@ -1,0 +1,14 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/weapon/alien_magnetic_sniper.json",
+ "operations": [
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "$content": "rifle",
+    "$t": "ItemAnimationSetID"
+   }
+  }
+ ]
+}

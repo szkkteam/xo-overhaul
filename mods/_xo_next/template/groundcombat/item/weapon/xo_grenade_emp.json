@@ -1,0 +1,85 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-item/weapon/grenade_electroshock.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_grenade_emp",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "EMP Grenade",
+    "$t": "Name"
+   },
+   {
+    "$content": "A charge that burns out circuits and leaves flesh alone. It does heavy damage to every machine within three tiles, whatever its armour. It does the same to our own vehicles and droids.",
+    "$t": "Description"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/xo_grenade_emp.png",
+    "$t": "Portrait"
+   },
+   {
+    "_min": 0.0,
+    "_val": 100.0,
+    "_max": 3.402823e+38,
+    "$t": "EMPDamage"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 3.402823e+38,
+    "$t": "StunDamage"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 3.402823e+38,
+    "$t": "SuppressionDamage"
+   },
+   {
+    "Range": 3.5,
+    "Force": 500.0,
+    "NonDestructive": false,
+    "SpawnOnExplosion": [],
+    "$t": "DamageVector",
+    "$valuetype": "Xenonauts.GroundCombat.Components.DamageVectorComponent+ExplosionVector"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/weapon/xo_grenade_emp.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

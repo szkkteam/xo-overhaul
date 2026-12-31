@@ -1,0 +1,39 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/items/weapon_secondary.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_mag_pistol_mk1",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "MAG Pistol MK1",
+    "$t": "Name"
+   },
+   {
+    "$content": 1381.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": 60000.0,
+    "$t": "SellPrice"
+   },
+   {
+    "$content": 7500.0,
+    "$t": "SellPriceTransactionDelta"
+   },
+   {
+    "$content": "ST-::-item/ammo/xo_mag_pistol_mk1_clip.json",
+    "$valuetypekey": "ar_Template",
+    "$t": "DefaultAmmo"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

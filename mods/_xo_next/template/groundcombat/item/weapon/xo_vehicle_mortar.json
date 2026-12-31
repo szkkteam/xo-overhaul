@@ -1,0 +1,107 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-item/weapon/vehicle_smokelauncher.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_vehicle_mortar",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Vehicle Mortar",
+    "$t": "Name"
+   },
+   {
+    "$content": "Fires a marker round in a high arc. The danger zone lights up at the end of the round, and one round later up to three shells land in it.\n\nAnybody in the zone can be hit, friend or foe. It is best for driving the enemy out of cover. The strike comes even if the caller dies. Its kills count for nobody. It carries four rounds per mission.",
+    "$t": "Description"
+   },
+   {
+    "$content": [
+     "xo_mortar"
+    ],
+    "$t": "CompatibleAmmo"
+   },
+   {
+    "$content": "OffHand",
+    "$t": "Hands"
+   },
+   {
+    "$content": [
+     {
+      "FireMode": "aimed",
+      "Trajectory": "Arc",
+      "NoMoveAccuracyBonus": false,
+      "Ik": true,
+      "ConsumesAmmo": true,
+      "Shots": 1,
+      "ShotsDelay": 0.1,
+      "Name": "Aimed Shot",
+      "AbsoluteCostTimeUnits": 28,
+      "PercentageCostTimeUnits": 0.0,
+      "ImportanceScale": 1.0,
+      "Crosshair": "GC-::-ui/crosshairs/crosshair_aimed",
+      "Accuracy": 80,
+      "Tooltip": false,
+      "$t": "114"
+     }
+    ],
+    "$t": "GCAbilityDefinitions"
+   },
+   {
+    "_min": 0.0,
+    "_val": 18.0,
+    "_max": 3.402823e+38,
+    "$t": "LongRange"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 3.402823e+38,
+    "$t": "SuppressionDamage"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/weapon/xo_vehicle_mortar.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/vehicle/xo_vehicle_mortar.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/vehicle/xo_vehicle_mortar_mask.png",
+    "$t": "Silhouette"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

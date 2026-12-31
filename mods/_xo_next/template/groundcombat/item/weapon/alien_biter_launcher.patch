@@ -1,0 +1,16 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/weapon/alien_biter_launcher.json",
+ "operations": [
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "_min": 0.0,
+    "_val": 15.0,
+    "_max": 3.402823e+38,
+    "$t": "SuppressionDamage"
+   }
+  }
+ ]
+}

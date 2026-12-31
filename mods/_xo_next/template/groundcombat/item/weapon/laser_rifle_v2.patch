@@ -1,0 +1,25 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/weapon/laser_rifle_v2.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Damage>/_val",
+   "value": 46.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<LocalizableGUID>/$content/1/GUID",
+   "value": "a873355a-5aa7-4f4d-b74a-310b218865ba"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Damage>/_val",
+   "value": 48.0
+  },
+  {
+   "op": "remove",
+   "path": "/_components/<LocalizableGUID>/$content/1"
+  }
+ ]
+}

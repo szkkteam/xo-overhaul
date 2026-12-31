@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_fs_airstrike",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Fire Support: Airstrike",
+    "$t": "Name"
+   },
+   {
+    "$content": "A squadron of ours that patrols over a mission site can now make one pass over the battlefield. Send it separately from the dropship and click the site itself, not the map beside it; the marker is handed out when the mission starts. Most fighters fire along a line of nine tiles, the Gemini and the missile hunters drop up to three bombs, and the Falcon and the AWACS cannot do it. Keep out of the zone that lights up.\n\nOne strafing or bombing run in every mission with a squadron of ours on patrol over the site (not the Falcon or the AWACS)",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/research_missiles_basic.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_fs_airstrike.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 323.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_lore.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

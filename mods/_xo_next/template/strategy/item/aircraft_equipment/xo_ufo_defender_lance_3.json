@@ -1,0 +1,54 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-item/aircraft_equipment/ufo_defender_antimissile.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_ufo_defender_lance_3",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Defender Lance III",
+    "$t": "Name"
+   },
+   {
+    "_min": 18.8,
+    "_val": 25.0,
+    "_max": 31.2,
+    "$t": "ACWeaponDamage"
+   },
+   {
+    "_min": 10.0,
+    "_val": 10.0,
+    "_max": 10.0,
+    "$t": "ArmourDestruction"
+   },
+   {
+    "_min": 41.0,
+    "_val": 41.0,
+    "_max": 41.0,
+    "$t": "ArmourPenetration"
+   },
+   {
+    "_min": 41.0,
+    "_val": 41.0,
+    "_max": 41.0,
+    "$t": "ACArmorPenetration"
+   },
+   {
+    "$content": 4.0,
+    "$t": "ACWeaponReloadTime"
+   },
+   {
+    "$content": 6.0,
+    "$t": "ACWeaponRange"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

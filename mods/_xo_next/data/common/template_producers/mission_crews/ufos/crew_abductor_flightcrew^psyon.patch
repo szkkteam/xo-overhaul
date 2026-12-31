@@ -1,0 +1,40 @@
+{
+ "$version": 1,
+ "target": "data/common/template_producers/mission_crews/ufos/crew_abductor_flightcrew^psyon.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/value/4/Value/value/0/1/Value/species",
+   "value": "secton"
+  },
+  {
+   "op": "test",
+   "path": "/value/4/Value/value/0/1/Value/rank",
+   "value": "noncom"
+  },
+  {
+   "op": "test",
+   "path": "/value/4/Value/value/0/1/Value/quantity",
+   "value": {
+    "_min": 1.0,
+    "_val": 1.0,
+    "_max": 1.0
+   }
+  },
+  {
+   "op": "replace",
+   "path": "/value/4/Value/value/0/1/Value/quantity/_min",
+   "value": 2.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/4/Value/value/0/1/Value/quantity/_val",
+   "value": 2.0
+  },
+  {
+   "op": "replace",
+   "path": "/value/4/Value/value/0/1/Value/quantity/_max",
+   "value": 2.0
+  }
+ ]
+}

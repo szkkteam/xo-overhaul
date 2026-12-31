@@ -1,0 +1,35 @@
+# Is the tooltip of a serum really drawn? In f5_research on 10q the first tooltip of the session (a serum) was missing in the picture and the script passed all the same
+# Mod: _xo_slice10q (or later). DLL next8 or later: tip.seen? compares the pixels with those before. Two minutes, no mission.
+# needs: strategy
+cmd screen GeoscapeMain
+wait 1
+cmd give xo_serum_eternal_flesh 1
+cmd give xo_serum_regeneration 1
+cmd give xo_hunter_composite 1
+wait 0.5
+# the first tooltip of the session
+must cmd tip xo_serum_eternal_flesh
+wait 4
+assert tip.seen?
+shot tip_serum_first new
+cmd tip off
+must cmd tip xo_serum_regeneration
+wait 4
+assert tip.seen?
+shot tip_serum_second new
+cmd tip off
+# the first one again, now that everything is loaded
+must cmd tip xo_serum_eternal_flesh
+wait 4
+assert tip.seen?
+shot tip_serum_again new
+cmd tip off
+# for comparison one that was drawn in f5_research
+must cmd tip xo_hunter_composite
+wait 4
+assert tip.seen?
+shot tip_plates new
+cmd tip off
+assert exceptions? == 0
+assert nofail?
+quit

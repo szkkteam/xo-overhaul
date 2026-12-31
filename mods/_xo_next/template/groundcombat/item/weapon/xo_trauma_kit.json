@@ -1,0 +1,89 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-item/weapon/medikit.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_trauma_kit",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Field Trauma Kit",
+    "$t": "Name"
+   },
+   {
+    "$content": "Clamps, foam and a Secton gland extract in a pouch. It stops all bleeding and gives back up to 6 Hit Points and 6 points of Stun. It is light and takes half the time of a Medikit, but it is a poor way to heal serious wounds. It can be used again and again.",
+    "$t": "Description"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/xo_trauma_kit.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/weapon/xo_trauma_kit.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   },
+   {
+    "$content": [
+     {
+      "SoundFX": "GC-::-sfx/heal/heal_bandage.ogg",
+      "Name": "Heal",
+      "AbsoluteCostTimeUnits": 12,
+      "PercentageCostTimeUnits": 0.0,
+      "ImportanceScale": 1.0,
+      "Crosshair": "GC-::-ui/crosshairs/crosshair_heal",
+      "Accuracy": 100,
+      "Tooltip": false,
+      "$t": "104"
+     }
+    ],
+    "$t": "GCAbilityDefinitions"
+   },
+   {
+    "$content": [
+     2.0,
+     1.0,
+     1.0
+    ],
+    "$t": "Size"
+   },
+   {
+    "_min": 0.0,
+    "_val": 8.0,
+    "_max": 8.0,
+    "$t": "Weight"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

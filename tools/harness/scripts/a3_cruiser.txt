@@ -1,0 +1,31 @@
+# A3: does the Cruiser crash site start with its whole crew, everybody on a tile of his own, and does one full turn pass?
+# Mod: _xo_next alone. Lines with crew?, placed?, crewpick need docs/live-tests.md, "Commands wanted", block A3-A8.
+# crew? lines: python tools/xo_crews.py expect _xo_next <regex>  (Soldier difficulty, the harness default)
+# needs: strategy
+cmd hire soldier 8
+cmd crewpick psyon
+must mission crash_site/crash_site.cruiser 400
+assert tactical?
+assert count? soldier == 16
+# a crash kills each alien with a chance of 25% (vanilla, UFOCrashSystem.KillAlienOnCrashLanding; not Mentarchs and Eternals): total? is the crew, count? the living
+assert total? alien >= 24
+assert total? alien <= 29
+assert count? alien >= 10
+assert crew? alien "andron.sniper=1,brute.general=1,drone.cyberdrone=2,drone.gundrone=2,mentarch.mentarch_heavy=1,psyon.alpha=2,psyon.elite=11,psyon.leader=2,psyon.noncom=1,secton.elite=4,secton.noncom=2" "andron.sniper=1,brute.elite=1,brute.general=1,drone.gundrone=2,mantid.elite=6,mantid.noncom=3,mentarch.mentarch_heavy=1,sebillian.alpha=2,sebillian.elite=5,sebillian.leader=2" "andron.sniper=1,brute.general=1,drone.gundrone=2,mentarch.mentarch_heavy=1,servitor.servitor_heavy=4,wraith.alpha=2,wraith.elite=11,wraith.noncom=2,wraith.officer=1"
+assert placed? soldier
+assert placed? alien
+cmd units alien
+cmd focus soldier:0
+wait 1
+assert visible? soldier:0
+shot start
+# one full turn; nobody of ours can react, so the crew acts freely
+cmd tu soldier:* 0
+endturn 1 400
+assert turn? >= 2
+assert count? soldier >= 1
+assert crew? alien "andron.sniper=1,brute.general=1,drone.cyberdrone=2,drone.gundrone=2,mentarch.mentarch_heavy=1,psyon.alpha=2,psyon.elite=11,psyon.leader=2,psyon.noncom=1,secton.elite=4,secton.noncom=2" "andron.sniper=1,brute.elite=1,brute.general=1,drone.gundrone=2,mantid.elite=6,mantid.noncom=3,mentarch.mentarch_heavy=1,sebillian.alpha=2,sebillian.elite=5,sebillian.leader=2" "andron.sniper=1,brute.general=1,drone.gundrone=2,mentarch.mentarch_heavy=1,servitor.servitor_heavy=4,wraith.alpha=2,wraith.elite=11,wraith.noncom=2,wraith.officer=1"
+assert placed? alien
+shot turn_2
+assert nofail?
+quit

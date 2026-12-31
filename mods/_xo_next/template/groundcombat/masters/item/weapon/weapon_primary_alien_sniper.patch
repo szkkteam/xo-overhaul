@@ -1,0 +1,88 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/masters/item/weapon/weapon_primary_alien_sniper.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/Shots",
+   "value": 1
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/Accuracy",
+   "value": 120
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/PercentageCostTimeUnits",
+   "value": 56.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/1/Shots",
+   "value": 1
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/1/Accuracy",
+   "value": 185
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/1/PercentageCostTimeUnits",
+   "value": 70.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<GCAbilityDefinitions>/$content",
+   "value": [
+    {
+     "FireMode": "normal",
+     "Trajectory": "Straight",
+     "NoMoveAccuracyBonus": {
+      "Value": null,
+      "IsSet": false
+     },
+     "Ik": true,
+     "ConsumesAmmo": true,
+     "Shots": 1,
+     "ShotsDelay": 0.1,
+     "Name": "Normal Shot",
+     "AbsoluteCostTimeUnits": 34,
+     "PercentageCostTimeUnits": 0.0,
+     "ImportanceScale": 1.0,
+     "Crosshair": "GC-::-ui/crosshairs/crosshair_normal",
+     "Accuracy": 120,
+     "Tooltip": {
+      "Value": null,
+      "IsSet": false
+     },
+     "$t": "114"
+    },
+    {
+     "FireMode": "aimed",
+     "Trajectory": "Straight",
+     "NoMoveAccuracyBonus": {
+      "Value": null,
+      "IsSet": false
+     },
+     "Ik": true,
+     "ConsumesAmmo": true,
+     "Shots": 1,
+     "ShotsDelay": 0.1,
+     "Name": "Aimed Shot",
+     "AbsoluteCostTimeUnits": 42,
+     "PercentageCostTimeUnits": 0.0,
+     "ImportanceScale": 1.0,
+     "Crosshair": "GC-::-ui/crosshairs/crosshair_aimed",
+     "Accuracy": 185,
+     "Tooltip": {
+      "Value": null,
+      "IsSet": false
+     },
+     "$t": "114"
+    }
+   ]
+  }
+ ]
+}

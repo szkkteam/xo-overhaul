@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_droid_mk3",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Combat Droid MK3",
+    "$t": "Name"
+   },
+   {
+    "$content": "The third droid thinks faster than its crew can talk, and that frightened the committee until it saved two of them on the range. It is tougher than the MK2, carries a fusion machinegun and fires two bursts every turn. Older droids can get that gun too, or a Rail machinegun once we have Rail weapons.\n\nUnlocks: Combat Droid MK3, Droid Fusion Machinegun and Droid Rail Machinegun",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_droid_mk3.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_droid_mk3.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 293.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_xenonaut_vehicles.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

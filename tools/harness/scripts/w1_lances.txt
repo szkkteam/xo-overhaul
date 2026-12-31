@@ -1,0 +1,173 @@
+# W1: Focus Lance, Laser Lance and Advanced Laser Lance are fired by a Corsair in a real air fight and hurt a Destroyer
+# Proves: the three can be mounted from the stores on the hangar page, fire, hit, and take health or plating; the Focus Lance takes 100 and more.
+# Does not prove: research and construction (a7_1_projects), a fight by the computer (auto), balance. Control (a plane whose weapon cannot hurt a UFO): in W2.
+# How to read a failure: a `need` line failing (mount, launch, pick, engage, Deploy) = the scene did not come about, a fault of the script.
+#   `aw.fired? ... > 0` failing = the weapon never fired: range and arc are small, so first look whether the plane ever came near (tally line, picture).
+#   fired, but `aw.hits?` or `aw.harm?` failing = its rounds do nothing: a fault of the mod (damage, collision matrix, projectile).
+# The tally counts in the game's own firing and damage code, per weapon; the plane carries only the weapon named, so no other gun can take its place.
+# Our plane is repaired at half health (air.keep): the test is what ITS weapon does, not whether it survives. Nothing is said about balance.
+# needs: strategy
+cmd cash 50000000
+cmd nogameover
+cmd clock stop
+must cmd hangar 1
+cmd give alloys 900
+cmd give alenium 900
+must cmd project.force research/xo_air_corsair
+wait 1
+must cmd air.construct xo_air_corsair
+wait 1
+cmd air.finish
+wait 1
+must assert air.state? Corsair Grounded
+must cmd give aircraft_equipment/xo_air_focus 2
+must cmd give aircraft_equipment/weapon_lance_1 2
+must cmd give aircraft_equipment/weapon_lance_2 2
+wait 1
+wait strategy 30
+must save airbase
+
+section focus
+cmd air.over alien
+wait 5
+wait strategy 30
+need load airbase
+wait 2
+wait strategy 30
+cmd clock stop
+need cmd air.hangar Corsair
+wait 3
+need cmd aw.mount xo_air_focus 2
+shot focus_mounted new
+cmd air.map
+wait 1
+need cmd air.ready
+need cmd air.ufo 1 destroyer^psyon
+wait 1
+wait strategy 30
+need cmd air.launch
+need until 15 air.ui? AirLaunchControl
+wait 1
+need cmd air.pick 1 Corsair
+need cmd air.go
+wait 1
+wait strategy 30
+cmd aw.forget
+need cmd air.engage
+need until 60 air.phase? Deploy
+wait 1
+cmd air.begin 1
+cmd air.attack
+cmd air.keep 1
+cmd air.speed 3
+need until 90 aw.fired? "ours/Focus Lance" > 0
+need until 60 aw.hits? "ours/Focus Lance" > 0
+assert aw.harm? "ours/Focus Lance" >= 100
+assert aw.fired? "ours/Focus Lance" <= 4
+shot focus_hit new
+cmd air.speed 1
+cmd aw.tally
+cmd air.report
+cmd air.over alien
+need until 45 air.ui? AirMissionResult
+wait 1
+cmd air.done
+wait 2
+wait strategy 30
+
+section laser1
+cmd air.over alien
+wait 5
+wait strategy 30
+need load airbase
+wait 2
+wait strategy 30
+cmd clock stop
+need cmd air.hangar Corsair
+wait 3
+need cmd aw.mount weapon_lance_1 2
+shot laser1_mounted new
+cmd air.map
+wait 1
+need cmd air.ready
+need cmd air.ufo 1 destroyer^psyon
+wait 1
+wait strategy 30
+need cmd air.launch
+need until 15 air.ui? AirLaunchControl
+wait 1
+need cmd air.pick 1 Corsair
+need cmd air.go
+wait 1
+wait strategy 30
+cmd aw.forget
+need cmd air.engage
+need until 60 air.phase? Deploy
+wait 1
+cmd air.begin 1
+cmd air.attack
+cmd air.keep 1
+cmd air.speed 3
+need until 90 aw.fired? "ours/Laser Lance" > 0
+need until 60 aw.harm? "ours/Laser Lance" > 0
+shot laser1_hit new
+cmd air.speed 1
+cmd aw.tally
+cmd air.report
+cmd air.over alien
+need until 45 air.ui? AirMissionResult
+wait 1
+cmd air.done
+wait 2
+wait strategy 30
+
+section laser2
+cmd air.over alien
+wait 5
+wait strategy 30
+need load airbase
+wait 2
+wait strategy 30
+cmd clock stop
+need cmd air.hangar Corsair
+wait 3
+need cmd aw.mount weapon_lance_2 2
+shot laser2_mounted new
+cmd air.map
+wait 1
+need cmd air.ready
+need cmd air.ufo 1 destroyer^psyon
+wait 1
+wait strategy 30
+need cmd air.launch
+need until 15 air.ui? AirLaunchControl
+wait 1
+need cmd air.pick 1 Corsair
+need cmd air.go
+wait 1
+wait strategy 30
+cmd aw.forget
+need cmd air.engage
+need until 60 air.phase? Deploy
+wait 1
+cmd air.begin 1
+cmd air.attack
+cmd air.keep 1
+cmd air.speed 3
+need until 90 aw.fired? "ours/Advanced Laser Lance" > 0
+need until 60 aw.harm? "ours/Advanced Laser Lance" > 0
+shot laser2_hit new
+cmd air.speed 1
+cmd aw.tally
+cmd air.report
+cmd air.over alien
+need until 45 air.ui? AirMissionResult
+wait 1
+cmd air.done
+wait 2
+wait strategy 30
+
+section end
+assert exceptions? == 0
+assert nofail?
+quit

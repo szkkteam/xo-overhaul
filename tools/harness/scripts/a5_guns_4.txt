@@ -1,0 +1,172 @@
+# A5, part 4 of 4: the two dark guns, plus three rules measured: flat burst cost, bullets of a long burst, suppression per bullet.
+# Mod: _xo_slice5 alone. One mission, 11 shots: about 4 to 5 minutes at a guess, --timeout 400.
+# `must` = the whole script needs it, stop there. `need` = only this part needs it, go on with the next `section`.
+# Everything happens in our first turn: time units are refilled, aliens have none, so nobody shoots back.
+# needs: strategy
+must mission terror/terror.tier0
+must cmd nowin on
+must cmd reveal
+must cmd name man soldier:0
+must cmd name man2 soldier:1
+# a straight free line: shooter at one end, target 6 tiles away at the other, those who wait beside the shooter
+must cmd lane spot man 6
+must cmd put man mark:spot.from
+must cmd put man2 mark:spot.side
+must cmd tu alien:* 0
+cmd info man
+cmd info man2
+
+# ---- the two dark guns: aliens on our side hold them, soldiers cannot
+must cmd put man mark:spot.side2
+section alien_dark_rifle
+need cmd spawn ^psyon.default.elite.xo_dark_rifle$ soldier mark:spot.from as dark
+# else the first shot only turns him: a new alien comes into sight and the game drops the shot
+cmd face dark mark:spot.to
+assert side? dark soldier
+must cmd spawn ^sebillian.default.leader.default$ alien mark:spot.to as t
+cmd tu t 0
+cmd tu dark max
+assert hand? dark alien_dark_rifle
+assert model? dark alien_xo_dark_rifle
+assert ammo? dark == 20
+fire dark t "Snap Shot"
+assert fired?
+assert ammoused? == 1
+assert ammo? dark == 19
+assert bullets? == 1
+cmd closeup dark
+wait 1
+assert visible? dark
+shot alien_dark_rifle
+cmd closeup off
+cmd kill t
+cmd kill dark
+wait 1
+section alien_dark_lmg
+need cmd spawn ^psyon.default.elite.xo_dark_lmg$ soldier mark:spot.from as dark
+cmd face dark mark:spot.to
+assert side? dark soldier
+must cmd spawn ^sebillian.default.leader.default$ alien mark:spot.to as t
+cmd tu t 0
+cmd tu dark max
+assert hand? dark alien_dark_lmg
+assert model? dark alien_xo_dark_lmg
+assert ammo? dark == 20
+fire dark t "Short Burst"
+assert fired?
+assert ammoused? == 3
+assert ammo? dark == 17
+assert bullets? == 3
+cmd closeup dark
+wait 1
+assert visible? dark
+shot alien_dark_lmg
+cmd closeup off
+cmd kill t
+cmd kill dark
+wait 1
+# ---- measured 1 and 2: the long burst of xo_division_heavy_mk1 costs 39 time units for everybody (flat, no share of his maximum) and fires 15 bullets
+# the first burst only makes him face the target: a turn costs time units of its own
+section burst_first_man
+need cmd put man mark:spot.from
+cmd face man mark:spot.to
+need cmd arm man xo_division_heavy_mk1 clip=xo_division_heavy_mk1_clip
+must cmd spawn ^sebillian.default.leader.default$ alien mark:spot.to as t
+cmd tu t 0
+cmd tu man max
+fire man t "Short Burst"
+assert fired?
+cmd kill t
+must cmd spawn ^sebillian.default.leader.default$ alien mark:spot.to as t
+cmd tu t 0
+cmd tu man max
+cmd info man
+fire man t "Long Burst"
+assert fired?
+assert firecost? == 39
+assert ammoused? == 15
+assert bullets? == 15
+cmd kill t
+section burst_second_man
+must cmd put man mark:spot.side2
+must cmd put man2 mark:spot.from
+cmd face man2 mark:spot.to
+need cmd arm man2 xo_division_heavy_mk1 clip=xo_division_heavy_mk1_clip
+must cmd spawn ^sebillian.default.leader.default$ alien mark:spot.to as t
+cmd tu t 0
+cmd tu man2 max
+fire man2 t "Short Burst"
+assert fired?
+cmd kill t
+must cmd spawn ^sebillian.default.leader.default$ alien mark:spot.to as t
+cmd tu t 0
+cmd tu man2 max
+cmd info man2
+fire man2 t "Long Burst"
+assert fired?
+assert firecost? == 39
+assert ammoused? == 15
+assert bullets? == 15
+# too few time units: the order is refused and costs nothing
+cmd kill t
+section refused
+need cmd arm man2 xo_division_heavy_mk1 clip=xo_division_heavy_mk1_clip
+must cmd spawn ^sebillian.default.leader.default$ alien mark:spot.to as t
+cmd tu t 0
+cmd tu man2 38
+cmd tryfire man2 t "Long Burst"
+assert !fired?
+assert tu? man2 == 38
+assert ammo? man2 == 75
+# ---- measured 3: suppression. Our tables count 15 per bullet, hit or near miss: 75 for the 5 bullets of a short burst.
+# Game code: a hit gives 15 x 0.5 to 1.5 at random, a near miss 15 x (1 - side distance / 3 tiles). So about 71 each time, never as little as 15 (one bullet).
+# The log line of each fire step has the exact number: compare the mean of the four with the table.
+cmd kill t
+section suppression_1
+need cmd arm man2 xo_division_heavy_mk1 clip=xo_division_heavy_mk1_clip
+must cmd spawn ^sebillian.default.leader.default$ alien mark:spot.to as t
+cmd tu t 0
+cmd tu man2 max
+assert suppression? t == 0
+fire man2 t "Short Burst"
+assert fired?
+assert suppressed? >= 45
+assert suppressed? <= 100
+cmd kill t
+section suppression_2
+need cmd arm man2 xo_division_heavy_mk1 clip=xo_division_heavy_mk1_clip
+must cmd spawn ^sebillian.default.leader.default$ alien mark:spot.to as t
+cmd tu t 0
+cmd tu man2 max
+assert suppression? t == 0
+fire man2 t "Short Burst"
+assert fired?
+assert suppressed? >= 45
+assert suppressed? <= 100
+cmd kill t
+section suppression_3
+need cmd arm man2 xo_division_heavy_mk1 clip=xo_division_heavy_mk1_clip
+must cmd spawn ^sebillian.default.leader.default$ alien mark:spot.to as t
+cmd tu t 0
+cmd tu man2 max
+assert suppression? t == 0
+fire man2 t "Short Burst"
+assert fired?
+assert suppressed? >= 45
+assert suppressed? <= 100
+cmd kill t
+section suppression_4
+need cmd arm man2 xo_division_heavy_mk1 clip=xo_division_heavy_mk1_clip
+must cmd spawn ^sebillian.default.leader.default$ alien mark:spot.to as t
+cmd tu t 0
+cmd tu man2 max
+assert suppression? t == 0
+fire man2 t "Short Burst"
+assert fired?
+assert suppressed? >= 45
+assert suppressed? <= 100
+cmd kill t
+section end
+assert exceptions? == 0
+assert nofail?
+quit

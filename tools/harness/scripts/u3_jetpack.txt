@@ -1,0 +1,176 @@
+# Jetpack and all-round helmet in a mission: up to a roof one floor high, the price, down again, after save and load; seeing what stands beside and behind.
+# flyer = Sentinel with Jetpack and Sentinel Helmet, light = Jackal with the Jetpack made by us, both dressed on the armoury page; plain = Jackal without modules, the control: no way up there, blind outside his front.
+# Price of a flight: lift off 1, across 4, 4 for each floor, landing 0: 9 time units for one floor (he looks there first, else the turn costs too).
+# Proven: he lands on the roof and stands there unhurt, also after loading; the same tile is closed to a man without the module, also to the flyer himself when the suit is taken off him.
+# Not proven: two floors in one flight (the terror town has no such roof beside open ground: 717 roof tiles one floor up, none two floors up, 2026-12-24); that one floor down is a flight (anybody may jump down one floor, vanilla rule), how it looks (pictures u3_*), aliens shooting at him in the air.
+# Script fault: a red `need` or `must` line (no such roof on this map, no lane). Mod fault: a red `assert`.
+# The start loadouts Assault and Shield come with Heavy Armour, which goes over to the new suit: suit.tick clicks a box only when it is not so already (the run of 2026-12-24 unticked it by mistake).
+# Mod: _xo_slice10q or later. --dll tools/harness/next11/XoAutoTest.dll. About 6 minutes.
+# needs: strategy
+policy dialogs cancel
+wait 3
+wait strategy
+cmd clock stop
+must cmd seat *
+# the first seat carries a shield: he gets no part here
+must cmd man bearer next
+must cmd man flyer next
+must cmd man light next
+must cmd man plain next
+must cmd give xo_sentinel 2
+must cmd give xo_jackal 4
+must cmd give exosuit^jetpack 2
+must cmd give combat^jetpack 2
+must cmd give exosuit_sentinel_helmet 2
+wait 0.5
+cmd screen GeoscapeMain
+wait 1
+must cmd soldier flyer
+wait 2
+must cmd suit.empty flyer
+must cmd suit.pick flyer xo_sentinel(\.|$)
+wait 1
+must cmd suit.tick flyer extra_armour off
+wait 1
+must cmd suit.tick flyer jetpack on
+wait 1
+must assert suit.box? flyer jetpack on
+must cmd suit.tick flyer sentinel_helmet on
+wait 1
+must assert suit.box? flyer sentinel_helmet on
+assert suit.box? flyer jetpack on
+shot u3_page new
+cmd screen GeoscapeMain
+wait 1
+must cmd soldier light
+wait 2
+must cmd suit.empty light
+must cmd suit.pick light xo_jackal(\.|$)
+wait 1
+must cmd suit.tick light extra_armour off
+wait 1
+must cmd suit.tick light jetpack on
+wait 1
+must assert suit.box? light jetpack on
+cmd screen GeoscapeMain
+wait 1
+must cmd soldier plain
+wait 2
+must cmd suit.empty plain
+must cmd suit.pick plain xo_jackal(\.|$)
+wait 1
+must cmd suit.tick plain extra_armour off
+wait 1
+cmd screen GeoscapeMain
+wait 1
+cmd daylight day
+must mission terror/terror.tier0
+must cmd nowin on
+must cmd men
+cmd reveal
+cmd kill alien:*
+cmd calm soldier:*
+assert suit.module? flyer exosuit.jetpack
+assert suit.module? flyer sentinel_helmet
+assert suit.module? light combat.jetpack
+must cmd lane open plain 6
+must cmd put plain mark:open.from
+
+# ---- one floor
+section one_floor
+need cmd suit.roof r1 plain flyer 1
+need cmd put plain mark:r1.from
+assert !path? plain mark:r1.to
+need cmd put plain mark:open.from
+need cmd put flyer mark:r1.from
+cmd face flyer mark:r1.to
+cmd tu flyer max
+cmd suit.note flyer
+assert suit.way? flyer mark:r1.to fly
+assert pathcost? flyer mark:r1.to == 9
+move flyer mark:r1.to
+assert arrived?
+assert movecost? == 9
+assert at? flyer mark:r1.to
+assert onboard? flyer
+assert suit.was? flyer hp + 0
+cmd focus flyer
+wait 1
+shot u3_roof new
+# the other suit with our own module: the same flight, the same price
+need cmd put flyer mark:open.to
+need cmd put light mark:r1.from
+cmd face light mark:r1.to
+cmd tu light max
+assert suit.way? light mark:r1.to fly
+move light mark:r1.to
+assert arrived?
+assert movecost? == 9
+need cmd put light mark:open.side
+need cmd put flyer mark:r1.to
+
+# ---- loaded while he stands on the roof: still there, still able to go down and up
+section load
+save u3_roof
+must load u3_roof
+wait gc 60
+must cmd nowin on
+assert at? flyer mark:r1.to
+assert suit.module? flyer exosuit.jetpack
+cmd tu flyer max
+move flyer mark:r1.from
+assert arrived?
+assert at? flyer mark:r1.from
+assert suit.was? flyer hp + 0
+cmd face flyer mark:r1.to
+cmd tu flyer max
+move flyer mark:r1.to
+assert arrived?
+assert movecost? == 9
+need cmd put flyer mark:open.to
+
+# ---- the helmet: same tile, same alien, five tiles away
+section helmet
+need cmd lane see plain 5
+need cmd put plain far:mark:see.from:12
+need cmd put flyer far:mark:see.from:14
+need cmd spawn ^sebillian.default.leader.default$ alien mark:see.to as target
+cmd tu target 0
+cmd freeze target
+need cmd put plain mark:see.from
+cmd face plain target
+need assert xo_sees? plain target
+cmd face plain mark:see.side
+wait 0.5
+assert !xo_sees? plain target
+need cmd put plain far:mark:see.from:12
+need cmd put flyer mark:see.from
+cmd face flyer mark:see.side
+wait 0.5
+assert xo_sees? flyer target
+# all four directions: one of them has the alien exactly behind him
+cmd face flyer mark:see.from+1,0
+wait 0.3
+assert xo_sees? flyer target
+cmd face flyer mark:see.from+-1,0
+wait 0.3
+assert xo_sees? flyer target
+cmd face flyer mark:see.from+0,1
+wait 0.3
+assert xo_sees? flyer target
+cmd face flyer mark:see.from+0,-1
+wait 0.3
+assert xo_sees? flyer target
+
+# ---- without the suit: no flight, no view behind, 10 accuracy less
+section taken_off
+cmd suit.note flyer
+need cmd wear flyer xo_jackal
+wait 1
+assert suit.was? flyer accuracy + 10
+assert suit.was? flyer angle + 135
+cmd face flyer mark:see.side
+wait 0.5
+assert !xo_sees? flyer target
+need cmd put flyer mark:r1.from
+assert !path? flyer mark:r1.to

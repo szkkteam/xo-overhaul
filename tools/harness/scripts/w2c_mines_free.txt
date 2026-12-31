@@ -1,0 +1,72 @@
+# W2c: mines while our plane flies to a point and has no target, two Fighters come near
+# ONLY AFTER THE REPAIR of xo_air_mines.json (ACAttackMode TargetEnemy -> TargetOrClosestEnemy). Up to _xo_slice10x it must fail at aw.fired?: without a target the mines never drop,
+#   although the workshop text says they wait behind us for whoever follows. aw.closest? holding first shows that an enemy was near enough.
+# needs: strategy
+cmd cash 50000000
+cmd nogameover
+cmd clock stop
+must cmd hangar 1
+cmd give alloys 900
+cmd give alenium 900
+must cmd project.force research/xo_air_lancer
+wait 1
+must cmd air.construct xo_air_lancer
+wait 1
+cmd air.finish
+wait 1
+must assert air.state? Lancer Grounded
+must assert air.ready? >= 2
+must cmd give aircraft_equipment/xo_air_salvo 3
+must cmd give aircraft_equipment/xo_air_mines 5
+wait 1
+wait strategy 30
+must save airbase
+
+section mines_free
+cmd air.over alien
+wait 5
+wait strategy 30
+need load airbase
+wait 2
+wait strategy 30
+cmd clock stop
+need cmd air.hangar Lancer
+wait 3
+need cmd aw.mount xo_air_mines 5
+cmd air.map
+wait 1
+need cmd air.ready
+need cmd air.ufo 2 fighter^psyon
+wait 1
+wait strategy 30
+need cmd air.launch
+need until 15 air.ui? AirLaunchControl
+wait 1
+need cmd air.pick 1 Lancer
+need cmd air.go
+wait 1
+wait strategy 30
+cmd aw.forget
+need cmd air.engage
+need until 60 air.phase? Deploy
+wait 1
+need cmd aw.tough 1 5000
+cmd air.begin 1
+cmd air.straight 1
+cmd air.speed 3
+need until 60 aw.closest? <= 2
+need until 15 aw.fired? "ours/Aerial Mines" > 0
+shot mines_free new
+cmd aw.tally
+cmd air.report
+cmd air.over alien
+need until 45 air.ui? AirMissionResult
+wait 1
+cmd air.done
+wait 2
+wait strategy 30
+
+section end
+assert exceptions? == 0
+assert nofail?
+quit

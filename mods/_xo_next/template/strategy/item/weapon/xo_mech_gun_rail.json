@@ -1,0 +1,35 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/items/weapon_primary.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_mech_gun_rail",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Rail Mech Gun",
+    "$t": "Name"
+   },
+   {
+    "$content": "ST-::-item/ammo/xo_mech_cell_rail.json",
+    "$valuetypekey": "ar_Template",
+    "$t": "DefaultAmmo"
+   },
+   {
+    "$content": "ExcludeFromBaseStoresSell,ShowAmmoInArmory,Transferable",
+    "$t": "SItemMeta"
+   },
+   {
+    "$content": 12.0,
+    "$t": "SortOrder"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

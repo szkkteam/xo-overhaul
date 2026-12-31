@@ -1,0 +1,497 @@
+# Hunter, Scimitar and Siege in a mission, from the workshop: the Hunter gets its Composite Plates on the armoury page and wears them in the battle (25 instead of 15). Arrival with gun, rounds and armour, a walk,
+# both fire modes at an alien that is hurt. The Scimitar gets a Gauss Cannon and, as second gun, a Gauss Autorifle by drag on its armoury page, sitting in the dropship, both with magazines; in the battle the second gun, the
+# cannon, the second gun again, each by a click on its picture, at seven tiles and at an alien on the next tile in front, beside and behind. Smoke launcher (put on in the battle) through its button: no smoke before, smoke after. The Siege shoots at an alien behind
+# a wall: the wall is whole before and broken after. Four shots of an alien lance cost each armour and health. The Siege is destroyed: wreck, home without it, rebuilt for $250,000 and with the Field Workshop for $125,000.
+# The other two come home hurt and are repaired on landing.
+# Not proven: looks (pictures tank_*), crushing, that the wall is broken in one shot (up to 4 are fired). The other turrets: v4_turrets.
+# Mod: _xo_slice10q or later. --dll tools/harness/next11/XoAutoTest.dll. About 13 minutes.
+# Script fault, not the mod: a line of `must`/`need`, "no straight free line", "no closed door", "no other floor", "the weapon panels do not show", "no row of".
+# Mod fault: an assert behind a `fire`, a drag or a choice that went through.
+# needs: strategy
+cmd nogameover
+cmd xo_module tactics off
+cmd cash 5000000
+cmd hire engineer 5
+cmd project.force research/xo_tank_hunter
+cmd project.force engineering/xo_tank_hunter
+cmd project.force research/xo_tank_scimitar
+cmd project.force engineering/xo_tank_scimitar
+cmd project.force research/xo_tank_siege
+cmd project.force engineering/xo_tank_siege
+cmd give item/weapon/vehicle_cannon_gauss(\.|$) 1
+cmd give item/ammo/vehicle_cannon_gauss(\.|$) 3
+cmd give item/weapon/vehicle_smg_gauss(\.|$) 1
+cmd give item/ammo/vehicle_smg_gauss(\.|$) 3
+cmd give xo_hunter_composite 1
+# a second Siege wreck, so that both prices can be paid
+cmd give wreckage_xo_tank_siege 1
+wait 2
+must assert own? xo_tank_hunter == 1
+must assert own? xo_tank_scimitar == 1
+must assert own? xo_tank_siege == 1
+section page
+need cmd soldier ^Hunter-
+wait 2.5
+need cmd page.plate ^xo_hunter_composite$
+wait 1
+assert page.shows? plate "^Hunter Composite Plates"
+cmd screen GeoscapeMain
+wait 1
+section fly
+cmd unseat 5
+wait 0.5
+must cmd seat ^Hunter-
+must cmd seat ^Scimitar-
+must cmd seat ^Siege-
+wait 0.5
+need cmd soldier ^Scimitar-
+wait 2.5
+need cmd page.gun ^vehicle_cannon_gauss$ primary
+wait 1
+need cmd page.gun ^vehicle_smg_gauss$ secondary
+wait 1
+assert page.shows? primary ^vehicle_cannon_gauss$
+assert page.shows? secondary ^vehicle_smg_gauss$
+assert mag? ^Scimitar- primary == 1
+assert mag? ^Scimitar- secondary == 1
+shot page_scimitar new
+section mission
+cmd screen GeoscapeMain
+wait 1
+cmd daylight day
+must mission terror/terror.tier0 400
+must cmd nowin on
+must cmd name hunter ^Hunter-
+must cmd name scimitar ^Scimitar-
+must cmd name siege ^Siege-
+section arrival
+assert placed? soldier
+assert hp? hunter == 120
+assert armour? hunter == 25
+assert hand? hunter /vehicle_rocket_standard\.json$
+assert ammo? hunter == 6
+assert hp? scimitar == 170
+assert armour? scimitar == 25
+assert hand? scimitar /vehicle_cannon_gauss\.json$
+assert ammo? scimitar == 20
+assert hp? siege == 300
+assert armour? siege == 45
+assert hand? siege /vehicle_cannon_ballistic\.json$
+assert ammo? siege == 20
+assert wears? hunter xo_hunter_composite
+# from here on nobody but the units of the script acts
+cmd kill alien:*
+cmd kill local:*
+wait 4
+
+# ---- hunter: walk, both modes
+section hunter
+need cmd wayspot way_hunter hunter hunter 2 5
+need cmd put hunter mark:way_hunter.from
+wait 0.5
+cmd tu hunter max
+move hunter mark:way_hunter.to
+assert arrived?
+assert movecost? > 0
+assert moved? >= 1
+need cmd lane l_hunter hunter 7
+need cmd put hunter mark:l_hunter.from
+need cmd spawn sebillian/default/soldier/default alien mark:l_hunter.to as t_hunter loadout=^sebillian.default.soldier.default$
+wait 1
+cmd hp t_hunter 3000
+cmd tu t_hunter 0
+cmd face hunter t_hunter
+wait 0.5
+cmd tu hunter max
+fire hunter t_hunter "Normal Shot"
+assert fired?
+assert ammoused? == 1
+cmd tu hunter max
+fire hunter t_hunter "Salvo Fire"
+assert fired?
+assert ammoused? == 3
+# a single shell may miss: three more, then he must be hurt
+cmd tu hunter max
+fire hunter t_hunter "Normal Shot"
+cmd tu hunter max
+fire hunter t_hunter "Normal Shot"
+assert hp? t_hunter < 3000
+cmd focus hunter
+wait 1
+assert visible? hunter
+shot tank_hunter new
+cmd kill t_hunter
+wait 3
+
+# ---- scimitar: walk, both modes
+section scimitar
+need cmd wayspot way_scimitar scimitar scimitar 2 5
+need cmd put scimitar mark:way_scimitar.from
+wait 0.5
+cmd tu scimitar max
+move scimitar mark:way_scimitar.to
+assert arrived?
+assert movecost? > 0
+assert moved? >= 1
+need cmd lane l_scimitar scimitar 7
+need cmd put scimitar mark:l_scimitar.from
+need cmd spawn sebillian/default/soldier/default alien mark:l_scimitar.to as t_scimitar loadout=^sebillian.default.soldier.default$
+wait 1
+cmd hp t_scimitar 3000
+cmd tu t_scimitar 0
+cmd face scimitar t_scimitar
+wait 0.5
+cmd tu scimitar max
+fire scimitar t_scimitar "Normal Shot"
+assert fired?
+assert ammoused? == 1
+cmd tu scimitar max
+fire scimitar t_scimitar "Aimed Shot"
+assert fired?
+assert ammoused? == 1
+# a single shell may miss: three more, then he must be hurt
+cmd tu scimitar max
+fire scimitar t_scimitar "Normal Shot"
+cmd tu scimitar max
+fire scimitar t_scimitar "Normal Shot"
+cmd tu scimitar max
+fire scimitar t_scimitar "Normal Shot"
+assert hp? t_scimitar < 3000
+cmd focus scimitar
+wait 1
+assert visible? scimitar
+shot tank_scimitar new
+# the second gun from the armoury, then the cannon, then the second gun again
+section second_gun
+cmd select scimitar
+wait 0.5
+cmd tu scimitar max
+need cmd hudgun scimitar secondary "Short Burst"
+fire scimitar t_scimitar "Short Burst"
+assert fired?
+assert ammoused? == 4
+wait 1
+cmd tu scimitar max
+need cmd pickgun scimitar primary
+need until 10 hand? scimitar /vehicle_cannon_gauss\.json$
+need cmd hudgun scimitar primary "Normal Shot"
+fire scimitar t_scimitar "Normal Shot"
+assert fired?
+assert ammoused? == 1
+wait 1
+cmd tu scimitar max
+need cmd hudgun scimitar secondary "Long Burst"
+fire scimitar t_scimitar "Long Burst"
+assert fired?
+assert ammoused? == 8
+wait 1
+cmd tu scimitar max
+need cmd pickgun scimitar primary
+need until 10 hand? scimitar /vehicle_cannon_gauss\.json$
+cmd kill t_scimitar
+wait 3
+
+# ---- siege: walk, both modes
+section siege
+need cmd wayspot way_siege siege siege 2 5
+need cmd put siege mark:way_siege.from
+wait 0.5
+cmd tu siege max
+move siege mark:way_siege.to
+assert arrived?
+assert movecost? > 0
+assert moved? >= 1
+need cmd lane l_siege siege 7
+need cmd put siege mark:l_siege.from
+need cmd spawn sebillian/default/soldier/default alien mark:l_siege.to as t_siege loadout=^sebillian.default.soldier.default$
+wait 1
+cmd hp t_siege 3000
+cmd tu t_siege 0
+cmd face siege t_siege
+wait 0.5
+cmd tu siege max
+fire siege t_siege "Normal Shot"
+assert fired?
+assert ammoused? == 1
+cmd tu siege max
+fire siege t_siege "Aimed Shot"
+assert fired?
+assert ammoused? == 1
+# a single shell may miss: three more, then he must be hurt
+cmd tu siege max
+fire siege t_siege "Normal Shot"
+cmd tu siege max
+fire siege t_siege "Normal Shot"
+cmd tu siege max
+fire siege t_siege "Normal Shot"
+assert hp? t_siege < 3000
+cmd focus siege
+wait 1
+assert visible? siege
+shot tank_siege new
+cmd kill t_siege
+wait 3
+
+# ---- the cannon and a wall
+section wall
+need cmd wallline wall siege 5
+need cmd put siege mark:wall.from
+need cmd spawn sebillian/default/soldier/default alien mark:wall.to as behind loadout=^sebillian.default.soldier.default$
+wait 1
+cmd hp behind 3000
+cmd tu behind 0
+cmd face siege behind
+need cmd notewalls mark:wall.from 6
+wait 1
+need assert wallslost? == 0
+cmd tu siege max
+cmd tryfire siege behind "Aimed Shot"
+cmd tu siege max
+cmd tryfire siege behind "Aimed Shot"
+cmd tu siege max
+cmd tryfire siege behind "Aimed Shot"
+cmd tu siege max
+cmd tryfire siege behind "Aimed Shot"
+assert fired?
+assert wallslost? > 0
+# read in the log whether he was hurt behind it
+cmd hp? behind < 3000
+cmd focus mark:wall.to
+wait 1
+shot wall_broken new
+cmd kill behind
+wait 3
+
+section hit_scimitar
+need cmd lane hit_scimitar scimitar 3
+need cmd put scimitar mark:hit_scimitar.from
+need cmd spawn sebillian/default/soldier/default alien mark:hit_scimitar.to as g_scimitar loadout=^sebillian.default.soldier.xo_lance$
+wait 1
+cmd tu soldier:* 0
+cmd face g_scimitar scimitar
+cmd hp scimitar 3000
+need assert armour? scimitar == 25
+cmd tu g_scimitar max
+fire g_scimitar scimitar "Aimed Shot"
+assert fired?
+cmd tu g_scimitar max
+fire g_scimitar scimitar "Aimed Shot"
+cmd tu g_scimitar max
+fire g_scimitar scimitar "Aimed Shot"
+cmd tu g_scimitar max
+fire g_scimitar scimitar "Aimed Shot"
+assert armour? scimitar < 25
+assert hp? scimitar < 3000
+assert suppression? scimitar == 0
+
+# ---- an alien on the next tile, in front, beside and behind: both guns. He is seen first (vanilla: who turns for a shot and sees a NEW alien only turns)
+section next_tile
+cmd kill alien:*
+wait 3
+need cmd lane nb scimitar 5
+need cmd put scimitar mark:nb.from
+need cmd spawn sebillian/default/soldier/default alien free:scimitar as n loadout=^sebillian.default.soldier.default$
+wait 1
+cmd hp n 3000
+cmd tu n 0
+cmd face scimitar n
+wait 1
+cmd select scimitar
+wait 0.5
+section next_tile_front
+cmd hp scimitar 3000
+cmd tu scimitar max
+need cmd turnoff scimitar n 0
+wait 1
+need cmd hudgun scimitar secondary "Short Burst"
+fire scimitar n "Short Burst"
+assert fired?
+assert ammoused? == 4
+wait 1
+cmd tu scimitar max
+need cmd pickgun scimitar primary
+need until 10 hand? scimitar /vehicle_cannon_gauss\.json$
+need cmd turnoff scimitar n 0
+wait 0.5
+need cmd hudgun scimitar primary "Normal Shot"
+fire scimitar n "Normal Shot"
+assert fired?
+assert ammoused? == 1
+shot next_front new
+section next_tile_beside
+cmd hp scimitar 3000
+cmd tu scimitar max
+need cmd turnoff scimitar n 90
+wait 1
+need cmd hudgun scimitar secondary "Short Burst"
+fire scimitar n "Short Burst"
+assert fired?
+assert ammoused? == 4
+wait 1
+cmd tu scimitar max
+need cmd pickgun scimitar primary
+need until 10 hand? scimitar /vehicle_cannon_gauss\.json$
+need cmd turnoff scimitar n 90
+wait 0.5
+need cmd hudgun scimitar primary "Normal Shot"
+fire scimitar n "Normal Shot"
+assert fired?
+assert ammoused? == 1
+shot next_beside new
+section next_tile_behind
+cmd hp scimitar 3000
+cmd tu scimitar max
+need cmd turnoff scimitar n 180
+wait 1
+need cmd hudgun scimitar secondary "Short Burst"
+fire scimitar n "Short Burst"
+assert fired?
+assert ammoused? == 4
+wait 1
+cmd tu scimitar max
+need cmd pickgun scimitar primary
+need until 10 hand? scimitar /vehicle_cannon_gauss\.json$
+need cmd turnoff scimitar n 180
+wait 0.5
+need cmd hudgun scimitar primary "Normal Shot"
+fire scimitar n "Normal Shot"
+assert fired?
+assert ammoused? == 1
+shot next_behind new
+assert hp? n < 3000
+cmd kill n
+wait 3
+
+# ---- smoke launcher, by its button
+section smoke
+need cmd lane smoke scimitar 7
+need cmd put scimitar mark:smoke.from
+need cmd armside scimitar vehicle_smokelauncher clip=vehicle_smokelauncher
+cmd tu scimitar max
+cmd select scimitar
+cmd face scimitar mark:smoke.to
+wait 1
+need assert smoke? mark:smoke.to 5 == 0
+need cmd hudgun scimitar secondary "Normal Shot"
+wait 0.5
+shot smoke_button new
+assert ammo? scimitar == 4
+need cmd shootground scimitar mark:smoke.to
+wait 6
+assert ammo? scimitar == 3
+assert smoke? mark:smoke.to 6 >= 5
+cmd focus mark:smoke.to
+wait 1
+shot smoke new
+# and back to the cannon
+wait 1
+cmd tu scimitar max
+need cmd pickgun scimitar primary
+need until 10 hand? scimitar /vehicle_cannon_gauss\.json$
+
+
+section hit_hunter
+need cmd lane hit_hunter hunter 3
+need cmd put hunter mark:hit_hunter.from
+need cmd spawn sebillian/default/soldier/default alien mark:hit_hunter.to as g_hunter loadout=^sebillian.default.soldier.xo_lance$
+wait 1
+cmd tu soldier:* 0
+cmd face g_hunter hunter
+cmd hp hunter 3000
+need assert armour? hunter == 25
+cmd tu g_hunter max
+fire g_hunter hunter "Aimed Shot"
+assert fired?
+cmd tu g_hunter max
+fire g_hunter hunter "Aimed Shot"
+cmd tu g_hunter max
+fire g_hunter hunter "Aimed Shot"
+cmd tu g_hunter max
+fire g_hunter hunter "Aimed Shot"
+assert armour? hunter < 25
+assert hp? hunter < 3000
+assert suppression? hunter == 0
+
+section hit_siege
+need cmd lane hit_siege siege 3
+need cmd put siege mark:hit_siege.from
+need cmd spawn sebillian/default/soldier/default alien mark:hit_siege.to as g_siege loadout=^sebillian.default.soldier.xo_lance$
+wait 1
+cmd tu soldier:* 0
+cmd face g_siege siege
+cmd hp siege 3000
+need assert armour? siege == 45
+cmd tu g_siege max
+fire g_siege siege "Aimed Shot"
+assert fired?
+cmd tu g_siege max
+fire g_siege siege "Aimed Shot"
+cmd tu g_siege max
+fire g_siege siege "Aimed Shot"
+cmd tu g_siege max
+fire g_siege siege "Aimed Shot"
+assert armour? siege < 45
+assert hp? siege < 3000
+assert suppression? siege == 0
+
+section lost
+cmd hp siege 1
+cmd tu g_siege max
+fire g_siege siege "Aimed Shot"
+wait 3
+cmd tu g_siege max
+cmd tryfire g_siege siege "Aimed Shot"
+wait 3
+cmd tu g_siege max
+cmd tryfire g_siege siege "Aimed Shot"
+wait 5
+assert !alive? siege
+assert corpse? siege corpse_xo_tank_siege
+cmd focus siege
+wait 1
+shot wreck_siege new
+section home
+cmd hp hunter 50
+cmd hp scimitar 60
+wait 0.5
+must win
+assert won? == 1
+days 1
+assert athome? ^Siege- == 0
+assert own? xo_tank_siege == 0
+# 3000 = his full health here: the lance test raised his maximum
+assert homehp? ^Hunter- == 3000
+assert homehp? ^Scimitar- == 3000
+assert store? wreckage_xo_tank_siege == 2
+
+section rebuild
+assert project? engineering/xo_tank_siege_workshop locked
+need assert project? engineering/xo_tank_siege_wreckage open
+cmd clock stop
+cmd cashnote
+need cmd project.start engineering/xo_tank_siege_wreckage
+wait 0.5
+assert cashdrop? == 250000
+cmd clock go
+cmd research
+wait 2
+assert own? xo_tank_siege == 1
+assert store? wreckage_xo_tank_siege == 1
+
+section field_workshop
+cmd project.force research/xo_field_workshop
+wait 1
+need assert project? engineering/xo_tank_siege_workshop open
+cmd clock stop
+cmd cashnote
+need cmd project.start engineering/xo_tank_siege_workshop
+wait 0.5
+assert cashdrop? == 125000
+cmd clock go
+cmd research
+wait 2
+assert own? xo_tank_siege == 2
+assert store? wreckage_xo_tank_siege == 0
+section end
+assert nofail?
+quit

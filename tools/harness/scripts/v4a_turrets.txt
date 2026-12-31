@@ -1,0 +1,348 @@
+# Every gun of the main mount of our tanks except the two cloud rockets (14), one after the other on a Scimitar: both fire modes use the right number of rounds and an alien seven tiles away is hurt.
+# Not proven: how good a gun is; where it comes from (v1_armoury: the page; v3_tanks: from the page into the battle); looks: one picture per gun, turret_*. `arm` puts the gun on, not the armoury.
+# Mod: _xo_slice10q or later. --dll tools/harness/next11/XoAutoTest.dll. About 10 minutes.
+# Script fault, not the mod: a line of `must`/`need`, "no straight free line", "no closed door", "no other floor", "the weapon panels do not show", "no row of".
+# Mod fault: an assert behind a `fire`, a drag or a choice that went through.
+# needs: strategy
+cmd nogameover
+cmd xo_module tactics off
+cmd project.force engineering/xo_tank_scimitar
+wait 2
+must cmd unseat 2
+must cmd seat ^Scimitar-
+wait 0.5
+cmd daylight day
+must mission terror/terror.tier0 400
+must cmd nowin on
+must cmd name tank ^Scimitar-
+# from here on nobody but the units of the script acts
+cmd kill alien:*
+cmd kill local:*
+wait 4
+must cmd lane spot tank 7
+must cmd put tank mark:spot.from
+cmd face tank mark:spot.to
+cmd select tank
+# he has to last: his own rockets burst near by
+cmd hp tank 3000
+need cmd spawn sebillian/default/soldier/default alien mark:spot.to as t loadout=^sebillian.default.soldier.default$
+wait 1
+cmd hp t 3000
+cmd tu t 0
+
+section vehicle_cannon_ballistic
+need cmd arm tank vehicle_cannon_ballistic clip=vehicle_cannon_ballistic
+wait 0.5
+assert hand? tank /vehicle_cannon_ballistic\.json$
+cmd hp t 3000
+cmd tu tank max
+fire tank t "Normal Shot"
+assert fired?
+assert ammoused? == 1
+cmd tu tank max
+fire tank t "Aimed Shot"
+assert fired?
+assert ammoused? == 1
+cmd tu tank max
+fire tank t "Normal Shot"
+cmd tu tank max
+fire tank t "Normal Shot"
+cmd tu tank max
+fire tank t "Normal Shot"
+assert hp? t < 3000
+cmd closeup tank
+wait 1
+shot turret_vehicle_cannon_ballistic new
+cmd closeup off
+
+section vehicle_cannon_laser
+need cmd arm tank vehicle_cannon_laser clip=vehicle_cannon_laser
+wait 0.5
+assert hand? tank /vehicle_cannon_laser\.json$
+cmd hp t 3000
+cmd tu tank max
+fire tank t "Normal Shot"
+assert fired?
+assert ammoused? == 1
+cmd tu tank max
+fire tank t "Aimed Shot"
+assert fired?
+assert ammoused? == 1
+cmd tu tank max
+fire tank t "Normal Shot"
+cmd tu tank max
+fire tank t "Normal Shot"
+cmd tu tank max
+fire tank t "Normal Shot"
+assert hp? t < 3000
+cmd closeup tank
+wait 1
+shot turret_vehicle_cannon_laser new
+cmd closeup off
+
+section vehicle_cannon_gauss
+need cmd arm tank vehicle_cannon_gauss clip=vehicle_cannon_gauss
+wait 0.5
+assert hand? tank /vehicle_cannon_gauss\.json$
+cmd hp t 3000
+cmd tu tank max
+fire tank t "Normal Shot"
+assert fired?
+assert ammoused? == 1
+cmd tu tank max
+fire tank t "Aimed Shot"
+assert fired?
+assert ammoused? == 1
+cmd tu tank max
+fire tank t "Normal Shot"
+cmd tu tank max
+fire tank t "Normal Shot"
+cmd tu tank max
+fire tank t "Normal Shot"
+assert hp? t < 3000
+cmd closeup tank
+wait 1
+shot turret_vehicle_cannon_gauss new
+cmd closeup off
+
+section vehicle_cannon_plasma
+need cmd arm tank vehicle_cannon_plasma clip=vehicle_cannon_plasma
+wait 0.5
+assert hand? tank /vehicle_cannon_plasma\.json$
+cmd hp t 3000
+cmd tu tank max
+fire tank t "Normal Shot"
+assert fired?
+assert ammoused? == 1
+cmd tu tank max
+fire tank t "Aimed Shot"
+assert fired?
+assert ammoused? == 1
+cmd tu tank max
+fire tank t "Normal Shot"
+cmd tu tank max
+fire tank t "Normal Shot"
+cmd tu tank max
+fire tank t "Normal Shot"
+assert hp? t < 3000
+cmd closeup tank
+wait 1
+shot turret_vehicle_cannon_plasma new
+cmd closeup off
+
+section xo_vehicle_cannon_mag
+need cmd arm tank xo_vehicle_cannon_mag clip=xo_vehicle_cannon_mag
+wait 0.5
+assert hand? tank /xo_vehicle_cannon_mag\.json$
+cmd hp t 3000
+cmd tu tank max
+fire tank t "Normal Shot"
+assert fired?
+assert ammoused? == 1
+cmd tu tank max
+fire tank t "Aimed Shot"
+assert fired?
+assert ammoused? == 1
+cmd tu tank max
+fire tank t "Normal Shot"
+cmd tu tank max
+fire tank t "Normal Shot"
+cmd tu tank max
+fire tank t "Normal Shot"
+assert hp? t < 3000
+cmd closeup tank
+wait 1
+shot turret_xo_vehicle_cannon_mag new
+cmd closeup off
+
+section xo_vehicle_cannon_rail
+need cmd arm tank xo_vehicle_cannon_rail clip=xo_vehicle_cannon_rail
+wait 0.5
+assert hand? tank /xo_vehicle_cannon_rail\.json$
+cmd hp t 3000
+cmd tu tank max
+fire tank t "Normal Shot"
+assert fired?
+assert ammoused? == 1
+cmd tu tank max
+fire tank t "Aimed Shot"
+assert fired?
+assert ammoused? == 1
+cmd tu tank max
+fire tank t "Normal Shot"
+cmd tu tank max
+fire tank t "Normal Shot"
+cmd tu tank max
+fire tank t "Normal Shot"
+assert hp? t < 3000
+cmd closeup tank
+wait 1
+shot turret_xo_vehicle_cannon_rail new
+cmd closeup off
+
+section vehicle_lmg_ballistic
+need cmd arm tank vehicle_lmg_ballistic clip=vehicle_lmg_ballistic
+wait 0.5
+assert hand? tank /vehicle_lmg_ballistic\.json$
+cmd hp t 3000
+cmd tu tank max
+fire tank t "Burst Fire"
+assert fired?
+assert ammoused? == 10
+cmd tu tank max
+fire tank t "Long Burst"
+assert fired?
+assert ammoused? == 20
+assert hp? t < 3000
+cmd closeup tank
+wait 1
+shot turret_vehicle_lmg_ballistic new
+cmd closeup off
+
+section vehicle_lmg_laser
+need cmd arm tank vehicle_lmg_laser clip=vehicle_lmg_laser
+wait 0.5
+assert hand? tank /vehicle_lmg_laser\.json$
+cmd hp t 3000
+cmd tu tank max
+fire tank t "Burst Fire"
+assert fired?
+assert ammoused? == 10
+cmd tu tank max
+fire tank t "Long Burst"
+assert fired?
+assert ammoused? == 20
+assert hp? t < 3000
+cmd closeup tank
+wait 1
+shot turret_vehicle_lmg_laser new
+cmd closeup off
+
+section vehicle_lmg_gauss
+need cmd arm tank vehicle_lmg_gauss clip=vehicle_lmg_gauss
+wait 0.5
+assert hand? tank /vehicle_lmg_gauss\.json$
+cmd hp t 3000
+cmd tu tank max
+fire tank t "Burst Fire"
+assert fired?
+assert ammoused? == 10
+cmd tu tank max
+fire tank t "Long Burst"
+assert fired?
+assert ammoused? == 20
+assert hp? t < 3000
+cmd closeup tank
+wait 1
+shot turret_vehicle_lmg_gauss new
+cmd closeup off
+
+section vehicle_lmg_plasma
+need cmd arm tank vehicle_lmg_plasma clip=vehicle_lmg_plasma
+wait 0.5
+assert hand? tank /vehicle_lmg_plasma\.json$
+cmd hp t 3000
+cmd tu tank max
+fire tank t "Burst Fire"
+assert fired?
+assert ammoused? == 10
+cmd tu tank max
+fire tank t "Long Burst"
+assert fired?
+assert ammoused? == 20
+assert hp? t < 3000
+cmd closeup tank
+wait 1
+shot turret_vehicle_lmg_plasma new
+cmd closeup off
+
+section xo_vehicle_lmg_sonic
+need cmd arm tank xo_vehicle_lmg_sonic clip=xo_vehicle_lmg_sonic
+wait 0.5
+assert hand? tank /xo_vehicle_lmg_sonic\.json$
+cmd hp t 3000
+cmd tu tank max
+fire tank t "Burst Fire"
+assert fired?
+assert ammoused? == 10
+cmd tu tank max
+fire tank t "Long Burst"
+assert fired?
+assert ammoused? == 20
+assert hp? t < 3000
+cmd closeup tank
+wait 1
+shot turret_xo_vehicle_lmg_sonic new
+cmd closeup off
+
+section vehicle_rocket_standard
+need cmd arm tank vehicle_rocket_standard clip=vehicle_rocket_standard
+wait 0.5
+assert hand? tank /vehicle_rocket_standard\.json$
+cmd hp t 3000
+cmd tu tank max
+fire tank t "Normal Shot"
+assert fired?
+assert ammoused? == 1
+cmd tu tank max
+fire tank t "Salvo Fire"
+assert fired?
+assert ammoused? == 3
+cmd tu tank max
+fire tank t "Normal Shot"
+cmd tu tank max
+fire tank t "Normal Shot"
+assert hp? t < 3000
+cmd closeup tank
+wait 1
+shot turret_vehicle_rocket_standard new
+cmd closeup off
+
+section vehicle_rocket_alenium
+need cmd arm tank vehicle_rocket_alenium clip=vehicle_rocket_alenium
+wait 0.5
+assert hand? tank /vehicle_rocket_alenium\.json$
+cmd hp t 3000
+cmd tu tank max
+fire tank t "Normal Shot"
+assert fired?
+assert ammoused? == 1
+cmd tu tank max
+fire tank t "Salvo Fire"
+assert fired?
+assert ammoused? == 3
+cmd tu tank max
+fire tank t "Normal Shot"
+cmd tu tank max
+fire tank t "Normal Shot"
+assert hp? t < 3000
+cmd closeup tank
+wait 1
+shot turret_vehicle_rocket_alenium new
+cmd closeup off
+
+section vehicle_rocket_fusion
+need cmd arm tank vehicle_rocket_fusion clip=vehicle_rocket_fusion
+wait 0.5
+assert hand? tank /vehicle_rocket_fusion\.json$
+cmd hp t 3000
+cmd tu tank max
+fire tank t "Normal Shot"
+assert fired?
+assert ammoused? == 1
+cmd tu tank max
+fire tank t "Salvo Fire"
+assert fired?
+assert ammoused? == 3
+cmd tu tank max
+fire tank t "Normal Shot"
+cmd tu tank max
+fire tank t "Normal Shot"
+assert hp? t < 3000
+cmd closeup tank
+wait 1
+shot turret_vehicle_rocket_fusion new
+cmd closeup off
+section end
+assert nofail?
+quit

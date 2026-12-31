@@ -1,0 +1,26 @@
+{
+ "$version": 1,
+ "target": "template/strategy/item/weapon/gauss_shotgun.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<SellPrice>/$content",
+   "value": 160000.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<SellPriceTransactionDelta>/$content",
+   "value": 20000.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<SellPrice>/$content",
+   "value": 67000.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<SellPriceTransactionDelta>/$content",
+   "value": 8375.0
+  }
+ ]
+}

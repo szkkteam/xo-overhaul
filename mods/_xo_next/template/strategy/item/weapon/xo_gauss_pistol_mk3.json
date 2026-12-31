@@ -1,0 +1,39 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/items/weapon_secondary.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_gauss_pistol_mk3",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Gauss Pistol MK3",
+    "$t": "Name"
+   },
+   {
+    "$content": 1281.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": 78000.0,
+    "$t": "SellPrice"
+   },
+   {
+    "$content": 9750.0,
+    "$t": "SellPriceTransactionDelta"
+   },
+   {
+    "$content": "ST-::-item/ammo/xo_gauss_pistol_mk3_clip.json",
+    "$valuetypekey": "ar_Template",
+    "$t": "DefaultAmmo"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

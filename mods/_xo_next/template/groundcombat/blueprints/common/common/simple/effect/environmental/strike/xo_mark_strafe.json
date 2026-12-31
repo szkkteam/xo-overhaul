@@ -1,0 +1,61 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-masters/blueprints/simple/minimal.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_mark_strafe",
+  "_components": [
+   {
+    "$content": [
+     {
+      "Trigger": [
+       {
+        "IsModifiedByMissionTimersCampaignSetting": false,
+        "StartOfTurn": false,
+        "Countdown": 1,
+        "$t": "124"
+       }
+      ],
+      "Handler": [
+       {
+        "Target": "Effect",
+        "$t": "126"
+       }
+      ],
+      "$t": "129"
+     }
+    ],
+    "$t": "EnvironmentEffect"
+   },
+   {
+    "Active": {
+     "_components": []
+    },
+    "Disabled": {
+     "_components": []
+    },
+    "$t": "EnvironmentEffectState",
+    "$state": "Active"
+   },
+   {
+    "$content": "EnvironmentEffect",
+    "$t": "GameLogic"
+   },
+   {
+    "$content": "simple/environment_effect",
+    "$t": "Taxonomy"
+   },
+   {
+    "value": "GC-::-effects/environmental/smoke.prefab",
+    "addColliders": false,
+    "dontInstantiate": false,
+    "pool": false,
+    "$t": "Prototype"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

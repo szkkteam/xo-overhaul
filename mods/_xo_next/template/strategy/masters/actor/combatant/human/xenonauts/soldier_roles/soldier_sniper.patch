@@ -1,0 +1,12 @@
+{
+  "$version": 1,
+  "target": "template/strategy/masters/actor/combatant/human/xenonauts/soldier_roles/soldier_sniper.json",
+  "operations": [
+    {"op": "test", "path": "/_components/<Strength>/_min", "value": 35.0},
+    {"op": "test", "path": "/_components/<Strength>/_val", "value": 42.0},
+    {"op": "test", "path": "/_components/<Strength>/_max", "value": 52.0},
+    {"op": "replace", "path": "/_components/<Strength>/_max", "value": 57.0},
+    {"op": "replace", "path": "/_components/<Strength>/_val", "value": 47.0},
+    {"op": "replace", "path": "/_components/<Strength>/_min", "value": 40.0}
+  ]
+}

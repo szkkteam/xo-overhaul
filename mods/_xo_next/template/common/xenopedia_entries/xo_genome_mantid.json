@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_genome_mantid",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Mantid Genome",
+    "$t": "Name"
+   },
+   {
+    "$content": "Mantids jump because their tendons store force like a crossbow. The workshop can now make two serums from them: Spring Legs give more Time Units but less Strength, and Compound Eyes see further but aim worse. Each changes one soldier for good, and the first volunteer has already broken the ceiling lamp.\n\nUnlocks: the serums Compound Eyes and Spring Legs",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_genome_mantid.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_genome_mantid.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 278.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_alien_lifeforms.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

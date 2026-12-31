@@ -1,0 +1,41 @@
+{
+ "$version": 1,
+ "target": "data/groundcombat/enums/armor_identifiers.json",
+ "operations": [
+  {
+   "op": "add",
+   "path": "/$content/-",
+   "value": "xo_hunter"
+  },
+  {
+   "op": "add",
+   "path": "/$content/-",
+   "value": "xo_scimitar"
+  },
+  {
+   "op": "add",
+   "path": "/$content/-",
+   "value": "xo_siege"
+  },
+  {
+   "op": "add",
+   "path": "/$content/-",
+   "value": "xo_spiritwolf"
+  },
+  {
+   "op": "add",
+   "path": "/$content/-",
+   "value": "xo_timberwolf"
+  },
+  {
+   "op": "add",
+   "path": "/$content/-",
+   "value": "xo_ursa"
+  },
+  {
+   "op": "add",
+   "path": "/$content/-",
+   "value": "xo_mastiff"
+  }
+ ]
+}

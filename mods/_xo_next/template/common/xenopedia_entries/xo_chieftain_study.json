@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_chieftain_study",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Sebillian Chieftain Study",
+    "$t": "Name"
+   },
+   {
+    "$content": "Near a Chieftain, the other aliens heal half of every wound at once, as long as he can see them. Scars and glands show that he earned the place and was then changed to keep it. Removing him first is the plainest advice this laboratory has ever given.\n\nDamage against Sebillians: +10%\nDamage against Brutes: +5%",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/research_autopsy_sebillian_brute.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_chieftain_study.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 222.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_alien_lifeforms.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

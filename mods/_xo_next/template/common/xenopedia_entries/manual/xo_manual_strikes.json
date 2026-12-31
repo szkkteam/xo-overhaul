@@ -1,0 +1,39 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia_starting.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_manual_strikes",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Strikes and Clouds",
+    "$t": "Name"
+   },
+   {
+    "$content": "<b>OUR STRIKES</b>\nA soldier throws a marker, and the shells come down one round later, those of the Heavy Battery two rounds later. Rings and glowing tiles show where: exactly there, on friend and foe. Below ground and in orbit nobody can call a strike.\n\nFor an airstrike, send a squadron on patrol by clicking the mission site itself. It gives one marker to the soldiers down there.\n\n<b>THEIR STRIKES</b>\nFrom May on, violet field officers carry a Lance Beacon. From the third round on they throw it, and five tiles glow violet. You have one turn to leave them. Kill the officer first, and it never comes.\n\n<b>CLOUDS</b>\n- Smoke does not block the view, but shots through it hit less often. Dense and thermal smoke: through one tile 60% of the usual chance, through two 20%, through three nothing.\n- Gas and acid hurt as soon as they land, and again every turn. Sealed suits stop gas, not acid.\n- EMP hurts machines only, ours as well.",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_manual_strikes.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": 8.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/xo_category_manual.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

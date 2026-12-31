@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_suppression_study",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "After-Action: Weight of Fire",
+    "$t": "Name"
+   },
+   {
+    "$content": "Teams that kept shooting came home, and we are turning that lesson into a training course. Better Division weapons (MK2) also need an enemy officer, Cleaner or alien, taken alive and interrogated. When an alien officer with violet bands throws a beacon, the marked tiles glow violet: leave them within one turn, before a lance comes down from orbit.\n\nTraining: our soldiers improve faster",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/research_weapon_ballistics.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_suppression_study.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 220.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_lore.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

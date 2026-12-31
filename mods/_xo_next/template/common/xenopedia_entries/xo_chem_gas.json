@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_chem_gas",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Chemical Weapons",
+    "$t": "Name"
+   },
+   {
+    "$content": "What eats rubber also eats whoever breathes it. The workshop can now build Chemical Grenades and a Chemical Rocket Turret: their clouds do 10 damage when they land on somebody and for every tile walked through, 20 for ending a turn inside, and nothing to machines. Against gas, the aliens' blood gas too, a Gas Filter, a Rebreather or a sealed suit (such as Fox, Stalker or Colossus) helps, but not against their acid.\n\nUnlocks: Chemical Grenades and Chemical Rocket Turret",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_chem_gas.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_chem_gas.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 325.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_xenonaut_weapons.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

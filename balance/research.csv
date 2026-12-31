@@ -1,0 +1,4 @@
+id,source,owner,branch,mk,name,description,master,points,prereqs
+xo_division_tech,xdivision,xo_weapons_division,division,1,Division Weaponry,Recovered alien magnetic weapons show how to jacket our rounds in alien alloy. A first generation of Division firearms can be built on this.,research_duration2,9000,alien_weapons_magnetic
+xo_division_tech_advanced,xdivision,xo_weapons_division,division,2,Advanced Division Weaponry,Better alloy jackets and stronger propellant give a second generation of Division firearms.,research_duration4,,xo_division_tech
+xo_division_tech_ultimate,xdivision,xo_weapons_division,division,3,Division Weaponry MK3,What captured Sebillians told us about their weapon design gives a third generation of Division firearms.,research_duration5,,xo_division_tech_advanced;interrogation_sebillian

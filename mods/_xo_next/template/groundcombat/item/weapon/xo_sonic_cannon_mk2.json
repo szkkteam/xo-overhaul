@@ -1,0 +1,181 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-item/weapon/plasma_lmg.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_sonic_cannon_mk2",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Sonic Cannon MK2",
+    "$t": "Name"
+   },
+   {
+    "$content": "Sonic weapons hit with a wall of sound that pins whole groups down. They tear through light armour and struggle against heavy plates. A shoulder weapon with a small magazine, for strong single blasts or a short burst.",
+    "$t": "Description"
+   },
+   {
+    "_min": 0.0,
+    "_val": 102.0,
+    "_max": 3.402823e+38,
+    "$t": "Damage"
+   },
+   {
+    "_min": 0.0,
+    "_val": 15.0,
+    "_max": 100.0,
+    "$t": "ArmourPenetration"
+   },
+   {
+    "_min": 0.0,
+    "_val": 71.0,
+    "_max": 3.402823e+38,
+    "$t": "SuppressionDamage"
+   },
+   {
+    "_min": 0.0,
+    "_val": 36.0,
+    "_max": 3.402823e+38,
+    "$t": "ReloadCost"
+   },
+   {
+    "_min": 0.0,
+    "_val": 20.0,
+    "_max": 20.0,
+    "$t": "Weight"
+   },
+   {
+    "$content": [
+     "xo_sonic_cannon_mk2_clip"
+    ],
+    "$t": "CompatibleAmmo"
+   },
+   {
+    "$content": [
+     {
+      "FireMode": "normal",
+      "Trajectory": "Straight",
+      "NoMoveAccuracyBonus": false,
+      "Ik": true,
+      "ConsumesAmmo": true,
+      "Shots": 1,
+      "ShotsDelay": 0.05,
+      "Name": "Normal Shot",
+      "AbsoluteCostTimeUnits": 13,
+      "PercentageCostTimeUnits": 0.0,
+      "ImportanceScale": 1.0,
+      "Crosshair": "GC-::-ui/crosshairs/crosshair_normal",
+      "Accuracy": 63,
+      "Tooltip": false,
+      "$t": "114"
+     },
+     {
+      "FireMode": "aimed",
+      "Trajectory": "Straight",
+      "NoMoveAccuracyBonus": false,
+      "Ik": true,
+      "ConsumesAmmo": true,
+      "Shots": 1,
+      "ShotsDelay": 0.05,
+      "Name": "Aimed Shot",
+      "AbsoluteCostTimeUnits": 18,
+      "PercentageCostTimeUnits": 0.0,
+      "ImportanceScale": 1.0,
+      "Crosshair": "GC-::-ui/crosshairs/crosshair_aimed",
+      "Accuracy": 98,
+      "Tooltip": false,
+      "$t": "114"
+     },
+     {
+      "FireMode": "burst5",
+      "Trajectory": "Straight",
+      "NoMoveAccuracyBonus": false,
+      "Ik": true,
+      "ConsumesAmmo": true,
+      "Shots": 5,
+      "ShotsDelay": 0.05,
+      "Name": "Burst Fire",
+      "AbsoluteCostTimeUnits": 23,
+      "PercentageCostTimeUnits": 0.0,
+      "ImportanceScale": 0.42,
+      "Crosshair": "GC-::-ui/crosshairs/crosshair_burst5.prefab",
+      "Accuracy": 34,
+      "Tooltip": false,
+      "$t": "114"
+     }
+    ],
+    "$t": "GCAbilityDefinitions"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/xo_sonic_cannon_mk2.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/xo_sonic_cannon_mk2_mask.png",
+    "$t": "Silhouette"
+   },
+   {
+    "value": "GC-::-item/weapon/human_fusion_lmg.prefab",
+    "addColliders": false,
+    "dontInstantiate": true,
+    "pool": false,
+    "$t": "Prototype"
+   },
+   {
+    "single": [
+     "GC-::-sfx/weapon/fire/fire_plasma_lmg_burst_0.ogg",
+     "GC-::-sfx/weapon/fire/fire_plasma_lmg_burst_1.ogg"
+    ],
+    "burst": [
+     "GC-::-sfx/weapon/fire/fire_plasma_lmg_burst_0.ogg",
+     "GC-::-sfx/weapon/fire/fire_plasma_lmg_burst_1.ogg"
+    ],
+    "empty": [
+     "GC-::-sfx/weapon/empty/empty_default.ogg"
+    ],
+    "reload": [
+     "GC-::-sfx/weapon/reload/reload_plasma_caster_1.ogg"
+    ],
+    "meleeHit": [],
+    "meleeMiss": [],
+    "$t": "FireSounds"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/weapon/xo_sonic_cannon_mk2.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

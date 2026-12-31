@@ -1,0 +1,31 @@
+{
+ "$version": 1,
+ "target": "data/strategy/enums/aircraft_equipment_identifiers.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/$content/17",
+   "value": "fuselage"
+  },
+  {
+   "op": "add",
+   "path": "/$content/17",
+   "value": "xo_air_pointdefence"
+  },
+  {
+   "op": "add",
+   "path": "/$content/18",
+   "value": "xo_air_mines"
+  },
+  {
+   "op": "add",
+   "path": "/$content/19",
+   "value": "xo_air_salvo"
+  },
+  {
+   "op": "add",
+   "path": "/$content/20",
+   "value": "xo_air_focus"
+  }
+ ]
+}

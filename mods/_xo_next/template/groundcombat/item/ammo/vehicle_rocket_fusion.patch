@@ -1,0 +1,21 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/ammo/vehicle_rocket_fusion.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Name>/$content",
+   "value": "Fusion Rocket Turret Ammo"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<LocalizableGUID>/$content",
+   "value": []
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Name>/$content",
+   "value": "Heavy Fusion Rocket Turret Ammo"
+  }
+ ]
+}

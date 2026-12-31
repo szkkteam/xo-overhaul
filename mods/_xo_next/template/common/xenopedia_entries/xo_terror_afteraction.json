@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_terror_afteraction",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "After-Action: Terror",
+    "$t": "Name"
+   },
+   {
+    "$content": "The first attack on a city taught us more than a year of staff papers. Civilians run towards soldiers, soldiers stop to help them, and the enemy counts on both. New drills keep our people moving, and the regions are grateful to see them.\n\nFunding: +$5,000 from every region we hold\nTraining: our soldiers improve faster",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/research_operation_endgame.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_terror_afteraction.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 248.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_lore.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

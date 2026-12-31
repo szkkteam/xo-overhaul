@@ -1,0 +1,38 @@
+# Our longest workshop texts in the panel of the game: cut, or do they fit? Read the lines "[xo] TEXT". First a vanilla text to compare.
+# Research texts and the tooltip of a serum: f5_research (the research screen has no such panel, its texts stand in the list).
+# needs: strategy
+cmd nogameover
+cmd clock stop
+cmd screen EngineeringQueue
+wait 2
+cmd project.show engineering/vehicle_mars
+wait 1
+shot workshop_vanilla
+cmd project.show engineering/xo_grenade_smoke_thermal
+wait 1
+shot workshop_xo_grenade_smoke_thermal
+cmd project.show engineering/xo_marker_artillery
+wait 1
+shot workshop_xo_marker_artillery
+cmd project.show engineering/xo_marker_battery
+wait 1
+shot workshop_xo_marker_battery
+cmd project.show engineering/xo_vehicle_mortar
+wait 1
+shot workshop_xo_vehicle_mortar
+cmd project.show engineering/xo_serum_eternal_flesh
+wait 1
+shot workshop_xo_serum_eternal_flesh
+cmd project.show engineering/xo_apc_mastiff
+wait 1
+shot workshop_xo_apc_mastiff
+cmd screen GeoscapeMain
+wait 2
+cmd give aircraft_equipment/xo_air_pointdefence 1
+wait 0.5
+cmd tip xo_air_pointdefence
+wait 1
+shot tip_xo_air_pointdefence
+cmd tip off
+assert nofail?
+quit

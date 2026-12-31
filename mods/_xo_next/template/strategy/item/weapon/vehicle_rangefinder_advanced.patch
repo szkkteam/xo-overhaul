@@ -1,0 +1,19 @@
+{
+ "$version": 1,
+ "target": "template/strategy/item/weapon/vehicle_rangefinder_advanced.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Name>/$content",
+   "value": "Advanced Rangefinder"
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "$content": "ExcludeFromBaseStoresSell,Transferable",
+    "$t": "SItemMeta"
+   }
+  }
+ ]
+}

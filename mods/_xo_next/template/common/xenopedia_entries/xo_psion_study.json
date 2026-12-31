@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_psion_study",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Psion Master Study",
+    "$t": "Name"
+   },
+   {
+    "$content": "A Psion Master does not let go of a soldier after a turn, as others do. He holds him until he is killed, stunned or pinned down by fire, so shoot at him and not at your own man. The workshop can now build the Mind Shield MK2, which stops mind control and adds 30 Bravery, but each one takes the body of a Psion Master.\n\nUnlocks: Mind Shield MK2",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_psion_study.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_psion_study.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 296.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_alien_lifeforms.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

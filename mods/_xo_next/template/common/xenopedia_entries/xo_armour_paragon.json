@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_armour_paragon",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Paragon Armour",
+    "$t": "Name"
+   },
+   {
+    "$content": "Every lesson of the war is in this suit somewhere. It adds 12 Time Units and 20 Strength, heals 3 Hit Points every turn, keeps alien minds out and comes with a Jetpack and a Sentinel Helmet. Each suit takes a Singularity Core, so choose the wearers well.\n\nUnlocks: Paragon Armour",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_armour_paragon.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_armour_paragon.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 292.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_xenonaut_armour.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

@@ -1,0 +1,26 @@
+{
+ "$version": 1,
+ "target": "template/strategy/item/weapon/plasma_sniper.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<SellPrice>/$content",
+   "value": 400000.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<SellPriceTransactionDelta>/$content",
+   "value": 50000.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<SellPrice>/$content",
+   "value": 85000.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<SellPriceTransactionDelta>/$content",
+   "value": 10625.0
+  }
+ ]
+}

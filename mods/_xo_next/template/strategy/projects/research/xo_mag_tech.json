@@ -1,0 +1,354 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/projects/research/research_duration1.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_mag_tech",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "MAG Weaponry",
+    "$t": "Name"
+   },
+   {
+    "$content": "Alien accelerators throw a round with magnets and no powder at all. With their electronics on our bench, the same principle fits into a rifle. The workshop can now build eight MAG weapons, and heavy armour hardly slows their slugs.\n\nYou can then build: MAG Cannon, Machinegun, Minigun, Pistol, Rifle, SMG, Shotgun and Sniper Rifle MK1",
+    "$t": "Description"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 11500.0,
+    "$t": "ProgressPoints"
+   },
+   {
+    "$content": [
+     {
+      "Operator": "Any",
+      "Number": 0,
+      "selector": {
+       "Player": "xenonauts",
+       "$t": "PlayerSe"
+      },
+      "prerequisites": [
+       {
+        "Selector": {
+         "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+         "$t": "GEntitySe"
+        },
+        "Quantity": 0,
+        "Item": {
+         "$content": "ST-::-item/weapon/alien_matergy_weapon.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": false,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Unlocks",
+        "$t": "AggregateItemsPq"
+       },
+       {
+        "Selector": {
+         "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+         "$t": "GEntitySe"
+        },
+        "Quantity": 0,
+        "Item": {
+         "$content": "ST-::-item/weapon/alien_plasma_weapon.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": false,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Unlocks",
+        "$t": "AggregateItemsPq"
+       },
+       {
+        "Selector": {
+         "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+         "$t": "GEntitySe"
+        },
+        "Quantity": 0,
+        "Item": {
+         "$content": "ST-::-item/weapon/alien_magnetic_weapon.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": false,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Unlocks",
+        "$t": "AggregateItemsPq"
+       }
+      ],
+      "Variant": "Unlocks",
+      "$t": "ADelegatePq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/abstract_alien_electronics.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_division_tech_ultimate.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 5.0,
+    "$t": "SortOrder"
+   },
+   {
+    "TriggerEffects": {},
+    "EntryEffects": {
+     "Finished": [
+      {
+       "selector": {
+        "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+        "$t": "GEntitySe"
+       },
+       "effects": [
+        {
+         "Quantity": Infinity,
+         "Rounding": "None",
+         "Item": {
+          "$content": "ST-::-item/ammo/xo_mag_cannon_mk1_clip.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "DeltaItemEffect"
+        },
+        {
+         "Quantity": Infinity,
+         "Rounding": "None",
+         "Item": {
+          "$content": "ST-::-item/ammo/xo_mag_heavy_mk1_clip.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "DeltaItemEffect"
+        },
+        {
+         "Quantity": Infinity,
+         "Rounding": "None",
+         "Item": {
+          "$content": "ST-::-item/ammo/xo_mag_minigun_mk1_clip.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "DeltaItemEffect"
+        },
+        {
+         "Quantity": Infinity,
+         "Rounding": "None",
+         "Item": {
+          "$content": "ST-::-item/ammo/xo_mag_pistol_mk1_clip.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "DeltaItemEffect"
+        },
+        {
+         "Quantity": Infinity,
+         "Rounding": "None",
+         "Item": {
+          "$content": "ST-::-item/ammo/xo_mag_rifle_mk1_clip.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "DeltaItemEffect"
+        },
+        {
+         "Quantity": Infinity,
+         "Rounding": "None",
+         "Item": {
+          "$content": "ST-::-item/ammo/xo_mag_shotgun_mk1_clip.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "DeltaItemEffect"
+        },
+        {
+         "Quantity": Infinity,
+         "Rounding": "None",
+         "Item": {
+          "$content": "ST-::-item/ammo/xo_mag_smg_mk1_clip.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "DeltaItemEffect"
+        },
+        {
+         "Quantity": Infinity,
+         "Rounding": "None",
+         "Item": {
+          "$content": "ST-::-item/ammo/xo_mag_sniper_mk1_clip.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "DeltaItemEffect"
+        }
+       ],
+       "$t": "AManyDelegateEffect"
+      },
+      {
+       "selector": {
+        "Tag": "Xenonauts.Common.CampaignTag",
+        "$t": "TaggedEntitySe"
+       },
+       "effects": [
+        {
+         "Quantity": Infinity,
+         "Item": {
+          "$content": "ST-::-item/ammo/xo_mag_cannon_mk1_clip.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "AddItemToGeoBaseRequisitionEffect"
+        },
+        {
+         "Quantity": Infinity,
+         "Item": {
+          "$content": "ST-::-item/ammo/xo_mag_heavy_mk1_clip.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "AddItemToGeoBaseRequisitionEffect"
+        },
+        {
+         "Quantity": Infinity,
+         "Item": {
+          "$content": "ST-::-item/ammo/xo_mag_minigun_mk1_clip.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "AddItemToGeoBaseRequisitionEffect"
+        },
+        {
+         "Quantity": Infinity,
+         "Item": {
+          "$content": "ST-::-item/ammo/xo_mag_pistol_mk1_clip.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "AddItemToGeoBaseRequisitionEffect"
+        },
+        {
+         "Quantity": Infinity,
+         "Item": {
+          "$content": "ST-::-item/ammo/xo_mag_rifle_mk1_clip.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "AddItemToGeoBaseRequisitionEffect"
+        },
+        {
+         "Quantity": Infinity,
+         "Item": {
+          "$content": "ST-::-item/ammo/xo_mag_shotgun_mk1_clip.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "AddItemToGeoBaseRequisitionEffect"
+        },
+        {
+         "Quantity": Infinity,
+         "Item": {
+          "$content": "ST-::-item/ammo/xo_mag_smg_mk1_clip.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "AddItemToGeoBaseRequisitionEffect"
+        },
+        {
+         "Quantity": Infinity,
+         "Item": {
+          "$content": "ST-::-item/ammo/xo_mag_sniper_mk1_clip.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "AddItemToGeoBaseRequisitionEffect"
+        }
+       ],
+       "$t": "ADelegateEffect"
+      }
+     ]
+    },
+    "ExitEffects": {},
+    "Prerequisites": {},
+    "State": "Setup",
+    "$t": "ProjectFSM"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

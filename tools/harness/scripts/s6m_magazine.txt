@@ -1,0 +1,159 @@
+# How a gun gets its magazine on the player's way, for a soldier with a vanilla rifle, MARS with a vanilla cannon and the URSA with our rotary gun.
+# Flight 1: no magazine of the kind in the stores. Flight 2, from the same save: magazines are there before the change. Then what the player's own click does with an empty gun.
+# Mod: from _xo_slice10b on. Commands dress, mag?, nameby, trigger
+# needs: strategy
+cmd nogameover
+cmd xo_module tactics off
+cmd cash 9000000
+cmd project.force engineering/vehicle_mars
+cmd project.force engineering/xo_mech_ursa
+wait 2
+must assert own? mars == 1
+must assert own? xo_mech_ursa == 1
+cmd clock stop
+cmd unseat 4
+wait 0.5
+must cmd seat ^MARS
+must cmd seat ^URSA
+wait 0.5
+section as_delivered
+assert mag? ^MARS primary >= 0
+assert mag? ^URSA primary >= 0
+assert mag? seat:0 primary >= 0
+cmd give item/weapon/gauss_rifle(\.|$) 1
+cmd give item/weapon/vehicle_cannon_gauss(\.|$) 1
+cmd give xo_mech_gun_rail 1
+wait 0.5
+must save magbase
+section without
+cmd dress seat:0 primary weapon/gauss_rifle\.json$
+wait 0.2
+cmd dress ^MARS primary weapon/vehicle_cannon_gauss\.json$
+wait 0.2
+cmd dress ^URSA primary weapon/xo_mech_gun_rail\.json$
+wait 0.5
+assert mag? seat:0 primary == 0
+assert mag? ^MARS primary == 0
+assert mag? ^URSA primary == 0
+must mission terror/terror.tier0
+must cmd nowin on
+cmd kill alien:*
+wait 3
+cmd nameby man weapon/gauss_rifle\.json$
+cmd nameby mars weapon/vehicle_cannon_gauss\.json$
+cmd nameby ursa weapon/xo_mech_gun_rail\.json$
+section without_man
+assert ammo? man == 0
+cmd spawn ^sebillian.default.leader.default$ alien far:man:4 as t_man
+cmd tu t_man 0
+cmd tu man max
+cmd select man
+cmd face man t_man
+cmd focus man
+wait 1
+shot without_man
+cmd trigger man t_man
+assert trigger? nothing
+wait 5
+cmd kill t_man
+wait 2
+section without_mars
+assert ammo? mars == 0
+cmd spawn ^sebillian.default.leader.default$ alien far:mars:4 as t_mars
+cmd tu t_mars 0
+cmd tu mars max
+cmd select mars
+cmd face mars t_mars
+cmd focus mars
+wait 1
+shot without_mars
+cmd trigger mars t_mars
+assert trigger? nothing
+wait 5
+cmd kill t_mars
+wait 2
+section without_ursa
+assert ammo? ursa == 0
+cmd spawn ^sebillian.default.leader.default$ alien far:ursa:4 as t_ursa
+cmd tu t_ursa 0
+cmd tu ursa max
+cmd select ursa
+cmd face ursa t_ursa
+cmd focus ursa
+wait 1
+shot without_ursa
+cmd trigger ursa t_ursa
+assert trigger? nothing
+wait 5
+cmd kill t_ursa
+wait 2
+section with
+must load magbase
+wait 2
+wait strategy 60
+cmd give item/ammo/gauss_rifle_clip(\.|$) 2
+cmd give item/ammo/vehicle_cannon_gauss(\.|$) 2
+cmd give xo_mech_cell_rail 2
+wait 0.5
+cmd dress seat:0 primary weapon/gauss_rifle\.json$
+wait 0.2
+cmd dress ^MARS primary weapon/vehicle_cannon_gauss\.json$
+wait 0.2
+cmd dress ^URSA primary weapon/xo_mech_gun_rail\.json$
+wait 0.5
+assert mag? seat:0 primary == 1
+assert mag? ^MARS primary == 1
+assert mag? ^URSA primary == 1
+must mission terror/terror.tier0
+must cmd nowin on
+cmd kill alien:*
+wait 3
+cmd nameby man weapon/gauss_rifle\.json$
+cmd nameby mars weapon/vehicle_cannon_gauss\.json$
+cmd nameby ursa weapon/xo_mech_gun_rail\.json$
+section with_man
+assert ammo? man > 0
+cmd spawn ^sebillian.default.leader.default$ alien far:man:4 as t_man
+cmd tu t_man 0
+cmd tu man max
+cmd select man
+cmd face man t_man
+cmd focus man
+wait 1
+shot with_man
+cmd trigger man t_man
+assert trigger? shot
+wait 5
+cmd kill t_man
+wait 2
+section with_mars
+assert ammo? mars > 0
+cmd spawn ^sebillian.default.leader.default$ alien far:mars:4 as t_mars
+cmd tu t_mars 0
+cmd tu mars max
+cmd select mars
+cmd face mars t_mars
+cmd focus mars
+wait 1
+shot with_mars
+cmd trigger mars t_mars
+assert trigger? shot
+wait 5
+cmd kill t_mars
+wait 2
+section with_ursa
+assert ammo? ursa > 0
+cmd spawn ^sebillian.default.leader.default$ alien far:ursa:4 as t_ursa
+cmd tu t_ursa 0
+cmd tu ursa max
+cmd select ursa
+cmd face ursa t_ursa
+cmd focus ursa
+wait 1
+shot with_ursa
+cmd trigger ursa t_ursa
+assert trigger? shot
+wait 5
+cmd kill t_ursa
+wait 2
+quit

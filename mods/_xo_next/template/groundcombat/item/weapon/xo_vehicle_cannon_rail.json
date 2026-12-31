@@ -1,0 +1,121 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-item/weapon/vehicle_cannon_plasma.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_vehicle_cannon_rail",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Rail Cannon (Vehicle)",
+    "$t": "Name"
+   },
+   {
+    "_min": 0.0,
+    "_val": 146.0,
+    "_max": 3.402823e+38,
+    "$t": "Damage"
+   },
+   {
+    "$content": "A vehicle cannon that drives one long slug through almost any plate. Against light targets it does little more than the Fusion Cannon. The heavier the armour, the more it is worth its price.",
+    "$t": "Description"
+   },
+   {
+    "_min": 0.0,
+    "_val": 42.0,
+    "_max": 100.0,
+    "$t": "ArmourPenetration"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/vehicle/xo_vehicle_cannon_rail.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/vehicle/xo_vehicle_cannon_rail_mask.png",
+    "$t": "Silhouette"
+   },
+   {
+    "Portrait": [],
+    "Paperdoll": [
+     {
+      "Filename": null,
+      "armor": "xo_hunter",
+      "modules": [],
+      "gender": "default",
+      "images": [
+       "ST-::-ui/paperdoll/armour/xo_vehicle_cannon_rail_xo_hunter^weapon.png"
+      ]
+     },
+     {
+      "Filename": null,
+      "armor": "xo_scimitar",
+      "modules": [],
+      "gender": "default",
+      "images": [
+       "ST-::-ui/paperdoll/armour/xo_vehicle_cannon_rail_xo_scimitar^weapon.png"
+      ]
+     },
+     {
+      "Filename": null,
+      "armor": "xo_siege",
+      "modules": [],
+      "gender": "default",
+      "images": [
+       "ST-::-ui/paperdoll/armour/xo_vehicle_cannon_rail_xo_siege^weapon.png"
+      ]
+     },
+     {
+      "Filename": null,
+      "armor": "default",
+      "modules": [],
+      "gender": "default",
+      "images": [
+       "ST-::-ui/paperdoll/armour/xo_vehicle_cannon_rail^weapon.png"
+      ]
+     }
+    ],
+    "$t": "PortraitAndPaperdollLayers"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/weapon/xo_vehicle_cannon_rail.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   },
+   {
+    "$content": "kinetic",
+    "$t": "DamageType"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

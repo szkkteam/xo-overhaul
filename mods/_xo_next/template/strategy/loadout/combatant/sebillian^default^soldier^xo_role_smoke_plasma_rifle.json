@@ -1,0 +1,469 @@
+{
+  "version": "0.1.0",
+  "asset": {
+    "Parent": {
+      "$content": "GC-::-masters/loadout/combatant/humanoid_create",
+      "$t": "ar_Template"
+    },
+    "Name": "sebillian^default^soldier^xo_role_smoke_plasma_rifle",
+    "_components": [
+      {
+        "OneLinkTemplates": {},
+        "ManyLinkTemplates": {
+          "Xenonauts.Common.Components.Item.InventorySlotsLink": [
+            {
+              "Value": {
+                "Parent": {
+                  "$content": "GC-::-masters/loadout/combatant/structure/slot_armor",
+                  "$t": "ar_Template"
+                },
+                "_components": [
+                  {
+                    "OneLinkTemplates": {},
+                    "ManyLinkTemplates": {
+                      "Xenonauts.Common.Components.Item.InventoryLink": [
+                        {
+                          "Value": {
+                            "_components": [
+                              {
+                                "$content": "ST-::-item/armour/sebillian_soldier.json",
+                                "$t": "ItemID",
+                                "$valuetype": "Common.Content.AssetReference`1[[Artitas.Template, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]"
+                              },
+                              {
+                                "$t": "ItemRequest",
+                                "$valuetype": "Xenonauts.Common.Components.Item.CreateItemRequestStrategy",
+                                "$valueid": "-18"
+                              },
+                              {
+                                "$content": "Pending",
+                                "$t": "ItemRequestStatus"
+                              },
+                              {
+                                "_min": 0.0,
+                                "_val": 1.0,
+                                "_max": Infinity,
+                                "$t": "Quantity"
+                              }
+                            ]
+                          },
+                          "$t": "0"
+                        }
+                      ]
+                    },
+                    "ShallowReferenceTemplates": {},
+                    "ListTemplates": {},
+                    "$t": "TemplateRelationships"
+                  }
+                ]
+              },
+              "$t": "0"
+            },
+            {
+              "Value": {
+                "Parent": {
+                  "$content": "GC-::-masters/loadout/combatant/structure/slot_primary",
+                  "$t": "ar_Template"
+                },
+                "_components": [
+                  {
+                    "OneLinkTemplates": {},
+                    "ManyLinkTemplates": {
+                      "Xenonauts.Common.Components.Item.InventoryLink": [
+                        {
+                          "Value": {
+                            "_components": [
+                              {
+                                "$content": "ST-::-item/weapon/alien_plasma_rifle.json",
+                                "$t": "ItemID",
+                                "$valuetype": "Common.Content.AssetReference`1[[Artitas.Template, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]"
+                              },
+                              {
+                                "$t": "ItemRequest",
+                                "$valuereference": "-18"
+                              },
+                              {
+                                "$content": "Pending",
+                                "$t": "ItemRequestStatus"
+                              },
+                              {
+                                "$content": "{$ID} ItemRequest: {ItemID}",
+                                "$t": "ComposableFormatter"
+                              },
+                              {
+                                "_min": 0.0,
+                                "_val": 1.0,
+                                "_max": Infinity,
+                                "$t": "Quantity"
+                              },
+                              {
+                                "Value": {
+                                  "_components": [
+                                    {
+                                      "OneLinkTemplates": {},
+                                      "ManyLinkTemplates": {
+                                        "Xenonauts.Common.Components.Item.InventorySlotsLink": [
+                                          {
+                                            "Value": {
+                                              "_components": [
+                                                {
+                                                  "$content": "{$ID} InventorySlot - {InventorySlotType} [{InventorySlotOwner}]",
+                                                  "$t": "ComposableFormatter"
+                                                },
+                                                {
+                                                  "$content": "CanApplyModifiers,WillApplyModifiers",
+                                                  "$t": "InventorySlotMeta"
+                                                },
+                                                {
+                                                  "_min": 0.0,
+                                                  "_val": 1.0,
+                                                  "_max": 1.0,
+                                                  "$t": "InventorySlotSize"
+                                                },
+                                                {
+                                                  "$content": [
+                                                    {
+                                                      "$content": "Ammo",
+                                                      "$t": "FirearmSlots"
+                                                    }
+                                                  ],
+                                                  "$t": "InventorySlotType"
+                                                },
+                                                {
+                                                  "OneLinkTemplates": {},
+                                                  "ManyLinkTemplates": {
+                                                    "Xenonauts.Common.Components.Item.InventoryLink": [
+                                                      {
+                                                        "Value": {
+                                                          "_components": [
+                                                            {
+                                                              "$content": "ST-::-item/ammo/alien_plasma_cell.json",
+                                                              "$t": "ItemID",
+                                                              "$valuetype": "Common.Content.AssetReference`1[[Artitas.Template, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]"
+                                                            },
+                                                            {
+                                                              "$t": "ItemRequest",
+                                                              "$valuereference": "-18"
+                                                            },
+                                                            {
+                                                              "$content": "Pending",
+                                                              "$t": "ItemRequestStatus"
+                                                            },
+                                                            {
+                                                              "_min": 0.0,
+                                                              "_val": 1.0,
+                                                              "_max": Infinity,
+                                                              "$t": "Quantity"
+                                                            }
+                                                          ]
+                                                        },
+                                                        "$t": "0"
+                                                      }
+                                                    ]
+                                                  },
+                                                  "ShallowReferenceTemplates": {},
+                                                  "ListTemplates": {},
+                                                  "$t": "TemplateRelationships"
+                                                }
+                                              ]
+                                            },
+                                            "$t": "0"
+                                          }
+                                        ]
+                                      },
+                                      "ShallowReferenceTemplates": {},
+                                      "ListTemplates": {},
+                                      "$t": "TemplateRelationships"
+                                    }
+                                  ]
+                                },
+                                "$t": "InventoryTemplate",
+                                "$valuetype": "Artitas.Core.Utils.Reference`1[[Artitas.Template, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]"
+                              }
+                            ]
+                          },
+                          "$t": "0"
+                        }
+                      ]
+                    },
+                    "ShallowReferenceTemplates": {},
+                    "ListTemplates": {},
+                    "$t": "TemplateRelationships"
+                  }
+                ]
+              },
+              "$t": "0"
+            },
+            {
+              "Value": {
+                "Parent": {
+                  "$content": "GC-::-masters/loadout/combatant/structure/slot_secondary",
+                  "$t": "ar_Template"
+                },
+                "_components": [
+                  {
+                    "OneLinkTemplates": {},
+                    "ManyLinkTemplates": {
+                      "Xenonauts.Common.Components.Item.InventoryLink": [
+                        {
+                          "Value": {
+                            "_components": [
+                              {
+                                "$content": "ST-::-item/weapon/alien_sebillian_melee.json",
+                                "$t": "ItemID",
+                                "$valuetype": "Common.Content.AssetReference`1[[Artitas.Template, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]"
+                              },
+                              {
+                                "$t": "ItemRequest",
+                                "$valuereference": "-18"
+                              },
+                              {
+                                "$content": "Pending",
+                                "$t": "ItemRequestStatus"
+                              },
+                              {
+                                "_min": 0.0,
+                                "_val": 1.0,
+                                "_max": Infinity,
+                                "$t": "Quantity"
+                              }
+                            ]
+                          },
+                          "$t": "0"
+                        }
+                      ]
+                    },
+                    "ShallowReferenceTemplates": {},
+                    "ListTemplates": {},
+                    "$t": "TemplateRelationships"
+                  }
+                ]
+              },
+              "$t": "0"
+            },
+            {
+              "Value": {
+                "Parent": {
+                  "$content": "GC-::-masters/loadout/combatant/structure/slot_belt",
+                  "$t": "ar_Template"
+                },
+                "_components": [
+                  {
+                    "OneLinkTemplates": {},
+                    "ManyLinkTemplates": {
+                      "Xenonauts.Common.Components.Item.InventoryLink": [
+                        {
+                          "Value": {
+                            "_components": [
+                              {
+                                "$content": "ST-::-item/weapon/alien_grenade_poisongas.json",
+                                "$t": "ItemID",
+                                "$valuetype": "Common.Content.AssetReference`1[[Artitas.Template, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]"
+                              },
+                              {
+                                "Chance": 0.3,
+                                "Strategy": {
+                                  "$ref": "-18"
+                                },
+                                "$t": "ItemRequest",
+                                "$valuetype": "Xenonauts.Common.Components.Item.ChanceItemRequestStrategy"
+                              },
+                              {
+                                "$content": "Pending",
+                                "$t": "ItemRequestStatus"
+                              },
+                              {
+                                "$content": "{$ID} ItemRequest: {ItemID}",
+                                "$t": "ComposableFormatter"
+                              },
+                              {
+                                "_min": 0.0,
+                                "_val": 1.0,
+                                "_max": Infinity,
+                                "$t": "Quantity"
+                              },
+                              {
+                                "$content": [
+                                  0.0,
+                                  0.0,
+                                  0.0
+                                ],
+                                "$t": "Position"
+                              },
+                              {
+                                "$content": [
+                                  1.0,
+                                  0.0,
+                                  0.0,
+                                  0.0
+                                ],
+                                "$t": "Rotation"
+                              }
+                            ]
+                          },
+                          "$t": "0"
+                        },
+                        {
+                          "Value": {
+                            "_components": [
+                              {
+                                "$content": "ST-::-item/ammo/alien_plasma_cell.json",
+                                "$t": "ItemID",
+                                "$valuetype": "Common.Content.AssetReference`1[[Artitas.Template, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]"
+                              },
+                              {
+                                "$t": "ItemRequest",
+                                "$valuereference": "-18"
+                              },
+                              {
+                                "$content": "Pending",
+                                "$t": "ItemRequestStatus"
+                              },
+                              {
+                                "$content": [
+                                  0.0,
+                                  0.0,
+                                  0.0
+                                ],
+                                "$t": "Position"
+                              },
+                              {
+                                "_min": 0.0,
+                                "_val": 1.0,
+                                "_max": Infinity,
+                                "$t": "Quantity"
+                              },
+                              {
+                                "$content": [
+                                  1.0,
+                                  0.0,
+                                  0.0,
+                                  0.0
+                                ],
+                                "$t": "Rotation"
+                              }
+                            ]
+                          },
+                          "$t": "0"
+                        },
+                        {
+                          "Value": {
+                            "_components": [
+                              {
+                                "$content": "ST-::-item/weapon/alien_grenade_role_smoke.json",
+                                "$t": "ItemID",
+                                "$valuetype": "Common.Content.AssetReference`1[[Artitas.Template, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]"
+                              },
+                              {
+                                "$t": "ItemRequest",
+                                "$valuereference": "-18"
+                              },
+                              {
+                                "$content": "Pending",
+                                "$t": "ItemRequestStatus"
+                              },
+                              {
+                                "_min": 0.0,
+                                "_val": 1.0,
+                                "_max": Infinity,
+                                "$t": "Quantity"
+                              },
+                              {
+                                "$content": [
+                                  1.0,
+                                  0.0,
+                                  0.0
+                                ],
+                                "$t": "Position"
+                              },
+                              {
+                                "$content": [
+                                  1.0,
+                                  0.0,
+                                  0.0,
+                                  0.0
+                                ],
+                                "$t": "Rotation"
+                              }
+                            ]
+                          },
+                          "$t": "0"
+                        },
+                        {
+                          "Value": {
+                            "_components": [
+                              {
+                                "$content": "ST-::-item/weapon/alien_grenade_role_smoke.json",
+                                "$t": "ItemID",
+                                "$valuetype": "Common.Content.AssetReference`1[[Artitas.Template, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]"
+                              },
+                              {
+                                "Chance": 0.5,
+                                "Strategy": {
+                                  "$ref": "-18"
+                                },
+                                "$t": "ItemRequest",
+                                "$valuetype": "Xenonauts.Common.Components.Item.ChanceItemRequestStrategy"
+                              },
+                              {
+                                "$content": "Pending",
+                                "$t": "ItemRequestStatus"
+                              },
+                              {
+                                "_min": 0.0,
+                                "_val": 1.0,
+                                "_max": Infinity,
+                                "$t": "Quantity"
+                              },
+                              {
+                                "$content": [
+                                  2.0,
+                                  0.0,
+                                  0.0
+                                ],
+                                "$t": "Position"
+                              },
+                              {
+                                "$content": [
+                                  1.0,
+                                  0.0,
+                                  0.0,
+                                  0.0
+                                ],
+                                "$t": "Rotation"
+                              }
+                            ]
+                          },
+                          "$t": "0"
+                        }
+                      ]
+                    },
+                    "ShallowReferenceTemplates": {},
+                    "ListTemplates": {},
+                    "$t": "TemplateRelationships"
+                  }
+                ]
+              },
+              "$t": "0"
+            },
+            {
+              "Value": {
+                "Parent": {
+                  "$content": "GC-::-masters/loadout/combatant/structure/slot_backpack",
+                  "$t": "ar_Template"
+                },
+                "_components": []
+              },
+              "$t": "0"
+            }
+          ]
+        },
+        "ShallowReferenceTemplates": {},
+        "ListTemplates": {},
+        "$t": "TemplateRelationships"
+      }
+    ],
+    "$t": "4"
+  },
+  "$t": "15"
+}

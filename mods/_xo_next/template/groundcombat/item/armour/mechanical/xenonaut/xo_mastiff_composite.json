@@ -1,0 +1,120 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-item/armour/mechanical/xenonaut/xo_mastiff.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_mastiff_composite",
+  "_components": [
+   {
+    "$content": "Mastiff Composite Plates",
+    "$t": "Name"
+   },
+   {
+    "$content": "Bolt-on plates for the Mastiff, worn instead of its standard armour. It turns aside 88% of kinetic damage and 87% of energy damage, and 35% of thermal damage such as rockets and fire. EMP still does full damage.",
+    "$t": "Description"
+   },
+   {
+    "_min": 0.0,
+    "_val": 55.0,
+    "_max": 55.0,
+    "$t": "HitPoints"
+   },
+   {
+    "kinetic": {
+     "_min": 0.0,
+     "_val": 88.0,
+     "_max": 100.0
+    },
+    "shock": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "chemical": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "default": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "thermal": {
+     "_min": 0.0,
+     "_val": 35.0,
+     "_max": 100.0
+    },
+    "gas": {
+     "_min": 0.0,
+     "_val": 100.0,
+     "_max": 100.0
+    },
+    "psionic": {
+     "_min": 0.0,
+     "_val": 100.0,
+     "_max": 100.0
+    },
+    "suppression": {
+     "_min": 0.0,
+     "_val": 100.0,
+     "_max": 100.0
+    },
+    "alien_atmosphere": {
+     "_min": 0.0,
+     "_val": 100.0,
+     "_max": 100.0
+    },
+    "energy": {
+     "_min": 0.0,
+     "_val": 87.0,
+     "_max": 100.0
+    },
+    "$t": "Resistances"
+   },
+   {
+    "_min": 0.0,
+    "_val": 20.0,
+    "_max": 100.0,
+    "$t": "ArmourPenetrationReduction"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/armour/mechanical/xenonaut/xo_mastiff_composite.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   },
+   {
+    "$content": "GC-::-ui/item/armor/xo_mastiff_composite.png",
+    "$t": "Portrait"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

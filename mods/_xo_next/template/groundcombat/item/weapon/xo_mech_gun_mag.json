@@ -1,0 +1,194 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-item/weapon/xo_mag_minigun_mk3.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_mech_gun_mag",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "MAG Mech Gun",
+    "$t": "Name"
+   },
+   {
+    "$content": "Three bursts of 20 shots a turn, or two of 40 with more spread. It eats infantry and light armour. Built into the mech, with a magazine for five to six turns that cannot be changed in the field.",
+    "$t": "Description"
+   },
+   {
+    "_min": 0.0,
+    "_val": 30.0,
+    "_max": 3.402823e+38,
+    "$t": "Damage"
+   },
+   {
+    "_min": 0.0,
+    "_val": 24.0,
+    "_max": 100.0,
+    "$t": "ArmourPenetration"
+   },
+   {
+    "_min": 0.0,
+    "_val": 4.0,
+    "_max": 3.402823e+38,
+    "$t": "SuppressionDamage"
+   },
+   {
+    "_min": 0.0,
+    "_val": 4.0,
+    "_max": 100.0,
+    "$t": "ArmourDestruction"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 3.402823e+38,
+    "$t": "Weight"
+   },
+   {
+    "$content": [
+     {
+      "FireMode": "burst",
+      "Trajectory": "Straight",
+      "NoMoveAccuracyBonus": false,
+      "Ik": true,
+      "ConsumesAmmo": true,
+      "Shots": 20,
+      "ShotsDelay": 0.05,
+      "Name": "Short Burst",
+      "AbsoluteCostTimeUnits": 26,
+      "PercentageCostTimeUnits": 0.0,
+      "ImportanceScale": 1.0,
+      "Crosshair": "GC-::-ui/crosshairs/crosshair_burst",
+      "Accuracy": 16,
+      "Tooltip": false,
+      "$t": "114"
+     },
+     {
+      "FireMode": "burst10",
+      "Trajectory": "Straight",
+      "NoMoveAccuracyBonus": false,
+      "Ik": true,
+      "ConsumesAmmo": true,
+      "Shots": 40,
+      "ShotsDelay": 0.05,
+      "Name": "Long Burst",
+      "AbsoluteCostTimeUnits": 40,
+      "PercentageCostTimeUnits": 0.0,
+      "ImportanceScale": 0.54,
+      "Crosshair": "GC-::-ui/crosshairs/crosshair_burst10.prefab",
+      "Accuracy": 13,
+      "Tooltip": false,
+      "$t": "114"
+     }
+    ],
+    "$t": "GCAbilityDefinitions"
+   },
+   {
+    "$content": "kinetic",
+    "$t": "DamageType"
+   },
+   {
+    "$content": [
+     "xo_mech_cell_mag"
+    ],
+    "$t": "CompatibleAmmo"
+   },
+   {
+    "$content": "Reloadable,Integrated,HideAmmoSlot",
+    "$t": "GCItemMeta"
+   },
+   {
+    "$content": [
+     {
+      "Prerequisite": {
+       "Forward": "Slot",
+       "Delegate": {
+        "Operator": "Any",
+        "Number": 0,
+        "selector": {
+         "OneComponent": "Xenonauts.Common.Components.Item.InventorySlotOwnerLink",
+         "$t": "OneEntitySe"
+        },
+        "prerequisites": [
+         {
+          "Target": "Xenonauts.Common.Components.Combatant.Rank",
+          "Compare": "Is",
+          "Value": {
+           "$content": "xo_mech",
+           "$t": "Rank"
+          },
+          "UseInventoryType": false,
+          "Variant": "Unlocks",
+          "$t": "DLEPq"
+         },
+         {
+          "Target": "Xenonauts.Common.Components.Combatant.Rank",
+          "Compare": "Is",
+          "Value": {
+           "$content": "xo_mech_big",
+           "$t": "Rank"
+          },
+          "UseInventoryType": false,
+          "Variant": "Unlocks",
+          "$t": "DLEPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       "Variant": "Unlocks",
+       "$t": "ForwardInventorySlotPq"
+      },
+      "Variant": "Unlocks",
+      "$t": "IgnoreInTestWrapperPq"
+     }
+    ],
+    "$t": "InventorySlotAddPrerequisites"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/xo_mech_gun_mag.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/xo_mech_gun_mag_mask.png",
+    "$t": "Silhouette"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/weapon/xo_mech_gun_mag.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

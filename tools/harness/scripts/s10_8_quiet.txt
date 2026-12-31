@@ -1,0 +1,33 @@
+# Slice 10, step 4: nobody waits longer than three rounds. Afterwards a group patrols, or goes where the squad was seen last (Search, Seeker).
+# Mod: _xo_next alone, code 1.16.1.
+# needs: strategy
+cmd nogameover
+must cmd xo_module tactics on
+# a crash site: no civilians, so nobody is known at first
+must mission crash_site/crash_site.cruiser 400
+must cmd nowin on
+cmd hp soldier:* 3000
+cmd kill local:*
+cmd xo_tac_trace on
+cmd xo_tac_plans holdquiet search
+endturn 3 1200
+assert xo_tac_quiet? <= 3
+assert xo_tac_ever? watcher > 0
+endturn 3 1200
+assert xo_tac_quiet? <= 3
+# ---- seen, then gone: only the place is left
+cmd name man soldier:0
+cmd put man far:alien:0:12
+wait 2
+endturn 1 600
+cmd kill man
+wait 3
+endturn 5 1500
+assert xo_tac_quiet? <= 3
+assert xo_tac_ever? seeker > 0
+assert xo_tac? changed >= 40
+assert xo_tac? vanilla == 0
+cmd nowin off
+win
+wait strategy 240
+assert nofail?

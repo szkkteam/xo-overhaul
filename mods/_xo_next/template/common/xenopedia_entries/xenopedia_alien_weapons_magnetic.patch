@@ -1,0 +1,62 @@
+{
+ "$version": 1,
+ "target": "template/common/xenopedia_entries/xenopedia_alien_weapons_magnetic.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<LocalizableGUID>/$content/1/GUID",
+   "value": "0692b422-22d8-4093-b602-3a62dc3011aa"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<ScribanContext>/weapons/$content",
+   "value": [
+    "{{_context.tooltips.weapon filename:\"ballistic_pistol_v2\" text:\"Accelerated Pistol\" anchor:\"right\"}}",
+    "{{_context.tooltips.weapon filename:\"ballistic_shotgun_v2\" text:\"Accelerated Shotgun\" anchor:\"right\"}}",
+    "{{_context.tooltips.weapon filename:\"ballistic_rifle_v2\" text:\"Accelerated Rifle\" anchor:\"right\"}}",
+    "{{_context.tooltips.weapon filename:\"ballistic_lmg_v2\" text:\"Accelerated LMG\" anchor:\"right\"}}",
+    "{{_context.tooltips.weapon filename:\"ballistic_sniper_v2\" text:\"Accelerated Sniper Rifle\" anchor:\"right\"}}"
+   ]
+  },
+  {
+   "op": "test",
+   "path": "/_components/<ScribanContext>/features/$content/0",
+   "value": "{{_context.tooltips.feature filename:\"weapon_damage_multiplier\" text:\"110% Damage\" anchor:\"right\"}}"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<ScribanContext>/features/$content/1",
+   "value": "{{_context.tooltips.feature filename:\"weapon_penetration_level\" text:\"+5 Armour Penetration\" anchor:\"right\"}}"
+  },
+  {
+   "op": "remove",
+   "path": "/_components/<LocalizableGUID>/$content/1"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Description>/$content",
+   "value": "There are a variety of different magnetic weapons employed by the extraterrestrials, each with their own unique strengths and weaknesses – but all appear to utilise the same coilgun technology to accelerate their projectiles.\r\n\nThe design is relatively straightforward: the barrel contains a linear arrangement of electromagnetic rings, which flip polarity as the bullet passes through them (first pulling it towards the ring, then pushing it away). High rates of fire remain possible, as the electronics in the gun can time this process to the microsecond.\n\nAside from their greater muzzle velocity, magnetic weapons thus act much like conventional firearms. This even applies to their ammunition, which bears a striking resemblance to human equivalents (and inflicts almost indistinguishable wounds).\n\nI believe this is deliberate. The extraterrestrials almost certainly have access to more deadly weapons than these, as a coilgun is a relatively low-tech solution for a species capable of interstellar travel. One suspects they are sacrificing firepower for subterfuge. \n\nSadly, the aliens have taken precautions to prevent us turning their own weapons against them. The trigger mechanism is DNA locked to the intended user - something easily defeated in a laboratory, but not on the battlefield. Nonetheless, we have still learned a great deal from studying them. \n\nIndeed, it should be relatively straightforward (even by the low standards of our engineering department) to copy the alloy jackets of their ammunition. That is the purpose of the Division Weaponry research project: a first generation of our own firearms built around alloy-cased rounds, which will hit harder and penetrate better than anything our soldiers carry today. The same design will also arm a submachine gun, a minigun and a shoulder-fired cannon."
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<ScribanContext>/weapons/$content",
+   "value": [
+    "{{_context.tooltips.weapon filename:\"xo_division_pistol_mk1\" text:\"Division Pistol MK1\" anchor:\"right\"}}",
+    "{{_context.tooltips.weapon filename:\"xo_division_shotgun_mk1\" text:\"Division Shotgun MK1\" anchor:\"right\"}}",
+    "{{_context.tooltips.weapon filename:\"xo_division_rifle_mk1\" text:\"Division Rifle MK1\" anchor:\"right\"}}",
+    "{{_context.tooltips.weapon filename:\"xo_division_heavy_mk1\" text:\"Division Machinegun MK1\" anchor:\"right\"}}",
+    "{{_context.tooltips.weapon filename:\"xo_division_sniper_mk1\" text:\"Division Sniper Rifle MK1\" anchor:\"right\"}}"
+   ]
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<ScribanContext>/features/$content/0",
+   "value": "{{_context.tooltips.feature filename:\"weapon_damage_multiplier\" text:\"125% Damage\" anchor:\"right\"}}"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<ScribanContext>/features/$content/1",
+   "value": "{{_context.tooltips.feature filename:\"weapon_penetration_level\" text:\"+4 Armour Penetration\" anchor:\"right\"}}"
+  }
+ ]
+}

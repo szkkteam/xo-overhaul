@@ -1,0 +1,21 @@
+{
+ "$version": 1,
+ "target": "template/strategy/item/ammo/vehicle_lmg_plasma.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Name>/$content",
+   "value": "Plasma Heavy Machinegun Ammo"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<LocalizableGUID>/$content",
+   "value": []
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Name>/$content",
+   "value": "Fusion Heavy Machinegun Ammo"
+  }
+ ]
+}

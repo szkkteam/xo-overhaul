@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_gene_therapy",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Gene Therapy",
+    "$t": "Name"
+   },
+   {
+    "$content": "An alien gene line is only useful if a living person survives receiving it. Introduced slowly, the tissue takes, and the change cannot be undone. Hospitals in every region now help to pay for the work, and each species we sequence will give us serums for our soldiers.\n\nFunding: +$5,000 from every region we hold",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/research_abstract_tissue_regeneration.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_gene_therapy.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 238.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_alien_technology.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

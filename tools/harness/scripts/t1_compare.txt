@@ -1,0 +1,136 @@
+# One Corsair, Angel and Phantom each against the same single Fighter, once with the order to attack and once without any order. air.report gives the seconds of the fight's own clock
+# needs: strategy
+cmd cash 9000000
+cmd clock stop
+must cmd hangar 3
+wait 0.1
+cmd give alloys 300
+cmd give alenium 300
+must cmd project.force research/xo_air_corsair
+wait 1
+must cmd air.construct
+wait 1
+cmd air.finish
+wait 1
+must cmd air.build 1 profiles/xenonaut/interceptor_tier2
+wait 1
+must assert air.state? Corsair Grounded
+must assert air.own? Phantom 1
+must assert air.own? Angel 1
+must cmd air.ready
+must cmd air.ufo 1 fighter^psyon
+wait 1
+wait strategy 30
+save cmpready
+section corsair_attack
+need load cmpready
+wait 2
+wait strategy 30
+need cmd air.launch 1 Corsair
+wait 1
+wait strategy 30
+need cmd air.engage
+need until 60 air.phase? Deploy
+wait 1
+cmd air.attack
+log COMPARE corsair_attack
+cmd air.begin 1
+cmd air.speed 2
+until 90 air.ui? AirMissionResult
+cmd air.report
+cmd air.done
+wait 2
+wait strategy 30
+section corsair_no_order
+need load cmpready
+wait 2
+wait strategy 30
+need cmd air.launch 1 Corsair
+wait 1
+wait strategy 30
+need cmd air.engage
+need until 60 air.phase? Deploy
+wait 1
+log COMPARE corsair_no_order
+cmd air.begin 1
+cmd air.speed 2
+until 90 air.ui? AirMissionResult
+cmd air.report
+cmd air.done
+wait 2
+wait strategy 30
+section angel_attack
+need load cmpready
+wait 2
+wait strategy 30
+need cmd air.launch 1 Angel
+wait 1
+wait strategy 30
+need cmd air.engage
+need until 60 air.phase? Deploy
+wait 1
+cmd air.attack
+log COMPARE angel_attack
+cmd air.begin 1
+cmd air.speed 2
+until 90 air.ui? AirMissionResult
+cmd air.report
+cmd air.done
+wait 2
+wait strategy 30
+section angel_no_order
+need load cmpready
+wait 2
+wait strategy 30
+need cmd air.launch 1 Angel
+wait 1
+wait strategy 30
+need cmd air.engage
+need until 60 air.phase? Deploy
+wait 1
+log COMPARE angel_no_order
+cmd air.begin 1
+cmd air.speed 2
+until 90 air.ui? AirMissionResult
+cmd air.report
+cmd air.done
+wait 2
+wait strategy 30
+section phantom_attack
+need load cmpready
+wait 2
+wait strategy 30
+need cmd air.launch 1 Phantom
+wait 1
+wait strategy 30
+need cmd air.engage
+need until 60 air.phase? Deploy
+wait 1
+cmd air.attack
+log COMPARE phantom_attack
+cmd air.begin 1
+cmd air.speed 2
+until 90 air.ui? AirMissionResult
+cmd air.report
+cmd air.done
+wait 2
+wait strategy 30
+section phantom_no_order
+need load cmpready
+wait 2
+wait strategy 30
+need cmd air.launch 1 Phantom
+wait 1
+wait strategy 30
+need cmd air.engage
+need until 60 air.phase? Deploy
+wait 1
+log COMPARE phantom_no_order
+cmd air.begin 1
+cmd air.speed 2
+until 90 air.ui? AirMissionResult
+cmd air.report
+cmd air.done
+wait 2
+wait strategy 30
+quit

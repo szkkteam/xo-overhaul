@@ -1,0 +1,117 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-item/weapon/vehicle_cannon_gauss.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_vehicle_cannon_mag",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "MAG Cannon (Vehicle)",
+    "$t": "Name"
+   },
+   {
+    "_min": 0.0,
+    "_val": 100.0,
+    "_max": 3.402823e+38,
+    "$t": "Damage"
+   },
+   {
+    "$content": "A vehicle cannon that throws its shell with magnetic coils. Armour hardly slows it down, and Sebillians and Brutes resist it far less than energy weapons.",
+    "$t": "Description"
+   },
+   {
+    "_min": 0.0,
+    "_val": 24.0,
+    "_max": 100.0,
+    "$t": "ArmourPenetration"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/vehicle/xo_vehicle_cannon_mag.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/vehicle/xo_vehicle_cannon_mag_mask.png",
+    "$t": "Silhouette"
+   },
+   {
+    "Portrait": [],
+    "Paperdoll": [
+     {
+      "Filename": null,
+      "armor": "xo_hunter",
+      "modules": [],
+      "gender": "default",
+      "images": [
+       "ST-::-ui/paperdoll/armour/xo_vehicle_cannon_mag_xo_hunter^weapon.png"
+      ]
+     },
+     {
+      "Filename": null,
+      "armor": "xo_scimitar",
+      "modules": [],
+      "gender": "default",
+      "images": [
+       "ST-::-ui/paperdoll/armour/xo_vehicle_cannon_mag_xo_scimitar^weapon.png"
+      ]
+     },
+     {
+      "Filename": null,
+      "armor": "xo_siege",
+      "modules": [],
+      "gender": "default",
+      "images": [
+       "ST-::-ui/paperdoll/armour/xo_vehicle_cannon_mag_xo_siege^weapon.png"
+      ]
+     },
+     {
+      "Filename": null,
+      "armor": "default",
+      "modules": [],
+      "gender": "default",
+      "images": [
+       "ST-::-ui/paperdoll/armour/xo_vehicle_cannon_mag^weapon.png"
+      ]
+     }
+    ],
+    "$t": "PortraitAndPaperdollLayers"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/weapon/xo_vehicle_cannon_mag.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

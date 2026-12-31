@@ -1,0 +1,236 @@
+# Slice 10, comparison of the design: the game alone (off) against all plans (on), three seeds each, at most eight rounds. terror, late crew, our squad stands behind cover and shoots.
+# Twelve scripts s10_11_*, one start each (limit --timeout 2700), any order. The result: python mods/_xo_next/src/Tactics/Tests/table.py <the logs>. The module is on for both, only the plans differ; aispeed too; fastturns only with the plans on, as it would ship.
+# A failed `need endturn` means a lost squad: that fight is over and counted, no fault of the mod. Mod: _xo_next alone, code 1.17.0.
+# needs: strategy
+cmd nogameover
+policy speed 3
+must cmd xo_module tactics on
+must cmd xo_module aispeed on
+must mission terror/terror.tier0 400
+must cmd nowin on
+cmd daylight day
+cmd kill local:*
+cmd kill alien:*
+wait 3
+cmd name man soldier:0
+cmd mark arena free:man:5
+cmd put man mark:arena
+must cmd spawn brute/default/officer/default alien far:man:16 as a1 loadout=^brute.default.xo_chieftain.default$
+must cmd spawn brute/default/guard/default alien free:a1:2 as a2 loadout=^brute.default.xo_shieldbearer.default$
+must cmd spawn sebillian/default/warrior/default alien free:a1:2 as a3 loadout=^sebillian.default.warrior.default$
+must cmd spawn sebillian/default/warrior/default alien free:a1:3 as a4 loadout=^sebillian.default.warrior.default$
+must cmd spawn psyon/default/leader/default alien far:man:20 as a5 loadout=^psyon.default.leader.default$
+must cmd spawn psyon/default/warrior/default alien free:a5:2 as a6 loadout=^psyon.default.warrior.default$
+must cmd spawn wraith/default/guard/default alien free:a5:2 as a7 loadout=^wraith.default.xo_stalker.default$
+must cmd spawn andron/default/alpha/default alien free:a5:3 as a8 loadout=^andron.default.alpha.default$
+must cmd xo_dig 6
+cmd xo_squad 6
+cmd arm soldier:0 laser_rifle clip=laser_rifle
+cmd arm soldier:1 laser_rifle clip=laser_rifle
+cmd arm soldier:2 laser_rifle clip=laser_rifle
+cmd arm soldier:3 laser_rifle clip=laser_rifle
+cmd arm soldier:4 laser_rifle clip=laser_rifle
+cmd arm soldier:5 laser_rifle clip=laser_rifle
+cmd hp soldier:* 150
+cmd face a1 man
+cmd face a5 man
+cmd face soldier:0 a1
+cmd face soldier:1 a5
+cmd face soldier:2 a1
+cmd face soldier:3 a5
+cmd face soldier:4 a1
+cmd face soldier:5 a5
+wait 3
+must save s10_cmp
+section off1
+must cmd xo_module fastturns off
+need load s10_cmp
+need wait gc 60
+need cmd nowin on
+cmd xo_tac_plans none
+cmd xo_seed 1
+need cmd xo_fight terror.late.stand.off.1
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+section on1
+must cmd xo_module fastturns on
+need load s10_cmp
+need wait gc 60
+need cmd nowin on
+cmd xo_tac_plans holdquiet poke pinandflank gatherandrush fallback search baitandambush strikerear
+cmd xo_seed 1
+need cmd xo_fight terror.late.stand.on.1
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+section off2
+must cmd xo_module fastturns off
+need load s10_cmp
+need wait gc 60
+need cmd nowin on
+cmd xo_tac_plans none
+cmd xo_seed 2
+need cmd xo_fight terror.late.stand.off.2
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+section on2
+must cmd xo_module fastturns on
+need load s10_cmp
+need wait gc 60
+need cmd nowin on
+cmd xo_tac_plans holdquiet poke pinandflank gatherandrush fallback search baitandambush strikerear
+cmd xo_seed 2
+need cmd xo_fight terror.late.stand.on.2
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+section off3
+must cmd xo_module fastturns off
+need load s10_cmp
+need wait gc 60
+need cmd nowin on
+cmd xo_tac_plans none
+cmd xo_seed 3
+need cmd xo_fight terror.late.stand.off.3
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+section on3
+must cmd xo_module fastturns on
+need load s10_cmp
+need wait gc 60
+need cmd nowin on
+cmd xo_tac_plans holdquiet poke pinandflank gatherandrush fallback search baitandambush strikerear
+cmd xo_seed 3
+need cmd xo_fight terror.late.stand.on.3
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600
+cmd xo_volley
+until 90 xo_silent?
+need endturn 1 600

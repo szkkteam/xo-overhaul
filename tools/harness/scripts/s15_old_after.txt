@@ -1,0 +1,26 @@
+# Second half: the campaign of 2.3.0 with the medals of today. The six values are in the log (MAN vet = ...): compare them with the first half.
+must load s15_old
+wait strategy 60
+policy dialogs none
+wait 6
+assert dialog? none
+shot note
+must cmd man vet seat:1
+must cmd man two seat:2
+must cmd man three seat:3
+assert history? vet xo.track == 0
+assert history? vet xo.skill.belt_fed == 0
+assert history? vet xo.medal.AwardForValor == 2
+assert history? vet xo.award.clear_mind == 2
+assert history? vet xo.awardgot.clear_mind.bravery <= 3
+assert history? two xo.medal.CrimsonHeart == 2
+cmd soldier vet
+wait 2
+must assert xo_skillbutton? CHOOSE ABILITY
+assert tip? portrait "Will to Survive"
+shot vet
+cmd screen GeoscapeMain
+wait 1
+assert exceptions? == 0
+assert nofail?
+quit

@@ -1,0 +1,45 @@
+# Ten rounds from save 2: off. Compare the lines "[xo] test: fight" of the three scripts b, c, d. From s10_5_flank
+# needs: menu
+cmd xo_module tactics off
+must load s10_flank2
+wait gc 60
+cmd zoom 4
+cmd xo_fight off
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+assert xo_fight? off rounds >= 3
+assert xo_fight? off round >= 0
+assert xo_fight? off side >= 0
+assert xo_fight? off idle >= 0
+assert xo_fight? off passed == 0
+cmd nowin off
+assert nofail?
+quit

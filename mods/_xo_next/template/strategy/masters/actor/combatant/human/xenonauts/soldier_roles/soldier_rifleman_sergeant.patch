@@ -1,0 +1,12 @@
+{
+  "$version": 1,
+  "target": "template/strategy/masters/actor/combatant/human/xenonauts/soldier_roles/soldier_rifleman_sergeant.json",
+  "operations": [
+    {"op": "test", "path": "/_components/<HitPoints>/_min", "value": 45.0},
+    {"op": "test", "path": "/_components/<HitPoints>/_val", "value": 55.0},
+    {"op": "test", "path": "/_components/<HitPoints>/_max", "value": 65.0},
+    {"op": "replace", "path": "/_components/<HitPoints>/_max", "value": 70.0},
+    {"op": "replace", "path": "/_components/<HitPoints>/_val", "value": 60.0},
+    {"op": "replace", "path": "/_components/<HitPoints>/_min", "value": 50.0}
+  ]
+}

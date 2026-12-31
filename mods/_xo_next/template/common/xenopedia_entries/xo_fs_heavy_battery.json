@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_fs_heavy_battery",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Fire Support: Heavy Battery",
+    "$t": "Name"
+   },
+   {
+    "$content": "The heavy battery takes two rounds to answer, and then up to eight heavy shells come down and break walls and roofs. It has shells for one strike per mission, so choose the street with care. The workshop can now build its marker, and a Vehicle Mortar that fires up to three lighter shells at a time and takes the place of the second weapon.\n\nUnlocks: Heavy Battery Marker and Vehicle Mortar",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_fs_heavy_battery.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_fs_heavy_battery.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 322.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_xenonaut_weapons.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

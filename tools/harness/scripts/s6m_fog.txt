@@ -1,0 +1,73 @@
+# Both machines as a player sees them after the landing, WITHOUT `cmd reveal`: is any part of the body black because the game never saw the place it is in? Older pictures all had the map revealed.
+# Seen first in s6m_magazine, 2026-12-23: the torso of the URSA black beside the ship. Look at the pictures.
+# needs: strategy
+cmd nogameover
+cmd xo_module tactics off
+cmd project.force engineering/xo_apc_mastiff
+cmd project.force engineering/xo_mech_ursa
+wait 2
+cmd unseat 3
+wait 0.5
+must cmd seat ^Mastiff
+must cmd seat ^URSA
+wait 0.5
+must mission terror/terror.tier0
+must cmd nowin on
+cmd kill alien:*
+wait 3
+cmd name apc ^Mastiff
+cmd name ursa ^URSA
+cmd zoom 4
+section ursa
+cmd select ursa
+cmd focus ursa
+wait 1
+shot ursa_landed
+assert visible? ursa
+cmd face ursa ursa+0,4
+wait 1
+shot ursa_n
+cmd face ursa ursa+4,0
+wait 1
+shot ursa_e
+cmd face ursa ursa+0,-4
+wait 1
+shot ursa_s
+cmd face ursa ursa+-4,0
+wait 1
+shot ursa_w
+section apc
+cmd select apc
+cmd focus apc
+wait 1
+shot apc_landed
+assert visible? apc
+cmd face apc apc+0,4
+wait 1
+shot apc_n
+cmd face apc apc+4,0
+wait 1
+shot apc_e
+cmd face apc apc+0,-4
+wait 1
+shot apc_s
+cmd face apc apc+-4,0
+wait 1
+shot apc_w
+section turn
+endturn 1 300
+cmd select ursa
+cmd focus ursa
+wait 1
+shot ursa_next_turn
+cmd focus apc
+wait 1
+shot apc_next_turn
+section revealed
+cmd reveal
+wait 1
+shot apc_revealed
+cmd focus ursa
+wait 1
+shot ursa_revealed
+quit

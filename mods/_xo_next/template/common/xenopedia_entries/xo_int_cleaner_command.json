@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_int_cleaner_command",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Cleaner Command Interrogation",
+    "$t": "Name"
+   },
+   {
+    "$content": "Somebody planned the Cleaner operations, and we now hold a man who sat in those meetings. He knows how their cells move, what they wear under their coats and which alien devices they were trusted with. What he tells us will make every fight against them shorter.\n\nDamage against Cleaners: +10%\nOperation Points: +50",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/research_interrogation_cleaner_leader.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_int_cleaner_command.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 202.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_alien_lifeforms.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

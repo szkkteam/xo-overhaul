@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_fs_artillery",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Fire Support: Artillery",
+    "$t": "Name"
+   },
+   {
+    "$content": "A battery ten miles away can reach any street, if somebody marks it. The workshop can now build the Artillery Marker: the danger zone lights up at the end of the round, and up to six shells land in it one round later. Anybody in the zone can be hit, our own people included, so it is best for driving the enemy out of cover; the battery has shells for four strikes per mission.\n\nUnlocks: Artillery Marker",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_fs_artillery.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_fs_artillery.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 321.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_xenonaut_weapons.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

@@ -1,0 +1,26 @@
+{
+ "$version": 1,
+ "target": "template/strategy/projects/engineering/aircraft_lance_tier3.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<ProjectFSM>/EntryEffects/Finished/0/effects/0/From/$content",
+   "value": "ST-::-item/aircraft_equipment/weapon_lance_1.json"
+  },
+  {
+   "op": "add",
+   "path": "/_components/<ProjectFSM>/EntryEffects/Finished/0/effects/-",
+   "value": {
+    "From": {
+     "$content": "ST-::-item/aircraft_equipment/weapon_lance_2.json",
+     "$t": "ar_Template"
+    },
+    "To": {
+     "$content": "ST-::-item/aircraft_equipment/weapon_lance_3.json",
+     "$t": "ar_Template"
+    },
+    "$t": "UpgradeItemsEffect"
+   }
+  }
+ ]
+}

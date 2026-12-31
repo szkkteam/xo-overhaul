@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_black_market",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Cleaner Supply Lines",
+    "$t": "Name"
+   },
+   {
+    "$content": "The Cleaners bought from dealers and warehouses on four continents, and their papers, their own officers or the alien officers who armed them can tell us where. Most of these dealers do not care who pays. Some of the stock was never meant to reach the open market, and breaching charges are at the top of our list.\n\nUnlimited supply: C4 Charge",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/research_cleaner_operations.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_black_market.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 217.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_xenonaut_weapons.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

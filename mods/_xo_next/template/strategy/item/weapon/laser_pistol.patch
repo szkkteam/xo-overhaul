@@ -1,0 +1,26 @@
+{
+ "$version": 1,
+ "target": "template/strategy/item/weapon/laser_pistol.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<SellPrice>/$content",
+   "value": 60000.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<SellPriceTransactionDelta>/$content",
+   "value": 7500.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<SellPrice>/$content",
+   "value": 40000.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<SellPriceTransactionDelta>/$content",
+   "value": 5000.0
+  }
+ ]
+}

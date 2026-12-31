@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_genome_eternal",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Eternal Genome",
+    "$t": "Name"
+   },
+   {
+    "$content": "The Eternal has no childhood, no parents and no errors, because every cell remembers every other cell. We have borrowed a single sentence from it. The workshop can now turn an Eternal's body into the Eternal Flesh serum: the soldier heals 10 Health every turn, but loses 10% of his maximum Health.\n\nUnlocks: the serum Eternal Flesh",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_genome_eternal.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_genome_eternal.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 287.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_alien_lifeforms.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

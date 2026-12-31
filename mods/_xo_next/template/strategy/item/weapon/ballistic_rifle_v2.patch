@@ -1,0 +1,26 @@
+{
+ "$version": 1,
+ "target": "template/strategy/item/weapon/ballistic_rifle_v2.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<SellPrice>/$content",
+   "value": 32000.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<SellPriceTransactionDelta>/$content",
+   "value": 4000.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<SellPrice>/$content",
+   "value": 25000.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<SellPriceTransactionDelta>/$content",
+   "value": 3125.0
+  }
+ ]
+}

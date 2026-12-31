@@ -1,0 +1,16 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/ammo/ballistic_grenadelauncher_stun.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Portrait>/$content",
+   "value": "GC-::-ui/item/ammo/ammo_grenade_stun.png"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Portrait>/$content",
+   "value": "GC-::-ui/item/ammo/xo_hevy_stun.png"
+  }
+ ]
+}

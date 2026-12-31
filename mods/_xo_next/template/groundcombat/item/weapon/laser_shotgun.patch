@@ -1,0 +1,100 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/weapon/laser_shotgun.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/Shots",
+   "value": 1
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/Accuracy",
+   "value": 36
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/PercentageCostTimeUnits",
+   "value": 30.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/1/Shots",
+   "value": 1
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/1/Accuracy",
+   "value": 68
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/1/PercentageCostTimeUnits",
+   "value": 43.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Damage>/_val",
+   "value": 33.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<LocalizableGUID>/$content/1/GUID",
+   "value": "c43d639d-fbc1-4c59-9219-a3a6611a14cf"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<GCAbilityDefinitions>/$content",
+   "value": [
+    {
+     "FireMode": "snap",
+     "Trajectory": "Line",
+     "NoMoveAccuracyBonus": false,
+     "Ik": true,
+     "ConsumesAmmo": true,
+     "Shots": 1,
+     "ShotsDelay": 0.1,
+     "Name": "Snap Shot",
+     "AbsoluteCostTimeUnits": 16,
+     "PercentageCostTimeUnits": 0.0,
+     "ImportanceScale": 1.0,
+     "Crosshair": "GC-::-ui/crosshairs/crosshair_snap",
+     "Accuracy": 36,
+     "Tooltip": false,
+     "$t": "114"
+    },
+    {
+     "FireMode": "normal",
+     "Trajectory": "Line",
+     "NoMoveAccuracyBonus": false,
+     "Ik": true,
+     "ConsumesAmmo": true,
+     "Shots": 1,
+     "ShotsDelay": 0.1,
+     "Name": "Normal Shot",
+     "AbsoluteCostTimeUnits": 22,
+     "PercentageCostTimeUnits": 0.0,
+     "ImportanceScale": 1.0,
+     "Crosshair": "GC-::-ui/crosshairs/crosshair_normal",
+     "Accuracy": 68,
+     "Tooltip": false,
+     "$t": "114"
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Damage>/_val",
+   "value": 35.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Description>/$content",
+   "value": "Shotguns fire multiple pellets with each shot, giving them high potential damage. However, they are rather inaccurate and rely on the {{_context.tooltips.concept filename:\"short_range_bonus\" text:\"short range accuracy bonus\"}} to be effective.\n\nThis makes them very powerful assault weapons, but of limited use where there is little opportunity to close with the enemy.\n\nLaser weapons are {{_context.tooltips.feature filename:\"weapon_easy_aiming\" text:\"easier to aim\"}} and more effective at destroying terrain than conventional weapons due to inflicting {{_context.tooltips.feature filename:\"weapon_energy\" text:\"Energy\"}} damage. However, they hold slightly fewer shots than a Ballistic Shotgun."
+  },
+  {
+   "op": "remove",
+   "path": "/_components/<LocalizableGUID>/$content/1"
+  }
+ ]
+}

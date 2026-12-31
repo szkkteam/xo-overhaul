@@ -1,0 +1,22 @@
+# Extra enemies (moreenemies at its most) to the end of a mission: a save in round 1 and in the mission, win, back in the campaign, a day passes, a second mission. Nobody in the campaign belongs to the extra ones.
+# needs: strategy
+cmd nogameover
+must cmd xo_more 1
+must mission rescue/rescue.soldiers 400
+need endturn 1 600
+must save s14_gc
+must load s14_gc
+assert tactical?
+need endturn 1 600
+win
+must assert strategy?
+assert won? >= 1
+days 1
+cmd xo_more dice
+must mission terror/terror.tier0 400
+need endturn 1 600
+win
+must assert strategy?
+days 1
+assert nofail?
+shot back

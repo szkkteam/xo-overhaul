@@ -1,0 +1,38 @@
+{
+  "version": "0.1.0",
+  "asset": {
+    "Parent": {
+      "$content": "ST-::-masters/items/captured.json",
+      "$t": "ar_Template"
+    },
+    "Name": "captured_xo_psion_master",
+    "_components": [
+      {
+        "$content": [],
+        "$t": "LocalizableGUID"
+      },
+      {
+        "$content": "Captured Psion Master",
+        "$t": "Name"
+      },
+      {
+        "$content": "GC-::-ui/item/corpse/psyon^default^xo_psion_master^stunned^default^default.png",
+        "$t": "Portrait"
+      },
+      {
+        "$content": 40000.0,
+        "$t": "SellPrice"
+      },
+      {
+        "$content": 500.0,
+        "$t": "SellPriceTransactionDelta"
+      },
+      {
+        "$content": 803.5,
+        "$t": "SortOrder"
+      }
+    ],
+    "$t": "4"
+  },
+  "$t": "15"
+}

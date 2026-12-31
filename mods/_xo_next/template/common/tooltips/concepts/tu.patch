@@ -1,0 +1,25 @@
+{
+ "$version": 1,
+ "target": "template/common/tooltips/concepts/tu.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Description>/$content",
+   "value": "Time Units (TU) represent the action points units can spend each turn in battle performing actions, for instance moving or firing weapons. Each unit is refreshed to full TU at the start of each of their turns.\n\nAlthough movement uses fixed TU costs while most attack actions use %-based TU costs, meaning soldiers with higher TUs are more mobile and versatile than those with lower TUs. However, they cannot fire more shots per turn. \n\nUnits will automatically spend any remaining TU on {{_context.tooltips.concept filename:\"overwatch\" text:\"overwatch fire\"}} during the alien turn if a suitable opportunity arises.\n\nThe base value for TU is equal to the Time Units attribute for each combatant, but can then be modified by various factors including bonuses or penalties from equipment, {{_context.tooltips.concept filename:\"suppression\" text:\"suppression\"}}, or {{_context.tooltips.concept filename:\"carrying_capacity\" text:\"encumbrance\"}}."
+  },
+  {
+   "op": "test",
+   "path": "/_components/<LocalizableGUID>/$content/1/GUID",
+   "value": "cf5d93f6-bbd5-4fd7-bf6a-45b7376c46de"
+  },
+  {
+   "op": "remove",
+   "path": "/_components/<LocalizableGUID>/$content/1"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Description>/$content",
+   "value": "Time Units (TU) represent the action points units can spend each turn in battle performing actions, for instance moving or firing weapons. Each unit is refreshed to full TU at the start of each of their turns.\n\nBoth movement and firing a gun use fixed TU costs, meaning soldiers with higher TUs can move farther and fire more shots per turn than those with lower TUs. \n\nUnits will automatically spend any remaining TU on {{_context.tooltips.concept filename:\"overwatch\" text:\"overwatch fire\"}} during the alien turn if a suitable opportunity arises.\n\nThe base value for TU is equal to the Time Units attribute for each combatant, but can then be modified by various factors including bonuses or penalties from equipment, {{_context.tooltips.concept filename:\"suppression\" text:\"suppression\"}}, or {{_context.tooltips.concept filename:\"carrying_capacity\" text:\"encumbrance\"}}."
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_vehicle_gun_pulse",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Vehicle Pulse Array",
+    "$t": "Name"
+   },
+   {
+    "$content": "Several Pulse emitters on one turret can share a cooler and a sight. The workshop can now rebuild the Laser Autorifle into a Pulse Autorifle, best used against crowds in light armour, so build the laser version first. Plating does not stop the whole charge of an alien Wave gun: keep vehicles moving and shoot its carriers early.\n\nUnlocks: Pulse Autorifle (Vehicles)",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_vehicle_gun_pulse.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_vehicle_gun_pulse.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 240.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_xenonaut_vehicles.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

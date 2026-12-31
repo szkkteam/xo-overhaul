@@ -1,0 +1,38 @@
+# Heavy battery beside walls: shells break what can be broken, one of ours in the zone is hurt too, and the count of kills is nobody's
+# Mod: _xo_slice8 alone
+# needs: strategy
+cmd nogameover
+cmd daylight day
+must mission terror/terror.tier0
+must cmd nowin on
+cmd kill alien:*    # else they shoot the thrower, and walk off the shown tiles
+cmd reveal
+cmd tu alien:* 0
+cmd name one soldier:0
+must cmd wallspot W one 2
+need cmd s8.drop xo_marker_battery mark:W
+wait 2
+assert s8.fair? battery
+endturn 1
+must assert s8.effects? xo_zone_battery >= 1
+save s8_battery
+load s8_battery
+wait gc 60
+assert s8.effects? xo_zone_battery >= 1
+assert s8.warned?
+cmd focus mark:W
+wait 1
+shot wall_zone
+endturn 1
+assert s8.effects? xo_shell_battery > 2
+assert s8.rounds? battery == 1
+cmd notewalls mark:W 4
+cmd s8.under one xo_shell_battery
+cmd info one
+endturn 1
+assert s8.effects? xo_shell_ == 0
+assert wallslost? > 0
+assert s8.hurt?
+cmd focus mark:W
+wait 1
+shot wall_after

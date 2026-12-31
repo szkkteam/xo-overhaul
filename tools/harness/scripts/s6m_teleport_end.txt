@@ -1,0 +1,182 @@
+# A mission that ends by itself while six ride, all put down on one tile: first with the end sequence of the station (everybody teleports out, explosions), then a plain one after the last enemy dies. All six come home each time, unchanged. Mod: _xo_next alone (code 1.9.3)
+# s6m_abort is the same by the abort window. On the bridge the Mastiff comes with the teleporter team (section 1 alone: s6m_bridge). Run with --timeout 900.
+# needs: strategy
+cmd nogameover
+# 1. station bridge, the player's way: the Mastiff sits in the team of the teleporter. Recovery "Teleported", everybody teleports out, explosions
+cmd project.force engineering/xo_apc_mastiff
+wait 2
+need assert own? xo_apc_mastiff == 1
+cmd unseat 1
+need cmd seat ^Mastiff-
+wait 0.5
+need assert aboard? ^Mastiff- == 1
+cmd note soldiers
+need mission wave_defense/wave_defense.uoo_bridge 400 team
+need cmd nowin on
+cmd reveal
+cmd tu alien:* 0
+need cmd name apc ^Mastiff-
+# soldier:n is never a machine
+cmd name one soldier:0
+cmd name two soldier:1
+cmd name three soldier:2
+cmd name four soldier:3
+cmd name five soldier:4
+cmd name six soldier:5
+wait 1
+# where the mod has set him down (log: "[xobig] arrival: Mastiff-1 ..."): on nine tiles of his own, and he can drive
+assert xo_machine? apc mastiff
+need assert xo_tiles? apc == 9
+assert placed? soldier
+cmd info apc
+cmd focus apc
+wait 1
+shot station_arrival
+# with his squad: 12 tiles or less to the nearest of ours, no enemy within 3 tiles. The enemies start in other places each time, some in the squad's hall: those close by die, then he drives 3 tiles or more
+assert apart? apc soldier <= 12
+assert apart? apc alien > 3
+cmd killnear apc alien 8
+wait 0.5
+cmd drivespot away apc 3
+move apc mark:away
+assert arrived?
+assert moved? >= 3
+shot station_driven
+cmd tu apc max
+cmd note apc
+cmd note one
+cmd note two
+cmd note three
+cmd note four
+cmd note five
+cmd note six
+cmd xo_beside one apc
+wait 1
+cmd xo_press in
+wait 1
+cmd xo_beside two apc
+wait 1
+cmd xo_press in
+wait 1
+cmd xo_beside three apc
+wait 1
+cmd xo_press in
+wait 1
+cmd xo_beside four apc
+wait 1
+cmd xo_press in
+wait 1
+cmd xo_beside five apc
+wait 1
+cmd xo_press in
+wait 1
+cmd xo_beside six apc
+wait 1
+cmd xo_press in
+wait 1
+need assert xo_seats? apc == 6
+cmd focus apc
+wait 1
+shot station_six_inside
+# the objective of the station is met; the game does the rest. The log must say "[xobig] riders: the mission ends, 6 riders count as being where their machine is"
+win 400
+wait strategy 60
+assert missions? == 1
+assert won? == 1
+assert athome? . == 17
+assert athome? ^Mastiff- == 1
+assert kept? apc
+assert athome? one == 1
+assert kept? one
+assert homehp? one >= before
+assert athome? two == 1
+assert kept? two
+assert homehp? two >= before
+assert athome? three == 1
+assert kept? three
+assert homehp? three >= before
+assert athome? four == 1
+assert kept? four
+assert homehp? four >= before
+assert athome? five == 1
+assert kept? five
+assert homehp? five >= before
+assert athome? six == 1
+assert kept? six
+assert homehp? six >= before
+assert nofail?
+section plain
+must load batchbase
+wait strategy 60
+cmd nogameover
+# 2. nobody presses anything: the last enemy dies and the mission closes. Other six names, so an old note cannot help
+cmd hire soldier 8
+wait 1
+cmd note soldiers
+must mission terror/terror.tier0
+must cmd nowin on
+cmd reveal
+cmd tu alien:* 0
+cmd name seven soldier:0
+cmd name eight soldier:1
+cmd name nine soldier:2
+cmd name ten soldier:3
+cmd name eleven soldier:4
+cmd name twelve soldier:5
+must cmd mark spot free:seven:5
+must cmd spawn mechanical^xenonaut^default^xo_apc_mastiff soldier mark:spot as apc2
+wait 1
+must assert xo_tiles? apc2 == 9
+cmd note seven
+cmd note eight
+cmd note nine
+cmd note ten
+cmd note eleven
+cmd note twelve
+cmd xo_beside seven apc2
+wait 1
+cmd xo_press in
+wait 1
+cmd xo_beside eight apc2
+wait 1
+cmd xo_press in
+wait 1
+cmd xo_beside nine apc2
+wait 1
+cmd xo_press in
+wait 1
+cmd xo_beside ten apc2
+wait 1
+cmd xo_press in
+wait 1
+cmd xo_beside eleven apc2
+wait 1
+cmd xo_press in
+wait 1
+cmd xo_beside twelve apc2
+wait 1
+cmd xo_press in
+wait 1
+must assert xo_seats? apc2 == 6
+cmd focus apc2
+wait 1
+shot plain_six_inside
+cmd nowin off
+cmd kill alien:*
+wait strategy 240
+assert missions? == 2
+assert won? == 2
+assert athome? seven == 1
+assert kept? seven
+assert athome? eight == 1
+assert kept? eight
+assert athome? nine == 1
+assert kept? nine
+assert athome? ten == 1
+assert kept? ten
+assert athome? eleven == 1
+assert kept? eleven
+assert athome? twelve == 1
+assert kept? twelve
+assert nofail?
+quit

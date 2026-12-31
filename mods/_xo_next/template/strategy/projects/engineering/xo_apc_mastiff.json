@@ -1,0 +1,188 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/projects/engineering/engineering_duration5.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_apc_mastiff",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 1200.0,
+    "$t": "ProgressPoints"
+   },
+   {
+    "$content": "Mastiff APC",
+    "$t": "Name"
+   },
+   {
+    "$content": "Produces one Mastiff APC. It has 250 Health and 70 Time Units and comes with your current cannon and autorifle. Six soldiers can ride inside, but cannot see or shoot there. Getting in costs 10 Time Units. It needs one free seat, its riders keep theirs. It stands on 3x3 tiles: too big for doors, but it breaks thin walls. If it is destroyed, its riders are wounded. EMP hurts it badly. Upkeep: $20,000 a month.",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/engineering/xo_apc_mastiff.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Operator": "All",
+      "Number": 0,
+      "selector": {
+       "Player": "xenonauts",
+       "$t": "PlayerSe"
+      },
+      "prerequisites": [
+       {
+        "value": 425000.0,
+        "Variant": "Cost",
+        "$t": "CashPq"
+       }
+      ],
+      "Variant": "Cost",
+      "$t": "ADelegatePq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_apc_mastiff.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     },
+     {
+      "Operator": "All",
+      "Number": 0,
+      "selector": {
+       "Target": null,
+       "$t": "MyGeoBaseSe"
+      },
+      "prerequisites": [
+       {
+        "Quantity": 35,
+        "Item": {
+         "$content": "ST-::-item/alloys.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": true,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Cost",
+        "$t": "ItemsPq"
+       },
+       {
+        "Quantity": 8,
+        "Item": {
+         "$content": "ST-::-item/alenium.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": true,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Cost",
+        "$t": "ItemsPq"
+       }
+      ],
+      "Variant": "Cost",
+      "$t": "ADelegatePq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "TriggerEffects": {},
+    "EntryEffects": {
+     "Finished": [
+      {
+       "selector": {
+        "Target": null,
+        "$t": "MyGeoBaseSe"
+       },
+       "effects": [
+        {
+         "Quantity": 1.0,
+         "Rounding": "None",
+         "Item": {
+          "$content": "ST-::-item/armour/mechanical/xenonaut/xo_mastiff.json",
+          "$t": "ar_Template"
+         },
+         "SlotType": {
+          "$content": "Stores",
+          "$t": "MainBaseSlots"
+         },
+         "$t": "DeltaItemEffect"
+        }
+       ],
+       "$t": "ADelegateEffect"
+      },
+      {
+       "Arg0Selector": {
+        "Player": "xenonauts",
+        "$t": "PlayerSe"
+       },
+       "Arg1Selector": {
+        "Target": null,
+        "$t": "MyGeoBaseSe"
+       },
+       "Effect": {
+        "Quantity": {
+         "_min": 1.0,
+         "_val": 1.0,
+         "_max": 1.0
+        },
+        "TemplateRef": {
+         "$content": "ST-::-actor/combatant/mechanical/xenonauts/xo_apc_mastiff.json",
+         "$t": "ar_Template"
+        },
+        "IgnoreCost": true,
+        "Delayed": false,
+        "Randomize": true,
+        "$t": "GenerateAndRecruitActorEffect"
+       },
+       "$t": "BinaryArgsDelegateEffect"
+      }
+     ]
+    },
+    "ExitEffects": {},
+    "Prerequisites": {},
+    "State": "Setup",
+    "$t": "ProjectFSM"
+   },
+   {
+    "$content": [
+     {
+      "$content": "ST-::-sort_categories/project/engineering/vehicles.json",
+      "$t": "ar_Template"
+     }
+    ],
+    "$t": "SortCategoriesReference"
+   },
+   {
+    "$content": 290.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "Repeatable,Stackable,Cancellable,CompleteNotification,AvailableNotification",
+    "$t": "ProjectMeta"
+   },
+   {
+    "$content": "NL-::-ui/tooltip/concept/tooltip_concept.prefab",
+    "$valuetypekey": "ar_GameObject",
+    "$t": "TooltipReference"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

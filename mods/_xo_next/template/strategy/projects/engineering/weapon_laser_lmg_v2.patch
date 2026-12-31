@@ -1,0 +1,21 @@
+{
+ "$version": 1,
+ "target": "template/strategy/projects/engineering/weapon_laser_lmg_v2.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/Parent/$content",
+   "value": "ST-::-projects/engineering/weapon_laser_lmg.json"
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 165.0,
+    "$t": "ProgressPoints"
+   }
+  }
+ ]
+}

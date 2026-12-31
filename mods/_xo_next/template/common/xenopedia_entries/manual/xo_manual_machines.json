@@ -1,0 +1,39 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia_starting.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_manual_machines",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Machines and Facing",
+    "$t": "Name"
+   },
+   {
+    "$content": "Where a machine is hit decides how much of its armour counts. This holds for every machine on both sides, from our M.A.R.S. to the alien drones.\n\n- Front: all of its armour\n- Side: 75% of it\n- Rear: 50% of it\n\nShow the enemy your front, and send somebody round to the back of his machines. When armour was lost that way, SIDE or REAR floats over the machine. Fire, gas, mines and the blast of a dying machine always meet the full armour.\n\n<b>SEATS</b>\nAny seat of a dropship may hold a machine. Machines are repaired, not healed, and electroshock and EMP weapons hurt them badly. Tanks and mechs cannot climb.\n\n<b>THE BIG ONES</b>\nThe Mastiff APC and the URSA mech stand on three by three tiles. They fit through no door and up no stairs, and they do not step diagonally, but they walk through thin walls and fences.\n\n<b>RIDING IN THE MASTIFF</b>\nIt carries six soldiers. Select a soldier who stands right beside it and use the button with the green arrow (10 Time Units). To get out, select the Mastiff: the orange arrow lets everybody out, a portrait only that soldier. Who rode since the start of the turn has half of his Time Units after getting out, who got in this turn has none. If the Mastiff is destroyed, everybody inside is thrown out and loses 25 Health.",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_manual_machines.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": 7.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/xo_category_manual.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

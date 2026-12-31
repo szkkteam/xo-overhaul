@@ -1,0 +1,27 @@
+{
+ "$version": 1,
+ "target": "template/strategy/item/weapon/plasma_lmg_v2.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/Parent/$content",
+   "value": "ST-::-item/weapon/plasma_lmg.json"
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "$content": 85000.0,
+    "$t": "SellPrice"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "$content": 10625.0,
+    "$t": "SellPriceTransactionDelta"
+   }
+  }
+ ]
+}

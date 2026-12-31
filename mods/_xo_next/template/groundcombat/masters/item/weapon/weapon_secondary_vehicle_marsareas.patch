@@ -1,0 +1,41 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/masters/item/weapon/weapon_secondary_vehicle_marsareas.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<InventorySlotAddPrerequisites>/$content/0/Prerequisite/Delegate/prerequisites/1/Value/$content",
+   "value": "ares"
+  },
+  {
+   "op": "add",
+   "path": "/_components/<InventorySlotAddPrerequisites>/$content/0/Prerequisite/Delegate/prerequisites/-",
+   "value": {
+    "Target": "Xenonauts.Common.Components.Combatant.Rank",
+    "Compare": "Is",
+    "Value": {
+     "$content": "xo_tank",
+     "$t": "Rank"
+    },
+    "UseInventoryType": false,
+    "Variant": "Unlocks",
+    "$t": "DLEPq"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/_components/<InventorySlotAddPrerequisites>/$content/0/Prerequisite/Delegate/prerequisites/-",
+   "value": {
+    "Target": "Xenonauts.Common.Components.Combatant.Rank",
+    "Compare": "Is",
+    "Value": {
+     "$content": "xo_tank_big",
+     "$t": "Rank"
+    },
+    "UseInventoryType": false,
+    "Variant": "Unlocks",
+    "$t": "DLEPq"
+   }
+  }
+ ]
+}

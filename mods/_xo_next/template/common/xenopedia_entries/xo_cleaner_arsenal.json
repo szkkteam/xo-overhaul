@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_cleaner_arsenal",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Cleaner Arsenal",
+    "$t": "Name"
+   },
+   {
+    "$content": "The Cleaners who held the ATLAS base carried short automatic weapons with the serial numbers ground off. Stripping a few of them down tells us how to build a compact submachine gun of our own. Close-quarters teams will finally have something better than a pistol.\n\nUnlimited supply: Ballistic Sub-Machine Gun",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/research_autopsy_cleaner_soldier.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_cleaner_arsenal.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 200.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_xenonaut_weapons.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

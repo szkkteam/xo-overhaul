@@ -1,0 +1,245 @@
+# Paragon healing, the gauntlets of the battlesuits, the limit of the Trauma Kit, and that battlesuits are never pinned.
+# Paragon: at the end of each of our turns 3 hit points and 3 stun back and no bleeding, also after loading (3, not 6). Control: a man in a Jackal with the same stun, who bleeds: he loses 5 hit points for each wound.
+# (Everybody loses 5 stun a turn by himself: 12 becomes 7 for the control and 4 for the Paragon.)
+# Gauntlet: the Ripper gets it by itself in the armoury (nothing is given by command), it costs a quarter of his time units, hurts and stuns who stands beside him and is refused two tiles away.
+# Trauma Kit: 12 time units, 6 hit points and 6 stun, all bleeding, and again 6 the second time. Control: the medikit, 25 time units, heals to the full, that is to what the battle has left of it: half of every loss cannot be healed before the mission ends (vanilla rule).
+# Pinned: bursts of a machine gun that pass one tile away pin the man in the Jackal and leave no suppression at all on Ripper and Devastator.
+# Not proven: the mouse click on the enemy for the gauntlet and the kit (the attack goes through the game's rules, not through the crosshair); the Devastator's gauntlet in battle (same item, only seen at home); healing when almost full.
+# Script fault: a red `need` or `must` line, or five misses in a row (chance far below one in a thousand). Mod fault: a red `assert`.
+# The start loadouts Assault and Shield come with Heavy Armour, which goes over to the new suit: suit.tick clicks a box only when it is not so already (the run of 2026-12-24 unticked it by mistake).
+# Mod: _xo_slice10q or later. --dll tools/harness/next11/XoAutoTest.dll. About 7 minutes. Nobody shoots: the aliens of the map are removed, the one target is frozen.
+# needs: strategy
+policy dialogs cancel
+wait 3
+wait strategy
+cmd clock stop
+must cmd seat *
+# the first seat carries a shield: he gets no part here
+must cmd man bearer next
+must cmd man para next
+must cmd man ctrl next
+must cmd man fist next
+must cmd man deva next
+must cmd man medic next
+must cmd man sick next
+must cmd man gunner next
+must cmd give xo_paragon 2
+must cmd give xo_jackal 6
+must cmd give xo_ripper 2
+must cmd give xo_devastator 2
+wait 0.5
+cmd screen GeoscapeMain
+wait 1
+must cmd soldier para
+wait 2
+must cmd suit.empty para
+must cmd suit.pick para xo_paragon(\.|$)
+wait 1
+must cmd suit.tick para extra_armour off
+wait 1
+cmd screen GeoscapeMain
+wait 1
+must cmd soldier ctrl
+wait 2
+must cmd suit.empty ctrl
+must cmd suit.pick ctrl xo_jackal(\.|$)
+wait 1
+must cmd suit.tick ctrl extra_armour off
+wait 1
+cmd screen GeoscapeMain
+wait 1
+must cmd soldier fist
+wait 2
+must cmd suit.empty fist
+must cmd suit.pick fist xo_ripper(\.|$)
+wait 1
+must cmd suit.tick fist extra_armour off
+wait 1
+assert suit.has? fist melee_colossus == 1
+assert suit.waits? fist == 0
+shot u4_page new
+cmd screen GeoscapeMain
+wait 1
+must cmd soldier deva
+wait 2
+must cmd suit.empty deva
+must cmd suit.pick deva xo_devastator(\.|$)
+wait 1
+must cmd suit.tick deva extra_armour off
+wait 1
+assert suit.has? deva melee_colossus == 1
+cmd screen GeoscapeMain
+wait 1
+must cmd soldier medic
+wait 2
+must cmd suit.empty medic
+must cmd suit.pick medic xo_jackal(\.|$)
+wait 1
+must cmd suit.tick medic extra_armour off
+wait 1
+assert suit.has? medic melee_colossus == 0
+cmd screen GeoscapeMain
+wait 1
+must cmd soldier sick
+wait 2
+must cmd suit.empty sick
+must cmd suit.pick sick xo_jackal(\.|$)
+wait 1
+must cmd suit.tick sick extra_armour off
+wait 1
+cmd screen GeoscapeMain
+wait 1
+cmd daylight day
+must mission terror/terror.tier0
+must cmd nowin on
+must cmd men
+cmd reveal
+cmd kill alien:*
+cmd calm soldier:*
+
+# ---- the kit against the medikit
+section kit
+need cmd lane kit medic 4
+need cmd put medic mark:kit.from
+need cmd put sick free:mark:kit.from
+cmd strip medic
+need cmd stow medic weapon xo_trauma_kit belt
+need cmd stow medic weapon medikit pack
+# 100 of 100, then 80 lost: half of a loss is gone for this battle (vanilla rule, "Modified Maximum HP"), so the most he can be healed to is 60
+cmd hp sick 100
+cmd hp sick 20
+cmd stun sick 15
+cmd suit.bleed sick 3
+need assert hp? sick == 20
+need assert stun? sick == 15
+cmd tu medic max
+cmd purse medic
+need cmd suit.use medic xo_trauma_kit sick
+until 20 suit.idle? medic
+assert hp? sick == 26
+assert stun? sick == 9
+assert suit.value? sick bleed == 0
+assert paid? medic == 12
+cmd purse medic
+need cmd suit.use medic xo_trauma_kit sick
+until 20 suit.idle? medic
+assert hp? sick == 32
+assert stun? sick == 3
+cmd tu medic max
+cmd purse medic
+need cmd suit.use medic medikit sick
+until 20 suit.idle? medic
+assert hp? sick == 60
+assert stun? sick == 0
+assert paid? medic == 25
+
+# ---- the gauntlet
+section fist
+need cmd lane box fist 2
+need cmd put fist mark:box.from
+need cmd spawn ^sebillian.default.leader.default$ alien mark:box.to as t
+cmd freeze t
+cmd tu t 0
+cmd hp t 900
+need assert hp? t == 900
+cmd tu fist max
+cmd suit.hold fist melee_colossus
+until 10 suit.idle? fist
+assert hand? fist melee_colossus
+assert suit.value? fist share > 23
+assert suit.value? fist share < 27
+# two tiles away
+assert suit.refuses? fist melee_colossus t
+assert hp? t == 900
+need cmd put t free:mark:box.from
+cmd face fist t
+cmd tu fist max
+need cmd suit.use fist melee_colossus t
+until 20 suit.idle? fist
+cmd tu fist max
+need cmd suit.use fist melee_colossus t
+until 20 suit.idle? fist
+cmd tu fist max
+need cmd suit.use fist melee_colossus t
+until 20 suit.idle? fist
+cmd tu fist max
+need cmd suit.use fist melee_colossus t
+until 20 suit.idle? fist
+cmd tu fist max
+need cmd suit.use fist melee_colossus t
+until 20 suit.idle? fist
+wait 1
+assert hp? t < 900
+assert stun? t > 0
+cmd focus fist
+wait 1
+shot u4_fist new
+# he stays alive, far off and frozen, so that the turns go on as usual
+cmd put t far:fist:20
+
+# ---- the Paragon over two turns, a load, and a third turn
+section heal
+need cmd put para mark:kit.to
+need cmd put ctrl free:mark:kit.to
+cmd hp para 30
+cmd hp ctrl 45
+cmd stun para 12
+cmd stun ctrl 12
+cmd suit.bleed para 2
+cmd suit.bleed ctrl 4
+need assert hp? para == 30
+need assert hp? ctrl == 45
+need endturn 1 240
+assert hp? para == 33
+assert stun? para == 4
+assert suit.value? para bleed == 0
+assert hp? ctrl == 25
+assert stun? ctrl == 7
+# his wounds are closed now, so that he lives; he still gets nothing back
+cmd suit.bleed ctrl -100
+need endturn 1 240
+assert hp? para == 36
+assert hp? ctrl == 25
+save u4_heal
+must load u4_heal
+wait gc 60
+must cmd nowin on
+cmd freeze alien:*
+assert hp? para == 36
+need endturn 1 240
+assert hp? para == 39
+assert hp? ctrl == 25
+
+# ---- fire that passes close pins the man in the Jackal and does nothing to a battlesuit (cmd over writes the number itself and goes round the game's rule: only for ctrl)
+section pinned
+need cmd lane pin gunner 10
+need cmd put gunner mark:pin.from
+need cmd suit.flank pin ctrl fist deva
+need cmd spawn ^sebillian.default.leader.default$ alien mark:pin.to as aim
+cmd tu aim 0
+cmd freeze aim
+cmd hp aim 900
+cmd hp ctrl 900
+cmd hp fist 900
+cmd hp deva 900
+need cmd arm gunner ballistic_lmg clip=ballistic_lmg
+cmd face gunner aim
+wait 0.5
+cmd pin ctrl off
+cmd over ctrl -2
+wait 0.5
+need assert !pinned? ctrl
+assert suppression? fist == 0
+assert suppression? deva == 0
+cmd tu gunner max
+fire gunner aim
+assert fired?
+cmd tu gunner max
+fire gunner aim
+assert fired?
+wait 1
+assert pinned? ctrl
+assert suppression? fist == 0
+assert suppression? deva == 0
+assert !pinned? fist
+assert !pinned? deva

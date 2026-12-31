@@ -1,0 +1,71 @@
+{
+  "_doc": "XO Inventory kit layouts. Read by XoOverhaul.dll at load and re-read live when this file changes (check every 2 s). Boards: kit = Belt slot, backpack = Backpack slot; their max size comes from the slot_*.patch files (5 wide x 8 / 5 rows). Each layout lists blocks per board; x = column (0..4), y = row from the top; cells outside every block are disabled. An item must sit fully inside ONE block. armour: ordered rules, first match wins; a pattern matches the armour template's relative path (no .json) exactly, as a path suffix, or as a prefix when it ends with '/'. Empty layout name = vanilla (no mask). Same data serves a tab UI later: one tab per board, blocks inside.",
+  "version": 1,
+  "boards": {
+    "kit": { "slot": "Belt", "width": 5, "rows": 8, "title": "Kit" },
+    "backpack": { "slot": "Backpack", "width": 5, "rows": 5, "title": "Backpack" }
+  },
+  "layouts": {
+    "light": {
+      "label": "Light",
+      "kit": [
+        { "id": "vest", "kind": "vest", "x": 0, "y": 0, "w": 4, "h": 2, "label": "VEST" },
+        { "id": "pouch_l", "kind": "pouch", "x": 0, "y": 2, "w": 2, "h": 2, "label": "P1" },
+        { "id": "pouch_r", "kind": "pouch", "x": 3, "y": 2, "w": 2, "h": 2, "label": "P2" }
+      ],
+      "backpack": [
+        { "id": "pack", "kind": "pack", "x": 0, "y": 0, "w": 4, "h": 3, "label": "PACK" }
+      ]
+    },
+    "medium": {
+      "label": "Medium",
+      "kit": [
+        { "id": "vest", "kind": "vest", "x": 0, "y": 0, "w": 5, "h": 2, "label": "VEST" },
+        { "id": "pouch_l", "kind": "pouch", "x": 0, "y": 2, "w": 2, "h": 3, "label": "P1" },
+        { "id": "pouch_r", "kind": "pouch", "x": 3, "y": 2, "w": 2, "h": 3, "label": "P2" }
+      ],
+      "backpack": [
+        { "id": "pack", "kind": "pack", "x": 0, "y": 0, "w": 5, "h": 3, "label": "PACK" }
+      ]
+    },
+    "heavy": {
+      "label": "Heavy",
+      "kit": [
+        { "id": "vest", "kind": "vest", "x": 0, "y": 0, "w": 5, "h": 3, "label": "VEST" },
+        { "id": "pouch_l", "kind": "pouch", "x": 0, "y": 3, "w": 2, "h": 3, "label": "P1" },
+        { "id": "pouch_m", "kind": "pouch", "x": 2, "y": 3, "w": 1, "h": 3, "label": "P2" },
+        { "id": "pouch_r", "kind": "pouch", "x": 3, "y": 3, "w": 2, "h": 3, "label": "P3" }
+      ],
+      "backpack": [
+        { "id": "pack", "kind": "pack", "x": 0, "y": 0, "w": 5, "h": 4, "label": "PACK" }
+      ]
+    }
+  },
+  "armour": [
+    { "match": ["item/armour/human/xenonaut/colossus", "item/armour/human/xenonaut/colossus_v2", "item/armour/human/xenonaut/xo_ripper", "item/armour/human/xenonaut/xo_devastator"], "layout": "heavy" },
+    { "match": ["item/armour/human/xenonaut/combat", "item/armour/human/xenonaut/guardian", "item/armour/human/xenonaut/guardian_v2", "item/armour/human/xenonaut/warden", "item/armour/human/xenonaut/exosuit", "item/armour/human/xenonaut/hazard", "item/armour/human/xenonaut/xo_direwolf", "item/armour/human/xenonaut/xo_alphawolf", "item/armour/human/xenonaut/xo_sentinel", "item/armour/human/xenonaut/xo_warder", "item/armour/human/xenonaut/xo_paragon"], "layout": "medium" },
+    { "match": ["item/armour/human/xenonaut/tactical", "item/armour/human/xenonaut/tactical_tutorial", "item/armour/human/xenonaut/stealthsuit", "item/armour/human/xenonaut/xo_jackal", "item/armour/human/xenonaut/xo_fox", "item/armour/human/xenonaut/xo_buzzard"], "layout": "light" }
+  ],
+  "noArmour": "",
+  "fallback": "",
+  "ui": {
+    "fitToScreen": true,
+    "minScale": 0.55,
+    "armorySpacing": 20,
+    "hideEmptyTrailingRows": true,
+    "showLabels": true,
+    "blockBorderWidth": 2,
+    "colors": {
+      "disabled": [0.03, 0.03, 0.03, 0.85],
+      "disabledOutline": [0.2, 0.2, 0.2, 0.25],
+      "vest": [0.35, 0.55, 0.85, 0.10],
+      "pouch": [0.85, 0.65, 0.25, 0.12],
+      "pack": [0.45, 0.75, 0.45, 0.10],
+      "vestOutline": [0.40, 0.55, 0.75, 1.0],
+      "pouchOutline": [0.70, 0.55, 0.25, 1.0],
+      "packOutline": [0.40, 0.62, 0.40, 1.0],
+      "label": [1.0, 1.0, 1.0, 0.45],
+      "blockBorder": [0.92, 0.86, 0.62, 0.9]
+    }
+  }
+}

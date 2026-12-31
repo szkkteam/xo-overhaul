@@ -1,0 +1,105 @@
+{
+  "version": "0.1.0",
+  "asset": {
+    "Parent": {
+      "$content": "GC-::-item/weapon/alien_cyberbeam.json",
+      "$t": "ar_Template"
+    },
+    "Name": "xo_swarm_arc",
+    "_components": [
+      {
+        "$content": [],
+        "$t": "LocalizableGUID"
+      },
+      {
+        "$content": "Swarm Arc",
+        "$t": "Name"
+      },
+      {
+        "_min": 0.0,
+        "_val": 20.0,
+        "_max": 3.402823e+38,
+        "$t": "Damage"
+      },
+      {
+        "_min": 0.0,
+        "_val": 0.0,
+        "_max": 100.0,
+        "$t": "ArmourPenetration"
+      },
+      {
+        "_min": 0.0,
+        "_val": 2.0,
+        "_max": 100.0,
+        "$t": "ArmourDestruction"
+      },
+      {
+        "_min": 0.0,
+        "_val": 10.0,
+        "_max": 3.402823e+38,
+        "$t": "SuppressionDamage"
+      },
+      {
+        "_min": 0.0,
+        "_val": 12.0,
+        "_max": 3.402823e+38,
+        "$t": "LongRange"
+      },
+      {
+        "$content": [
+          "alien_plasmacell"
+        ],
+        "$t": "CompatibleAmmo"
+      },
+      {
+        "$content": "Reloadable,Integrated,HideAmmoSlot",
+        "$t": "GCItemMeta"
+      },
+      {
+        "$content": [
+          {
+            "FireMode": "snap",
+            "Trajectory": "Straight",
+            "NoMoveAccuracyBonus": false,
+            "Ik": true,
+            "ConsumesAmmo": true,
+            "Shots": 1,
+            "ShotsDelay": 0.25,
+            "Name": "Snap Shot",
+            "AbsoluteCostTimeUnits": 0,
+            "PercentageCostTimeUnits": 36.0,
+            "ImportanceScale": 1.0,
+            "Crosshair": "GC-::-ui/crosshairs/crosshair_snap.prefab",
+            "Accuracy": 80,
+            "Tooltip": false,
+            "$t": "114"
+          },
+          {
+            "FireMode": "normal",
+            "Trajectory": "Straight",
+            "NoMoveAccuracyBonus": false,
+            "Ik": true,
+            "ConsumesAmmo": true,
+            "Shots": 2,
+            "ShotsDelay": 0.25,
+            "Name": "Normal Shot",
+            "AbsoluteCostTimeUnits": 0,
+            "PercentageCostTimeUnits": 80.0,
+            "ImportanceScale": 1.0,
+            "Crosshair": "GC-::-ui/crosshairs/crosshair_normal",
+            "Accuracy": 80,
+            "Tooltip": false,
+            "$t": "114"
+          }
+        ],
+        "$t": "GCAbilityDefinitions"
+      },
+      {
+        "$content": "energy",
+        "$t": "DamageType"
+      }
+    ],
+    "$t": "4"
+  },
+  "$t": "15"
+}

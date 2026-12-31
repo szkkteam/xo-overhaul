@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_ballistics_lab",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Ballistics Laboratory",
+    "$t": "Name"
+   },
+   {
+    "$content": "We finally built a range long enough to see where the missed shots go. Better rests and better drills now bring our soldiers on faster. The workshop can also fit vehicles with an Advanced Rangefinder, which makes the main gun more accurate but takes the place of the second gun.\n\nUnlocks: Advanced Rangefinder (Vehicles)\nTraining: our soldiers improve faster",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/research_weapon_accelerated.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_ballistics_lab.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 247.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_xenonaut_weapons.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

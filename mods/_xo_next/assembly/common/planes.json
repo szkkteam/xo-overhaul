@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "planes": {
+    "ac_combatant_xo_corsair": {"sprite": "aircombat/actor/xenonaut/xo_corsair.png", "width": 0.475, "collider": [1.1, 0.76], "hardpoints": [[-0.277, 0.268], [0.277, 0.268], [-0.357, 0.14], [0.357, 0.14]]},
+    "ac_combatant_xo_lancer": {"sprite": "aircombat/actor/xenonaut/xo_lancer.png", "width": 0.331, "collider": [0.77, 1.1], "hardpoints": [[-0.104, 0.366], [0.104, 0.366], [-0.19, 0.289], [0.19, 0.289], [0.0, -0.106]]},
+    "ac_combatant_xo_merlin": {"sprite": "aircombat/actor/xenonaut/xo_merlin.png", "width": 0.516, "collider": [1.19, 1.1], "hardpoints": [[-0.107, 0.289], [0.107, 0.289], [-0.182, 0.18], [0.182, 0.18], [-0.285, 0.18], [0.285, 0.18], [0.0, -0.106]]},
+    "ac_combatant_xo_contrail": {"sprite": "aircombat/actor/xenonaut/xo_contrail.png", "width": 0.546, "collider": [1.23, 1.06], "hardpoints": [[-0.164, 0.361], [0.164, 0.361], [0.0, 0.546], [0.0, -0.118]]},
+    "ac_combatant_xo_z1": {"sprite": "aircombat/actor/xenonaut/xo_z1.png", "width": 0.563, "collider": [1.3, 0.64], "hardpoints": [[0.176, 0.333], [-0.176, 0.211]]},
+    "ac_combatant_xo_awacs": {"sprite": "aircombat/actor/xenonaut/xo_awacs.png", "width": 0.69, "collider": [2.02, 1.06], "hardpoints": []}
+  }
+}

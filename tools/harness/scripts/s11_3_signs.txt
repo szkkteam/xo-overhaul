@@ -1,0 +1,317 @@
+# Slice 11 A, the signs on the planned tiles: seen by day and night, close and far, on every ground? The number of the portrait on each? Gone after every way out?
+# Mod: _xo_next with the module squadmove. Look at every picture. "signs ground/number" counts what is really in the scene, not what the mod believes.
+# needs: strategy
+cmd nogameover
+cmd hire soldier 8
+wait 2
+cmd seat *
+wait 1
+
+# ---------- day, town
+cmd daylight day
+must mission terror/terror.tier0 400
+must cmd nowin on
+cmd kill alien:*
+cmd kill local:*
+wait 3
+# the whole map is known, or a click far off plans nothing
+cmd reveal
+wait 1
+cmd name man soldier:0
+cmd select man
+wait 1
+cmd xo_sq_near
+need assert xo_sq? chosen >= 6
+section town: pictures 1
+cmd select man
+cmd tu soldier:* max
+# two who cannot get there in this turn
+cmd tu soldier:3 9
+cmd tu soldier:5 9
+cmd xo_sq_near
+cmd mark goal far:man:12
+cmd xo_sq_click mark:goal
+wait 2
+need assert xo_sq? frames >= 6
+assert xo_sq_signs? ground >= 6
+assert xo_sq_signs? number >= 6
+assert xo_sq_numbers?
+cmd zoom 2
+cmd focus mark:goal
+wait 1
+shot town_1_normal
+cmd zoom 4
+cmd focus mark:goal
+wait 1
+shot town_1_far
+cmd zoom 2
+cmd focus mark:goal
+wait 1
+cmd xo_sq_click mark:goal
+until 180 xo_sq_over?
+wait 0.5
+assert xo_sq_signs? ground == 0
+assert xo_sq_signs? number == 0
+section town: pictures 2
+cmd select man
+cmd tu soldier:* max
+# two who cannot get there in this turn
+cmd tu soldier:3 9
+cmd tu soldier:5 9
+cmd xo_sq_near
+cmd mark goal far:man:12
+cmd xo_sq_click mark:goal
+wait 2
+need assert xo_sq? frames >= 6
+assert xo_sq_signs? ground >= 6
+assert xo_sq_signs? number >= 6
+assert xo_sq_numbers?
+cmd zoom 2
+cmd focus mark:goal
+wait 1
+shot town_2_normal
+cmd zoom 4
+cmd focus mark:goal
+wait 1
+shot town_2_far
+cmd zoom 2
+cmd focus mark:goal
+wait 1
+cmd xo_sq_click mark:goal
+until 180 xo_sq_over?
+wait 0.5
+assert xo_sq_signs? ground == 0
+assert xo_sq_signs? number == 0
+section town: pictures 3
+cmd select man
+cmd tu soldier:* max
+# two who cannot get there in this turn
+cmd tu soldier:3 9
+cmd tu soldier:5 9
+cmd xo_sq_near
+cmd mark goal far:man:12
+cmd xo_sq_click mark:goal
+wait 2
+need assert xo_sq? frames >= 6
+assert xo_sq_signs? ground >= 6
+assert xo_sq_signs? number >= 6
+assert xo_sq_numbers?
+cmd zoom 2
+cmd focus mark:goal
+wait 1
+shot town_3_normal
+cmd zoom 4
+cmd focus mark:goal
+wait 1
+shot town_3_far
+cmd zoom 2
+cmd focus mark:goal
+wait 1
+cmd xo_sq_end
+wait 0.5
+assert xo_sq_signs? ground == 0
+section way out: Esc
+cmd tu soldier:* max
+cmd select man
+cmd xo_sq_near
+cmd mark goal free:man:3
+cmd xo_sq_click mark:goal
+wait 1
+need assert xo_sq_signs? ground >= 3
+need assert xo_sq_signs? number >= 3
+cmd xo_sq_key Escape
+wait 0.5
+assert xo_sq? chosen == 0
+assert xo_sq? frames == 0
+assert xo_sq_signs? ground == 0
+assert xo_sq_signs? number == 0
+section way out: right click takes the plan, the choice stays
+cmd tu soldier:* max
+cmd select man
+cmd xo_sq_near
+cmd mark goal free:man:3
+cmd xo_sq_click mark:goal
+wait 1
+need assert xo_sq_signs? ground >= 3
+need assert xo_sq_signs? number >= 3
+cmd xo_sq_mouse right none mark:goal
+wait 0.5
+assert xo_sq? chosen >= 3
+assert xo_sq? frames == 0
+assert xo_sq_signs? ground == 0
+assert xo_sq_signs? number == 0
+section way out: another plan replaces the first
+cmd tu soldier:* max
+cmd select man
+cmd xo_sq_near
+cmd mark goal free:man:3
+cmd xo_sq_click mark:goal
+wait 1
+need assert xo_sq_signs? ground >= 3
+need assert xo_sq_signs? number >= 3
+cmd mark other far:man:6
+cmd xo_sq_click mark:other
+wait 1
+assert xo_sq_signs? ground <= 16
+assert xo_sq_numbers?
+cmd xo_sq_end
+wait 0.5
+assert xo_sq? frames == 0
+assert xo_sq_signs? ground == 0
+assert xo_sq_signs? number == 0
+section way out: another soldier
+cmd tu soldier:* max
+cmd select man
+cmd xo_sq_near
+cmd mark goal free:man:3
+cmd xo_sq_click mark:goal
+wait 1
+need assert xo_sq_signs? ground >= 3
+need assert xo_sq_signs? number >= 3
+cmd select soldier:9
+wait 0.5
+assert xo_sq? chosen == 0
+assert xo_sq? frames == 0
+assert xo_sq_signs? ground == 0
+assert xo_sq_signs? number == 0
+section way out: the pause menu; the choice stays, one click plans again
+cmd tu soldier:* max
+cmd select man
+cmd xo_sq_near
+cmd mark goal free:man:3
+cmd xo_sq_click mark:goal
+wait 1
+need assert xo_sq_signs? ground >= 3
+need assert xo_sq_signs? number >= 3
+cmd xo_sq_menu
+wait 1
+assert xo_sq_screen? PauseMenu
+assert xo_sq? frames == 0
+assert xo_sq_signs? ground == 0
+assert xo_sq_signs? number == 0
+shot menu
+cmd xo_sq_key Escape
+wait 1
+assert xo_sq_screen? PlayerControl
+assert xo_sq? chosen >= 3
+assert xo_sq? frames == 0
+assert xo_sq_signs? ground == 0
+assert xo_sq_signs? number == 0
+cmd xo_sq_click mark:goal
+wait 1
+assert xo_sq_signs? ground >= 3
+assert xo_sq_halt? none
+cmd xo_sq_end
+wait 0.5
+assert xo_sq? frames == 0
+assert xo_sq_signs? ground == 0
+assert xo_sq_signs? number == 0
+section way out: stopped under way
+cmd tu soldier:* max
+cmd select man
+cmd xo_sq_near
+cmd mark goal free:man:3
+cmd xo_sq_click mark:goal
+wait 1
+need assert xo_sq_signs? ground >= 3
+need assert xo_sq_signs? number >= 3
+cmd xo_sq_click mark:goal
+wait 0.5
+cmd xo_sq_stop
+until 30 xo_sq_over?
+wait 0.5
+assert xo_sq? frames == 0
+assert xo_sq_signs? ground == 0
+assert xo_sq_signs? number == 0
+section way out: clicks of the mouse go through the signs
+cmd tu soldier:* max
+cmd select man
+cmd xo_sq_near
+cmd mark goal free:man:3
+cmd xo_sq_click mark:goal
+wait 1
+need assert xo_sq_signs? ground >= 3
+need assert xo_sq_signs? number >= 3
+cmd focus mark:goal
+wait 1
+cmd xo_sq_mouse left none mark:goal
+until 180 xo_sq_over?
+wait 0.5
+assert xo_sq? moved >= 1
+assert xo_sq? frames == 0
+assert xo_sq_signs? ground == 0
+assert xo_sq_signs? number == 0
+section way out: end of the turn
+cmd tu soldier:* max
+cmd select man
+cmd xo_sq_near
+cmd mark goal free:man:3
+cmd xo_sq_click mark:goal
+wait 1
+need assert xo_sq_signs? ground >= 3
+need assert xo_sq_signs? number >= 3
+endturn 1 400
+assert xo_sq? chosen == 0
+assert xo_sq? frames == 0
+assert xo_sq_signs? ground == 0
+assert xo_sq_signs? number == 0
+section way out: loading
+cmd tu soldier:* max
+cmd select man
+cmd xo_sq_near
+cmd mark goal free:man:3
+cmd xo_sq_click mark:goal
+wait 1
+need assert xo_sq_signs? ground >= 3
+need assert xo_sq_signs? number >= 3
+save s11_signs
+must load s11_signs
+wait gc 60
+assert xo_sq? frames == 0
+assert xo_sq_signs? ground == 0
+assert xo_sq_signs? number == 0
+assert xo_sq_signs? canvas == 0
+assert xo_sq_on?
+section without signs: the frames of the game
+# the fault is written to the log once, as it should be
+assert exceptions? == 0
+policy exceptions warn
+cmd xo_sq_nosigns on
+cmd tu soldier:* max
+cmd select man
+cmd xo_sq_near
+cmd mark goal free:man:3
+cmd xo_sq_click mark:goal
+wait 1
+assert xo_sq? frames >= 3
+assert xo_sq_signs? ground == 0
+assert xo_sq_signs? number == 0
+assert xo_sq_on?
+cmd focus mark:goal
+wait 1
+shot fallback
+cmd xo_sq_end
+wait 0.5
+assert xo_sq? frames == 0
+assert xo_sq_signs? ground == 0
+assert xo_sq_signs? number == 0
+cmd xo_sq_nosigns off
+assert exceptions? == 1
+must save s11_after
+must load s11_after
+wait gc 60
+section way out: the mission ends
+cmd tu soldier:* max
+cmd select man
+cmd xo_sq_near
+cmd mark goal free:man:3
+cmd xo_sq_click mark:goal
+wait 1
+need assert xo_sq_signs? ground >= 3
+need assert xo_sq_signs? number >= 3
+cmd endmission won
+wait strategy 240
+assert xo_sq_signs? ground == 0
+assert xo_sq_signs? number == 0
+assert xo_sq_signs? canvas == 0
+assert exceptions? == 1

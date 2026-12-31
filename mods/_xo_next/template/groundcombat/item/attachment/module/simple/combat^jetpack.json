@@ -1,0 +1,134 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-item/attachment/module/simple/jetpack.json",
+   "$t": "ar_Template"
+  },
+  "Name": "jetpack",
+  "_components": [
+   {
+    "$content": [
+     {
+      "Forward": "Slot",
+      "Delegate": {
+       "Operator": "All",
+       "Number": 0,
+       "selector": {
+        "OneComponent": "Xenonauts.Common.Components.Item.InventorySlotOwnerLink",
+        "$t": "OneEntitySe"
+       },
+       "prerequisites": [
+        {
+         "Operator": "All",
+         "Number": 0,
+         "selector": {
+          "OneComponent": "Xenonauts.Common.Components.Item.CarrierLink",
+          "$t": "OneEntitySe"
+         },
+         "prerequisites": [
+          {
+           "Operator": "All",
+           "Number": 0,
+           "selector": {
+            "OneComponent": "Xenonauts.Common.Components.Item.InventorySlotOwnerLink",
+            "$t": "OneEntitySe"
+           },
+           "prerequisites": [
+            {
+             "Species": {
+              "Value": "human",
+              "IsSet": true
+             },
+             "Group": {
+              "Value": null,
+              "IsSet": false
+             },
+             "Ethnicity": {
+              "Value": null,
+              "IsSet": false
+             },
+             "Gender": {
+              "Value": null,
+              "IsSet": false
+             },
+             "Variant": "Unlocks",
+             "$t": "BodyIDPq"
+            }
+           ],
+           "Variant": "Unlocks",
+           "$t": "ADelegatePq"
+          }
+         ],
+         "Variant": "Unlocks",
+         "$t": "ADelegatePq"
+        }
+       ],
+       "Variant": "Unlocks",
+       "$t": "ADelegatePq"
+      },
+      "Variant": "Unlocks",
+      "$t": "ForwardInventorySlotPq"
+     },
+     {
+      "Forward": "Slot",
+      "Delegate": {
+       "Operator": "Any",
+       "Number": 0,
+       "selector": {
+        "OneComponent": "Xenonauts.Common.Components.Item.InventorySlotOwnerLink",
+        "$t": "OneEntitySe"
+       },
+       "prerequisites": [
+        {
+         "Target": {
+          "$content": "combat",
+          "$t": "ArmorID"
+         },
+         "Variant": "Unlocks",
+         "$t": "ComponentPq"
+        }
+       ],
+       "Variant": "Unlocks",
+       "$t": "ADelegatePq"
+      },
+      "Variant": "Unlocks",
+      "$t": "ForwardInventorySlotPq"
+     }
+    ],
+    "$t": "InventorySlotAddPrerequisites"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/attachment/module/simple/combat^jetpack.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

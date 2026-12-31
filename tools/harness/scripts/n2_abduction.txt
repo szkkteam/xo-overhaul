@@ -1,0 +1,50 @@
+# Abduction with its biggest crew (24 Psyons and Sectons): crew, tiles, three rounds, then the tubes are opened by our men and the last alien dies: does the game see the victory itself?
+# Proves: whole crew and squad on free tiles, tubes can be opened, victory without a cheat, result, campaign. Does not prove: the end by the round limit, the walk to the tubes (our men are put beside them).
+# Script fault or mod fault: a failed must/need line or "no closed ..", "cannot be pressed", "no window" = the script did not get there. A failed total?, placed?, crew?, lost?, rows?, same? line = the game lost, doubled or misplaced somebody: that is the mod until shown otherwise.
+# Ours have 3000 health while rounds pass (damage is not the subject), the aliens act freely.
+# needs: strategy
+cmd regions.hold
+cmd hire soldier 8
+wait 1
+cmd mm.men
+cmd crewpick psyon
+cmd daylight day
+must mission abduction/abduction.tier4 400
+assert total? soldier == 16
+assert total? alien == 24
+# the crew file asks for eight Secton warriors; the game's own template secton/default/warrior carries the name "Secton Elite" and the rank elite (85 health, the real elite has 135)
+assert crew? alien "psyon.alpha=1,psyon.officer=4,psyon.warrior=11,secton.elite=8"
+assert placed? soldier
+assert placed? alien
+# whether everybody can leave the full ship is asked in n5_rescue (mm.out?)
+assert mm.tubes? all > 0
+cmd focus soldier:0
+wait 1
+shot start
+cmd hp soldier:* 3000
+endturn 3 600
+assert turn? >= 4
+assert total? soldier == 16
+assert placed? soldier
+assert placed? alien
+shot turn_4
+# some aliens still live while the tubes are opened, so the mission must not end before mm.finish
+must assert mm.foes? > 0
+until 150 mm.opened?
+assert mm.tubes? closed == 0
+shot tubes_open
+must cmd mm.finish
+must until 240 mm.see? GroundMissionResultAll
+assert mm.result? won
+assert mm.rows? == 16
+assert mm.filled? titleText outcomeText aliensKilledText unitsKilledText localsKilledText
+shot result
+must cmd mm.press okButton
+wait strategy 90
+days 2
+assert mm.map? abduction == 0
+assert mm.lost? == 0
+assert mm.away? == 0
+assert exceptions? == 0
+assert nofail?
+quit

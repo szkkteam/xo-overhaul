@@ -1,0 +1,109 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-item/weapon/vehicle_rocket_standard.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_vehicle_rocket_chem",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Chemical Rocket Turret",
+    "$t": "Name"
+   },
+   {
+    "$content": "Its rockets leave a cloud. Damage: 10 for every tile walked through it and 20 for ending the turn inside. Armour does not stop it. Gas filters and rebreathers protect against it, and machines are immune. It does not tell friend from foe. It holds two rockets per mission. A new cloud replaces a weaker one.",
+    "$t": "Description"
+   },
+   {
+    "$content": [
+     "xo_rocket_chem"
+    ],
+    "$t": "CompatibleAmmo"
+   },
+   {
+    "$content": [
+     {
+      "FireMode": "normal",
+      "Trajectory": "Straight",
+      "NoMoveAccuracyBonus": false,
+      "Ik": true,
+      "ConsumesAmmo": true,
+      "Shots": 1,
+      "ShotsDelay": 0.1,
+      "Name": "Normal Shot",
+      "AbsoluteCostTimeUnits": 26,
+      "PercentageCostTimeUnits": 0.0,
+      "ImportanceScale": 1.0,
+      "Crosshair": "GC-::-ui/crosshairs/crosshair_normal",
+      "Accuracy": 120,
+      "Tooltip": false,
+      "$t": "114"
+     }
+    ],
+    "$t": "GCAbilityDefinitions"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 3.402823e+38,
+    "$t": "Damage"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 3.402823e+38,
+    "$t": "SuppressionDamage"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 100.0,
+    "$t": "ArmourDestruction"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/weapon/xo_vehicle_rocket_chem.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/vehicle/xo_vehicle_rocket_chem.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/vehicle/xo_vehicle_rocket_chem_mask.png",
+    "$t": "Silhouette"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

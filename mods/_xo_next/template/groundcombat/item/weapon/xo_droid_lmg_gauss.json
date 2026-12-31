@@ -1,0 +1,118 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-item/weapon/gauss_lmg.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_droid_lmg_gauss",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Droid Gauss Machinegun",
+    "$t": "Name"
+   },
+   {
+    "$content": "A gauss machinegun built into the arm of a Combat Droid. Its slugs punch through armour that stops a laser.",
+    "$t": "Description"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/xo_droid_lmg_gauss.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     "xo_droid_lmg_gauss"
+    ],
+    "$t": "CompatibleAmmo"
+   },
+   {
+    "_min": 0.0,
+    "_val": 66.0,
+    "_max": 3.402823e+38,
+    "$t": "Damage"
+   },
+   {
+    "_min": 0.0,
+    "_val": 10.0,
+    "_max": 100.0,
+    "$t": "ArmourPenetration"
+   },
+   {
+    "$content": "Reloadable,Integrated,HideAmmoSlot",
+    "$t": "GCItemMeta"
+   },
+   {
+    "$content": [
+     {
+      "Prerequisite": {
+       "Forward": "Slot",
+       "Delegate": {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "OneComponent": "Xenonauts.Common.Components.Item.InventorySlotOwnerLink",
+         "$t": "OneEntitySe"
+        },
+        "prerequisites": [
+         {
+          "Target": "Xenonauts.Common.Components.Combatant.Rank",
+          "Compare": "Is",
+          "Value": {
+           "$content": "xo_droid",
+           "$t": "Rank"
+          },
+          "UseInventoryType": false,
+          "Variant": "Unlocks",
+          "$t": "DLEPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       "Variant": "Unlocks",
+       "$t": "ForwardInventorySlotPq"
+      },
+      "Variant": "Unlocks",
+      "$t": "IgnoreInTestWrapperPq"
+     }
+    ],
+    "$t": "InventorySlotAddPrerequisites"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/weapon/xo_droid_lmg_gauss.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

@@ -1,0 +1,22 @@
+{
+  "version": "0.1.0",
+  "asset": {
+    "Parent": {
+      "$content": "ST-::-masters/items/armour/enemy.json",
+      "$t": "ar_Template"
+    },
+    "Name": "xo_andronx",
+    "_components": [
+      {
+        "$content": [],
+        "$t": "LocalizableGUID"
+      },
+      {
+        "$content": "Andronx Plating",
+        "$t": "Name"
+      }
+    ],
+    "$t": "4"
+  },
+  "$t": "15"
+}

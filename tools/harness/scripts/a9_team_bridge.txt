@@ -1,0 +1,43 @@
+# The UOO bridge with a FULL teleporter team: 20 of ours (uoo_teleporter.patch). Does everybody stand on a tile of his own, can everybody move, does one turn pass, does everybody get out?
+# needs: strategy
+cmd nogameover
+cmd hire soldier 24
+wait 1
+must mission wave_defense/wave_defense.uoo_bridge 400 team
+assert count? soldier == 20
+assert count? alien >= 29
+assert placed? soldier
+# the outer men can move at once; when they have stepped away, everybody in the middle can too
+assert canmove? soldier outer
+cmd stepaside soldier
+wait 1
+assert canmove? soldier
+shot aside
+cmd stepback
+wait 1
+assert placed? soldier
+assert placed? alien
+cmd units soldier
+cmd focus soldier:0
+cmd zoom 4
+wait 1
+shot start
+# time units come back at the start of their turn: frozen, they do nothing in it. Else a psyon takes one of ours over and the count is short
+cmd freeze alien:*
+cmd hp soldier:* 3000
+endturn 1 600
+assert turn? >= 2
+assert count? soldier == 20
+assert placed? soldier
+assert canmove? soldier outer
+cmd focus soldier:19
+wait 1
+shot turn_2
+assert exceptions? == 0
+win
+wait strategy 60
+assert athome? . >= 20
+days 1
+assert exceptions? == 0
+assert nofail?
+quit

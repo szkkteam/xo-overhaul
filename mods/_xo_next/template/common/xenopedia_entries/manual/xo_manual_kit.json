@@ -1,0 +1,39 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia_starting.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_manual_kit",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Vest, Pouches and Backpack",
+    "$t": "Name"
+   },
+   {
+    "$content": "Where a thing is carried decides what it costs to get at it. The armour decides how much room there is.\n\n<b>TIME UNITS TO TAKE OUT / TO PUT AWAY</b>\n- Hands: 0 / 0\n- Vest: 2 / 2\n- Pouch: 3 / 2\n- Backpack: 12 / 6\n- Ground: 6 / 0\n- Armour slot: 10 / 10\n\nA move costs both: from the backpack into the hand it is 12, from the backpack into the vest 14. From hand to hand it is 4, and inside one grid it is free. Dropping something costs what taking it out costs.\n\n<b>RELOADING</b>\ncosts the price of the weapon, and on top of it nothing from the vest, 2 from a pouch, 12 from the backpack and 6 from the ground. The reload button looks in the vest first, then in the pouches, never in the backpack.\n\n<b>GRENADES AND MEDIKITS</b>\nused from the buttons cost the same wherever they are in the vest or the pouches.\n\nSo: magazines into the vest, grenades into the pouches, and into the backpack what you need once in a mission.",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_manual_kit.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": 5.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/xo_category_manual.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

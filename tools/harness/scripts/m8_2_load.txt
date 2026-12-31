@@ -1,0 +1,28 @@
+# A campaign saved with slice 7 goes on with slice 8: it opens, the new research exists and is offered, a mission can be played
+# Mod: _xo_slice9 (or later), --profile merge8 --keep-saves, after m8_1_save with _xo_slice7
+# Before a project is finished by force its own gates are opened (the projects and finds it asks for), and it must be open: force itself asks for nothing.
+must load m8_old
+wait strategy 60
+cmd nogameover
+assert !project? research/xo_fs_artillery done
+assert project? research/xo_air_corsair done
+cmd project.force research/xo_suppression_study
+cmd project.force research/xo_signal_intercept
+cmd project.force research/xo_terror_afteraction
+cmd evidence item/alien_signal_beacon item/datacore_destroyer
+wait 0.5
+assert project? research/xo_fs_artillery open
+cmd project.force research/xo_fs_artillery
+wait 1
+assert project? research/xo_fs_artillery done
+days 3
+save m8_new
+load m8_new
+wait strategy 60
+assert project? research/xo_fs_artillery done
+must mission terror/terror.tier0
+assert s8.left? artillery == 4
+endturn 1
+win
+wait strategy 60
+assert nofail?

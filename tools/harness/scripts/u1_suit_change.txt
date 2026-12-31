@@ -1,0 +1,187 @@
+# A change of suits in the armoury, on the open page, through the game's own list and boxes: does the ticked module go over to the new suit, does an item that no longer fits move, is nothing lost or doubled?
+# EXPECTED TO FAIL on _xo_slice10q, must pass on the next copy: sections heavy_moved and jet_moved (src/Inventory/Plugin.cs:153: when an item has to move, the module of the old suit is silently unticked).
+# The controls heavy_still and jet_still (same change, nothing lies in vest column 5) must pass on every copy; if they fail too, the fault is not that one.
+# Proven too: a full Ripper changed to a Jackal keeps what fits (28 grenades), the rest is back in the stores, his gauntlet goes, no Jetpack box for a Ripper; all of it arrives in the mission.
+# Not proven: the mouse drag itself (grenades are laid by the code behind the drag), and doubling of things the stores hold without limit (Heavy Armour, start weapons): suit.count? sees only things with a number: suits, jetpacks, grenades.
+# Script fault: a red `need` or `must` line (page, stock, start position). Mod fault: a red `assert`.
+# The start loadouts Assault and Shield come with Heavy Armour, which goes over to the new suit: suit.tick clicks a box only when it is not so already (the run of 2026-12-24 unticked it by mistake).
+# Mod: _xo_slice10q or later. --dll tools/harness/next11/XoAutoTest.dll. About 5 minutes.
+# needs: strategy
+policy dialogs cancel
+wait 3
+wait strategy
+cmd clock stop
+must cmd seat *
+# the first seat carries a shield: he gets no part here
+must cmd man bearer next
+must cmd man heavy next
+must cmd man jet next
+must cmd man heavy2 next
+must cmd man jet2 next
+must cmd man big next
+must cmd give xo_sentinel 6
+must cmd give xo_fox 3
+must cmd give xo_jackal 4
+must cmd give xo_ripper 2
+must cmd give exosuit^jetpack 3
+must cmd give combat^jetpack 3
+must cmd give grenade_plasma 80
+wait 0.5
+
+section heavy_moved
+cmd screen GeoscapeMain
+wait 1
+need cmd soldier heavy
+wait 2
+need cmd suit.empty heavy
+need cmd suit.pick heavy xo_sentinel(\.|$)
+wait 1
+need cmd suit.tick heavy extra_armour on
+wait 1
+need assert suit.box? heavy extra_armour on
+need assert suit.module? heavy exosuit.extra_armour
+need cmd suit.cell heavy grenade_plasma 4,0
+need assert suit.lies? heavy grenade_plasma 4,0
+cmd suit.count
+need cmd suit.pick heavy xo_fox(\.|$)
+wait 1
+need assert suit.has? heavy xo_fox == 1
+assert suit.box? heavy extra_armour on
+assert suit.module? heavy tactical.extra_armour
+assert suit.has? heavy grenade_plasma == 1
+assert !suit.lies? heavy grenade_plasma 4,0
+assert suit.has? heavy xo_sentinel == 0
+assert suit.waits? heavy == 0
+assert suit.count?
+shot u1_heavy_moved new
+
+section jet_moved
+cmd screen GeoscapeMain
+wait 1
+need cmd soldier jet
+wait 2
+need cmd suit.empty jet
+need cmd suit.pick jet xo_sentinel(\.|$)
+wait 1
+need cmd suit.tick jet extra_armour off
+wait 1
+need cmd suit.tick jet jetpack on
+wait 1
+need assert suit.box? jet jetpack on
+need assert suit.module? jet exosuit.jetpack
+need cmd suit.cell jet grenade_plasma 4,1
+need assert suit.lies? jet grenade_plasma 4,1
+cmd suit.count
+need cmd suit.pick jet xo_jackal(\.|$)
+wait 1
+need assert suit.has? jet xo_jackal == 1
+assert suit.box? jet jetpack on
+assert suit.module? jet combat.jetpack
+assert suit.has? jet grenade_plasma == 1
+assert !suit.lies? jet grenade_plasma 4,1
+assert suit.has? jet xo_sentinel == 0
+assert suit.waits? jet == 0
+assert suit.count?
+shot u1_jet_moved new
+
+section heavy_still
+cmd screen GeoscapeMain
+wait 1
+need cmd soldier heavy2
+wait 2
+need cmd suit.empty heavy2
+need cmd suit.pick heavy2 xo_sentinel(\.|$)
+wait 1
+need cmd suit.tick heavy2 extra_armour on
+wait 1
+need assert suit.box? heavy2 extra_armour on
+need assert suit.module? heavy2 exosuit.extra_armour
+need cmd suit.cell heavy2 grenade_plasma 0,0
+need assert suit.lies? heavy2 grenade_plasma 0,0
+cmd suit.count
+need cmd suit.pick heavy2 xo_fox(\.|$)
+wait 1
+need assert suit.has? heavy2 xo_fox == 1
+assert suit.box? heavy2 extra_armour on
+assert suit.module? heavy2 tactical.extra_armour
+assert suit.has? heavy2 grenade_plasma == 1
+assert suit.lies? heavy2 grenade_plasma 0,0
+assert suit.has? heavy2 xo_sentinel == 0
+assert suit.waits? heavy2 == 0
+assert suit.count?
+shot u1_heavy_still new
+
+section jet_still
+cmd screen GeoscapeMain
+wait 1
+need cmd soldier jet2
+wait 2
+need cmd suit.empty jet2
+need cmd suit.pick jet2 xo_sentinel(\.|$)
+wait 1
+need cmd suit.tick jet2 extra_armour off
+wait 1
+need cmd suit.tick jet2 jetpack on
+wait 1
+need assert suit.box? jet2 jetpack on
+need assert suit.module? jet2 exosuit.jetpack
+need cmd suit.cell jet2 grenade_plasma 1,1
+need assert suit.lies? jet2 grenade_plasma 1,1
+cmd suit.count
+need cmd suit.pick jet2 xo_jackal(\.|$)
+wait 1
+need assert suit.has? jet2 xo_jackal == 1
+assert suit.box? jet2 jetpack on
+assert suit.module? jet2 combat.jetpack
+assert suit.has? jet2 grenade_plasma == 1
+assert suit.lies? jet2 grenade_plasma 1,1
+assert suit.has? jet2 xo_sentinel == 0
+assert suit.waits? jet2 == 0
+assert suit.count?
+shot u1_jet_still new
+
+# ---- 50 grenades in the biggest kit, 28 cells in the smallest
+section big_to_small
+cmd screen GeoscapeMain
+wait 1
+need cmd soldier big
+wait 2
+need cmd suit.empty big
+need cmd suit.pick big xo_ripper(\.|$)
+wait 1
+need cmd suit.tick big extra_armour off
+wait 1
+assert suit.box? big jetpack none
+assert suit.has? big melee_colossus == 1
+assert suit.waits? big == 0
+need cmd suit.fill big grenade_plasma
+need assert suit.has? big grenade_plasma == 50
+cmd suit.count
+need cmd suit.pick big xo_jackal(\.|$)
+wait 1
+need assert suit.has? big xo_jackal == 1
+assert suit.has? big grenade_plasma == 28
+assert suit.has? big melee_colossus == 0
+assert suit.waits? big == 0
+assert suit.count?
+shot u1_big_to_small new
+
+# ---- does it arrive in the mission?
+section mission
+cmd screen GeoscapeMain
+wait 1
+cmd daylight day
+must mission terror/terror.tier0
+must cmd nowin on
+must cmd men
+cmd reveal
+cmd kill alien:*
+cmd calm soldier:*
+assert suit.module? heavy tactical.extra_armour
+assert suit.has? heavy grenade_plasma == 1
+assert suit.module? jet combat.jetpack
+assert suit.has? jet grenade_plasma == 1
+assert suit.module? heavy2 tactical.extra_armour
+assert suit.module? jet2 combat.jetpack
+assert wears? big xo_jackal
+assert suit.has? big grenade_plasma == 28

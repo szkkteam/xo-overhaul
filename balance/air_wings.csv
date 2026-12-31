@@ -1,0 +1,71 @@
+kind,definition,leader,leader_new,day,last_day,timeline,vanilla,wing_a,wing_b,action,note
+class,,destroyer,,150,,,,xo_fighter_2+xo_fighter_2,xo_fighter_2+xo_fighter_2+xo_fighter_2,,"spec E, amended"
+class,,observer,,179,,,,xo_fighter_2+xo_fighter_2,xo_fighter_2+xo_fighter_2+xo_fighter_2,,"spec E, amended"
+class,,abductor,,241,,,,xo_fighter_3+xo_interceptor_3,xo_fighter_3+xo_interceptor_3+xo_defender_3,,"spec E, amended"
+class,,bomber,,222,,,,xo_fighter_3+xo_interceptor_3,xo_fighter_3+xo_interceptor_3+xo_defender_3,,"spec E, amended"
+class,,cruiser,,257,,,,xo_interceptor_3+xo_defender_3,xo_interceptor_3+xo_defender_3+xo_defender_3,,"spec E, amended"
+class,,harvester,,334,,,,xo_interceptor_4+xo_interceptor_4,xo_interceptor_4+xo_interceptor_4+xo_defender_4+xo_defender_4,,"spec E, amended"
+class,,battleship,,319,,,,xo_interceptor_4+xo_interceptor_4,xo_interceptor_4+xo_interceptor_4+xo_defender_4+xo_defender_4,,"spec E, amended; no timeline row draws a Battleship with a fixed day, 319 is taken from its phase [?]"
+definition,air_superiority/air_superiority^defender_escorts,defender,,194,257,T,fighter+fighter,xo_fighter_2+xo_fighter_2,xo_fighter_2+xo_fighter_2+xo_fighter_2,patch A+B,hunter: B adds one of its own kind
+definition,air_superiority/air_superiority^fighter_1defender,fighter,xo_fighter_2,137,179,T,defender,defender,defender+defender,patch A+B,hunter: B adds one of its own kind
+definition,air_superiority/air_superiority^fighter_1mimic,fighter,,,,N,mimic,mimic,mimic,none,not drawn by a timeline: leave
+definition,air_superiority/air_superiority^fighter_2mimic,fighter,xo_fighter_2,162,179,T,mimic+mimic,mimic+mimic,mimic+mimic,patch A+B,hunter: B adds one of its own kind
+definition,air_superiority/air_superiority^fighter_escorts,fighter,xo_fighter_2,194,194,T,fighter+fighter,xo_fighter_2+xo_fighter_2,xo_fighter_2+xo_fighter_2,patch A+B,hunter: B adds one of its own kind
+definition,air_superiority/air_superiority^fighter_escorts2,fighter,xo_fighter_2,137,179,T,fighter,xo_fighter_2,xo_fighter_2+xo_fighter_2,patch A+B,hunter: B adds one of its own kind
+definition,air_superiority/air_superiority^interceptor_1defender,interceptor,,,,N,defender,defender,defender,none,not drawn by a timeline: leave
+definition,air_superiority/air_superiority^interceptor_2fighters,interceptor,xo_interceptor_3,241,257,T,fighter+fighter,xo_fighter_3+xo_fighter_3,xo_fighter_3+xo_fighter_3+xo_fighter_3,patch A+B,hunter: B adds one of its own kind
+definition,air_superiority/air_superiority^interceptor_2mimic,interceptor,xo_interceptor_3,222,222,T,mimic+mimic,mimic+mimic,mimic+mimic,patch A+B,hunter: B adds one of its own kind
+definition,air_superiority/air_superiority^interceptor_escorts,interceptor,xo_interceptor_3,274,274,TE,interceptor,xo_interceptor_3,xo_interceptor_3+xo_fighter_3,patch A+B,hunter: B adds one of its own kind
+definition,air_superiority/air_superiority^interceptor_escorts2,interceptor,,289,646,TE,interceptor+interceptor,interceptor+xo_interceptor_3,xo_interceptor_3+xo_interceptor_3,patch A+B,"leader stays vanilla, or the hunters win outright"
+definition,air_terror/air_terror^destroyer_tier3_2mimic,destroyer,,,,N,mimic+mimic,mimic+mimic,mimic+mimic,none,not drawn by a timeline: leave
+definition,air_terror/air_terror^destroyer_tier3_fighter_defender,destroyer,,207,207,T,defender+defender|defender+fighter|fighter+fighter,defender+defender|defender+xo_fighter_2|xo_fighter_2+xo_fighter_2,defender+defender|defender+xo_fighter_2|xo_fighter_2+xo_fighter_2,patch A+B,one of three wings by chance; kept
+definition,air_terror/air_terror^destroyer_tier4,destroyer,,,,N,defender+defender,defender+defender,defender+defender,none,not drawn by a timeline: leave
+definition,retaliation/retaliation^battleship_escorts,battleship,,,,N,interceptor+interceptor,interceptor+interceptor,interceptor+interceptor,none,not drawn by a timeline: leave
+definition,retaliation/retaliation^cruiser_escorts,cruiser,,304,646,T,interceptor+interceptor,xo_interceptor_4+xo_interceptor_4,xo_interceptor_4+xo_interceptor_4+xo_defender_4+xo_defender_4,patch A+B,base attack: A keeps vanilla
+definition,retaliation/retaliation^destroyer_escorts,destroyer,,145,194,T,fighter+mimic,xo_fighter_2+mimic,xo_fighter_2+xo_fighter_2+xo_fighter_2,patch A+B,base attack: A keeps vanilla
+definition,ufo/ufo^bombing_run_bomber_1defender,bomber,,222,257,T,defender,xo_fighter_3+xo_interceptor_3,xo_fighter_3+xo_interceptor_3+xo_defender_3,patch A+B,
+definition,ufo/ufo^bombing_run_bomber_1fighter,bomber,,,,N,fighter,fighter,fighter,none,not drawn by a timeline: leave
+definition,ufo/ufo^bombing_run_bomber_1interceptor,bomber,,229,304,T,interceptor,xo_fighter_3+xo_interceptor_3,xo_fighter_3+xo_interceptor_3+xo_defender_3,patch A+B,
+definition,ufo/ufo^bombing_run_bomber_1mimic,bomber,,,,N,mimic,mimic,mimic,none,not drawn by a timeline: leave
+definition,ufo/ufo^bombing_run_bomber_2defender,bomber,,304,304,T,defender+defender,xo_interceptor_4+xo_interceptor_4,xo_interceptor_4+xo_interceptor_4+xo_defender_4+xo_defender_4,patch A+B,
+definition,ufo/ufo^bombing_run_bomber_2mimic,bomber,,,,N,mimic+mimic,mimic+mimic,mimic+mimic,none,not drawn by a timeline: leave
+definition,ufo/ufo^bombing_run_bomber_escorts,bomber,,222,222,T,fighter+fighter,xo_fighter_3+xo_interceptor_3,xo_fighter_3+xo_interceptor_3+xo_defender_3,patch A+B,
+definition,ufo/ufo^bombing_run_bomber_interceptors,bomber,,319,646,T,interceptor+interceptor,xo_interceptor_4+xo_interceptor_4,xo_interceptor_4+xo_interceptor_4+xo_defender_4+xo_defender_4,patch A+B,
+definition,ufo/ufo^ground_attack_battleship_2interceptor,battleship,,,,N,interceptor+interceptor,interceptor+interceptor,interceptor+interceptor,none,not drawn by a timeline: leave
+definition,ufo/ufo^ground_attack_battleship,battleship,,320,999,PE,,xo_interceptor_4+xo_interceptor_4,xo_interceptor_4+xo_interceptor_4+xo_defender_4+xo_defender_4,patch A+B,phase 5 and the endless war draw only this lone Battleship; the escorted definitions are drawn by nothing
+definition,ufo/ufo^ground_attack_cruiser_1fighter,cruiser,,257,257,T,fighter,xo_interceptor_3+xo_defender_3,xo_interceptor_3+xo_defender_3+xo_defender_3,patch A+B,
+definition,ufo/ufo^ground_attack_cruiser_1interceptor1defender,cruiser,,,,N,interceptor+defender,interceptor+defender,interceptor+defender,none,not drawn by a timeline: leave
+definition,ufo/ufo^ground_attack_cruiser_2defender,cruiser,,289,349,T,defender+defender,xo_interceptor_3+xo_defender_3,xo_interceptor_3+xo_defender_3+xo_defender_3,patch A+B,
+definition,ufo/ufo^ground_attack_cruiser_2fighter,cruiser,,274,274,T,fighter+fighter,xo_interceptor_3+xo_defender_3,xo_interceptor_3+xo_defender_3+xo_defender_3,patch A+B,
+definition,ufo/ufo^ground_attack_cruiser_escort,cruiser,,304,304,T,interceptor,xo_interceptor_4+xo_interceptor_4,xo_interceptor_4+xo_interceptor_4+xo_defender_4+xo_defender_4,patch A+B,
+definition,ufo/ufo^ground_attack_cruiser_escorts,cruiser,,319,646,T,interceptor+interceptor,xo_interceptor_4+xo_interceptor_4,xo_interceptor_4+xo_interceptor_4+xo_defender_4+xo_defender_4,patch A+B,
+definition,ufo/ufo^ground_attack_destroyer_1defender,destroyer,,162,194,T,defender,xo_fighter_2+xo_fighter_2,xo_fighter_2+xo_fighter_2+xo_fighter_2,patch A+B,
+definition,ufo/ufo^ground_attack_destroyer_1fighter,destroyer,,145,145,T,fighter,xo_fighter_2+xo_fighter_2,xo_fighter_2+xo_fighter_2+xo_fighter_2,patch A+B,
+definition,ufo/ufo^ground_attack_destroyer_1mimic,destroyer,,162,162,T,mimic,xo_fighter_2+xo_fighter_2,xo_fighter_2+xo_fighter_2+xo_fighter_2,patch A+B,
+definition,ufo/ufo^ground_attack_destroyer_2fighter,destroyer,,194,194,T,fighter+fighter,xo_fighter_2+xo_fighter_2,xo_fighter_2+xo_fighter_2+xo_fighter_2,patch A+B,
+definition,ufo/ufo^ground_attack_destroyer_2mimic,destroyer,,145,179,T,mimic+mimic,xo_fighter_2+xo_fighter_2,xo_fighter_2+xo_fighter_2+xo_fighter_2,patch A+B,
+definition,ufo/ufo^infiltration_abductor_1defender,abductor,,,,N,defender,defender,defender,none,not drawn by a timeline: leave
+definition,ufo/ufo^infiltration_abductor_1fighter,abductor,,241,257,T,fighter,xo_fighter_3+xo_interceptor_3,xo_fighter_3+xo_interceptor_3+xo_defender_3,patch A+B,
+definition,ufo/ufo^infiltration_abductor_1interceptor,abductor,,,,N,interceptor,interceptor,interceptor,none,not drawn by a timeline: leave
+definition,ufo/ufo^infiltration_abductor_2defender,abductor,,274,289,T,defender+defender,xo_fighter_3+xo_interceptor_3,xo_fighter_3+xo_interceptor_3+xo_defender_3,patch A+B,
+definition,ufo/ufo^infiltration_abductor_2fighter,abductor,,,,N,fighter+fighter,fighter+fighter,fighter+fighter,none,not drawn by a timeline: leave
+definition,ufo/ufo^infiltration_abductor_2interceptor,abductor,,247,247,T,interceptor+interceptor,xo_fighter_3+xo_interceptor_3,xo_fighter_3+xo_interceptor_3+xo_defender_3,patch A+B,
+definition,ufo/ufo^infiltration_harvester_2defender,harvester,,334,646,TE,defender+defender,xo_interceptor_4+xo_interceptor_4,xo_interceptor_4+xo_interceptor_4+xo_defender_4+xo_defender_4,patch A+B,
+definition,ufo/ufo^infiltration_harvester_escorts,harvester,,,,E,interceptor+interceptor,xo_interceptor_4+xo_interceptor_4,xo_interceptor_4+xo_interceptor_4+xo_defender_4+xo_defender_4,patch A+B,
+definition,ufo/ufo^infiltration_observer_1defender,observer,,186,222,T,defender,xo_fighter_2+xo_fighter_2,xo_fighter_2+xo_fighter_2+xo_fighter_2,patch A+B,
+definition,ufo/ufo^infiltration_scout_escorts,scout,,,,N,fighter+fighter,fighter+fighter,fighter+fighter,none,not drawn by a timeline: leave
+definition,ufo/ufo^research_mimic_escort,mimic,,139,139,T,mimic,mimic,mimic,none,
+definition,ufo/ufo^research_mimic_escorts,mimic,,111,123,T,mimic+mimic,mimic+mimic,mimic+mimic,none,
+definition,ufo/ufo^research_observer_1defender,observer,,,,N,defender,defender,defender,none,not drawn by a timeline: leave
+definition,ufo/ufo^research_observer_1fighter,observer,,179,179,T,fighter,xo_fighter_2+xo_fighter_2,xo_fighter_2+xo_fighter_2+xo_fighter_2,patch A+B,
+definition,ufo/ufo^research_observer_1interceptor,observer,,207,274,T,interceptor,interceptor,xo_fighter_2+xo_fighter_2+xo_fighter_2,patch B,
+definition,ufo/ufo^research_observer_1mimic,observer,,,,N,mimic,mimic,mimic,none,not drawn by a timeline: leave
+definition,ufo/ufo^research_observer_2defender,observer,,274,274,T,defender+defender,xo_fighter_3+xo_interceptor_3,xo_fighter_3+xo_interceptor_3+xo_defender_3,patch A+B,
+definition,ufo/ufo^research_observer_2fighter,observer,,207,222,T,fighter+fighter,xo_fighter_2+xo_fighter_2,xo_fighter_2+xo_fighter_2+xo_fighter_2,patch A+B,
+definition,ufo/ufo^research_observer_2mimic,observer,,,,N,mimic+mimic,mimic+mimic,mimic+mimic,none,not drawn by a timeline: leave
+definition,ufo/ufo^research_observer_escorts,observer,,241,241,T,interceptor+interceptor,xo_fighter_3+xo_interceptor_3,xo_fighter_3+xo_interceptor_3+xo_defender_3,patch A+B,
+definition,ufo/ufo^scouting_scout_1defender,scout,,123,162,T,defender,defender,defender,none,
+definition,ufo/ufo^scouting_scout_1mimic,scout,,,,N,mimic,mimic,mimic,none,not drawn by a timeline: leave
+definition,ufo/ufo^scouting_scout_2mimic,scout,,,,N,mimic+mimic,mimic+mimic,mimic+mimic,none,not drawn by a timeline: leave
+hunter_new,xo_hunters_150,xo_fighter_2,,150,,add,,xo_fighter_2+defender,xo_fighter_2+defender,new,enters the T table from day 150
+hunter_new,xo_hunters_241,xo_interceptor_3,,241,,add,,xo_interceptor_3+xo_defender_3,xo_interceptor_3+xo_fighter_3,new,three planes of the day must win: with three Interceptors they never did

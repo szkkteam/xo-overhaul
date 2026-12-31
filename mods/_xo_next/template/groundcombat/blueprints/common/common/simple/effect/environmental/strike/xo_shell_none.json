@@ -1,0 +1,65 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-masters/blueprints/simple/minimal.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_shell_none",
+  "_components": [
+   {
+    "$content": [
+     {
+      "Trigger": [
+       {
+        "IsModifiedByMissionTimersCampaignSetting": false,
+        "StartOfTurn": false,
+        "Countdown": 1,
+        "$t": "124"
+       }
+      ],
+      "Handler": [
+       {
+        "Target": "Effect",
+        "$t": "126"
+       }
+      ],
+      "$t": "129"
+     }
+    ],
+    "$t": "EnvironmentEffect"
+   },
+   {
+    "Active": {
+     "_components": []
+    },
+    "Disabled": {
+     "_components": []
+    },
+    "$t": "EnvironmentEffectState",
+    "$state": "Active"
+   },
+   {
+    "$content": "EnvironmentEffect",
+    "$t": "GameLogic"
+   },
+   {
+    "$content": "simple/environment_effect",
+    "$t": "Taxonomy"
+   },
+   {
+    "value": "GC-::-effects/xo_strike/xo_strike_zone.prefab",
+    "addColliders": false,
+    "dontInstantiate": false,
+    "pool": false,
+    "$t": "Prototype"
+   },
+   {
+    "$content": 1100.0,
+    "$t": "Priority"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

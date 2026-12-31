@@ -1,0 +1,40 @@
+// Posed grip check: a weapon prefab on a vanilla soldier, vanilla rifle/LMG clips, the game's FinalIK steps (AimIK, LookAt, left hand to left_handler).
+// env X2B game bundles; X2MOD optional extra bundles (;); X2OUT folder; X2GUNS name list (game or mod prefab names under item/weapon, ;) ; X2BODY soldier prefab stem
+using System; using System.IO; using System.Linq; using System.Collections.Generic; using UnityEngine; using UnityEditor; using RootMotion.FinalIK; using Xenonauts.GroundCombat.Scripts;
+public static class Grip {
+ const string R="assets/assets/xenonauts/"; static List<AssetBundle> bs=new List<AssetBundle>(); static string E(string k,string d="")=>Environment.GetEnvironmentVariable(k)??d;
+ static void L(string s){Debug.Log("[PROBE] "+s);} static string V(Vector3 v)=>v.ToString("F3");
+ static T Load<T>(string p) where T:UnityEngine.Object{foreach(var b in bs) if(b.Contains(R+p)) return b.LoadAsset<T>(R+p); var o=AssetDatabase.LoadAssetAtPath<T>("Assets/Assets/xenonauts/"+p); if(!o) L("NOT FOUND "+p); return o;}
+ public static void Run(){try{Go();}catch(Exception e){L("EXC "+e);}}
+ static void Go(){
+  foreach(var m in E("X2MOD").Split(new[]{';'},StringSplitOptions.RemoveEmptyEntries)) bs.Add(AssetBundle.LoadFromFile(m));
+  foreach(var f in Directory.GetFiles(E("X2B")).Where(f=>!f.EndsWith(".manifest"))){var n=Path.GetFileName(f); if(n.StartsWith("generated_")&&(n.Contains("prefab_ground")||n.Contains("model_ground")||n.Contains("material_")||n.Contains("shader")||n.Contains("animat")||n.Contains("texture_ground")||n.Contains("texture_common"))){var b=AssetBundle.LoadFromFile(f); if(b) bs.Add(b);}}
+  RenderSettings.ambientMode=UnityEngine.Rendering.AmbientMode.Flat; RenderSettings.ambientLight=new Color(.5f,.5f,.54f);
+  var lg=new GameObject("l").AddComponent<Light>(); lg.type=LightType.Directional; lg.intensity=1.2f; lg.transform.rotation=Quaternion.Euler(45,150,0);
+  var l2=new GameObject("l2").AddComponent<Light>(); l2.type=LightType.Directional; l2.intensity=.55f; l2.transform.rotation=Quaternion.Euler(25,-60,0);
+  var clips=new Dictionary<string,AnimationClip>(); foreach(var fb in E("X2FBX","new/xenonaut_rifle.fbx;new/xenonaut_rifle_vault.fbx").Split(';')) foreach(var b in bs){var p=R+"model/groundcombat/actor/combatant/human/"+fb; if(b.Contains(p)) foreach(var c in b.LoadAssetWithSubAssets<AnimationClip>(p)) if(!clips.ContainsKey(c.name)) clips[c.name]=c;}
+  L("clips "+string.Join(",",clips.Keys));
+  foreach(var body in E("X2BODY","tactical2_extra_armour^default^male").Split(';')) foreach(var gun in E("X2GUNS").Split(';')) foreach(var pose in E("X2POSES","aim;idle1;lowcov_aim").Split(';')){
+   var pf=Load<GameObject>("prefab/groundcombat/actor/combatant/human/xenonaut/"+body+".prefab"); var gp=Load<GameObject>("prefab/groundcombat/item/weapon/"+gun+".prefab"); if(!pf||!gp) continue;
+   var go=UnityEngine.Object.Instantiate(pf,Vector3.zero,Quaternion.identity); var an=go.GetComponent<Animator>(); an.cullingMode=AnimatorCullingMode.AlwaysAnimate; an.applyRootMotion=false;
+   if(!clips.ContainsKey(pose)){L("no clip "+pose);continue;}
+   var oc=new AnimatorOverrideController(an.runtimeAnimatorController); foreach(var k in an.runtimeAnimatorController.animationClips.Distinct()) if(k.name=="idle1") oc[k]=clips[pose]; an.runtimeAnimatorController=oc; an.Rebind(); an.Update(0); an.Update(clips[pose].length*.3f);
+   var hd=go.GetComponent<HumanoidDataBehaviour>(); var ik=go.GetComponent<HumanIkControl>(); var aim=go.GetComponent<AimIK>(); var look=go.GetComponent<LookAtIK>(); var fb=go.GetComponent<FullBodyBipedIK>();
+   var w=UnityEngine.Object.Instantiate(gp); w.transform.SetParent(hd.rightPalm.transform); w.transform.localScale=Vector3.one; w.transform.localPosition=Vector3.zero; w.transform.localRotation=Quaternion.identity;
+   var wd=w.GetComponent<WeaponDataBehaviour>(); var mz=wd.muzzle; var lh=wd.leftHandHandler; var palm=hd.leftPalm.transform;
+   // palm in weapon-root space, in the units of a model scaled 0.66 (what the modeller sees)
+   var pl=w.transform.InverseTransformPoint(palm.position)/.66f; var pr=Quaternion.Inverse(w.transform.rotation)*palm.rotation; var hl=lh?w.transform.InverseTransformPoint(lh.transform.position)/.66f:Vector3.zero;
+   string s=gun+" "+pose+" clip palm(model m)="+V(pl)+" palm fwd="+V(pr*Vector3.forward)+" up="+V(pr*Vector3.up)+" handler="+V(hl)+" hfwd="+(lh?V(Quaternion.Inverse(w.transform.rotation)*lh.transform.forward):"-")+" muzzle="+V(w.transform.InverseTransformPoint(mz.position)/.66f)+" mfwd="+V(Quaternion.Inverse(w.transform.rotation)*mz.forward);
+   if(pose.Contains("aim")||pose.Contains("shoot")){ aim.solver.Initiate(go.transform); look.solver.Initiate(go.transform); fb.solver.Initiate(go.transform); var t=new Vector3(0,.95f,8f);
+    for(int i=0;i<10;i++){ an.Update(.0001f); aim.solver.IKPositionWeight=1;look.solver.IKPositionWeight=1;fb.solver.IKPositionWeight=1; aim.solver.transform=mz; look.solver.IKPosition=t; aim.solver.IKPosition=t; aim.solver.Update(); look.solver.Update(); if(lh&&ik.LeftHandPalmOffset){Align(lh.transform,ik.LeftHandPalmOffset.transform,fb.solver.leftHandEffector); fb.solver.Update();} }
+    s+=" | IK: muzzle off "+Vector3.Angle(mz.forward,t-mz.position).ToString("F2")+" deg, palm off "+(lh?(Vector3.Distance(palm.position,lh.transform.position)*100).ToString("F2"):"-")+" cm"; }
+   L(s);
+   foreach(var r in go.GetComponentsInChildren<Renderer>()) if(r.name.ToLower().Contains("shadow")) r.enabled=false; foreach(var q in go.GetComponentsInChildren<SkinnedMeshRenderer>()) q.updateWhenOffscreen=true;
+   var ce=w.transform.TransformPoint(new Vector3(0,.02f,.12f));
+   foreach(var by in new[]{40,-40,140}){ Shot(gun+"_"+pose+"_near"+by,ce,Quaternion.Euler(48,by,0),1.2f); Shot(gun+"_"+pose+"_battle"+by,ce,Quaternion.Euler(48,by,0),3.9f); } Shot(gun+"_"+pose+"_left",ce,Quaternion.Euler(8,90,0),1.0f); Shot(gun+"_"+pose+"_right",ce,Quaternion.Euler(8,-90,0),1.0f); Shot(gun+"_"+pose+"_front",ce,Quaternion.Euler(12,205,0),1.0f); Shot(gun+"_"+pose+"_top",ce,Quaternion.Euler(70,90,0),1.0f); Shot(gun+"_"+pose+"_full",new Vector3(0,.65f,.1f),Quaternion.Euler(20,140,0),1.6f);
+   UnityEngine.Object.DestroyImmediate(go); }
+ }
+ static void Align(Transform tgt,Transform off,IKEffector eff){ Quaternion q=Quaternion.identity; Vector3 v=Vector3.zero; var t=off; while(t!=null&&t!=eff.bone){v=t.localPosition+t.localRotation*v; q=t.localRotation*q; t=t.parent;} var q2=tgt.rotation*Quaternion.Inverse(q); eff.target=null; eff.position=tgt.position-q2*v; eff.rotation=q2; }
+ static void Shot(string n,Vector3 c,Quaternion rot,float h){ int S=int.Parse(E("X2SIZE","520")); var cg=new GameObject("cam"); var cam=cg.AddComponent<Camera>(); cam.clearFlags=CameraClearFlags.SolidColor; cam.backgroundColor=new Color(.3f,.32f,.36f); cam.orthographic=true; cam.orthographicSize=h/2; cam.nearClipPlane=.01f; cam.transform.rotation=rot; cam.transform.position=c-rot*Vector3.forward*4;
+  var rt=new RenderTexture(S,S,24,RenderTextureFormat.ARGB32,RenderTextureReadWrite.sRGB); rt.antiAliasing=4; cam.targetTexture=rt; cam.Render(); RenderTexture.active=rt; var t=new Texture2D(S,S,TextureFormat.RGB24,false); t.ReadPixels(new Rect(0,0,S,S),0,0); t.Apply(); File.WriteAllBytes(Path.Combine(E("X2OUT"),n+".png"),t.EncodeToPNG()); RenderTexture.active=null; cam.targetTexture=null; UnityEngine.Object.DestroyImmediate(cg);}
+}

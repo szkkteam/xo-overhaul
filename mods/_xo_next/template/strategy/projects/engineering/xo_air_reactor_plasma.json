@@ -1,0 +1,155 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/projects/engineering/engineering_duration5.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_air_reactor_plasma",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 320.0,
+    "$t": "ProgressPoints"
+   },
+   {
+    "$content": "Plasma Reactor",
+    "$t": "Name"
+   },
+   {
+    "$content": "Fits a Plasma Reactor into every Phantom H4 and Gemini H4 we have or build later. It gives them 20% more fuel and 7 more power, and it repairs 3 points of armour every ten minutes in the hangar on top of what the plating does. Other aircraft have no room for it.",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/engineering/xo_air_reactor_plasma.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_singularity_harness.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     },
+     {
+      "Operator": "All",
+      "Number": 0,
+      "selector": {
+       "Player": "xenonauts",
+       "$t": "PlayerSe"
+      },
+      "prerequisites": [
+       {
+        "value": 900000.0,
+        "Variant": "Cost",
+        "$t": "CashPq"
+       }
+      ],
+      "Variant": "Cost",
+      "$t": "ADelegatePq"
+     },
+     {
+      "Operator": "All",
+      "Number": 0,
+      "selector": {
+       "Target": null,
+       "$t": "MyGeoBaseSe"
+      },
+      "prerequisites": [
+       {
+        "Quantity": 40,
+        "Item": {
+         "$content": "ST-::-item/alloys.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": true,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Cost",
+        "$t": "ItemsPq"
+       },
+       {
+        "Quantity": 80,
+        "Item": {
+         "$content": "ST-::-item/alenium.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": true,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Cost",
+        "$t": "ItemsPq"
+       }
+      ],
+      "Variant": "Cost",
+      "$t": "ADelegatePq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "TriggerEffects": {},
+    "EntryEffects": {
+     "Finished": [
+      {
+       "selector": {
+        "Player": "xenonauts",
+        "$t": "PlayerSe"
+       },
+       "effects": [
+        {
+         "From": {
+          "$content": "ST-::-item/aircraft_equipment/xo_reactor_hp4.json",
+          "$t": "ar_Template"
+         },
+         "To": {
+          "$content": "ST-::-item/aircraft_equipment/xo_reactor_plasma.json",
+          "$t": "ar_Template"
+         },
+         "$t": "UpgradeItemsEffect"
+        }
+       ],
+       "$t": "ADelegateEffect"
+      }
+     ]
+    },
+    "ExitEffects": {},
+    "Prerequisites": {},
+    "State": "Setup",
+    "$t": "ProjectFSM"
+   },
+   {
+    "$content": [
+     {
+      "$content": "ST-::-sort_categories/project/engineering/aircraft_equipment.json",
+      "$t": "ar_Template"
+     }
+    ],
+    "$t": "SortCategoriesReference"
+   },
+   {
+    "$content": 447.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "Cancellable,CompleteNotification,AvailableNotification",
+    "$t": "ProjectMeta"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

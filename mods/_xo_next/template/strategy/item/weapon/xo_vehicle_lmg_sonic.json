@@ -1,0 +1,37 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-item/weapon/vehicle_lmg_ballistic.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_vehicle_lmg_sonic",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Sonic Heavy Machinegun",
+    "$t": "Name"
+   },
+   {
+    "$content": "ST-::-item/ammo/xo_vehicle_lmg_sonic.json",
+    "$valuetypekey": "ar_Template",
+    "$t": "DefaultAmmo"
+   },
+   {
+    "$content": [
+     "Common.Validation.TemplateValidators.TemplateParentValidator"
+    ],
+    "$t": "IgnoredValidators"
+   },
+   {
+    "$content": "ExcludeFromBaseStoresSell,ShowAmmoInArmory,Transferable",
+    "$t": "SItemMeta"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

@@ -1,0 +1,27 @@
+{
+  "version": "0.1.0",
+  "asset": {
+    "Parent": {
+      "$content": "ST-::-item/weapon/alien_cyberbeam_heavy.json",
+      "$t": "ar_Template"
+    },
+    "Name": "xo_goliath_cannon",
+    "_components": [
+      {
+        "$content": [],
+        "$t": "LocalizableGUID"
+      },
+      {
+        "$content": "Goliath Cannon",
+        "$t": "Name"
+      },
+      {
+        "$content": "ST-::-item/ammo/xo_goliath_cell.json",
+        "$t": "DefaultAmmo",
+        "$valuetypekey": "ar_Template"
+      }
+    ],
+    "$t": "4"
+  },
+  "$t": "15"
+}

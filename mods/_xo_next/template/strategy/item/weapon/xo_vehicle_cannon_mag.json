@@ -1,0 +1,33 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-item/weapon/vehicle_cannon_ballistic.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_vehicle_cannon_mag",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "MAG Cannon (Vehicle)",
+    "$t": "Name"
+   },
+   {
+    "$content": "ST-::-item/ammo/xo_vehicle_cannon_mag.json",
+    "$valuetypekey": "ar_Template",
+    "$t": "DefaultAmmo"
+   },
+   {
+    "$content": [
+     "Common.Validation.TemplateValidators.TemplateParentValidator"
+    ],
+    "$t": "IgnoredValidators"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

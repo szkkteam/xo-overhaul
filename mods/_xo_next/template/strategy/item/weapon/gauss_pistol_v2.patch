@@ -1,0 +1,27 @@
+{
+ "$version": 1,
+ "target": "template/strategy/item/weapon/gauss_pistol_v2.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/Parent/$content",
+   "value": "ST-::-item/weapon/gauss_pistol.json"
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "$content": 51000.0,
+    "$t": "SellPrice"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "$content": 6375.0,
+    "$t": "SellPriceTransactionDelta"
+   }
+  }
+ ]
+}

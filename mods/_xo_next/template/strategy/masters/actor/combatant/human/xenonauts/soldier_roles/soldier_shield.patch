@@ -1,0 +1,24 @@
+{
+  "$version": 1,
+  "target": "template/strategy/masters/actor/combatant/human/xenonauts/soldier_roles/soldier_shield.json",
+  "operations": [
+    {"op": "test", "path": "/_components/<HitPoints>/_min", "value": 45.0},
+    {"op": "test", "path": "/_components/<HitPoints>/_val", "value": 55.0},
+    {"op": "test", "path": "/_components/<HitPoints>/_max", "value": 65.0},
+    {"op": "test", "path": "/_components/<Strength>/_min", "value": 52.0},
+    {"op": "test", "path": "/_components/<Strength>/_val", "value": 52.0},
+    {"op": "test", "path": "/_components/<Strength>/_max", "value": 60.0},
+    {"op": "test", "path": "/_components/<TimeUnits>/_min", "value": 50.0},
+    {"op": "test", "path": "/_components/<TimeUnits>/_val", "value": 58.0},
+    {"op": "test", "path": "/_components/<TimeUnits>/_max", "value": 65.0},
+    {"op": "replace", "path": "/_components/<HitPoints>/_max", "value": 70.0},
+    {"op": "replace", "path": "/_components/<HitPoints>/_val", "value": 60.0},
+    {"op": "replace", "path": "/_components/<HitPoints>/_min", "value": 50.0},
+    {"op": "replace", "path": "/_components/<Strength>/_max", "value": 65.0},
+    {"op": "replace", "path": "/_components/<Strength>/_val", "value": 57.0},
+    {"op": "replace", "path": "/_components/<Strength>/_min", "value": 57.0},
+    {"op": "replace", "path": "/_components/<TimeUnits>/_max", "value": 75.0},
+    {"op": "replace", "path": "/_components/<TimeUnits>/_val", "value": 68.0},
+    {"op": "replace", "path": "/_components/<TimeUnits>/_min", "value": 60.0}
+  ]
+}

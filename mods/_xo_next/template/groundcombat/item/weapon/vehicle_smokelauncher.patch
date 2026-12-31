@@ -1,0 +1,15 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/weapon/vehicle_smokelauncher.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Hands>/$content",
+   "value": "TwoHanded"
+  },
+  {
+   "op": "remove",
+   "path": "/_components/<Hands>"
+  }
+ ]
+}

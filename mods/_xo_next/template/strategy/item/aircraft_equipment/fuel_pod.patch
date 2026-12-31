@@ -1,0 +1,16 @@
+{
+ "$version": 1,
+ "target": "template/strategy/item/aircraft_equipment/fuel_pod.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Portrait>/$content",
+   "value": "ST-::-ui/aircraft_weapons/fueltank.png"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Portrait>/$content",
+   "value": "ST-::-ui/aircraft_weapons/xo_fuel_pod.png"
+  }
+ ]
+}

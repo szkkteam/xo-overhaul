@@ -1,0 +1,38 @@
+{
+  "version": "0.1.0",
+  "asset": {
+    "Parent": {
+      "$content": "ST-::-masters/items/corpse.json",
+      "$t": "ar_Template"
+    },
+    "Name": "corpse_xo_walker",
+    "_components": [
+      {
+        "$content": [],
+        "$t": "LocalizableGUID"
+      },
+      {
+        "$content": "Walker Wreckage",
+        "$t": "Name"
+      },
+      {
+        "$content": "GC-::-ui/item/corpse/andron^default^xo_walker^dead^default^default.png",
+        "$t": "Portrait"
+      },
+      {
+        "$content": 40000.0,
+        "$t": "SellPrice"
+      },
+      {
+        "$content": 500.0,
+        "$t": "SellPriceTransactionDelta"
+      },
+      {
+        "$content": 1027.7,
+        "$t": "SortOrder"
+      }
+    ],
+    "$t": "4"
+  },
+  "$t": "15"
+}

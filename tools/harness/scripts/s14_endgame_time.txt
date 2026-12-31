@@ -1,0 +1,11 @@
+# How long the enemy turn of the last mission takes with 40 % more enemies ("turn N after Xs"). Must be the last script of a batch: a win leads to stage 2, not to the base.
+# Measured 2026-12-29 with today's 44: 54/89/139 s and 85/99/163 s.
+# needs: strategy
+cmd nogameover
+must cmd xo_more 1
+must mission endgame/endgame.stage_1 400
+cmd hp soldier:* 3000
+need endturn 1 900
+need endturn 1 900
+need endturn 1 900
+assert nofail?

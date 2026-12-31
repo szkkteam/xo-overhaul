@@ -1,0 +1,8 @@
+{
+  "$version": 1,
+  "target": "template/groundcombat/masters/loadout/combatant/structure/slot_belt.json",
+  "operations": [
+    { "op": "test",    "path": "/_components/<BoardParams>/$content", "value": [1, 5, 5, 1.0, 1.0] },
+    { "op": "replace", "path": "/_components/<BoardParams>/$content", "value": [1, 5, 8, 1.0, 1.0] }
+  ]
+}

@@ -1,0 +1,30 @@
+# combat log and option rows in another window shape: does anything lie on something else or run out of its place? Only pictures and xo_optfits?.
+# Mod: _xo_next. Meant for --size 1440x900 (16:10); 1600x900 is the normal one.
+# needs: strategy
+policy dialogs none
+cmd nogameover
+cmd clock stop
+cmd xo_optpause
+wait 1
+cmd xo_optopen
+wait 3
+must assert xo_optrows? == 6
+assert xo_optfits?
+cmd xo_optscroll 0
+wait 0.5
+shot geoscape_end
+cmd xo_optpress discard
+wait 2
+cmd xo_optclose
+wait 2
+policy dialogs accept
+must mission terror/terror.tier0 400
+must cmd nowin on
+cmd xo_log closed
+wait 1
+shot log_closed
+cmd xo_log open
+cmd xo_logfill 60
+wait 1
+assert xo_logfree?
+shot log_open

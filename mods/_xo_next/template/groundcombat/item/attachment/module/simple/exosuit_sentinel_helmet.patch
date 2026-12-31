@@ -1,0 +1,43 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/attachment/module/simple/exosuit_sentinel_helmet.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Name>/$content",
+   "value": "Sentinel Helmet"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Modifiers>/$content/0/Added/0/Target",
+   "value": "Xenonauts.Common.Stats.HitPoints"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Modifiers>/$content/0/Added/1/Target",
+   "value": "Common.Components.VisionAngle"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Modifiers>/$content/0/Added/2/DeltaValue",
+   "value": 10.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<LocalizableGUID>/$content",
+   "value": []
+  },
+  {
+   "op": "remove",
+   "path": "/_components/<Modifiers>/$content/0/Added/0"
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "$content": "Cameras all around the helmet let the wearer see in every direction, and a targeting display adds 10 Accuracy. It fits Vanguard, Sentinel, Warder and Paragon armour, together with a Jetpack and Heavy Armour.",
+    "$t": "Description"
+   }
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_air_plasma_weapons",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Aircraft Fusion Weapons",
+    "$t": "Name"
+   },
+   {
+    "$content": "A fusion charge needs more care than any weapon our ground crews have handled, and a Harvester's data core told us how its own gunners do it. The workshop can now upgrade the cannons, missiles and torpedoes of all our interceptors to fusion. Our pilots can finally hurt something the size of a street.\n\nUnlocks: Fusion Cannon, Heavy Fusion Missiles and Heavy Fusion Torpedoes",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_air_plasma_weapons.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_air_plasma_weapons.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 280.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_xenonaut_aircraft_equipment.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

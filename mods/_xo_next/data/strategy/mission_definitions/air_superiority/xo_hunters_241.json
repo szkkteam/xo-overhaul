@@ -1,0 +1,190 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Duration": {
+   "Value": "2.00:00:00",
+   "IsSet": true
+  },
+  "DetectionRange": 80.0,
+  "PursuitRadius": 500.0,
+  "SpawnRule": {
+   "Category": "air_superiority",
+   "$t": "64"
+  },
+  "MissionType": "Air Superiority",
+  "AlienThreatDelta": 15,
+  "BehaviourStateSwitchTimer": {
+   "Value": {
+    "Minimum": "00:00:00",
+    "Maximum": "00:00:00"
+   },
+   "IsSet": false
+  },
+  "BehaviourStateSwitchTable": null,
+  "PlayerPrerequisite": {
+   "Value": null,
+   "IsSet": false
+  },
+  "AircraftPrerequisite": {
+   "Value": null,
+   "IsSet": false
+  },
+  "StartEffects": [],
+  "SuccessEffects": [
+   {
+    "Value": -3.0,
+    "IsVisible": {
+     "$t": "SuccessPq"
+    },
+    "$t": "DeltaLocalRegionalRelationsMissionEffect"
+   },
+   {
+    "Value": -2.0,
+    "IsVisible": {
+     "$t": "SuccessPq"
+    },
+    "$t": "DeltaGlobalRegionalRelationsMissionEffect"
+   }
+  ],
+  "FailureEffects": [
+   {
+    "Value": 0.0,
+    "IsVisible": {
+     "$t": "BlockPq"
+    },
+    "$t": "DeltaGlobalRegionalRelationsMissionEffect"
+   }
+  ],
+  "CompleteEffects": [],
+  "ActiveEffects": [],
+  "ClockStepEffects": [
+   {
+    "Key": {
+     "Value": null,
+     "IsSet": false
+    },
+    "Active": true,
+    "Repeatable": true,
+    "ClockStep": "Tock",
+    "Prerequisite": {
+     "Operator": "All",
+     "Number": 0,
+     "selector": {
+      "OneComponent": "Xenonauts.Strategy.Components.ActivityControllerLink",
+      "$t": "OneEntitySe"
+     },
+     "prerequisites": [
+      {
+       "Operator": "All",
+       "Number": 0,
+       "selector": {
+        "$t": "MySquadronSe"
+       },
+       "prerequisites": [
+        {
+         "State": "Airborne",
+         "Variant": "Cost",
+         "$t": "IsInAircraftStatePq"
+        }
+       ],
+       "Variant": "Cost",
+       "$t": "ADelegatePq"
+      }
+     ],
+     "Variant": "Cost",
+     "$t": "ADelegatePq"
+    },
+    "Effect": {
+     "SpawnChance": 0.979,
+     "AnomalyType": "Air Superiority",
+     "AnomalySeverity": "Minor",
+     "CapSpawns": {
+      "Value": 10,
+      "IsSet": true
+     },
+     "SpawnRule": {
+      "Value": null,
+      "IsSet": false
+     },
+     "IsVisible": {
+      "$t": "SuccessPq"
+     },
+     "$t": "SpawnAnomalyMissionEffect"
+    },
+    "$t": "PqClockStepEffect"
+   }
+  ],
+  "ParticipantsSpawnStrategy": "OnCreate",
+  "Participants": {
+   "Value": {
+    "Value": {
+     "value": [
+      {
+       "Key": "alien",
+       "Value": {
+        "Value": {
+         "value": {
+          "Elements": [
+           [
+            1.0,
+            {
+             "Value": {
+              "SquadronOverride": {
+               "Value": null,
+               "IsSet": false
+              },
+              "AllowedFormations": {
+               "Value": null,
+               "IsSet": false
+              },
+              "value": [
+               {
+                "$content": "ST-::-xo_interceptor_3^psyon.json",
+                "$t": "ar_ITemplateProducer"
+               },
+               {
+                "$content": "ST-::-xo_interceptor_3^escort^psyon.json",
+                "$t": "ar_ITemplateProducer"
+               },
+               {
+                "$content": "ST-::-xo_fighter_3^escort^psyon.json",
+                "$t": "ar_ITemplateProducer"
+               }
+              ],
+              "$t": "151"
+             },
+             "$t": "1"
+            }
+           ]
+          ]
+         },
+         "$t": "175"
+        },
+        "$t": "1"
+       }
+      }
+     ]
+    },
+    "$t": "2"
+   },
+   "IsSet": true
+  },
+  "Name": "Air Superiority",
+  "Description": null,
+  "Tag": {
+   "Value": null,
+   "IsSet": false
+  },
+  "Group": {
+   "Value": null,
+   "IsSet": false
+  },
+  "State": "",
+  "CreatePrerequisite": {
+   "Value": null,
+   "IsSet": false
+  },
+  "$t": "158"
+ },
+ "$t": "15"
+}

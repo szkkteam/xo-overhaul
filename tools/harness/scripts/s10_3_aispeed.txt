@@ -1,0 +1,51 @@
+# Slice 10, module aispeed: sight, distances and ways through hazards must be the game's own values, turn after turn, with doors, walls and smoke. Then what it saves:
+# compare the lines "layers in ms" (Visibility, EnemyDistance, AlliesNotMeDistance, UnitDistance, HazardPath) of the last two turns.
+# Mod: _xo_next alone, code 1.16.2. Offline proof on eight maps: src/AiSpeed/Tests/run.py.
+# needs: strategy
+cmd nogameover
+must cmd xo_module aispeed on
+must cmd xo_module tactics on
+must mission terror/terror.tier3 400
+must cmd nowin on
+# the game alone decides, tactics only holds the watch
+cmd xo_tac_plans none
+cmd xo_ais_check on
+cmd hp soldier:* 3000
+endturn 3 900
+assert xo_ais? sight.checked > 10
+assert xo_ais? distance.checked > 10
+assert xo_ais? hazardPath.checked > 100
+assert xo_ais? differ == 0
+assert xo_ais? broken == 0
+save s10_speed
+# after loading there is a new board
+must load s10_speed
+wait gc 60
+cmd hp soldier:* 3000
+endturn 1 600
+assert xo_ais? differ == 0
+cmd xo_ais_check off
+# with and without, the same save, normal speed
+must load s10_speed
+wait gc 60
+policy speed 1
+cmd xo_tac_trace on
+cmd xo_ais_check off
+cmd hp soldier:* 3000
+endturn 1 600
+assert xo_ais? runs > 0
+assert xo_ais? broken == 0
+assert xo_tac? ms > 0
+must cmd xo_module aispeed off
+must load s10_speed
+wait gc 60
+policy speed 1
+cmd xo_ais_check off
+cmd hp soldier:* 3000
+endturn 1 600
+assert xo_ais? runs == 0
+assert xo_tac? ms > 0
+cmd nowin off
+win
+wait strategy 240
+assert nofail?

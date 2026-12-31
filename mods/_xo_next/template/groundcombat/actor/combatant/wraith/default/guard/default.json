@@ -1,0 +1,64 @@
+{
+  "version": "0.1.0",
+  "asset": {
+    "Parent": {
+      "$content": "GC-::-actor/combatant/wraith/default/warrior/default.json",
+      "$t": "ar_Template"
+    },
+    "Name": "default",
+    "_components": [
+      {
+        "$content": [],
+        "$t": "LocalizableGUID"
+      },
+      {
+        "$content": "Wraith Stalker",
+        "$t": "Name"
+      },
+      {
+        "$content": "guard",
+        "$t": "Rank"
+      },
+      {
+        "_min": 0.0,
+        "_val": 100.0,
+        "_max": 100.0,
+        "$t": "HitPoints"
+      },
+      {
+        "$content": [
+          {
+            "Bonus": 2.5,
+            "FlatBonus": true,
+            "Target": "Defence",
+            "ActivationTrigger": "MyTurnStart",
+            "DeactivationTrigger": "AnyDamage",
+            "Name": "Cloaking Field",
+            "Tooltip": false,
+            "$t": "94"
+          }
+        ],
+        "$t": "GCAbilityDefinitions"
+      },
+      {
+        "Dead": {
+          "$content": "GC-::-item/corpse/corpse_xo_wraith_stalker.json",
+          "$t": "ar_Template"
+        },
+        "$t": "RecoveredBody",
+        "Unconscious": {
+          "$content": "GC-::-item/corpse/captured_wraith.json",
+          "$t": "ar_Template"
+        }
+      },
+      {
+        "$content": [
+          "Common.Validation.TemplateValidators.PrototypeComponentValidator"
+        ],
+        "$t": "IgnoredValidators"
+      }
+    ],
+    "$t": "4"
+  },
+  "$t": "15"
+}

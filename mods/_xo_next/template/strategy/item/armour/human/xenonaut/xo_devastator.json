@@ -1,0 +1,145 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/items/armour/xenonaut.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_devastator",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Devastator Battlesuit",
+    "$t": "Name"
+   },
+   {
+    "$content": 60000.0,
+    "$t": "SellPrice"
+   },
+   {
+    "$content": 1100.5,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": [
+     {
+      "Forward": "Arg0",
+      "Effects": [
+       {
+        "selector": {
+         "OneComponent": "Xenonauts.Common.Components.Item.InventorySlotOwnerLink",
+         "$t": "OneEntitySe"
+        },
+        "effects": [
+         {
+          "selector": {
+           "Slot": {
+            "$content": "Secondary",
+            "$t": "CombatantSlots"
+           },
+           "$t": "InventorySlotSe"
+          },
+          "effects": [
+           {
+            "CopyComponentTypes": [],
+            "Link": {
+             "&v": "Xenonauts.Common.Components.Item.InventoryLink"
+            },
+            "TemplateRef": {
+             "Value": {
+              "_components": [
+               {
+                "$content": "ST-::-item/weapon/melee_colossus.json",
+                "$t": "ItemID",
+                "$valuetypekey": "ar_Template"
+               },
+               {
+                "$content": "Pending",
+                "$t": "ItemRequestStatus"
+               },
+               {
+                "_min": 0.0,
+                "_val": 1.0,
+                "_max": 1.0,
+                "$t": "Quantity"
+               },
+               {
+                "$t": "ItemRequest",
+                "$valuetypekey": "83"
+               }
+              ]
+             },
+             "$t": "0"
+            },
+            "$t": "CreateTemplateEffect"
+           },
+           {
+            "ComponentType": "Xenonauts.Common.Components.Item.InventorySlotMetaComponent",
+            "Value": {
+             "$content": "Locked",
+             "$t": "InventorySlotMeta"
+            },
+            "OperationType": "Add",
+            "$t": "DeltaEnumEffect"
+           }
+          ],
+          "$t": "ADelegateEffect"
+         }
+        ],
+        "$t": "ADelegateEffect"
+       }
+      ],
+      "$t": "ForwardBinaryArgsEffect"
+     }
+    ],
+    "$t": "InventorySlotAddEffects"
+   },
+   {
+    "$content": [
+     {
+      "Forward": "Arg0",
+      "Effects": [
+       {
+        "selector": {
+         "OneComponent": "Xenonauts.Common.Components.Item.InventorySlotOwnerLink",
+         "$t": "OneEntitySe"
+        },
+        "effects": [
+         {
+          "selector": {
+           "Slot": {
+            "$content": "Secondary",
+            "$t": "CombatantSlots"
+           },
+           "$t": "InventorySlotSe"
+          },
+          "effects": [
+           {
+            "ComponentType": "Xenonauts.Common.Components.Item.InventorySlotMetaComponent",
+            "Value": {
+             "$content": "Locked",
+             "$t": "InventorySlotMeta"
+            },
+            "OperationType": "Remove",
+            "$t": "DeltaEnumEffect"
+           }
+          ],
+          "$t": "ADelegateEffect"
+         }
+        ],
+        "$t": "ADelegateEffect"
+       }
+      ],
+      "$t": "ForwardBinaryArgsEffect"
+     }
+    ],
+    "$t": "InventorySlotRemoveEffects"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

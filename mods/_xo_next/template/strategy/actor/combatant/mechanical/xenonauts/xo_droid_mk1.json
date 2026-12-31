@@ -1,0 +1,94 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/actor/combatant/mechanical/xenonauts/mechanical.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_droid_mk1",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "xo_droid",
+    "$t": "Rank"
+   },
+   {
+    "$content": "GC-::-item/armour/mechanical/xenonaut/xo_droid.json",
+    "$t": "DefaultArmour",
+    "$valuetypekey": "ar_Template"
+   },
+   {
+    "Target": "ST-::-loadout_profiles/xo_droid_mk1.json",
+    "$t": "DefaultLoadoutProfile",
+    "$valuetype": "Xenonauts.Strategy.Components.ReferencedDefaultLoadoutProfileStrategy"
+   },
+   {
+    "XO_DROID": 0,
+    "$t": "KeyedCounter"
+   },
+   {
+    "$content": "Droid MK1-{XO_DROID}",
+    "$t": "NameFormatter"
+   },
+   {
+    "$content": [
+     "ST-::-ui/portraits/character/xo_droid^head.png"
+    ],
+    "$t": "PortraitLayers"
+   },
+   {
+    "_min": 50.0,
+    "_val": 50.0,
+    "_max": 50.0,
+    "$t": "Accuracy"
+   },
+   {
+    "_min": 100.0,
+    "_val": 100.0,
+    "_max": 100.0,
+    "$t": "Bravery"
+   },
+   {
+    "_min": 80.0,
+    "_val": 80.0,
+    "_max": 80.0,
+    "$t": "HitPoints"
+   },
+   {
+    "_min": 30.0,
+    "_val": 30.0,
+    "_max": 30.0,
+    "$t": "Reflexes"
+   },
+   {
+    "_min": 55.0,
+    "_val": 55.0,
+    "_max": 55.0,
+    "$t": "Strength"
+   },
+   {
+    "_min": 52.0,
+    "_val": 52.0,
+    "_max": 52.0,
+    "$t": "TimeUnits"
+   },
+   {
+    "$content": 37000.0,
+    "$t": "SellPrice"
+   },
+   {
+    "$content": 2096.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "Transferable,Sellable,Unique",
+    "$t": "SItemMeta"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

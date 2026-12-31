@@ -1,0 +1,908 @@
+{
+ "components/cleaner_vip.json": [
+  0.476914,
+  0.476914,
+  0.476914,
+  0.476914
+ ],
+ "components/enemy_vip.json": [
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "components/enemy_vip_cleaner3.json": [
+  0,
+  0,
+  0,
+  0
+ ],
+ "components/enemy_vip_cleaner_guards.json": [
+  52.066238,
+  52.066238,
+  52.066238,
+  52.066238
+ ],
+ "components/extractitem_cleanerfacility.json": [
+  3.815312,
+  3.815312,
+  3.815312,
+  3.815312
+ ],
+ "components/friendly_vip^journalist.json": [
+  0,
+  0,
+  0,
+  0
+ ],
+ "components/reinforcements_cleaner.json": [
+  78.099358,
+  78.099358,
+  78.099358,
+  78.099358
+ ],
+ "components/reinforcements_cleaner_3wave.json": [
+  153.216974,
+  153.216974,
+  153.216974,
+  153.216974
+ ],
+ "components/reinforcements_cleaner_cell.json": [
+  78.099358,
+  78.099358,
+  78.099358,
+  78.099358
+ ],
+ "components/reinforcements_cleaner_cell_large.json": [
+  156.198715,
+  156.198715,
+  156.198715,
+  156.198715
+ ],
+ "components/reinforcements_cleaner_intel_back.json": [
+  26.033119,
+  26.033119,
+  43.388532,
+  43.388532
+ ],
+ "components/reinforcements_cleaner_intel_back_large.json": [
+  69.421651,
+  69.421651,
+  69.421651,
+  69.421651
+ ],
+ "components/reinforcements_cleaner_intel_sides.json": [
+  26.033119,
+  52.066238,
+  52.066238,
+  52.066238
+ ],
+ "components/reinforcements_cleaner_intel_sides_large.json": [
+  104.132477,
+  104.132477,
+  104.132477,
+  104.132477
+ ],
+ "components/reinforcements_cleaner_vip_extract.json": [
+  52.066238,
+  78.099358,
+  95.45477,
+  95.45477
+ ],
+ "components/reinforcements_uoo_bridge.json": [
+  211.856863,
+  211.856863,
+  446.22183,
+  446.22183
+ ],
+ "components/reinforcements_uoo_bridge_large.json": [
+  975.13662,
+  975.13662,
+  975.13662,
+  975.13662
+ ],
+ "components/reinforcements_uoo_dataraid_back.json": [
+  185.885343,
+  185.885343,
+  309.808905,
+  433.732467
+ ],
+ "components/reinforcements_uoo_dataraid_back_large.json": [
+  371.770686,
+  371.770686,
+  495.694248,
+  619.61781
+ ],
+ "components/reinforcements_uoo_dataraid_sides.json": [
+  367.594904,
+  367.594904,
+  367.594904,
+  544.516734
+ ],
+ "components/reinforcements_uoo_dataraid_sides_large.json": [
+  544.516734,
+  544.516734,
+  721.438564,
+  898.360394
+ ],
+ "components/xenonaut_soldier.json": [
+  19.403283,
+  19.403283,
+  19.403283,
+  19.403283
+ ],
+ "mission_crews/abduction/abduction_doomsday_psyons.json": [
+  282.904112,
+  282.904112,
+  407.513956,
+  532.123801
+ ],
+ "mission_crews/abduction/abduction_doomsday_sebillians.json": [
+  389.113763,
+  481.849763,
+  613.533348,
+  756.148996
+ ],
+ "mission_crews/abduction/abduction_doomsday_wraiths.json": [
+  385.660499,
+  435.749844,
+  570.014044,
+  704.278244
+ ],
+ "mission_crews/abduction/abduction_psyons.json": [
+  87.999276,
+  117.332368,
+  146.66546,
+  193.353965
+ ],
+ "mission_crews/abduction/abduction_second.json": [
+  35.104297,
+  46.319849,
+  53.385268,
+  64.600819
+ ],
+ "mission_crews/abduction/abduction_sectons.json": [
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "mission_crews/abduction/abduction_tier2_psyon.json": [
+  425.354522,
+  587.171382,
+  748.988243,
+  910.805104
+ ],
+ "mission_crews/abduction/abduction_tier2_sebillian.json": [
+  485.111208,
+  572.301387,
+  717.815718,
+  982.266024
+ ],
+ "mission_crews/abduction/abduction_tier2_wraith.json": [
+  491.220916,
+  729.716337,
+  930.518523,
+  1150.167327
+ ],
+ "mission_crews/abduction/abduction_tier2_wraith_cleaners.json": [
+  516.682656,
+  685.032365,
+  807.408418,
+  975.758127
+ ],
+ "mission_crews/abduction/abduction_tier3_psyon.json": [
+  359.537627,
+  439.366534,
+  519.19544,
+  599.024346
+ ],
+ "mission_crews/abduction/abduction_tier3_sebillian.json": [
+  325.474729,
+  446.746634,
+  460.877472,
+  595.130892
+ ],
+ "mission_crews/abduction/abduction_tier3_wraith.json": [
+  198.361632,
+  321.15102,
+  382.545713,
+  505.335101
+ ],
+ "mission_crews/abduction/abduction_tier4_psyon.json": [
+  889.486126,
+  1154.37787,
+  1297.044082,
+  1780.007297
+ ],
+ "mission_crews/abduction/abduction_tier4_sebillian.json": [
+  1195.574615,
+  1557.429318,
+  1692.767428,
+  2265.48803
+ ],
+ "mission_crews/abduction/abduction_tier4_wraith.json": [
+  854.369872,
+  1206.599783,
+  1472.157047,
+  2000.501914
+ ],
+ "mission_crews/abduction/abduction_tier5_psyon.json": [
+  793.917301,
+  1011.156187,
+  1156.204059,
+  1426.810718
+ ],
+ "mission_crews/abduction/abduction_tier5_sebillian.json": [
+  928.588265,
+  1224.692682,
+  1380.824771,
+  1789.673407
+ ],
+ "mission_crews/abduction/abduction_tier5_wraith.json": [
+  509.992431,
+  781.458291,
+  901.315466,
+  1260.88699
+ ],
+ "mission_crews/abduction_tube_civilian.json": [
+  0,
+  0,
+  0,
+  0
+ ],
+ "mission_crews/alienbase/crew_alien_base^large^primary^psyon.json": [
+  1141.75202,
+  1141.75202,
+  1141.75202,
+  1141.75202
+ ],
+ "mission_crews/alienbase/crew_alien_base^large^primary^sebillian.json": [
+  1619.847773,
+  1619.847773,
+  1619.847773,
+  1619.847773
+ ],
+ "mission_crews/alienbase/crew_alien_base^large^primary^wraith.json": [
+  1640.176987,
+  1640.176987,
+  1640.176987,
+  1640.176987
+ ],
+ "mission_crews/alienbase/crew_alien_base^large^secondary^psyon.json": [
+  512.420075,
+  633.752488,
+  860.417345,
+  1188.794482
+ ],
+ "mission_crews/alienbase/crew_alien_base^large^secondary^sebillian.json": [
+  669.204861,
+  867.455858,
+  939.146654,
+  1303.178299
+ ],
+ "mission_crews/alienbase/crew_alien_base^large^secondary^wraith.json": [
+  548.113229,
+  684.164435,
+  814.954039,
+  1161.296238
+ ],
+ "mission_crews/alienbase/crew_alien_base^large^tertiary^andron.json": [
+  449.844021,
+  590.310552,
+  871.243616,
+  1155.279067
+ ],
+ "mission_crews/alienbase/crew_alien_base^large^tertiary^cyberdrone.json": [
+  194.255194,
+  297.725359,
+  351.008945,
+  507.762696
+ ],
+ "mission_crews/alienbase/crew_alien_base^large^tertiary^reaper.json": [
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "mission_crews/alienbase/crew_alien_base^medium^primary^psyon.json": [
+  465.318287,
+  733.850343,
+  910.142156,
+  1225.916397
+ ],
+ "mission_crews/alienbase/crew_alien_base^medium^primary^sebillian.json": [
+  803.94135,
+  1059.575949,
+  1244.86708,
+  1571.578003
+ ],
+ "mission_crews/alienbase/crew_alien_base^medium^primary^wraith.json": [
+  637.893834,
+  911.597459,
+  1017.835451,
+  1364.177649
+ ],
+ "mission_crews/alienbase/crew_alien_base^medium^secondary^psyon.json": [
+  432.460235,
+  553.792648,
+  663.342697,
+  991.719834
+ ],
+ "mission_crews/alienbase/crew_alien_base^medium^secondary^sebillian.json": [
+  487.189038,
+  851.220684,
+  922.91148,
+  1286.943125
+ ],
+ "mission_crews/alienbase/crew_alien_base^medium^secondary^wraith.json": [
+  431.05168,
+  567.102886,
+  632.497688,
+  978.839887
+ ],
+ "mission_crews/alienbase/crew_alien_base^medium^tertiary^andron.json": [
+  388.589,
+  529.055532,
+  687.478555,
+  795.134492
+ ],
+ "mission_crews/alienbase/crew_alien_base^medium^tertiary^cyberdrone.json": [
+  123.595624,
+  172.112931,
+  275.583096,
+  328.866682
+ ],
+ "mission_crews/alienbase/crew_alien_base^medium^tertiary^reaper.json": [
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "mission_crews/alienbase/crew_alien_base^small^primary^psyon.json": [
+  307.28842,
+  401.578474,
+  514.507726,
+  677.907817
+ ],
+ "mission_crews/alienbase/crew_alien_base^small^primary^sebillian.json": [
+  380.185335,
+  483.09722,
+  588.729219,
+  794.55299
+ ],
+ "mission_crews/alienbase/crew_alien_base^small^primary^wraith.json": [
+  239.018221,
+  343.217849,
+  347.372339,
+  547.535442
+ ],
+ "mission_crews/alienbase/crew_alien_base^small^secondary^psyon.json": [
+  315.497034,
+  380.073843,
+  460.52459,
+  554.814643
+ ],
+ "mission_crews/alienbase/crew_alien_base^small^secondary^sebillian.json": [
+  245.708447,
+  316.478654,
+  417.896009,
+  520.807894
+ ],
+ "mission_crews/alienbase/crew_alien_base^small^secondary^wraith.json": [
+  310.162008,
+  312.931668,
+  408.895143,
+  513.094771
+ ],
+ "mission_crews/alienbase/crew_alien_base^small^tertiary^andron.json": [
+  141.226472,
+  211.839708,
+  282.452944,
+  353.066179
+ ],
+ "mission_crews/alienbase/crew_alien_base^small^tertiary^cyberdrone.json": [
+  43.928285,
+  43.928285,
+  87.85657,
+  149.271923
+ ],
+ "mission_crews/alienbase/crew_alien_base^small^tertiary^reaper.json": [
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "mission_crews/alienbase/supplied_additionalforces/crew_alien_base^supply^small^servitor.json": [
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "mission_crews/cleaner/atlas_base_reclaim.json": [
+  5.246054,
+  7.15371,
+  9.061366,
+  10.969022
+ ],
+ "mission_crews/cleaner/crew_cleaner_ambush_month1.json": [
+  225.929446,
+  290.480716,
+  387.307621,
+  484.134527
+ ],
+ "mission_crews/cleaner/crew_cleaner_ambush_month2.json": [
+  299.562994,
+  400.931038,
+  497.757943,
+  705.03517
+ ],
+ "mission_crews/cleaner/crew_cleaner_ambush_month3.json": [
+  373.196541,
+  511.381359,
+  718.658586,
+  925.935813
+ ],
+ "mission_crews/cleaner/crew_dataraid_month1.json": [
+  20.295632,
+  22.203288,
+  25.064772,
+  47.992361
+ ],
+ "mission_crews/cleaner/crew_dataraid_month2.json": [
+  265.016789,
+  329.568059,
+  426.394965,
+  596.855418
+ ],
+ "mission_crews/cleaner/crew_eliminatevip_month1.json": [
+  4.76914,
+  26.7429,
+  28.173642,
+  40.11435
+ ],
+ "mission_crews/cleaner/crew_eliminatevip_month2.json": [
+  304.104132,
+  442.28895,
+  509.11079,
+  573.66206
+ ],
+ "mission_crews/cleaner/crew_eliminatevip_month3.json": [
+  235.921253,
+  334.057422,
+  407.65955,
+  505.795719
+ ],
+ "mission_crews/cleaner/crew_extractvip_month1.json": [
+  209.791628,
+  274.342899,
+  338.894169,
+  403.445439
+ ],
+ "mission_crews/cleaner/crew_extractvip_month2.json": [
+  354.788154,
+  419.339425,
+  483.890695,
+  622.075513
+ ],
+ "mission_crews/cleaner/crew_extractvip_month3.json": [
+  354.788154,
+  492.972972,
+  631.15779,
+  769.342608
+ ],
+ "mission_crews/cleaner/crew_rescue_soldiers.json": [
+  246.856534,
+  387.91741,
+  528.978287,
+  670.039163
+ ],
+ "mission_crews/endgame/endgame_crew.json": [
+  1900.894407,
+  2114.037718,
+  2590.880632,
+  3033.703113
+ ],
+ "mission_crews/endgame/endgame_crew_part2.json": [
+  1193.313047,
+  1680.900541,
+  2142.904502,
+  2679.157163
+ ],
+ "mission_crews/endgame/endgame_reinforcements_spawner1.json": [
+  281.998678,
+  281.998678,
+  281.998678,
+  281.998678
+ ],
+ "mission_crews/endgame/endgame_reinforcements_spawner2.json": [
+  342.305709,
+  342.305709,
+  342.305709,
+  342.305709
+ ],
+ "mission_crews/endgame/endgame_reinforcements_spawner3.json": [
+  316.595338,
+  316.595338,
+  316.595338,
+  316.595338
+ ],
+ "mission_crews/plot/crew_cleaner_plot4.json": [
+  113.092494,
+  188.495541,
+  215.482488,
+  251.816589
+ ],
+ "mission_crews/plot/uoo_bridge.json": [
+  766.353359,
+  893.026871,
+  1130.629889,
+  1505.220911
+ ],
+ "mission_crews/plot/uoo_dataraid.json": [
+  921.293232,
+  1305.684668,
+  1502.330502,
+  1797.262712
+ ],
+ "mission_crews/plot/uoobridge_reinforcements_spawner1.json": [
+  215.55863,
+  215.55863,
+  215.55863,
+  215.55863
+ ],
+ "mission_crews/plot/uoobridge_reinforcements_spawner2.json": [
+  204.424318,
+  204.424318,
+  204.424318,
+  204.424318
+ ],
+ "mission_crews/plot/uoobridge_reinforcements_spawner3.json": [
+  163.170586,
+  163.170586,
+  163.170586,
+  163.170586
+ ],
+ "mission_crews/plot/uoobridge_reinforcements_spawner4.json": [
+  270.05741,
+  270.05741,
+  270.05741,
+  270.05741
+ ],
+ "mission_crews/starting_raid_secton.json": [
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "mission_crews/terror/crew_terror^tier_0^psyon.json": [
+  536.092713,
+  658.328462,
+  809.392445,
+  1037.981733
+ ],
+ "mission_crews/terror/crew_terror^tier_0^sebillian.json": [
+  489.069384,
+  557.394545,
+  637.221842,
+  849.066918
+ ],
+ "mission_crews/terror/crew_terror^tier_0^wraith.json": [
+  506.117176,
+  666.663987,
+  766.344291,
+  947.172283
+ ],
+ "mission_crews/terror/crew_terror^tier_1^mantid.json": [
+  365.374726,
+  511.919359,
+  712.610381,
+  814.340722
+ ],
+ "mission_crews/terror/crew_terror^tier_1^psyon.json": [
+  611.774436,
+  747.120584,
+  896.227747,
+  1159.663142
+ ],
+ "mission_crews/terror/crew_terror^tier_1^sebillian.json": [
+  668.296112,
+  740.157659,
+  875.718445,
+  1131.560301
+ ],
+ "mission_crews/terror/crew_terror^tier_1^wraith.json": [
+  716.086582,
+  861.3922,
+  962.858581,
+  1258.521707
+ ],
+ "mission_crews/terror/crew_terror^tier_3^psyon.json": [
+  608.414396,
+  674.651374,
+  953.852908,
+  1202.128307
+ ],
+ "mission_crews/terror/crew_terror^tier_3^sebillian.json": [
+  521.905219,
+  624.817104,
+  699.887389,
+  957.167102
+ ],
+ "mission_crews/terror/crew_terror^tier_3^wraith.json": [
+  848.891904,
+  1144.626311,
+  1331.417396,
+  1662.45842
+ ],
+ "mission_crews/terror/crew_terror^tier_4^psyon.json": [
+  472.188422,
+  666.190353,
+  949.021648,
+  1183.045436
+ ],
+ "mission_crews/terror/crew_terror^tier_4^sebillian.json": [
+  510.475861,
+  796.576005,
+  814.489629,
+  1047.654627
+ ],
+ "mission_crews/terror/crew_terror^tier_4^wraith.json": [
+  746.613532,
+  1085.698651,
+  1291.852987,
+  1740.218403
+ ],
+ "mission_crews/terror/crew_terror^tier_5^psyon.json": [
+  777.920438,
+  942.545723,
+  1297.107879,
+  1635.026163
+ ],
+ "mission_crews/terror/crew_terror^tier_5^sebillian.json": [
+  894.465118,
+  1231.373311,
+  1453.136967,
+  1851.350263
+ ],
+ "mission_crews/terror/crew_terror^tier_5^wraith.json": [
+  985.956663,
+  1560.549588,
+  1905.845392,
+  2644.217868
+ ],
+ "mission_crews/terror/crew_terror^tier_6^psyon.json": [
+  1049.65683,
+  1281.295743,
+  1722.102511,
+  2185.270615
+ ],
+ "mission_crews/terror/crew_terror^tier_6^sebillian.json": [
+  867.445509,
+  1368.060006,
+  1587.586214,
+  2127.701034
+ ],
+ "mission_crews/terror/crew_terror^tier_6^wraith.json": [
+  1640.23938,
+  2355.463625,
+  2737.196243,
+  4024.420193
+ ],
+ "mission_crews/terror/crew_terror^tier_7^psyon.json": [
+  1200.397402,
+  1379.465071,
+  1941.498864,
+  2488.47348
+ ],
+ "mission_crews/terror/crew_terror^tier_7^sebillian.json": [
+  1053.26407,
+  1637.314317,
+  1856.840525,
+  2465.096783
+ ],
+ "mission_crews/terror/crew_terror^tier_7^wraith.json": [
+  1957.747135,
+  2832.43691,
+  3359.411227,
+  4646.635177
+ ],
+ "mission_crews/ufos/crew_abductor^psyon.json": [
+  844.488312,
+  1129.778778,
+  1297.296037,
+  1529.805298
+ ],
+ "mission_crews/ufos/crew_abductor^sebillian.json": [
+  839.641141,
+  1136.056289,
+  1345.780566,
+  1591.108778
+ ],
+ "mission_crews/ufos/crew_abductor^wraith.json": [
+  1001.671673,
+  1259.392116,
+  1531.482004,
+  1860.4413
+ ],
+ "mission_crews/ufos/crew_abductor_flightcrew^psyon.json": [
+  97.66862,
+  97.66862,
+  97.66862,
+  97.66862
+ ],
+ "mission_crews/ufos/crew_abductor_flightcrew^sebillian.json": [
+  139.22471,
+  139.22471,
+  139.22471,
+  139.22471
+ ],
+ "mission_crews/ufos/crew_abductor_flightcrew^wraith.json": [
+  72.589417,
+  72.589417,
+  72.589417,
+  72.589417
+ ],
+ "mission_crews/ufos/crew_battleship^psyon.json": [
+  1254.707808,
+  2122.096818,
+  2512.988781,
+  3126.182901
+ ],
+ "mission_crews/ufos/crew_battleship^sebillian.json": [
+  1345.473203,
+  2493.705103,
+  2799.699035,
+  3430.419234
+ ],
+ "mission_crews/ufos/crew_battleship^wraith.json": [
+  1654.528503,
+  2380.18234,
+  3116.842748,
+  3799.842059
+ ],
+ "mission_crews/ufos/crew_cruiser^psyon.json": [
+  1119.971802,
+  1569.620935,
+  1774.745027,
+  2075.78017
+ ],
+ "mission_crews/ufos/crew_cruiser^sebillian.json": [
+  1245.37339,
+  1531.567387,
+  2092.47939,
+  2513.843732
+ ],
+ "mission_crews/ufos/crew_cruiser^wraith.json": [
+  940.820167,
+  1442.84674,
+  1826.746392,
+  2355.180084
+ ],
+ "mission_crews/ufos/crew_destroyer^psyon.json": [
+  662.713489,
+  824.952953,
+  937.017156,
+  1098.834017
+ ],
+ "mission_crews/ufos/crew_destroyer^sebillian.json": [
+  692.848535,
+  902.618925,
+  1148.540783,
+  1397.033696
+ ],
+ "mission_crews/ufos/crew_destroyer^wraith.json": [
+  352.981723,
+  454.415225,
+  623.187537,
+  791.537246
+ ],
+ "mission_crews/ufos/crew_destroyer_flightcrew^mantid.json": [
+  23.888866,
+  23.888866,
+  23.888866,
+  23.888866
+ ],
+ "mission_crews/ufos/crew_destroyer_flightcrew^psyon.json": [
+  23.888866,
+  23.888866,
+  23.888866,
+  23.888866
+ ],
+ "mission_crews/ufos/crew_destroyer_flightcrew^sebillian.json": [
+  23.888866,
+  23.888866,
+  23.888866,
+  23.888866
+ ],
+ "mission_crews/ufos/crew_destroyer_flightcrew^wraith.json": [
+  23.888866,
+  23.888866,
+  23.888866,
+  23.888866
+ ],
+ "mission_crews/ufos/crew_destroyer_phase1^psyon.json": [
+  357.176223,
+  432.119326,
+  432.541929,
+  507.062428
+ ],
+ "mission_crews/ufos/crew_destroyer_phase1^sebillian.json": [
+  567.319889,
+  596.56646,
+  759.75494,
+  947.234843
+ ],
+ "mission_crews/ufos/crew_harvester^psyon.json": [
+  1260.612611,
+  1856.800269,
+  2324.506266,
+  2744.12766
+ ],
+ "mission_crews/ufos/crew_harvester^sebillian.json": [
+  1431.388896,
+  2160.18912,
+  2804.605919,
+  3224.498528
+ ],
+ "mission_crews/ufos/crew_harvester^wraith.json": [
+  1523.803628,
+  2105.466412,
+  2562.480827,
+  3037.22867
+ ],
+ "mission_crews/ufos/crew_observer^mantid.json": [
+  126.683559,
+  165.143134,
+  179.273971,
+  221.266256
+ ],
+ "mission_crews/ufos/crew_observer^psyon.json": [
+  587.394338,
+  749.134259,
+  912.081597,
+  1072.608629
+ ],
+ "mission_crews/ufos/crew_observer^sebillian.json": [
+  699.485045,
+  828.544089,
+  1027.304173,
+  1231.690087
+ ],
+ "mission_crews/ufos/crew_observer^wraith.json": [
+  543.265632,
+  749.58316,
+  889.089405,
+  1080.624184
+ ],
+ "mission_crews/ufos/crew_scout^mantid.json": [
+  495.990294,
+  495.990294,
+  758.742294,
+  933.988151
+ ],
+ "mission_crews/ufos/crew_scout^psyon.json": [
+  402.101067,
+  457.921867,
+  569.563467,
+  709.115467
+ ],
+ "mission_crews/ufos/crew_scout^sebillian.json": [
+  522.270305,
+  696.671945,
+  828.897098,
+  1143.502587
+ ],
+ "mission_crews/ufos/crew_scout_phase1^mantid.json": [
+  310.273238,
+  310.273238,
+  495.745238,
+  727.585238
+ ],
+ "mission_crews/ufos/crew_scout_phase1^psyon.json": [
+  49.186667,
+  49.186667,
+  49.186667,
+  49.186667
+ ]
+}

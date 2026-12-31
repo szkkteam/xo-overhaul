@@ -1,0 +1,39 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/items/weapon_primary_alien.json",
+   "$t": "ar_Template"
+  },
+  "Name": "alien_wave_weapon",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Alien Wave Weapon",
+    "$t": "Name"
+   },
+   {
+    "$content": 25000.0,
+    "$t": "SellPrice"
+   },
+   {
+    "$content": 97.6,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "ExcludeFromArmory,ShowAmmoInArmory,Transferable,Sellable",
+    "$t": "SItemMeta"
+   },
+   {
+    "$content": "NL-::-ui/tooltip/tooltip_placeholder.prefab",
+    "$t": "TooltipReference",
+    "$valuetypekey": "ar_GameObject"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

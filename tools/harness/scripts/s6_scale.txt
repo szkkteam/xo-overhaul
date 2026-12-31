@@ -1,0 +1,47 @@
+# Slice 6, scale without a mesh of our own: body and collider grow, a gun keeps its size unless scaleHeld; holds while walking. Mod: _xo_next
+# needs: strategy
+cmd daylight day
+must mission terror/terror.tier0
+cmd reveal
+cmd name man soldier:0
+must cmd spawn mechanical/xenonaut/mars/default soldier free:man:3 as tank
+cmd spawn ^drone.default.cyberdrone_heavy.default alien free:man:5 as drone
+wait 1
+assert xo_size? tank == 1
+cmd focus tank
+wait 1
+shot tank_vanilla
+# scaleHeld off: the turret keeps its size
+cmd xo_size tank 1.35
+wait 0.5
+assert xo_size? tank == 1.35
+assert xo_heldsize? tank == 1
+shot tank_135_gun_vanilla
+# scaleHeld on: the turret grows too
+cmd xo_size tank 1.35 held
+wait 0.5
+assert xo_size? tank == 1.35
+assert xo_heldsize? tank == 1.35
+assert visible? tank
+shot tank_135_gun_135
+cmd xo_size drone 1.35 held
+wait 0.5
+assert xo_heldsize? drone == 1.35
+cmd put man free:drone:2
+cmd face man drone
+cmd focus drone
+wait 1
+assert visible? drone
+shot drone_shell_and_gun_135
+# the game writes the scale again on every step
+move tank free:tank:3
+wait 0.5
+assert xo_size? tank == 1.35
+assert xo_heldsize? tank == 1.35
+endturn 1
+assert xo_size? tank == 1.35
+cmd focus tank
+wait 1
+shot tank_after_walk
+assert nofail?
+quit

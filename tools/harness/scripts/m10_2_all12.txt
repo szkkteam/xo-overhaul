@@ -1,0 +1,369 @@
+# All twelve serums, each injected with a click on the portrait and Yes: is exactly its own effect and drawback added and nothing else, is one serum used up, does the soldier page name it
+# Mod: _xo_slice10q or later. Needs --dll tools/harness/next11/XoAutoTest.dll. About 4 minutes.
+# Six men, two serums each at different sites, healed in between; the Surgery Suite is there, so nobody needs the infirmary.
+# The points stand here as numbers on purpose (mutations.json of 10q): who changes the balance changes this script. Sight, regeneration and the closed mind are no points at home: m10_3.
+# Mod fault or script fault: "a window is open already", "page is not open", "N buttons match", "no two free tiles", "no spot found" and every failed must/need are the script or the scene. A failed assert mut.* after a click that is logged as "takes it with PortraitClick" is the mod.
+# needs: strategy
+policy dialogs none
+wait 3
+wait strategy
+cmd dialog.clear
+wait 3
+cmd dialog.clear
+wait 3
+cmd dialog.clear
+wait 3
+must assert dialog? none
+must cmd seat *
+# the first seat carries a shield: he gets no part here
+must cmd man bearer next
+must cmd man m1 next
+must cmd man m2 next
+must cmd man m3 next
+must cmd man m4 next
+must cmd man m5 next
+must cmd man m6 next
+must cmd man plain next
+cmd clock stop
+must cmd project.force research/xo_surgery_suite
+wait 1
+must assert store? xo_serum_ == 0
+
+section dense_nerves
+cmd mut.close
+wait 1
+must cmd mut.heal m1
+wait 0.5
+cmd mut.note *
+cmd screen GeoscapeMain
+wait 1
+cmd soldier m1
+wait 2
+must cmd give ^item/xo_serum_dense_nerves(\.|$) 1
+cmd mut.click m1
+need until 10 dialog? m1 "<b>Dense Nerves</b>"
+wait 1
+cmd mut.pick "^Yes, inject$"
+need until 10 history? m1 xo.mut.dense_nerves == 1
+wait 1
+assert store? xo_serum_dense_nerves == 0
+assert mut.only? m1 reflexes=8,bravery=-5
+assert mut.health? m1 70
+assert mut.has? m1 dense_nerves
+assert mut.only? plain nothing
+cmd screen GeoscapeMain
+wait 1
+cmd soldier m1
+wait 2
+assert tip? portrait "Dense Nerves"
+
+section regeneration
+cmd mut.close
+wait 1
+must cmd mut.heal m1
+wait 0.5
+cmd mut.note *
+cmd screen GeoscapeMain
+wait 1
+cmd soldier m1
+wait 2
+must cmd give ^item/xo_serum_regeneration(\.|$) 1
+cmd mut.click m1
+need until 10 dialog? m1 "<b>Regeneration</b>"
+wait 1
+cmd mut.pick "^Yes, inject$"
+need until 10 history? m1 xo.mut.regeneration == 1
+wait 1
+assert store? xo_serum_regeneration == 0
+assert mut.only? m1 strength=-5
+assert mut.health? m1 70
+assert mut.has? m1 dense_nerves,regeneration
+assert mut.only? plain nothing
+cmd screen GeoscapeMain
+wait 1
+cmd soldier m1
+wait 2
+assert tip? portrait "Regeneration"
+
+section thick_skin
+cmd mut.close
+wait 1
+must cmd mut.heal m2
+wait 0.5
+cmd mut.note *
+cmd screen GeoscapeMain
+wait 1
+cmd soldier m2
+wait 2
+must cmd give ^item/xo_serum_thick_skin(\.|$) 1
+cmd mut.click m2
+need until 10 dialog? m2 "<b>Thick Skin</b>"
+wait 1
+cmd mut.pick "^Yes, inject$"
+need until 10 history? m2 xo.mut.thick_skin == 1
+wait 1
+assert store? xo_serum_thick_skin == 0
+assert mut.only? m2 kinetic=15,reflexes=-4
+assert mut.health? m2 70
+assert mut.has? m2 thick_skin
+assert mut.only? plain nothing
+cmd screen GeoscapeMain
+wait 1
+cmd soldier m2
+wait 2
+assert tip? portrait "Thick Skin"
+
+section second_heart
+cmd mut.close
+wait 1
+must cmd mut.heal m2
+wait 0.5
+cmd mut.note *
+cmd screen GeoscapeMain
+wait 1
+cmd soldier m2
+wait 2
+must cmd give ^item/xo_serum_second_heart(\.|$) 1
+cmd mut.click m2
+need until 10 dialog? m2 "<b>Second Heart</b>"
+wait 1
+cmd mut.pick "^Yes, inject$"
+need until 10 history? m2 xo.mut.second_heart == 1
+wait 1
+assert store? xo_serum_second_heart == 0
+assert mut.only? m2 hitPoints=15,timeUnits=-5
+assert mut.health? m2 70
+assert mut.has? m2 second_heart,thick_skin
+assert mut.only? plain nothing
+cmd screen GeoscapeMain
+wait 1
+cmd soldier m2
+wait 2
+assert tip? portrait "Second Heart"
+
+section night_eyes
+cmd mut.close
+wait 1
+must cmd mut.heal m3
+wait 0.5
+cmd mut.note *
+cmd screen GeoscapeMain
+wait 1
+cmd soldier m3
+wait 2
+must cmd give ^item/xo_serum_night_eyes(\.|$) 1
+cmd mut.click m3
+need until 10 dialog? m3 "<b>Night Eyes</b>"
+wait 1
+cmd mut.pick "^Yes, inject$"
+need until 10 history? m3 xo.mut.night_eyes == 1
+wait 1
+assert store? xo_serum_night_eyes == 0
+assert mut.only? m3 accuracy=-5
+assert mut.health? m3 70
+assert mut.has? m3 night_eyes
+assert mut.only? plain nothing
+cmd screen GeoscapeMain
+wait 1
+cmd soldier m3
+wait 2
+assert tip? portrait "Night Eyes"
+
+section blurred_outline
+cmd mut.close
+wait 1
+must cmd mut.heal m3
+wait 0.5
+cmd mut.note *
+cmd screen GeoscapeMain
+wait 1
+cmd soldier m3
+wait 2
+must cmd give ^item/xo_serum_blurred_outline(\.|$) 1
+cmd mut.click m3
+need until 10 dialog? m3 "<b>Blurred Outline</b>"
+wait 1
+cmd mut.pick "^Yes, inject$"
+need until 10 history? m3 xo.mut.blurred_outline == 1
+wait 1
+assert store? xo_serum_blurred_outline == 0
+assert mut.only? m3 defence=10,hitPoints=-10
+assert mut.health? m3 70
+assert mut.has? m3 blurred_outline,night_eyes
+assert mut.only? plain nothing
+cmd screen GeoscapeMain
+wait 1
+cmd soldier m3
+wait 2
+assert tip? portrait "Blurred Outline"
+
+section calm_mind
+cmd mut.close
+wait 1
+must cmd mut.heal m4
+wait 0.5
+cmd mut.note *
+cmd screen GeoscapeMain
+wait 1
+cmd soldier m4
+wait 2
+must cmd give ^item/xo_serum_calm_mind(\.|$) 1
+cmd mut.click m4
+need until 10 dialog? m4 "<b>Calm Mind</b>"
+wait 1
+cmd mut.pick "^Yes, inject$"
+need until 10 history? m4 xo.mut.calm_mind == 1
+wait 1
+assert store? xo_serum_calm_mind == 0
+assert mut.only? m4 bravery=10,reflexes=-4
+assert mut.health? m4 70
+assert mut.has? m4 calm_mind
+assert mut.only? plain nothing
+cmd screen GeoscapeMain
+wait 1
+cmd soldier m4
+wait 2
+assert tip? portrait "Calm Mind"
+
+section eternal_flesh
+cmd mut.close
+wait 1
+must cmd mut.heal m4
+wait 0.5
+cmd mut.note *
+cmd screen GeoscapeMain
+wait 1
+cmd soldier m4
+wait 2
+must cmd give ^item/xo_serum_eternal_flesh(\.|$) 1
+cmd mut.click m4
+need until 10 dialog? m4 "<b>Eternal Flesh</b>"
+wait 1
+cmd mut.pick "^Yes, inject$"
+need until 10 history? m4 xo.mut.eternal_flesh == 1
+wait 1
+assert store? xo_serum_eternal_flesh == 0
+assert mut.only? m4 hitPoints=-10%
+assert mut.health? m4 70
+assert mut.has? m4 calm_mind,eternal_flesh
+assert mut.only? plain nothing
+cmd screen GeoscapeMain
+wait 1
+cmd soldier m4
+wait 2
+assert tip? portrait "Eternal Flesh"
+
+section closed_mind
+cmd mut.close
+wait 1
+must cmd mut.heal m5
+wait 0.5
+cmd mut.note *
+cmd screen GeoscapeMain
+wait 1
+cmd soldier m5
+wait 2
+must cmd give ^item/xo_serum_closed_mind(\.|$) 1
+cmd mut.click m5
+need until 10 dialog? m5 "<b>Closed Mind</b>"
+wait 1
+cmd mut.pick "^Yes, inject$"
+need until 10 history? m5 xo.mut.closed_mind == 1
+wait 1
+assert store? xo_serum_closed_mind == 0
+assert mut.only? m5 accuracy=-5
+assert mut.health? m5 70
+assert mut.has? m5 closed_mind
+assert mut.only? plain nothing
+cmd screen GeoscapeMain
+wait 1
+cmd soldier m5
+wait 2
+assert tip? portrait "Closed Mind"
+
+section spring_legs
+cmd mut.close
+wait 1
+must cmd mut.heal m5
+wait 0.5
+cmd mut.note *
+cmd screen GeoscapeMain
+wait 1
+cmd soldier m5
+wait 2
+must cmd give ^item/xo_serum_spring_legs(\.|$) 1
+cmd mut.click m5
+need until 10 dialog? m5 "<b>Spring Legs</b>"
+wait 1
+cmd mut.pick "^Yes, inject$"
+need until 10 history? m5 xo.mut.spring_legs == 1
+wait 1
+assert store? xo_serum_spring_legs == 0
+assert mut.only? m5 timeUnits=4,strength=-5
+assert mut.health? m5 70
+assert mut.has? m5 closed_mind,spring_legs
+assert mut.only? plain nothing
+cmd screen GeoscapeMain
+wait 1
+cmd soldier m5
+wait 2
+assert tip? portrait "Spring Legs"
+
+section compound_eyes
+cmd mut.close
+wait 1
+must cmd mut.heal m6
+wait 0.5
+cmd mut.note *
+cmd screen GeoscapeMain
+wait 1
+cmd soldier m6
+wait 2
+must cmd give ^item/xo_serum_compound_eyes(\.|$) 1
+cmd mut.click m6
+need until 10 dialog? m6 "<b>Compound Eyes</b>"
+wait 1
+cmd mut.pick "^Yes, inject$"
+need until 10 history? m6 xo.mut.compound_eyes == 1
+wait 1
+assert store? xo_serum_compound_eyes == 0
+assert mut.only? m6 reflexes=6,accuracy=-6
+assert mut.health? m6 70
+assert mut.has? m6 compound_eyes
+assert mut.only? plain nothing
+cmd screen GeoscapeMain
+wait 1
+cmd soldier m6
+wait 2
+assert tip? portrait "Compound Eyes"
+
+section iron_will
+cmd mut.close
+wait 1
+must cmd mut.heal m6
+wait 0.5
+cmd mut.note *
+cmd screen GeoscapeMain
+wait 1
+cmd soldier m6
+wait 2
+must cmd give ^item/xo_serum_iron_will(\.|$) 1
+cmd mut.click m6
+need until 10 dialog? m6 "<b>Iron Will</b>"
+wait 1
+cmd mut.pick "^Yes, inject$"
+need until 10 history? m6 xo.mut.iron_will == 1
+wait 1
+assert store? xo_serum_iron_will == 0
+assert mut.only? m6 bravery=15,timeUnits=-3
+assert mut.health? m6 70
+assert mut.has? m6 compound_eyes,iron_will
+assert mut.only? plain nothing
+cmd screen GeoscapeMain
+wait 1
+cmd soldier m6
+wait 2
+assert tip? portrait "Iron Will"
+
+assert mut.has? plain none
+assert nofail?

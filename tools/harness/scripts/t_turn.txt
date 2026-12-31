@@ -1,0 +1,16 @@
+# How long the other sides need for their turn, and for what: three turns on a terror site, the squad stands still and shoots back when it can
+# At normal speed (1). The lines [xo] TURN say what the seconds go into. Uses no command of the overhaul, so it also runs on vanilla (run.py without --mod)
+# needs: strategy
+cmd nogameover
+cmd daylight day
+must mission terror/terror.tier0 400
+must cmd nowin on
+policy speed 1
+endturn 1 500
+shot after_turn_1
+endturn 1 500
+shot after_turn_2
+endturn 1 500
+shot after_turn_3
+assert nofail?
+quit

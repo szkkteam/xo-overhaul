@@ -1,0 +1,37 @@
+# Save 3 of 3 for the flank fights: other map, other distance. The scripts s10_5_3b to d load it (same profile, --keep-saves)
+# Slice 10, step 3: ten rounds, a squad behind cover against five aliens, from one save, without and with the module. Read the lines "[xo] test: fight": shots from the side or rear, alien turns ended in cover, idle ones, losses.
+# One fight each says little about losses; the number to look at is how far round the flankers get and from where the shots come.
+# Mod: _xo_next alone, code 1.15.1.
+# needs: strategy
+cmd nogameover
+must cmd xo_module tactics on
+must mission terror/terror.tier0 400
+must cmd nowin on
+cmd daylight day
+cmd kill local:*
+cmd kill alien:*
+wait 3
+cmd name man soldier:0
+cmd mark arena free:man:5
+cmd put man mark:arena
+must cmd spawn psyon/default/soldier/default alien far:man:16 as a1 loadout=^psyon.default.soldier.default$
+must cmd spawn psyon/default/soldier/default alien free:a1:2 as a2 loadout=^psyon.default.soldier.default$
+must cmd spawn psyon/default/warrior/default alien free:a1:3 as a3 loadout=^psyon.default.warrior.default$
+must cmd spawn sebillian/default/soldier/default alien free:a1:3 as a4 loadout=^sebillian.default.soldier.default$
+must cmd spawn sebillian/default/soldier/default alien free:a1:4 as a5 loadout=^sebillian.default.soldier.default$
+must cmd xo_dig 6
+cmd face a1 man
+cmd face soldier:1 a1
+cmd face a2 man
+cmd face soldier:2 a1
+cmd face a3 man
+cmd face soldier:3 a1
+cmd face a4 man
+cmd face soldier:4 a1
+cmd face a5 man
+cmd face soldier:5 a1
+cmd face man a1
+wait 2
+must save s10_flank3
+
+quit

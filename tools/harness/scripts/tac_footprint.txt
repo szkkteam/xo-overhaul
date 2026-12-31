@@ -1,0 +1,59 @@
+# example of the ground-combat checks: tiles a unit stands on, what they block, moves with their cost, spawning, values. Vanilla units only.
+# needs: strategy
+mission terror/terror.tier0
+cmd reveal
+cmd name man soldier:0
+cmd board man 6
+assert onboard? man
+assert footprint? man == 1
+assert covers? man man
+assert blocked? man
+assert !covers? man man+1,0
+assert tu? man > 0
+assert hp? man > 0
+assert hand? man "item/weapon"
+# a move of one free tile
+cmd mark old man
+cmd mark goal free:man
+assert path? man mark:goal
+move man mark:goal
+assert arrived?
+assert movecost? > 0
+assert at? man mark:goal
+assert !blocked? mark:old
+assert blocked? mark:goal
+# without time units the order is refused
+cmd tu man 0
+move man mark:old
+assert !arrived?
+assert movecost? == 0
+cmd tu man max
+# a vanilla alien by loadout and a machine by body path, each on a tile with 3 x 3 free tiles
+cmd spawn brute^default^soldier^default alien free:man:3 as brute
+assert side? brute alien
+assert footprint? brute == 1
+assert armour? man == 6
+assert resist? brute kinetic >= 0
+cmd hp brute 5
+assert hp? brute == 5
+cmd kill brute
+wait 2
+assert !alive? brute
+cmd spawn mechanical/xenonaut/mars/default soldier free:man:3 as mars
+assert side? mars soldier
+assert onboard? mars
+assert footprint? mars == 1
+move mars free:mars
+assert arrived?
+cmd info mars
+cmd board man 8
+cmd focus mars
+wait 1
+assert visible? mars
+shot mars
+save foot
+load foot
+assert exists? mars
+assert footprint? mars == 1
+assert nofail?
+quit

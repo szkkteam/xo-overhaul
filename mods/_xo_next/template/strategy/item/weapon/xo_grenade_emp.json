@@ -1,0 +1,30 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/items/grenade.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_grenade_emp",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "EMP Grenade",
+    "$t": "Name"
+   },
+   {
+    "$content": 14.5,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "ExcludeFromBaseStoresSell,Transferable",
+    "$t": "SItemMeta"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

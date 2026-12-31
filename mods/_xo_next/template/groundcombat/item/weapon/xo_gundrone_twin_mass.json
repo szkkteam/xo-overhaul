@@ -1,0 +1,40 @@
+{
+  "version": "0.1.0",
+  "asset": {
+    "Parent": {
+      "$content": "GC-::-item/weapon/xo_gundrone_twin.json",
+      "$t": "ar_Template"
+    },
+    "Name": "xo_gundrone_twin_mass",
+    "_components": [
+      {
+        "$content": [],
+        "$t": "LocalizableGUID"
+      },
+      {
+        "$content": "Heavy Twin Mass Gun",
+        "$t": "Name"
+      },
+      {
+        "_min": 0.0,
+        "_val": 80.0,
+        "_max": 3.402823e+38,
+        "$t": "Damage"
+      },
+      {
+        "_min": 0.0,
+        "_val": 28.0,
+        "_max": 100.0,
+        "$t": "ArmourPenetration"
+      },
+      {
+        "_min": 0.0,
+        "_val": 24.0,
+        "_max": 100.0,
+        "$t": "ArmourDestruction"
+      }
+    ],
+    "$t": "4"
+  },
+  "$t": "15"
+}

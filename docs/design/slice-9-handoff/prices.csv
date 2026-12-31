@@ -1,0 +1,233 @@
+id,name,line,mk,class,day,old_cash,new_cash,old_items,new_items,old_build,new_build,old_sell,new_sell,old_sells_at,new_sells_at
+xo_division_pistol_mk1,Division MK1,division,1,pistol,7,15500,15500,item/alloys:3,item/alloys:3,30500,30500,25000,15000,82%,49%
+xo_division_rifle_mk1,Division MK1,division,1,rifle,7,25000,25000,item/alloys:6,item/alloys:6,55000,55000,40000,27000,73%,49%
+xo_division_smg_mk1,Division MK1,division,1,smg,7,19000,19000,item/alloys:6,item/alloys:6,49000,49000,30000,24000,61%,49%
+xo_division_shotgun_mk1,Division MK1,division,1,shotgun,7,25000,25000,item/alloys:6,item/alloys:6,55000,55000,40000,27000,73%,49%
+xo_division_sniper_mk1,Division MK1,division,1,sniper,7,31500,31500,item/alloys:6,item/alloys:6,61500,61500,50000,30000,81%,49%
+xo_division_heavy_mk1,Division MK1,division,1,heavy,7,31500,31500,item/alloys:6,item/alloys:6,61500,61500,50000,30000,81%,49%
+xo_division_minigun_mk1,Division MK1,division,1,minigun,7,37500,37500,item/alloys:8,item/alloys:8,77500,77500,60000,38000,77%,49%
+xo_division_cannon_mk1,Division MK1,division,1,cannon,7,37500,37500,item/alloys:8,item/alloys:8,77500,77500,60000,38000,77%,49%
+xo_division_pistol_mk2,Division MK2,division,2,pistol,45,23500,23500,item/alloys:5;item/xo_core_ballistic:2,item/alloys:5;item/xo_core_ballistic:2,88500,88500,38000,38000,43%,43%
+xo_division_rifle_mk2,Division MK2,division,2,rifle,45,37500,37500,item/alloys:8;item/xo_core_ballistic:2,item/alloys:8;item/xo_core_ballistic:2,117500,117500,60000,58000,51%,49%
+xo_division_smg_mk2,Division MK2,division,2,smg,45,28000,28000,item/alloys:8;item/xo_core_ballistic:2,item/alloys:8;item/xo_core_ballistic:2,108000,108000,45000,45000,42%,42%
+xo_division_shotgun_mk2,Division MK2,division,2,shotgun,45,37500,37500,item/alloys:8;item/xo_core_ballistic:2,item/alloys:8;item/xo_core_ballistic:2,117500,117500,60000,58000,51%,49%
+xo_division_sniper_mk2,Division MK2,division,2,sniper,45,47000,47000,item/alloys:8;item/xo_core_ballistic:2,item/alloys:8;item/xo_core_ballistic:2,127000,127000,75000,63000,59%,50%
+xo_division_heavy_mk2,Division MK2,division,2,heavy,45,47000,47000,item/alloys:8;item/xo_core_ballistic:2,item/alloys:8;item/xo_core_ballistic:2,127000,127000,75000,63000,59%,50%
+xo_division_minigun_mk2,Division MK2,division,2,minigun,45,56500,56500,item/alloys:10;item/xo_core_ballistic:2,item/alloys:10;item/xo_core_ballistic:2,146500,146500,90000,73000,61%,50%
+xo_division_cannon_mk2,Division MK2,division,2,cannon,45,56500,56500,item/alloys:10;item/xo_core_ballistic:2,item/alloys:10;item/xo_core_ballistic:2,146500,146500,90000,73000,61%,50%
+laser_pistol,Laser (vanilla),laser,v1,pistol,45,25000,25000,item/alloys:3;item/alenium:4,item/alloys:3;item/alenium:4,80000,80000,60000,40000,75%,50%
+laser_rifle,Laser (vanilla),laser,v1,rifle,45,40000,40000,item/alloys:6;item/alenium:8,item/alloys:6;item/alenium:8,150000,150000,80000,75000,53%,50%
+laser_shotgun,Laser (vanilla),laser,v1,shotgun,45,40000,40000,item/alloys:6;item/alenium:8,item/alloys:6;item/alenium:8,150000,150000,80000,75000,53%,50%
+laser_sniper,Laser (vanilla),laser,v1,sniper,45,50000,50000,item/alloys:6;item/alenium:8,item/alloys:6;item/alenium:8,160000,160000,100000,80000,62%,50%
+laser_lmg,Laser (vanilla),laser,v1,heavy,45,50000,50000,item/alloys:6;item/alenium:8,item/alloys:6;item/alenium:8,160000,160000,100000,80000,62%,50%
+laser_pistol_v2,Laser v2 (vanilla),laser,v2,pistol,45,25000,25000,item/alloys:3;item/alenium:4,item/alloys:3;item/alenium:4,80000,80000,60000,40000,75%,50%
+laser_rifle_v2,Laser v2 (vanilla),laser,v2,rifle,45,40000,40000,item/alloys:6;item/alenium:8,item/alloys:6;item/alenium:8,150000,150000,80000,75000,53%,50%
+laser_shotgun_v2,Laser v2 (vanilla),laser,v2,shotgun,45,40000,40000,item/alloys:6;item/alenium:8,item/alloys:6;item/alenium:8,150000,150000,80000,75000,53%,50%
+laser_sniper_v2,Laser v2 (vanilla),laser,v2,sniper,45,50000,50000,item/alloys:6;item/alenium:8,item/alloys:6;item/alenium:8,160000,160000,100000,80000,62%,50%
+laser_lmg_v2,Laser v2 (vanilla),laser,v2,heavy,45,50000,50000,item/alloys:6;item/alenium:8,item/alloys:6;item/alenium:8,160000,160000,100000,80000,62%,50%
+xo_division_pistol_mk3,Division MK3,division,3,pistol,130,31500,31500,item/alloys:7;item/alenium:2;item/xo_core_ballistic:3,item/alloys:7;item/alenium:2;item/xo_core_ballistic:3,146500,146500,50000,50000,34%,34%
+xo_division_rifle_mk3,Division MK3,division,3,rifle,130,50000,50000,item/alloys:10;item/alenium:2;item/xo_core_ballistic:3,item/alloys:10;item/alenium:2;item/xo_core_ballistic:3,180000,180000,80000,80000,44%,44%
+xo_division_smg_mk3,Division MK3,division,3,smg,130,37500,37500,item/alloys:10;item/alenium:2;item/xo_core_ballistic:3,item/alloys:10;item/alenium:2;item/xo_core_ballistic:3,167500,167500,60000,60000,36%,36%
+xo_division_shotgun_mk3,Division MK3,division,3,shotgun,130,50000,50000,item/alloys:10;item/alenium:2;item/xo_core_ballistic:3,item/alloys:10;item/alenium:2;item/xo_core_ballistic:3,180000,180000,80000,80000,44%,44%
+xo_division_sniper_mk3,Division MK3,division,3,sniper,130,62500,62500,item/alloys:10;item/alenium:2;item/xo_core_ballistic:3,item/alloys:10;item/alenium:2;item/xo_core_ballistic:3,192500,192500,100000,96000,52%,50%
+xo_division_heavy_mk3,Division MK3,division,3,heavy,130,62500,62500,item/alloys:10;item/alenium:2;item/xo_core_ballistic:3,item/alloys:10;item/alenium:2;item/xo_core_ballistic:3,192500,192500,100000,96000,52%,50%
+xo_division_minigun_mk3,Division MK3,division,3,minigun,130,75000,75000,item/alloys:12;item/alenium:2;item/xo_core_ballistic:3,item/alloys:12;item/alenium:2;item/xo_core_ballistic:3,215000,215000,120000,107000,56%,50%
+xo_division_cannon_mk3,Division MK3,division,3,cannon,130,75000,75000,item/alloys:12;item/alenium:2;item/xo_core_ballistic:3,item/alloys:12;item/alenium:2;item/xo_core_ballistic:3,215000,215000,120000,107000,56%,50%
+xo_laser_pistol_mk3,Laser MK3,laser,3,pistol,130,37500,37500,item/alloys:7;item/alenium:10;item/xo_core_energy:2,item/alloys:7;item/alenium:10;item/xo_core_energy:2,252500,252500,60000,60000,24%,24%
+xo_laser_rifle_mk3,Laser MK3,laser,3,rifle,130,60000,60000,item/alloys:10;item/alenium:10;item/xo_core_energy:2,item/alloys:10;item/alenium:10;item/xo_core_energy:2,290000,290000,96000,96000,33%,33%
+xo_laser_shotgun_mk3,Laser MK3,laser,3,shotgun,130,60000,60000,item/alloys:10;item/alenium:10;item/xo_core_energy:2,item/alloys:10;item/alenium:10;item/xo_core_energy:2,290000,290000,96000,96000,33%,33%
+xo_laser_sniper_mk3,Laser MK3,laser,3,sniper,130,75000,75000,item/alloys:10;item/alenium:10;item/xo_core_energy:2,item/alloys:10;item/alenium:10;item/xo_core_energy:2,305000,305000,120000,120000,39%,39%
+xo_laser_heavy_mk3,Laser MK3,laser,3,heavy,130,75000,75000,item/alloys:10;item/alenium:10;item/xo_core_energy:2,item/alloys:10;item/alenium:10;item/xo_core_energy:2,305000,305000,120000,120000,39%,39%
+xo_pulse_pistol_mk1,Pulse MK1,pulse,1,pistol,130,62500,62500,item/alloys:3;item/alenium:6,item/alloys:3;item/alenium:6,137500,137500,100000,68000,73%,49%
+xo_pulse_rifle_mk1,Pulse MK1,pulse,1,rifle,130,100000,100000,item/alloys:6;item/alenium:6,item/alloys:6;item/alenium:6,190000,190000,160000,95000,84%,50%
+xo_pulse_smg_mk1,Pulse MK1,pulse,1,smg,130,75000,75000,item/alloys:6;item/alenium:6,item/alloys:6;item/alenium:6,165000,165000,120000,82000,73%,50%
+xo_pulse_shotgun_mk1,Pulse MK1,pulse,1,shotgun,130,100000,100000,item/alloys:6;item/alenium:6,item/alloys:6;item/alenium:6,190000,190000,160000,95000,84%,50%
+xo_pulse_sniper_mk1,Pulse MK1,pulse,1,sniper,130,125000,125000,item/alloys:6;item/alenium:6,item/alloys:6;item/alenium:6,215000,215000,200000,107000,93%,50%
+xo_pulse_heavy_mk1,Pulse MK1,pulse,1,heavy,130,125000,125000,item/alloys:6;item/alenium:6,item/alloys:6;item/alenium:6,215000,215000,200000,107000,93%,50%
+xo_pulse_minigun_mk1,Pulse MK1,pulse,1,minigun,130,150000,150000,item/alloys:8;item/alenium:6,item/alloys:8;item/alenium:6,250000,250000,240000,125000,96%,50%
+xo_pulse_cannon_mk1,Pulse MK1,pulse,1,cannon,130,150000,150000,item/alloys:8;item/alenium:6,item/alloys:8;item/alenium:6,250000,250000,240000,125000,96%,50%
+xo_pulse_pistol_mk2,Pulse MK2,pulse,2,pistol,130,78000,78000,item/alloys:5;item/alenium:8;item/xo_core_energy:2,item/alloys:5;item/alenium:8;item/xo_core_energy:2,263000,263000,125000,125000,48%,48%
+xo_pulse_rifle_mk2,Pulse MK2,pulse,2,rifle,130,125000,125000,item/alloys:8;item/alenium:8;item/xo_core_energy:2,item/alloys:8;item/alenium:8;item/xo_core_energy:2,325000,325000,200000,162000,62%,50%
+xo_pulse_smg_mk2,Pulse MK2,pulse,2,smg,130,94000,94000,item/alloys:8;item/alenium:8;item/xo_core_energy:2,item/alloys:8;item/alenium:8;item/xo_core_energy:2,294000,294000,150000,147000,51%,50%
+xo_pulse_shotgun_mk2,Pulse MK2,pulse,2,shotgun,130,125000,125000,item/alloys:8;item/alenium:8;item/xo_core_energy:2,item/alloys:8;item/alenium:8;item/xo_core_energy:2,325000,325000,200000,162000,62%,50%
+xo_pulse_sniper_mk2,Pulse MK2,pulse,2,sniper,130,156500,156500,item/alloys:8;item/alenium:8;item/xo_core_energy:2,item/alloys:8;item/alenium:8;item/xo_core_energy:2,356500,356500,250000,178000,70%,50%
+xo_pulse_heavy_mk2,Pulse MK2,pulse,2,heavy,130,156500,156500,item/alloys:8;item/alenium:8;item/xo_core_energy:2,item/alloys:8;item/alenium:8;item/xo_core_energy:2,356500,356500,250000,178000,70%,50%
+xo_pulse_minigun_mk2,Pulse MK2,pulse,2,minigun,130,187500,187500,item/alloys:10;item/alenium:8;item/xo_core_energy:2,item/alloys:10;item/alenium:8;item/xo_core_energy:2,397500,397500,300000,198000,75%,50%
+xo_pulse_cannon_mk2,Pulse MK2,pulse,2,cannon,130,187500,187500,item/alloys:10;item/alenium:8;item/xo_core_energy:2,item/alloys:10;item/alenium:8;item/xo_core_energy:2,397500,397500,300000,198000,75%,50%
+xo_mag_pistol_mk1,MAG MK1,mag,1,pistol,145,75000,45000,item/alloys:3;item/alenium:8,item/alloys:3;item/alenium:6,170000,120000,120000,60000,71%,50%
+xo_mag_rifle_mk1,MAG MK1,mag,1,rifle,145,120000,72000,item/alloys:6;item/alenium:8,item/alloys:5;item/alenium:6,230000,157000,192000,78000,83%,50%
+xo_mag_smg_mk1,MAG MK1,mag,1,smg,145,90000,54000,item/alloys:6;item/alenium:8,item/alloys:5;item/alenium:6,200000,139000,144000,69000,72%,50%
+xo_mag_shotgun_mk1,MAG MK1,mag,1,shotgun,145,120000,72000,item/alloys:6;item/alenium:8,item/alloys:5;item/alenium:6,230000,157000,192000,78000,83%,50%
+xo_mag_sniper_mk1,MAG MK1,mag,1,sniper,145,150000,90000,item/alloys:6;item/alenium:8,item/alloys:5;item/alenium:6,260000,175000,240000,87000,92%,50%
+xo_mag_heavy_mk1,MAG MK1,mag,1,heavy,145,150000,90000,item/alloys:6;item/alenium:8,item/alloys:5;item/alenium:6,260000,175000,240000,87000,92%,50%
+xo_mag_minigun_mk1,MAG MK1,mag,1,minigun,145,180000,108000,item/alloys:8;item/alenium:8,item/alloys:6;item/alenium:6,300000,198000,288000,99000,96%,50%
+xo_mag_cannon_mk1,MAG MK1,mag,1,cannon,145,180000,108000,item/alloys:8;item/alenium:8,item/alloys:6;item/alenium:6,300000,198000,288000,99000,96%,50%
+xo_mag_pistol_mk2,MAG MK2,mag,2,pistol,145,94000,56500,item/alloys:5;item/alenium:9;item/xo_core_ballistic:2,item/alloys:4;item/alenium:7;item/xo_core_ballistic:2,249000,186500,150000,93000,60%,50%
+xo_mag_rifle_mk2,MAG MK2,mag,2,rifle,145,150000,90000,item/alloys:8;item/alenium:9;item/xo_core_ballistic:2,item/alloys:6;item/alenium:7;item/xo_core_ballistic:2,320000,230000,240000,115000,75%,50%
+xo_mag_smg_mk2,MAG MK2,mag,2,smg,145,112500,67500,item/alloys:8;item/alenium:9;item/xo_core_ballistic:2,item/alloys:6;item/alenium:7;item/xo_core_ballistic:2,282500,207500,180000,103000,64%,50%
+xo_mag_shotgun_mk2,MAG MK2,mag,2,shotgun,145,150000,90000,item/alloys:8;item/alenium:9;item/xo_core_ballistic:2,item/alloys:6;item/alenium:7;item/xo_core_ballistic:2,320000,230000,240000,115000,75%,50%
+xo_mag_sniper_mk2,MAG MK2,mag,2,sniper,145,187500,112500,item/alloys:8;item/alenium:9;item/xo_core_ballistic:2,item/alloys:6;item/alenium:7;item/xo_core_ballistic:2,357500,252500,300000,126000,84%,50%
+xo_mag_heavy_mk2,MAG MK2,mag,2,heavy,145,187500,112500,item/alloys:8;item/alenium:9;item/xo_core_ballistic:2,item/alloys:6;item/alenium:7;item/xo_core_ballistic:2,357500,252500,300000,126000,84%,50%
+xo_mag_minigun_mk2,MAG MK2,mag,2,minigun,145,225000,135000,item/alloys:10;item/alenium:9;item/xo_core_ballistic:2,item/alloys:7;item/alenium:7;item/xo_core_ballistic:2,405000,280000,360000,140000,89%,50%
+xo_mag_cannon_mk2,MAG MK2,mag,2,cannon,145,225000,135000,item/alloys:10;item/alenium:9;item/xo_core_ballistic:2,item/alloys:7;item/alenium:7;item/xo_core_ballistic:2,405000,280000,360000,140000,89%,50%
+xo_mag_pistol_mk3,MAG MK3,mag,3,pistol,145,112500,67500,item/alloys:7;item/alenium:10;item/xo_core_ballistic:4,item/alloys:5;item/alenium:7;item/xo_core_ballistic:3,327500,222500,180000,111000,55%,50%
+xo_mag_rifle_mk3,MAG MK3,mag,3,rifle,145,180000,108000,item/alloys:10;item/alenium:10;item/xo_core_ballistic:4,item/alloys:7;item/alenium:7;item/xo_core_ballistic:3,410000,273000,288000,136000,70%,50%
+xo_mag_smg_mk3,MAG MK3,mag,3,smg,145,135000,81000,item/alloys:10;item/alenium:10;item/xo_core_ballistic:4,item/alloys:7;item/alenium:7;item/xo_core_ballistic:3,365000,246000,216000,123000,59%,50%
+xo_mag_shotgun_mk3,MAG MK3,mag,3,shotgun,145,180000,108000,item/alloys:10;item/alenium:10;item/xo_core_ballistic:4,item/alloys:7;item/alenium:7;item/xo_core_ballistic:3,410000,273000,288000,136000,70%,50%
+xo_mag_sniper_mk3,MAG MK3,mag,3,sniper,145,225000,135000,item/alloys:10;item/alenium:10;item/xo_core_ballistic:4,item/alloys:7;item/alenium:7;item/xo_core_ballistic:3,455000,300000,360000,150000,79%,50%
+xo_mag_heavy_mk3,MAG MK3,mag,3,heavy,145,225000,135000,item/alloys:10;item/alenium:10;item/xo_core_ballistic:4,item/alloys:7;item/alenium:7;item/xo_core_ballistic:3,455000,300000,360000,150000,79%,50%
+xo_mag_minigun_mk3,MAG MK3,mag,3,minigun,145,270000,162000,item/alloys:12;item/alenium:10;item/xo_core_ballistic:4,item/alloys:9;item/alenium:7;item/xo_core_ballistic:3,510000,337000,432000,168000,85%,50%
+xo_mag_cannon_mk3,MAG MK3,mag,3,cannon,145,270000,162000,item/alloys:12;item/alenium:10;item/xo_core_ballistic:4,item/alloys:9;item/alenium:7;item/xo_core_ballistic:3,510000,337000,432000,168000,85%,50%
+xo_pulse_pistol_mk3,Pulse MK3,pulse,3,pistol,145,94000,80000,item/alloys:7;item/alenium:10;item/xo_core_energy:4,item/alloys:6;item/alenium:8;item/xo_core_energy:4,389000,350000,150000,150000,39%,43%
+xo_pulse_rifle_mk3,Pulse MK3,pulse,3,rifle,145,150000,127500,item/alloys:10;item/alenium:10;item/xo_core_energy:4,item/alloys:8;item/alenium:8;item/xo_core_energy:4,460000,407500,240000,203000,52%,50%
+xo_pulse_smg_mk3,Pulse MK3,pulse,3,smg,145,112500,95500,item/alloys:10;item/alenium:10;item/xo_core_energy:4,item/alloys:8;item/alenium:8;item/xo_core_energy:4,422500,375500,180000,180000,43%,48%
+xo_pulse_shotgun_mk3,Pulse MK3,pulse,3,shotgun,145,150000,127500,item/alloys:10;item/alenium:10;item/xo_core_energy:4,item/alloys:8;item/alenium:8;item/xo_core_energy:4,460000,407500,240000,203000,52%,50%
+xo_pulse_sniper_mk3,Pulse MK3,pulse,3,sniper,145,187500,159500,item/alloys:10;item/alenium:10;item/xo_core_energy:4,item/alloys:8;item/alenium:8;item/xo_core_energy:4,497500,439500,300000,219000,60%,50%
+xo_pulse_heavy_mk3,Pulse MK3,pulse,3,heavy,145,187500,159500,item/alloys:10;item/alenium:10;item/xo_core_energy:4,item/alloys:8;item/alenium:8;item/xo_core_energy:4,497500,439500,300000,219000,60%,50%
+xo_pulse_minigun_mk3,Pulse MK3,pulse,3,minigun,145,225000,191500,item/alloys:12;item/alenium:10;item/xo_core_energy:4,item/alloys:10;item/alenium:8;item/xo_core_energy:4,545000,481500,360000,240000,66%,50%
+xo_pulse_cannon_mk3,Pulse MK3,pulse,3,cannon,145,225000,191500,item/alloys:12;item/alenium:10;item/xo_core_energy:4,item/alloys:10;item/alenium:8;item/xo_core_energy:4,545000,481500,360000,240000,66%,50%
+gauss_pistol,Gauss (vanilla),gauss,v1,pistol,194,50000,27500,item/alloys:6;item/alenium:6,item/alloys:5;item/alenium:5,140000,102500,110000,51000,79%,50%
+gauss_rifle,Gauss (vanilla),gauss,v1,rifle,194,80000,44000,item/alloys:8;item/alenium:8,item/alloys:6;item/alenium:6,200000,134000,160000,67000,80%,50%
+gauss_shotgun,Gauss (vanilla),gauss,v1,shotgun,194,80000,44000,item/alloys:8;item/alenium:8,item/alloys:6;item/alenium:6,200000,134000,160000,67000,80%,50%
+gauss_sniper,Gauss (vanilla),gauss,v1,sniper,194,100000,55000,item/alloys:10;item/alenium:10,item/alloys:7;item/alenium:7,250000,160000,200000,80000,80%,50%
+gauss_lmg,Gauss (vanilla),gauss,v1,heavy,194,100000,55000,item/alloys:10;item/alenium:10,item/alloys:7;item/alenium:7,250000,160000,200000,80000,80%,50%
+gauss_pistol_v2,Gauss v2 (vanilla),gauss,v2,pistol,194,50000,27500,item/alloys:6;item/alenium:6,item/alloys:5;item/alenium:5,140000,102500,110000,51000,79%,50%
+gauss_rifle_v2,Gauss v2 (vanilla),gauss,v2,rifle,194,80000,44000,item/alloys:8;item/alenium:8,item/alloys:6;item/alenium:6,200000,134000,160000,67000,80%,50%
+gauss_shotgun_v2,Gauss v2 (vanilla),gauss,v2,shotgun,194,80000,44000,item/alloys:8;item/alenium:8,item/alloys:6;item/alenium:6,200000,134000,160000,67000,80%,50%
+gauss_sniper_v2,Gauss v2 (vanilla),gauss,v2,sniper,194,100000,55000,item/alloys:10;item/alenium:10,item/alloys:7;item/alenium:7,250000,160000,200000,80000,80%,50%
+gauss_lmg_v2,Gauss v2 (vanilla),gauss,v2,heavy,194,100000,55000,item/alloys:10;item/alenium:10,item/alloys:7;item/alenium:7,250000,160000,200000,80000,80%,50%
+xo_rail_pistol_mk1,Rail MK1,rail,1,pistol,194,125000,62500,item/alloys:3;item/alenium:15,item/alloys:2;item/alenium:9,290000,162500,200000,81000,69%,50%
+xo_rail_rifle_mk1,Rail MK1,rail,1,rifle,194,200000,100000,item/alloys:6;item/alenium:15,item/alloys:4;item/alenium:9,380000,210000,320000,105000,84%,50%
+xo_rail_smg_mk1,Rail MK1,rail,1,smg,194,150000,75000,item/alloys:6;item/alenium:15,item/alloys:4;item/alenium:9,330000,185000,240000,92000,73%,50%
+xo_rail_shotgun_mk1,Rail MK1,rail,1,shotgun,194,200000,100000,item/alloys:6;item/alenium:15,item/alloys:4;item/alenium:9,380000,210000,320000,105000,84%,50%
+xo_rail_sniper_mk1,Rail MK1,rail,1,sniper,194,250000,125000,item/alloys:6;item/alenium:15,item/alloys:4;item/alenium:9,430000,235000,400000,117000,93%,50%
+xo_rail_heavy_mk1,Rail MK1,rail,1,heavy,194,250000,125000,item/alloys:6;item/alenium:15,item/alloys:4;item/alenium:9,430000,235000,400000,117000,93%,50%
+xo_rail_minigun_mk1,Rail MK1,rail,1,minigun,194,300000,150000,item/alloys:8;item/alenium:15,item/alloys:5;item/alenium:9,490000,265000,480000,132000,98%,50%
+xo_rail_cannon_mk1,Rail MK1,rail,1,cannon,194,300000,150000,item/alloys:8;item/alenium:15,item/alloys:5;item/alenium:9,490000,265000,480000,132000,98%,50%
+xo_rail_pistol_mk2,Rail MK2,rail,2,pistol,194,156500,78500,item/alloys:5;item/alenium:16;item/xo_core_ballistic:3,item/alloys:3;item/alenium:9;item/xo_core_ballistic:2,401500,223500,250000,111000,62%,50%
+xo_rail_rifle_mk2,Rail MK2,rail,2,rifle,194,250000,125000,item/alloys:8;item/alenium:16;item/xo_core_ballistic:3,item/alloys:5;item/alenium:9;item/xo_core_ballistic:2,510000,280000,400000,140000,78%,50%
+xo_rail_smg_mk2,Rail MK2,rail,2,smg,194,187500,94000,item/alloys:8;item/alenium:16;item/xo_core_ballistic:3,item/alloys:5;item/alenium:9;item/xo_core_ballistic:2,447500,249000,300000,124000,67%,50%
+xo_rail_shotgun_mk2,Rail MK2,rail,2,shotgun,194,250000,125000,item/alloys:8;item/alenium:16;item/xo_core_ballistic:3,item/alloys:5;item/alenium:9;item/xo_core_ballistic:2,510000,280000,400000,140000,78%,50%
+xo_rail_sniper_mk2,Rail MK2,rail,2,sniper,194,312500,156500,item/alloys:8;item/alenium:16;item/xo_core_ballistic:3,item/alloys:5;item/alenium:9;item/xo_core_ballistic:2,572500,311500,500000,155000,87%,50%
+xo_rail_heavy_mk2,Rail MK2,rail,2,heavy,194,312500,156500,item/alloys:8;item/alenium:16;item/xo_core_ballistic:3,item/alloys:5;item/alenium:9;item/xo_core_ballistic:2,572500,311500,500000,155000,87%,50%
+xo_rail_minigun_mk2,Rail MK2,rail,2,minigun,194,375000,187500,item/alloys:10;item/alenium:16;item/xo_core_ballistic:3,item/alloys:6;item/alenium:9;item/xo_core_ballistic:2,645000,347500,600000,173000,93%,50%
+xo_rail_cannon_mk2,Rail MK2,rail,2,cannon,194,375000,187500,item/alloys:10;item/alenium:16;item/xo_core_ballistic:3,item/alloys:6;item/alenium:9;item/xo_core_ballistic:2,645000,347500,600000,173000,93%,50%
+xo_gauss_pistol_mk3,Gauss MK3,gauss,3,pistol,215,75000,41500,item/alloys:7;item/alenium:7;item/xo_core_ballistic:2,item/alloys:5;item/alenium:5;item/xo_core_ballistic:2,220000,156500,120000,78000,55%,50%
+xo_gauss_rifle_mk3,Gauss MK3,gauss,3,rifle,215,120000,66000,item/alloys:10;item/alenium:7;item/xo_core_ballistic:2,item/alloys:7;item/alenium:6;item/xo_core_ballistic:2,280000,201000,192000,100000,69%,50%
+xo_gauss_shotgun_mk3,Gauss MK3,gauss,3,shotgun,215,120000,66000,item/alloys:10;item/alenium:7;item/xo_core_ballistic:2,item/alloys:7;item/alenium:6;item/xo_core_ballistic:2,280000,201000,192000,100000,69%,50%
+xo_gauss_sniper_mk3,Gauss MK3,gauss,3,sniper,215,150000,82500,item/alloys:10;item/alenium:7;item/xo_core_ballistic:2,item/alloys:7;item/alenium:7;item/xo_core_ballistic:2,310000,227500,240000,113000,77%,50%
+xo_gauss_heavy_mk3,Gauss MK3,gauss,3,heavy,215,150000,82500,item/alloys:10;item/alenium:7;item/xo_core_ballistic:2,item/alloys:7;item/alenium:7;item/xo_core_ballistic:2,310000,227500,240000,113000,77%,50%
+xo_sonic_pistol_mk1,Sonic MK1,sonic,1,pistol,215,125000,56500,item/alloys:3;item/alenium:15,item/alloys:2;item/alenium:8,290000,146500,200000,73000,69%,50%
+xo_sonic_rifle_mk1,Sonic MK1,sonic,1,rifle,215,200000,90000,item/alloys:6;item/alenium:15,item/alloys:3;item/alenium:8,380000,185000,320000,92000,84%,50%
+xo_sonic_smg_mk1,Sonic MK1,sonic,1,smg,215,150000,67500,item/alloys:6;item/alenium:15,item/alloys:3;item/alenium:8,330000,162500,240000,81000,73%,50%
+xo_sonic_shotgun_mk1,Sonic MK1,sonic,1,shotgun,215,200000,90000,item/alloys:6;item/alenium:15,item/alloys:3;item/alenium:8,380000,185000,320000,92000,84%,50%
+xo_sonic_sniper_mk1,Sonic MK1,sonic,1,sniper,215,250000,112500,item/alloys:6;item/alenium:15,item/alloys:3;item/alenium:8,430000,207500,400000,103000,93%,50%
+xo_sonic_heavy_mk1,Sonic MK1,sonic,1,heavy,215,250000,112500,item/alloys:6;item/alenium:15,item/alloys:3;item/alenium:8,430000,207500,400000,103000,93%,50%
+xo_sonic_minigun_mk1,Sonic MK1,sonic,1,minigun,215,300000,135000,item/alloys:8;item/alenium:15,item/alloys:4;item/alenium:8,490000,235000,480000,117000,98%,50%
+xo_sonic_cannon_mk1,Sonic MK1,sonic,1,cannon,215,300000,135000,item/alloys:8;item/alenium:15,item/alloys:4;item/alenium:8,490000,235000,480000,117000,98%,50%
+xo_sonic_pistol_mk2,Sonic MK2,sonic,2,pistol,215,156500,70500,item/alloys:5;item/alenium:16;item/xo_core_energy:3,item/alloys:3;item/alenium:8;item/xo_core_energy:2,461500,245500,250000,122000,54%,50%
+xo_sonic_rifle_mk2,Sonic MK2,sonic,2,rifle,215,250000,112500,item/alloys:8;item/alenium:16;item/xo_core_energy:3,item/alloys:4;item/alenium:8;item/xo_core_energy:2,570000,292500,400000,146000,70%,50%
+xo_sonic_smg_mk2,Sonic MK2,sonic,2,smg,215,187500,84500,item/alloys:8;item/alenium:16;item/xo_core_energy:3,item/alloys:4;item/alenium:8;item/xo_core_energy:2,507500,264500,300000,132000,59%,50%
+xo_sonic_shotgun_mk2,Sonic MK2,sonic,2,shotgun,215,250000,112500,item/alloys:8;item/alenium:16;item/xo_core_energy:3,item/alloys:4;item/alenium:8;item/xo_core_energy:2,570000,292500,400000,146000,70%,50%
+xo_sonic_sniper_mk2,Sonic MK2,sonic,2,sniper,215,312500,140500,item/alloys:8;item/alenium:16;item/xo_core_energy:3,item/alloys:4;item/alenium:8;item/xo_core_energy:2,632500,320500,500000,160000,79%,50%
+xo_sonic_heavy_mk2,Sonic MK2,sonic,2,heavy,215,312500,140500,item/alloys:8;item/alenium:16;item/xo_core_energy:3,item/alloys:4;item/alenium:8;item/xo_core_energy:2,632500,320500,500000,160000,79%,50%
+xo_sonic_minigun_mk2,Sonic MK2,sonic,2,minigun,215,375000,169000,item/alloys:10;item/alenium:16;item/xo_core_energy:3,item/alloys:5;item/alenium:8;item/xo_core_energy:2,705000,354000,600000,177000,85%,50%
+xo_sonic_cannon_mk2,Sonic MK2,sonic,2,cannon,215,375000,169000,item/alloys:10;item/alenium:16;item/xo_core_energy:3,item/alloys:5;item/alenium:8;item/xo_core_energy:2,705000,354000,600000,177000,85%,50%
+xo_sonic_pistol_mk3,Sonic MK3,sonic,3,pistol,215,187500,84500,item/alloys:7;item/alenium:17;item/xo_core_energy:5,item/alloys:4;item/alenium:9;item/xo_core_energy:3,592500,314500,300000,157000,51%,50%
+xo_sonic_rifle_mk3,Sonic MK3,sonic,3,rifle,215,300000,135000,item/alloys:10;item/alenium:17;item/xo_core_energy:5,item/alloys:5;item/alenium:9;item/xo_core_energy:3,720000,370000,480000,185000,67%,50%
+xo_sonic_smg_mk3,Sonic MK3,sonic,3,smg,215,225000,101500,item/alloys:10;item/alenium:17;item/xo_core_energy:5,item/alloys:5;item/alenium:9;item/xo_core_energy:3,645000,336500,360000,168000,56%,50%
+xo_sonic_shotgun_mk3,Sonic MK3,sonic,3,shotgun,215,300000,135000,item/alloys:10;item/alenium:17;item/xo_core_energy:5,item/alloys:5;item/alenium:9;item/xo_core_energy:3,720000,370000,480000,185000,67%,50%
+xo_sonic_sniper_mk3,Sonic MK3,sonic,3,sniper,215,375000,169000,item/alloys:10;item/alenium:17;item/xo_core_energy:5,item/alloys:5;item/alenium:9;item/xo_core_energy:3,795000,404000,600000,202000,75%,50%
+xo_sonic_heavy_mk3,Sonic MK3,sonic,3,heavy,215,375000,169000,item/alloys:10;item/alenium:17;item/xo_core_energy:5,item/alloys:5;item/alenium:9;item/xo_core_energy:3,795000,404000,600000,202000,75%,50%
+xo_sonic_minigun_mk3,Sonic MK3,sonic,3,minigun,215,450000,202500,item/alloys:12;item/alenium:17;item/xo_core_energy:5,item/alloys:6;item/alenium:9;item/xo_core_energy:3,880000,442500,720000,221000,82%,50%
+xo_sonic_cannon_mk3,Sonic MK3,sonic,3,cannon,215,450000,202500,item/alloys:12;item/alenium:17;item/xo_core_energy:5,item/alloys:6;item/alenium:9;item/xo_core_energy:3,880000,442500,720000,221000,82%,50%
+xo_rail_pistol_mk3,Rail MK3,rail,3,pistol,257,187500,94000,item/alloys:7;item/alenium:17;item/xo_core_ballistic:5,item/alloys:4;item/alenium:10;item/xo_core_ballistic:3,492500,274000,300000,137000,61%,50%
+xo_rail_rifle_mk3,Rail MK3,rail,3,rifle,257,300000,150000,item/alloys:10;item/alenium:17;item/xo_core_ballistic:5,item/alloys:6;item/alenium:10;item/xo_core_ballistic:3,620000,340000,480000,170000,77%,50%
+xo_rail_smg_mk3,Rail MK3,rail,3,smg,257,225000,112500,item/alloys:10;item/alenium:17;item/xo_core_ballistic:5,item/alloys:6;item/alenium:10;item/xo_core_ballistic:3,545000,302500,360000,151000,66%,50%
+xo_rail_shotgun_mk3,Rail MK3,rail,3,shotgun,257,300000,150000,item/alloys:10;item/alenium:17;item/xo_core_ballistic:5,item/alloys:6;item/alenium:10;item/xo_core_ballistic:3,620000,340000,480000,170000,77%,50%
+xo_rail_sniper_mk3,Rail MK3,rail,3,sniper,257,375000,187500,item/alloys:10;item/alenium:17;item/xo_core_ballistic:5,item/alloys:6;item/alenium:10;item/xo_core_ballistic:3,695000,377500,600000,188000,86%,50%
+xo_rail_heavy_mk3,Rail MK3,rail,3,heavy,257,375000,187500,item/alloys:10;item/alenium:17;item/xo_core_ballistic:5,item/alloys:6;item/alenium:10;item/xo_core_ballistic:3,695000,377500,600000,188000,86%,50%
+xo_rail_minigun_mk3,Rail MK3,rail,3,minigun,257,450000,225000,item/alloys:12;item/alenium:17;item/xo_core_ballistic:5,item/alloys:7;item/alenium:10;item/xo_core_ballistic:3,780000,420000,720000,210000,92%,50%
+xo_rail_cannon_mk3,Rail MK3,rail,3,cannon,257,450000,225000,item/alloys:12;item/alenium:17;item/xo_core_ballistic:5,item/alloys:7;item/alenium:10;item/xo_core_ballistic:3,780000,420000,720000,210000,92%,50%
+plasma_pistol,Plasma (vanilla),plasma,v1,pistol,274,100000,40000,item/alloys:6;item/alenium:6,item/alloys:3;item/alenium:3,190000,85000,200000,42000,105%,49%
+plasma_rifle,Plasma (vanilla),plasma,v1,rifle,274,160000,64000,item/alloys:12;item/alenium:12,item/alloys:6;item/alenium:6,340000,154000,320000,77000,94%,50%
+plasma_shotgun,Plasma (vanilla),plasma,v1,shotgun,274,160000,64000,item/alloys:12;item/alenium:12,item/alloys:6;item/alenium:6,340000,154000,320000,77000,94%,50%
+plasma_sniper,Plasma (vanilla),plasma,v1,sniper,274,200000,80000,item/alloys:12;item/alenium:12,item/alloys:6;item/alenium:6,380000,170000,400000,85000,105%,50%
+plasma_lmg,Plasma (vanilla),plasma,v1,heavy,274,200000,80000,item/alloys:12;item/alenium:12,item/alloys:6;item/alenium:6,380000,170000,400000,85000,105%,50%
+plasma_pistol_v2,Plasma v2 (vanilla),plasma,v2,pistol,274,100000,40000,item/alloys:6;item/alenium:6,item/alloys:3;item/alenium:3,190000,85000,200000,42000,105%,49%
+plasma_rifle_v2,Plasma v2 (vanilla),plasma,v2,rifle,274,160000,64000,item/alloys:12;item/alenium:12,item/alloys:6;item/alenium:6,340000,154000,320000,77000,94%,50%
+plasma_shotgun_v2,Plasma v2 (vanilla),plasma,v2,shotgun,274,160000,64000,item/alloys:12;item/alenium:12,item/alloys:6;item/alenium:6,340000,154000,320000,77000,94%,50%
+plasma_sniper_v2,Plasma v2 (vanilla),plasma,v2,sniper,274,200000,80000,item/alloys:12;item/alenium:12,item/alloys:6;item/alenium:6,380000,170000,400000,85000,105%,50%
+plasma_lmg_v2,Plasma v2 (vanilla),plasma,v2,heavy,274,200000,80000,item/alloys:12;item/alenium:12,item/alloys:6;item/alenium:6,380000,170000,400000,85000,105%,50%
+xo_plasma_pistol_mk3,Plasma MK3,plasma,3,pistol,274,110000,44000,item/alloys:7;item/alenium:13;item/xo_core_energy:3,item/alloys:4;item/alenium:7;item/xo_core_energy:2,395000,214000,176000,107000,45%,50%
+xo_plasma_rifle_mk3,Plasma MK3,plasma,3,rifle,274,176000,70500,item/alloys:10;item/alenium:13;item/xo_core_energy:3,item/alloys:6;item/alenium:7;item/xo_core_energy:2,476000,250500,282000,125000,59%,50%
+xo_plasma_shotgun_mk3,Plasma MK3,plasma,3,shotgun,274,176000,70500,item/alloys:10;item/alenium:13;item/xo_core_energy:3,item/alloys:6;item/alenium:7;item/xo_core_energy:2,476000,250500,282000,125000,59%,50%
+xo_plasma_sniper_mk3,Plasma MK3,plasma,3,sniper,274,220000,88000,item/alloys:10;item/alenium:13;item/xo_core_energy:3,item/alloys:6;item/alenium:7;item/xo_core_energy:2,520000,268000,352000,134000,68%,50%
+xo_plasma_heavy_mk3,Plasma MK3,plasma,3,heavy,274,220000,88000,item/alloys:10;item/alenium:13;item/xo_core_energy:3,item/alloys:6;item/alenium:7;item/xo_core_energy:2,520000,268000,352000,134000,68%,50%
+xo_antimatter_pistol_mk1,AntiMatter MK1,antimatter,1,pistol,274,150000,67500,item/alloys:3;item/alenium:16;item/xo_core_anti:1,item/alloys:2;item/alenium:8;item/xo_core_anti:1,375000,207500,240000,103000,64%,50%
+xo_antimatter_rifle_mk1,AntiMatter MK1,antimatter,1,rifle,274,240000,108000,item/alloys:6;item/alenium:16;item/xo_core_anti:1,item/alloys:3;item/alenium:8;item/xo_core_anti:1,480000,253000,384000,126000,80%,50%
+xo_antimatter_smg_mk1,AntiMatter MK1,antimatter,1,smg,274,180000,81000,item/alloys:6;item/alenium:16;item/xo_core_anti:1,item/alloys:3;item/alenium:8;item/xo_core_anti:1,420000,226000,288000,113000,69%,50%
+xo_antimatter_shotgun_mk1,AntiMatter MK1,antimatter,1,shotgun,274,240000,108000,item/alloys:6;item/alenium:16;item/xo_core_anti:1,item/alloys:3;item/alenium:8;item/xo_core_anti:1,480000,253000,384000,126000,80%,50%
+xo_antimatter_sniper_mk1,AntiMatter MK1,antimatter,1,sniper,274,300000,135000,item/alloys:6;item/alenium:16;item/xo_core_anti:1,item/alloys:3;item/alenium:8;item/xo_core_anti:1,540000,280000,480000,140000,89%,50%
+xo_antimatter_heavy_mk1,AntiMatter MK1,antimatter,1,heavy,274,300000,135000,item/alloys:6;item/alenium:16;item/xo_core_anti:1,item/alloys:3;item/alenium:8;item/xo_core_anti:1,540000,280000,480000,140000,89%,50%
+xo_antimatter_minigun_mk1,AntiMatter MK1,antimatter,1,minigun,274,360000,162000,item/alloys:8;item/alenium:16;item/xo_core_anti:1,item/alloys:4;item/alenium:8;item/xo_core_anti:1,610000,312000,576000,156000,94%,50%
+xo_antimatter_cannon_mk1,AntiMatter MK1,antimatter,1,cannon,274,360000,162000,item/alloys:8;item/alenium:16;item/xo_core_anti:1,item/alloys:4;item/alenium:8;item/xo_core_anti:1,610000,312000,576000,156000,94%,50%
+xo_antimatter_pistol_mk2,AntiMatter MK2,antimatter,2,pistol,274,187500,84500,item/alloys:5;item/alenium:18;item/xo_core_anti:1,item/alloys:3;item/alenium:9;item/xo_core_anti:1,442500,239500,300000,119000,68%,50%
+xo_antimatter_rifle_mk2,AntiMatter MK2,antimatter,2,rifle,274,300000,135000,item/alloys:8;item/alenium:18;item/xo_core_anti:1,item/alloys:4;item/alenium:9;item/xo_core_anti:1,570000,295000,480000,147000,84%,50%
+xo_antimatter_smg_mk2,AntiMatter MK2,antimatter,2,smg,274,225000,101500,item/alloys:8;item/alenium:18;item/xo_core_anti:1,item/alloys:4;item/alenium:9;item/xo_core_anti:1,495000,261500,360000,130000,73%,50%
+xo_antimatter_shotgun_mk2,AntiMatter MK2,antimatter,2,shotgun,274,300000,135000,item/alloys:8;item/alenium:18;item/xo_core_anti:1,item/alloys:4;item/alenium:9;item/xo_core_anti:1,570000,295000,480000,147000,84%,50%
+xo_antimatter_sniper_mk2,AntiMatter MK2,antimatter,2,sniper,274,375000,169000,item/alloys:8;item/alenium:18;item/xo_core_anti:1,item/alloys:4;item/alenium:9;item/xo_core_anti:1,645000,329000,600000,164000,93%,50%
+xo_antimatter_heavy_mk2,AntiMatter MK2,antimatter,2,heavy,274,375000,169000,item/alloys:8;item/alenium:18;item/xo_core_anti:1,item/alloys:4;item/alenium:9;item/xo_core_anti:1,645000,329000,600000,164000,93%,50%
+xo_antimatter_minigun_mk2,AntiMatter MK2,antimatter,2,minigun,274,450000,202500,item/alloys:10;item/alenium:18;item/xo_core_anti:1,item/alloys:5;item/alenium:9;item/xo_core_anti:1,730000,367500,720000,183000,99%,50%
+xo_antimatter_cannon_mk2,AntiMatter MK2,antimatter,2,cannon,274,450000,202500,item/alloys:10;item/alenium:18;item/xo_core_anti:1,item/alloys:5;item/alenium:9;item/xo_core_anti:1,730000,367500,720000,183000,99%,50%
+xo_antimatter_pistol_mk3,AntiMatter MK3,antimatter,3,pistol,274,225000,101500,item/alloys:7;item/alenium:20;item/xo_core_anti:2,item/alloys:4;item/alenium:10;item/xo_core_anti:1,560000,271500,360000,135000,64%,50%
+xo_antimatter_rifle_mk3,AntiMatter MK3,antimatter,3,rifle,274,360000,162000,item/alloys:10;item/alenium:20;item/xo_core_anti:2,item/alloys:5;item/alenium:10;item/xo_core_anti:1,710000,337000,576000,168000,81%,50%
+xo_antimatter_smg_mk3,AntiMatter MK3,antimatter,3,smg,274,270000,121500,item/alloys:10;item/alenium:20;item/xo_core_anti:2,item/alloys:5;item/alenium:10;item/xo_core_anti:1,620000,296500,432000,148000,70%,50%
+xo_antimatter_shotgun_mk3,AntiMatter MK3,antimatter,3,shotgun,274,360000,162000,item/alloys:10;item/alenium:20;item/xo_core_anti:2,item/alloys:5;item/alenium:10;item/xo_core_anti:1,710000,337000,576000,168000,81%,50%
+xo_antimatter_sniper_mk3,AntiMatter MK3,antimatter,3,sniper,274,450000,202500,item/alloys:10;item/alenium:20;item/xo_core_anti:2,item/alloys:5;item/alenium:10;item/xo_core_anti:1,800000,377500,720000,188000,90%,50%
+xo_antimatter_heavy_mk3,AntiMatter MK3,antimatter,3,heavy,274,450000,202500,item/alloys:10;item/alenium:20;item/xo_core_anti:2,item/alloys:5;item/alenium:10;item/xo_core_anti:1,800000,377500,720000,188000,90%,50%
+xo_antimatter_minigun_mk3,AntiMatter MK3,antimatter,3,minigun,274,540000,243000,item/alloys:12;item/alenium:20;item/xo_core_anti:2,item/alloys:6;item/alenium:10;item/xo_core_anti:1,900000,423000,864000,211000,96%,50%
+xo_antimatter_cannon_mk3,AntiMatter MK3,antimatter,3,cannon,274,540000,243000,item/alloys:12;item/alenium:20;item/xo_core_anti:2,item/alloys:6;item/alenium:10;item/xo_core_anti:1,900000,423000,864000,211000,96%,50%
+xo_antimatter_pistol_mk4,AntiMatter MK4,antimatter,4,pistol,290,300000,135000,item/alloys:9;item/alenium:24;item/alien_singularity_core:1;item/xo_core_anti:2,item/alloys:5;item/alenium:12;item/alien_singularity_core:1;item/xo_core_anti:1,1185000,830000,480000,415000,41%,50%
+xo_antimatter_rifle_mk4,AntiMatter MK4,antimatter,4,rifle,290,480000,216000,item/alloys:12;item/alenium:24;item/alien_singularity_core:1;item/xo_core_anti:2,item/alloys:6;item/alenium:12;item/alien_singularity_core:1;item/xo_core_anti:1,1380000,916000,768000,458000,56%,50%
+xo_antimatter_smg_mk4,AntiMatter MK4,antimatter,4,smg,290,360000,162000,item/alloys:12;item/alenium:24;item/alien_singularity_core:1;item/xo_core_anti:2,item/alloys:6;item/alenium:12;item/alien_singularity_core:1;item/xo_core_anti:1,1260000,862000,576000,431000,46%,50%
+xo_antimatter_shotgun_mk4,AntiMatter MK4,antimatter,4,shotgun,290,480000,216000,item/alloys:12;item/alenium:24;item/alien_singularity_core:1;item/xo_core_anti:2,item/alloys:6;item/alenium:12;item/alien_singularity_core:1;item/xo_core_anti:1,1380000,916000,768000,458000,56%,50%
+xo_antimatter_sniper_mk4,AntiMatter MK4,antimatter,4,sniper,290,600000,270000,item/alloys:12;item/alenium:24;item/alien_singularity_core:1;item/xo_core_anti:2,item/alloys:6;item/alenium:12;item/alien_singularity_core:1;item/xo_core_anti:1,1500000,970000,960000,485000,64%,50%
+xo_antimatter_heavy_mk4,AntiMatter MK4,antimatter,4,heavy,290,600000,270000,item/alloys:12;item/alenium:24;item/alien_singularity_core:1;item/xo_core_anti:2,item/alloys:6;item/alenium:12;item/alien_singularity_core:1;item/xo_core_anti:1,1500000,970000,960000,485000,64%,50%
+xo_antimatter_minigun_mk4,AntiMatter MK4,antimatter,4,minigun,290,720000,324000,item/alloys:14;item/alenium:24;item/alien_singularity_core:1;item/xo_core_anti:2,item/alloys:7;item/alenium:12;item/alien_singularity_core:1;item/xo_core_anti:1,1630000,1029000,1152000,514000,71%,50%
+xo_antimatter_cannon_mk4,AntiMatter MK4,antimatter,4,cannon,290,720000,324000,item/alloys:14;item/alenium:24;item/alien_singularity_core:1;item/xo_core_anti:2,item/alloys:7;item/alenium:12;item/alien_singularity_core:1;item/xo_core_anti:1,1630000,1029000,1152000,514000,71%,50%
+warden,Warden Armour,warden,,suit,7,25000,25000,item/alloys:6,item/alloys:6,55000,55000,25000,25000,45%,45%
+guardian,Guardian Armour,guardian,,suit,73,50000,50000,item/alloys:10,item/alloys:10,100000,100000,25000,25000,25%,25%
+guardian_v2,Guardian Armour (upgraded),guardian_v2,,suit,73,50000,50000,item/alloys:10,item/alloys:10,100000,100000,25000,25000,25%,25%
+stealthsuit,Stalker Armour,stealthsuit,,suit,145,75000,60000,item/alloys:12;item/alenium:5,item/alloys:10;item/alenium:4,185000,150000,25000,25000,14%,17%
+exosuit,Vanguard Armour,exosuit,,suit,274,200000,90000,item/alloys:20;item/alenium:12,item/alloys:10;item/alenium:6,420000,200000,25000,25000,6%,12%
+colossus,Colossus Battlesuit,colossus,,suit,194,120000,72000,item/alloys:20;item/alenium:8,item/alloys:12;item/alenium:5,300000,182000,25000,25000,8%,14%
+colossus_v2,Colossus Battlesuit (upgraded),colossus_v2,,suit,194,120000,72000,item/alloys:20;item/alenium:8,item/alloys:12;item/alenium:5,300000,182000,25000,25000,8%,14%
+xo_jackal,Jackal Armour,xo_jackal,,suit,14,12000,12000,item/alloys:3,item/alloys:3,27000,27000,6000,6000,22%,22%
+xo_fox,Fox Armour,xo_fox,,suit,73,20000,20000,item/alloys:4,item/alloys:4,40000,40000,10000,10000,25%,25%
+xo_buzzard,Buzzard Armour,xo_buzzard,,suit,130,40000,40000,item/alloys:6;item/alenium:4,item/alloys:6;item/alenium:4,110000,110000,15000,15000,14%,14%
+xo_direwolf,Direwolf Armour,xo_direwolf,,suit,130,65000,65000,item/alloys:12;item/alenium:2,item/alloys:12;item/alenium:2,145000,145000,25000,25000,17%,17%
+xo_alphawolf,Alphawolf Armour,xo_alphawolf,,suit,215,110000,71500,item/alloys:20;item/alenium:6;item/alloys_hardened:1,item/alloys:14;item/alenium:5;item/alloys_hardened:1,280000,201500,40000,40000,14%,20%
+xo_ripper,Ripper Battlesuit,xo_ripper,,suit,145,150000,97500,item/alloys:20;item/alenium:10,item/alloys:14;item/alenium:7,350000,237500,40000,40000,11%,17%
+xo_devastator,Devastator Battlesuit,xo_devastator,,suit,274,250000,112500,item/alloys:50;item/alenium:15,item/alloys:25;item/alenium:8,650000,317500,60000,60000,9%,19%
+xo_sentinel,Sentinel Armour,xo_sentinel,,suit,274,180000,81000,item/alloys:20;item/alenium:12,item/alloys:10;item/alenium:6,400000,191000,50000,50000,12%,26%
+xo_warder,Warder Armour,xo_warder,,suit,274,240000,108000,item/alloys:30;item/alenium:15,item/alloys:15;item/alenium:8,540000,263000,60000,60000,11%,23%
+xo_paragon,Paragon Armour,xo_paragon,,suit,274,350000,157500,item/alloys:30;item/alenium:15;item/alien_singularity_core:1,item/alloys:15;item/alenium:8;item/alien_singularity_core:1,1150000,812500,80000,80000,7%,10%
+mars,mars (by vehicle_mars_wreckage),hull,,sale price only,0,125000,125000,item/wreckage_mars:1,item/wreckage_mars:1,150000,150000,125000,75000,83%,50%
+sentry,sentry (by vehicle_sentry),hull,,sale price only,0,40000,40000,,,40000,40000,25000,20000,62%,50%
+ballistic_lmg_v2,ballistic_lmg_v2 (by weapon_ballistics_v2_lmg_single),gun,,sale price only,0,25000,25000,item/alloys:6,item/alloys:6,55000,55000,40000,27000,73%,49%
+ballistic_pistol_v2,ballistic_pistol_v2 (by weapon_ballistics_v2_pistol_single),gun,,sale price only,0,12500,12500,item/alloys:3,item/alloys:3,27500,27500,20000,13000,73%,47%
+ballistic_rifle_v2,ballistic_rifle_v2 (by weapon_ballistics_v2_rifle_single),gun,,sale price only,0,20000,20000,item/alloys:6,item/alloys:6,50000,50000,32000,25000,64%,50%
+ballistic_shotgun_v2,ballistic_shotgun_v2 (by weapon_ballistics_v2_shotgun_single),gun,,sale price only,0,20000,20000,item/alloys:6,item/alloys:6,50000,50000,32000,25000,64%,50%
+ballistic_sniper_v2,ballistic_sniper_v2 (by weapon_ballistics_v2_sniper_single),gun,,sale price only,0,25000,25000,item/alloys:6,item/alloys:6,55000,55000,40000,27000,73%,49%
+xo_apc_mastiff,xo_apc_mastiff (by xo_apc_mastiff_workshop),hull,,sale price only,0,106250,106250,item/wreckage_xo_apc_mastiff:1,item/wreckage_xo_apc_mastiff:1,148750,148750,106250,74000,71%,50%
+xo_droid_mk1,xo_droid_mk1 (by xo_droid_mk1_wreckage),hull,,sale price only,0,45000,45000,item/wreckage_xo_droid:1;item/alloys:4,item/wreckage_xo_droid:1;item/alloys:4,75000,75000,45000,37000,60%,49%
+xo_mech_spiritwolf,xo_mech_spiritwolf (by xo_mech_spiritwolf_workshop),hull,,sale price only,0,112500,112500,item/wreckage_xo_mech_spiritwolf:1,item/wreckage_xo_mech_spiritwolf:1,157500,157500,112000,78000,71%,50%
+xo_mech_timberwolf,xo_mech_timberwolf (by xo_mech_timberwolf_workshop),hull,,sale price only,0,200000,200000,item/wreckage_xo_mech_timberwolf:1,item/wreckage_xo_mech_timberwolf:1,280000,280000,200000,140000,71%,50%
+xo_mech_ursa,xo_mech_ursa (by xo_mech_ursa_workshop),hull,,sale price only,0,375000,375000,item/wreckage_xo_mech_ursa:1,item/wreckage_xo_mech_ursa:1,525000,525000,375000,262000,71%,50%
+xo_core_anti,xo_core_anti (by xo_strip_dark),core,,sale price only,0,0,0,item/weapon/alien_dark_weapon:1,item/weapon/alien_dark_weapon:1,50000,50000,50000,25000,100%,50%
+xo_core_energy,xo_core_energy (by xo_strip_ion),core,,sale price only,0,0,0,item/weapon/alien_ion_weapon:1,item/weapon/alien_ion_weapon:1,40000,40000,40000,20000,100%,50%
+xo_core_ballistic,xo_core_ballistic (by xo_strip_magnetic),core,,sale price only,0,0,0,item/weapon/alien_magnetic_weapon:2,item/weapon/alien_magnetic_weapon:2,20000,20000,20000,10000,100%,50%
+xo_tank_hunter,xo_tank_hunter (by xo_tank_hunter_workshop),hull,,sale price only,0,62500,62500,item/wreckage_xo_tank_hunter:1,item/wreckage_xo_tank_hunter:1,87500,87500,62500,43000,71%,49%
+xo_tank_scimitar,xo_tank_scimitar (by xo_tank_scimitar_workshop),hull,,sale price only,0,87500,87500,item/wreckage_xo_tank_scimitar:1,item/wreckage_xo_tank_scimitar:1,122500,122500,87500,61000,71%,50%
+xo_tank_siege,xo_tank_siege (by xo_tank_siege_workshop),hull,,sale price only,0,125000,125000,item/wreckage_xo_tank_siege:1,item/wreckage_xo_tank_siege:1,175000,175000,125000,87000,71%,50%

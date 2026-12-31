@@ -1,0 +1,57 @@
+{
+  "name": "Sonic Rifle MK-3",
+  "units": "metres",
+  "objects": [
+    "sonic_rifle_mk3",
+    "sonic_rifle_mk3_mag"
+  ],
+  "triangles": {
+    "sonic_rifle_mk3": 5885,
+    "sonic_rifle_mk3_mag": 162
+  },
+  "dimensions_m": {
+    "length": 0.937,
+    "width": 0.09,
+    "height": 0.323153
+  },
+  "origin": "grip",
+  "blender_axes": "-Y forward, +Z up",
+  "uv": {
+    "size_px": [
+      1024,
+      1024
+    ],
+    "overlap_pairs": 0,
+    "coverage_percent": 60.53
+  },
+  "sockets_blender_m": {
+    "muzzle": [
+      0,
+      -0.657,
+      0.12
+    ],
+    "left_handler": [
+      0,
+      -0.285,
+      0.05
+    ]
+  },
+  "sockets_unity_local_m": {
+    "muzzle": [
+      0,
+      0.12,
+      0.657
+    ],
+    "left_handler": [
+      0,
+      0.05,
+      0.285
+    ]
+  },
+  "textures": [
+    "../textures/sonic_rifle_mk3_v2_d.png",
+    "../textures/sonic_rifle_mk3_v2_e.png"
+  ],
+  "material": "m_sonic_rifle_mk3_v2",
+  "reference": "../refs/xo_sonic_rifle_mk3_x3.png"
+}

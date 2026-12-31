@@ -1,0 +1,16 @@
+{
+	"version": "0.0.4",
+	"asset": {
+		"Name": "XO Dev Tools",
+		"UID": "4084fc10-8c3d-472a-8d4b-df2376643d0d",
+		"Description": "Developer console (F10) for testing",
+		"Author": "xenonauts-mods",
+		"Website": "",
+		"Tags": [
+			"Mod"
+		],
+		"Version": "1.0.0",
+		"$t": "14"
+	},
+	"$t": "15"
+}

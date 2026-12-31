@@ -1,0 +1,109 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/actor/combatant/mechanical/xenonauts/mechanical.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_mech_timberwolf",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "xo_mech",
+    "$t": "Rank"
+   },
+   {
+    "$content": "GC-::-item/armour/mechanical/xenonaut/xo_timberwolf.json",
+    "$t": "DefaultArmour",
+    "$valuetypekey": "ar_Template"
+   },
+   {
+    "Target": "ST-::-loadout_profiles/xo_mech_timberwolf.json",
+    "$t": "DefaultLoadoutProfile",
+    "$valuetype": "Xenonauts.Strategy.Components.ReferencedDefaultLoadoutProfileStrategy"
+   },
+   {
+    "XO_TIMBERWOLF": 0,
+    "$t": "KeyedCounter"
+   },
+   {
+    "$content": "Timberwolf-{XO_TIMBERWOLF}",
+    "$t": "NameFormatter"
+   },
+   {
+    "$content": [
+     "ST-::-ui/portraits/character/xo_timberwolf^head.png"
+    ],
+    "$t": "PortraitLayers"
+   },
+   {
+    "Dead": {
+     "$content": "GC-::-item/corpse/corpse_xo_mech_timberwolf.json",
+     "$t": "ar_Template"
+    },
+    "Unconscious": {
+     "$content": "GC-::-item/corpse/corpse_xo_mech_timberwolf.json",
+     "$t": "ar_Template"
+    },
+    "$t": "RecoveredBody"
+   },
+   {
+    "_min": 95.0,
+    "_val": 95.0,
+    "_max": 95.0,
+    "$t": "Accuracy"
+   },
+   {
+    "_min": 100.0,
+    "_val": 100.0,
+    "_max": 100.0,
+    "$t": "Bravery"
+   },
+   {
+    "_min": 320.0,
+    "_val": 320.0,
+    "_max": 320.0,
+    "$t": "HitPoints"
+   },
+   {
+    "_min": 60.0,
+    "_val": 60.0,
+    "_max": 60.0,
+    "$t": "Reflexes"
+   },
+   {
+    "_min": 100.0,
+    "_val": 100.0,
+    "_max": 100.0,
+    "$t": "Strength"
+   },
+   {
+    "_min": 85.0,
+    "_val": 85.0,
+    "_max": 85.0,
+    "$t": "TimeUnits"
+   },
+   {
+    "$content": 30000.0,
+    "$t": "Expense"
+   },
+   {
+    "$content": 140000.0,
+    "$t": "SellPrice"
+   },
+   {
+    "$content": 2088.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "Transferable,Sellable,Unique",
+    "$t": "SItemMeta"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

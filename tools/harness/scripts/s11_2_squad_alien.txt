@@ -1,0 +1,102 @@
+# Slice 11 A, squad move with aliens: does everybody stop when a new one comes into view, do the men still waiting keep their time units, do the tiles give cover against one the player knows of?
+# Mod: _xo_next with the module squadmove. Commands as in s11_1_squad.txt. Whether an alien shoots at the first man is his own choice, so "newalien" and "shotat" are both a stop.
+# needs: strategy
+cmd nogameover
+cmd hire soldier 8
+wait 2
+cmd seat *
+wait 1
+cmd daylight day
+must mission terror/terror.tier0 400
+must cmd nowin on
+cmd kill alien:*
+cmd kill local:*
+wait 3
+# a tile nobody has ever seen takes no plan, and the maps differ: the ground is known, who stands on it is not
+cmd reveal
+wait 1
+cmd name man soldier:0
+cmd name second soldier:1
+cmd name third soldier:7
+
+section an alien nobody can see from where the time units end
+# Many maps have no longer straight lane, and a soldier sees farther than that: for this section and the next everybody sees only 6 tiles
+need cmd lane run man 14
+cmd put man mark:run.from
+cmd put second mark:run.side
+cmd put third mark:run.side2
+cmd xo_sq_sight 6
+cmd select man
+need cmd spawn psyon/default/soldier/default alien mark:run.to as a1 loadout=^psyon.default.soldier.default$
+cmd tu a1 0
+cmd face a1 man
+wait 1
+need assert !seen? a1
+# the clicked tile lies three from the alien; the way there leads into his view, the time units end long before
+need cmd mark goal free:a1:3
+# the picture before anything moves: whatever shows of the alien here comes from the spawn command
+cmd focus man
+wait 1
+shot before
+cmd xo_sq_add second third
+need assert xo_sq? chosen == 3
+cmd tu soldier:* 12
+cmd xo_sq_click mark:goal
+need assert xo_sq? frames == 3
+cmd xo_sq_click mark:goal
+until 120 xo_sq_over?
+need assert !seen? a1
+# the game did cut a way because of him; that used to stop everybody and to tell the player
+assert xo_sq? cut >= 1
+assert xo_sq_halt? none
+assert !xo_sq_said? stopped|alien|way
+assert xo_sq? sent == 3
+assert xo_sq? moved >= 2
+cmd focus man
+wait 1
+shot hidden
+
+section a new alien
+# the same alien, the same tile, now with the time units to get there
+need assert !seen? a1
+cmd tu soldier:* max
+cmd xo_sq_click mark:goal
+cmd xo_sq_click mark:goal
+until 120 xo_sq_over?
+assert xo_sq_halt? newalien
+assert xo_sq_said? alien in sight
+assert seen? a1
+assert xo_sq? sent < 3
+shot stopped
+wait 1
+
+section cover against a known alien
+cmd xo_sq_end
+cmd kill alien:*
+wait 3
+cmd xo_sq_sight 20
+cmd tu soldier:* max
+need cmd lane look man 9
+cmd put man mark:look.from
+cmd put second mark:look.side
+cmd put third mark:look.side2
+cmd select man
+need cmd spawn psyon/default/soldier/default alien mark:look.to as a2 loadout=^psyon.default.soldier.default$
+cmd tu a2 0
+cmd face man a2
+wait 1
+need assert seen? a2
+cmd xo_sq_add second third
+need assert xo_sq? chosen == 3
+cmd mark goal far:man:4
+cmd xo_sq_click mark:goal
+wait 2
+need assert xo_sq? frames == 3
+assert xo_sq_numbers?
+assert xo_sq? bad == 0
+assert xo_sq? covered >= 1
+cmd focus mark:goal
+wait 1
+shot cover
+cmd xo_sq_end
+assert exceptions? == 0

@@ -1,0 +1,124 @@
+# Code 1.17.6 (_xo_slice10n) in one run: the URSA is lit up to its mast without `cmd reveal`; a Scuttler runs at it past the men; intensity 0 = no orders at all; the three values change while the mission runs.
+# Read "[xo] test: above ..." (places over his nine tiles, height of one floor) and "[xo] tactics" (GatherAndRush, "a machine"). Look at the pictures: no part of the body dark.
+# needs: strategy
+cmd nogameover
+must cmd xo_module tactics on
+cmd project.force engineering/xo_apc_mastiff
+cmd project.force engineering/xo_mech_ursa
+wait 2
+cmd unseat 3
+wait 0.5
+must cmd seat ^Mastiff
+must cmd seat ^URSA
+wait 0.5
+must mission terror/terror.tier0 400
+must cmd nowin on
+cmd kill alien:*
+cmd kill local:*
+wait 3
+cmd name apc ^Mastiff
+cmd name ursa ^URSA
+cmd zoom 4
+section light
+cmd select ursa
+cmd focus ursa
+wait 1
+assert xo_lit? ursa
+shot ursa_landed
+cmd face ursa ursa+0,4
+wait 1
+assert xo_lit? ursa
+shot ursa_n
+cmd face ursa ursa+0,-4
+wait 1
+assert xo_lit? ursa
+shot ursa_s
+cmd focus apc
+wait 1
+assert xo_lit? apc
+shot apc
+section scuttler
+# The squad has no time units in every alien turn, so nobody shoots in reaction: live 13:58 the Scuttler died of that in round 2. `heal` gives them back, so it comes first.
+cmd hp soldier:* 3000
+# On a tile with a proven way to the URSA; frozen in the first two rounds, in which nobody may rush (needs next4: `freeze off` also renews his hazard map, without that he stood still live 15:40)
+must cmd spawn servitor/default/elite/default alien far:ursa:20 as bug loadout=^servitor.default.elite.default$
+wait 2
+cmd hp bug 3000
+must cmd wayspot way bug ursa 16 24
+must cmd put bug mark:way.from
+wait 1
+must cmd freeze bug
+cmd face bug ursa
+must assert path? bug mark:way.to
+cmd xo_tac_trace on
+cmd xo_tac_plans holdquiet gatherandrush
+cmd heal
+cmd tu soldier:* 0
+endturn 1 400
+cmd heal
+cmd tu soldier:* 0
+endturn 1 400
+assert xo_tac_ever? rusher == 0
+# round 3: a scout beside the URSA has it in sight (a reaper joins no group; frozen he only looks), so the machine is known, and the Scuttler may move
+must cmd spawn reaper/default/reaper/default alien mark:way.to as scout loadout=^reaper.default.reaper.default$
+cmd hp scout 3000
+must cmd freeze scout
+cmd face scout ursa
+must cmd freeze bug off
+wait 1
+cmd xo_tac_plans holdquiet gatherandrush
+cmd heal
+cmd tu soldier:* 0
+endturn 1 400
+must assert alive? bug
+cmd units alien
+assert xo_tac_ever? rusher > 0
+assert did? bug move > 0
+assert xo_tac? vanilla == 0
+cmd face ursa bug
+cmd reveal
+cmd focus bug
+wait 1
+shot scuttler
+section knobs
+cmd kill bug
+wait 3
+# side by side, so that they are linked (11 tiles)
+must cmd spawn sebillian/default/warrior/default alien far:ursa:14 as a1 loadout=^sebillian.default.warrior.default$
+must cmd spawn sebillian/default/soldier/default alien free:a1 as a2 loadout=^sebillian.default.soldier.default$
+must cmd spawn sebillian/default/soldier/default alien free:a1 as a3 loadout=^sebillian.default.soldier.default$
+cmd face a1 ursa
+cmd xo_tac_plans holdquiet poke pinandflank gatherandrush fallback search baitandambush strikerear
+must cmd xo_tac_set intensity 0
+cmd heal
+cmd tu soldier:* 0
+endturn 1 400
+assert xo_tac? groups == 0
+assert xo_tac? steered == 0
+assert xo_tac? kept == 0
+assert xo_tac? shared == 0
+# without plans they have scattered: three new ones side by side
+cmd kill a1
+cmd kill a2
+cmd kill a3
+wait 3
+must cmd spawn sebillian/default/warrior/default alien far:ursa:14 as b1 loadout=^sebillian.default.warrior.default$
+must cmd spawn sebillian/default/soldier/default alien free:b1 as b2 loadout=^sebillian.default.soldier.default$
+must cmd spawn sebillian/default/soldier/default alien free:b1 as b3 loadout=^sebillian.default.soldier.default$
+cmd face b1 ursa
+must cmd xo_tac_set intensity 0.5
+must cmd xo_tac_set sharedTarget 1.1
+must cmd xo_tac_set characters.sebillian.gatherAndRush 1.5
+cmd heal
+cmd tu soldier:* 0
+endturn 1 400
+assert xo_tac? groups > 0
+assert xo_tac? vanilla == 0
+must cmd xo_tac_set intensity 1
+must cmd xo_tac_set sharedTarget 1.25
+must cmd xo_tac_set characters.sebillian.gatherAndRush 3
+section end
+cmd nowin off
+win
+wait strategy 240
+assert nofail?

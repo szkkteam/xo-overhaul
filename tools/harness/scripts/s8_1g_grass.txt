@@ -1,0 +1,134 @@
+# The strike marks through plants (depth picture of the battle camera): a crop field by day and by night, closest, normal and widest zoom, with one of ours standing on the zone and one lying on it, and beside a wall
+# Mod: from _xo_slice9c on. Pictures only, the strike itself is s8_1_impact. Afterwards look for shader errors in the log
+# needs: strategy
+cmd nogameover
+cmd daylight day
+cmd landscape farm
+must mission ambush/ambush.tier1
+must cmd nowin on
+cmd kill alien:*
+cmd reveal
+cmd name one soldier:0
+cmd name two soldier:1
+cmd name three soldier:2
+section field
+need cmd lane L one 8
+need cmd put one mark:L.from
+wait 1
+need cmd s8.drop xo_marker_artillery mark:L.to
+wait 2
+cmd zoom 2
+cmd focus mark:L.to
+wait 1
+shot day_mark_thrown
+endturn 1
+need assert s8.effects? xo_zone_artillery >= 1
+cmd zoom 0
+cmd focus mark:L.to
+wait 1
+shot day_zone_close
+cmd zoom 2
+cmd focus mark:L.to
+wait 1
+shot day_zone_normal
+cmd zoom 4
+cmd focus mark:L.to
+wait 1
+shot day_zone_widest
+# one stands on the zone, one lies on it: the marks may not be painted over them
+need cmd put two free:mark:L.to
+need cmd put three free:mark:L.to
+cmd kill three
+wait 3
+cmd zoom 0
+cmd focus mark:L.to
+wait 1
+shot day_people_close
+cmd zoom 2
+cmd focus mark:L.to
+wait 1
+shot day_people_normal
+endturn 1
+assert s8.effects? xo_zone_ == 0
+section wall
+need cmd wallspot W one 4
+need cmd s8.drop xo_marker_artillery mark:W
+wait 1
+endturn 1
+need assert s8.effects? xo_zone_artillery >= 1
+cmd zoom 0
+cmd focus mark:W
+wait 1
+shot day_wall_close
+cmd zoom 2
+cmd focus mark:W
+wait 1
+shot day_wall_normal
+section night
+endturn 1
+win
+days 1
+cmd daylight night
+cmd landscape farm
+must mission ambush/ambush.tier1
+must cmd nowin on
+cmd kill alien:*
+cmd reveal
+cmd name one soldier:0
+cmd name two soldier:1
+cmd name three soldier:2
+need cmd lane L one 8
+need cmd put one mark:L.from
+wait 1
+need cmd s8.drop xo_marker_artillery mark:L.to
+wait 2
+cmd zoom 2
+cmd focus mark:L.to
+wait 1
+shot night_mark_thrown
+endturn 1
+need assert s8.effects? xo_zone_artillery >= 1
+cmd zoom 0
+cmd focus mark:L.to
+wait 1
+shot night_zone_close
+cmd zoom 2
+cmd focus mark:L.to
+wait 1
+shot night_zone_normal
+cmd zoom 4
+cmd focus mark:L.to
+wait 1
+shot night_zone_widest
+# one stands on the zone, one lies on it: the marks may not be painted over them
+need cmd put two free:mark:L.to
+need cmd put three free:mark:L.to
+cmd kill three
+wait 3
+cmd zoom 0
+cmd focus mark:L.to
+wait 1
+shot night_people_close
+cmd zoom 2
+cmd focus mark:L.to
+wait 1
+shot night_people_normal
+endturn 1
+assert s8.effects? xo_zone_ == 0
+section night_wall
+need cmd wallspot W one 4
+need cmd s8.drop xo_marker_artillery mark:W
+wait 1
+endturn 1
+need assert s8.effects? xo_zone_artillery >= 1
+cmd zoom 0
+cmd focus mark:W
+wait 1
+shot night_wall_close
+cmd zoom 2
+cmd focus mark:W
+wait 1
+shot night_wall_normal
+section end
+assert exceptions? == 0
+quit

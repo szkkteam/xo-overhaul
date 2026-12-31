@@ -1,0 +1,183 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-item/weapon/xo_antimatter_cannon_mk3.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_mech_gun_singularity",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Singularity Mech Gun",
+    "$t": "Name"
+   },
+   {
+    "$content": "Three very heavy shots a turn. Each one goes through almost any armour and brings down most aliens alone, but after a longer move only two are left. Its magazine lasts eight turns. It adds no EMP damage. Built into the mech; the magazine cannot be changed in the field.",
+    "$t": "Description"
+   },
+   {
+    "_min": 0.0,
+    "_val": 310.0,
+    "_max": 3.402823e+38,
+    "$t": "Damage"
+   },
+   {
+    "_min": 0.0,
+    "_val": 60.0,
+    "_max": 100.0,
+    "$t": "ArmourPenetration"
+   },
+   {
+    "_min": 0.0,
+    "_val": 70.0,
+    "_max": 3.402823e+38,
+    "$t": "SuppressionDamage"
+   },
+   {
+    "_min": 0.0,
+    "_val": 28.0,
+    "_max": 100.0,
+    "$t": "ArmourDestruction"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 3.402823e+38,
+    "$t": "Weight"
+   },
+   {
+    "$content": [
+     {
+      "FireMode": "normal",
+      "Trajectory": "Straight",
+      "NoMoveAccuracyBonus": false,
+      "Ik": true,
+      "ConsumesAmmo": true,
+      "Shots": 1,
+      "ShotsDelay": 0.05,
+      "Name": "Normal Shot",
+      "AbsoluteCostTimeUnits": 26,
+      "PercentageCostTimeUnits": 0.0,
+      "ImportanceScale": 1.0,
+      "Crosshair": "GC-::-ui/crosshairs/crosshair_normal",
+      "Accuracy": 90,
+      "Tooltip": false,
+      "$t": "114"
+     },
+     {
+      "FireMode": "aimed",
+      "Trajectory": "Straight",
+      "NoMoveAccuracyBonus": false,
+      "Ik": true,
+      "ConsumesAmmo": true,
+      "Shots": 1,
+      "ShotsDelay": 0.05,
+      "Name": "Aimed Shot",
+      "AbsoluteCostTimeUnits": 40,
+      "PercentageCostTimeUnits": 0.0,
+      "ImportanceScale": 1.0,
+      "Crosshair": "GC-::-ui/crosshairs/crosshair_aimed",
+      "Accuracy": 130,
+      "Tooltip": false,
+      "$t": "114"
+     }
+    ],
+    "$t": "GCAbilityDefinitions"
+   },
+   {
+    "$content": "energy",
+    "$t": "DamageType"
+   },
+   {
+    "$content": [
+     "xo_mech_cell_singularity"
+    ],
+    "$t": "CompatibleAmmo"
+   },
+   {
+    "$content": "Reloadable,Integrated,HideAmmoSlot",
+    "$t": "GCItemMeta"
+   },
+   {
+    "$content": [
+     {
+      "Prerequisite": {
+       "Forward": "Slot",
+       "Delegate": {
+        "Operator": "All",
+        "Number": 0,
+        "selector": {
+         "OneComponent": "Xenonauts.Common.Components.Item.InventorySlotOwnerLink",
+         "$t": "OneEntitySe"
+        },
+        "prerequisites": [
+         {
+          "Target": "Xenonauts.Common.Components.Combatant.Rank",
+          "Compare": "Is",
+          "Value": {
+           "$content": "xo_mech_big",
+           "$t": "Rank"
+          },
+          "UseInventoryType": false,
+          "Variant": "Unlocks",
+          "$t": "DLEPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "ADelegatePq"
+       },
+       "Variant": "Unlocks",
+       "$t": "ForwardInventorySlotPq"
+      },
+      "Variant": "Unlocks",
+      "$t": "IgnoreInTestWrapperPq"
+     }
+    ],
+    "$t": "InventorySlotAddPrerequisites"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/xo_mech_gun_singularity.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": "GC-::-ui/item/weapon/xo_mech_gun_singularity_mask.png",
+    "$t": "Silhouette"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/weapon/xo_mech_gun_singularity.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

@@ -1,0 +1,25 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/weapon/laser_shotgun_v2.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Damage>/_val",
+   "value": 38.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<LocalizableGUID>/$content/1/GUID",
+   "value": "c43d639d-fbc1-4c59-9219-a3a6611a14cf"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Damage>/_val",
+   "value": 40.0
+  },
+  {
+   "op": "remove",
+   "path": "/_components/<LocalizableGUID>/$content/1"
+  }
+ ]
+}

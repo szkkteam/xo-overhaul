@@ -1,0 +1,30 @@
+# The careless player of the first c1/c2 run in the PLAIN game: does its doomsday counter also reach 100 around 1 February?
+# Mod: none (only xo_autotest), control for c1_honest. He never spends operation points and does not question the General (ops=0), everything else is as in c1_honest; captives=0 only saves time.
+# With _xo_slice10q he had 83 on 27 January 17:00 and lost at the end of the month. PASS = the plain game does the same, so the loss is the player's, not the mod's.
+# FAIL at doomsday? < 80 = the plain game is easier in January: then the ledger lines ('=== day', 'doomsday counter') of both logs show which part. 'the campaign is over' = he lost even earlier, same meaning as PASS.
+# needs: strategy
+cmd mods
+must assert honest.difficulty? soldier
+cmd honest on minutes=14 ops=0 captives=0
+days 2 420
+days 2 420
+days 2 420
+days 2 420
+days 2 420
+days 2 420
+days 2 420
+days 2 420
+days 2 420
+days 2 420
+days 2 420
+days 2 420
+days 2 420
+days 1 420
+cmd honest.report
+assert honest.day? >= 27
+assert honest.doomsday? >= 80
+days 1 420
+days 1 420
+days 1 420
+assert honest.doomsday? >= 95
+assert exceptions? == 0

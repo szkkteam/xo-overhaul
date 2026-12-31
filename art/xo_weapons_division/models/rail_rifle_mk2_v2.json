@@ -1,0 +1,57 @@
+{
+  "name": "Rail Rifle MK-2",
+  "units": "metres",
+  "objects": [
+    "rail_rifle_mk2_v2",
+    "rail_rifle_mk2_v2_mag"
+  ],
+  "triangles": {
+    "rail_rifle_mk2_v2": 5496,
+    "rail_rifle_mk2_v2_mag": 192
+  },
+  "dimensions_m": {
+    "length": 1.004,
+    "width": 0.0675,
+    "height": 0.330753
+  },
+  "origin": "grip",
+  "blender_axes": "-Y forward, +Z up",
+  "uv": {
+    "size_px": [
+      1024,
+      1024
+    ],
+    "overlap_pairs": 0,
+    "coverage_percent": 57.74
+  },
+  "sockets_blender_m": {
+    "muzzle": [
+      0,
+      -0.716,
+      0.12
+    ],
+    "left_handler": [
+      0,
+      -0.285,
+      0.05
+    ]
+  },
+  "sockets_unity_local_m": {
+    "muzzle": [
+      0,
+      0.12,
+      0.716
+    ],
+    "left_handler": [
+      0,
+      0.05,
+      0.285
+    ]
+  },
+  "textures": [
+    "../textures/rail_rifle_mk2_v2_d.png",
+    "../textures/rail_rifle_mk2_v2_e.png"
+  ],
+  "material": "m_rail_rifle_mk2_v2",
+  "reference": "../refs/xo_rail_rifle_mk2_x3.png"
+}

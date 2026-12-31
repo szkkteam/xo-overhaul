@@ -1,0 +1,120 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/weapon/laser_lmg.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/Shots",
+   "value": 3
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/Accuracy",
+   "value": 45
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/PercentageCostTimeUnits",
+   "value": 51.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/1/Shots",
+   "value": 10
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/1/Accuracy",
+   "value": 45
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/1/PercentageCostTimeUnits",
+   "value": 75.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Recoil>/_val",
+   "value": 0.1
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Damage>/_val",
+   "value": 40.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<SuppressionDamage>/_val",
+   "value": 30.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<LocalizableGUID>/$content/1/GUID",
+   "value": "f1c2eec3-a633-4650-a87c-a2c6d34f6bbf"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<GCAbilityDefinitions>/$content",
+   "value": [
+    {
+     "FireMode": "burst5",
+     "Trajectory": "Line",
+     "NoMoveAccuracyBonus": false,
+     "Ik": true,
+     "ConsumesAmmo": true,
+     "Shots": 5,
+     "ShotsDelay": 0.05,
+     "Name": "Short Burst",
+     "AbsoluteCostTimeUnits": 27,
+     "PercentageCostTimeUnits": 0.0,
+     "ImportanceScale": 1.0,
+     "Crosshair": "GC-::-ui/crosshairs/crosshair_burst5.prefab",
+     "Accuracy": 50,
+     "Tooltip": false,
+     "$t": "114"
+    },
+    {
+     "FireMode": "burst10",
+     "Trajectory": "Line",
+     "NoMoveAccuracyBonus": false,
+     "Ik": true,
+     "ConsumesAmmo": true,
+     "Shots": 15,
+     "ShotsDelay": 0.05,
+     "Name": "Long Burst",
+     "AbsoluteCostTimeUnits": 39,
+     "PercentageCostTimeUnits": 0.0,
+     "ImportanceScale": 0.47,
+     "Crosshair": "GC-::-ui/crosshairs/crosshair_burst10.prefab",
+     "Accuracy": 28,
+     "Tooltip": false,
+     "$t": "114"
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Recoil>/_val",
+   "value": 0.05
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Damage>/_val",
+   "value": 41.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<SuppressionDamage>/_val",
+   "value": 20.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Description>/$content",
+   "value": "Machineguns are capable of firing both short (5-round) and long (15-round) bursts, and are excellent for {{_context.tooltips.concept filename:\"suppression\" text:\"suppressing\"}} enemies. Although a 15-round burst costs 39 Time Units to fire, it can inflict heavy damage in the right hands.\n\nAll burst fire suffers from {{_context.tooltips.concept filename:\"recoil\" text:\"Recoil\"}}, but the effect is much more noticeable on longer bursts. As soldier {{_context.tooltips.concept filename:\"strength\" text:\"Strength\"}} cancels out some of the negative effects of Recoil, soldiers with high Strength are the best candidates to use Machineguns.\n\nLaser weapons are {{_context.tooltips.feature filename:\"weapon_easy_aiming\" text:\"easier to aim\"}} and more effective at destroying terrain than conventional weapons due to inflicting {{_context.tooltips.feature filename:\"weapon_energy\" text:\"Energy\"}} damage, as well as having reduced Recoil."
+  },
+  {
+   "op": "remove",
+   "path": "/_components/<LocalizableGUID>/$content/1"
+  }
+ ]
+}

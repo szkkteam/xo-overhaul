@@ -1,0 +1,81 @@
+# The endgame with a full team of 24: one round in part 1, saved and loaded in both parts, and the ending reached from a loaded game.
+# Proves: after loading everything is as before (mm.same?), the chain into part 2 and the victory still work, all pages of the ending come. n7_ending is the same without a save: if only this one fails, the save is the reason.
+# Script fault or mod fault: a failed must/need line or "no closed ..", "cannot be pressed", "no window" = the script did not get there. A failed total?, placed?, crew?, lost?, rows?, same? line = the game lost, doubled or misplaced somebody: that is the mod until shown otherwise.
+# One round only: a round here took 4 minutes of the test (three passed on 2026-12-24, xo_miss2). A man who dropped his gun in a panic draws his pistol when a save is loaded; that is the plain game and counts as same (DLL next_missions3 or later).
+# Ours have 3000 health while rounds pass (damage is not the subject), the aliens act freely.
+# needs: strategy
+cmd regions.hold
+cmd hire soldier 15
+wait 1
+must mission endgame/endgame.stage_1 400 team
+assert total? soldier == 24
+assert total? alien >= 44
+cmd hp soldier:* 3000
+endturn 1 600
+assert turn? >= 2
+assert total? soldier == 24
+assert placed? soldier
+assert placed? alien
+cmd mm.snap
+save n8_one
+must load n8_one
+wait gc 120
+assert mm.same?
+cmd mm.here
+must cmd mm.finish
+must until 400 mm.next?
+assert total? soldier == 24
+assert placed? soldier
+cmd hp soldier:* 3000
+must cmd mm.name he eternal
+cmd hp he 30000
+endturn 1 600
+cmd mm.snap
+save n8_two
+must load n8_two
+wait gc 120
+assert mm.same?
+assert total? soldier == 24
+assert mm.foes? == 1 eternal
+must cmd mm.name he eternal
+endturn 1 600
+assert !mm.same?
+assert placed? soldier
+# the High Eternal falls to a real shot: he is moved into a free line of fire and has one health left. If the shot misses, mm.fell kills him and warns
+cmd lane L soldier:0 3
+cmd put soldier:0 mark:L.from
+cmd put he mark:L.to
+wait 1
+cmd hp he 1
+cmd arm soldier:0 laser_rifle clip=laser_rifle
+cmd tu soldier:0 max
+cmd face soldier:0 he
+wait 1
+cmd tryfire soldier:0 he
+cmd mm.fell he
+must until 120 mm.see? Cinematic
+wait 6
+shot film_1 new
+wait 8
+shot film_2 new
+must until 400 mm.see? GameOverMain
+wait 2
+assert mm.field? nameText ENDGAME
+assert mm.filled? nameText outcomeText descriptionText
+shot victory new
+must cmd mm.press showCampaignStatsButton
+must until 30 mm.see? GameOverStats
+wait 1
+assert mm.filled? difficultText playTimeText victoryDateText alienAircraftDestroyedText groundCombatMissionWinsText groundCombatMissionLossesText alienCombatantsKilledText xenonautCombatantsLostText
+shot statistics new
+must cmd mm.press nextButton
+must until 30 mm.see? Credits
+wait 4
+shot credits new
+must cmd mm.press backButton
+must wait menu 120
+wait 2
+shot menu new
+assert exceptions? == 0
+assert nofail?
+quit

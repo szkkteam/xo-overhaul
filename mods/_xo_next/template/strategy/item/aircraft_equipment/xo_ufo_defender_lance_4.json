@@ -1,0 +1,54 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-item/aircraft_equipment/ufo_defender_antimissile.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_ufo_defender_lance_4",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Defender Lance IV",
+    "$t": "Name"
+   },
+   {
+    "_min": 26.2,
+    "_val": 35.0,
+    "_max": 43.8,
+    "$t": "ACWeaponDamage"
+   },
+   {
+    "_min": 22.0,
+    "_val": 22.0,
+    "_max": 22.0,
+    "$t": "ArmourDestruction"
+   },
+   {
+    "_min": 53.0,
+    "_val": 53.0,
+    "_max": 53.0,
+    "$t": "ArmourPenetration"
+   },
+   {
+    "_min": 53.0,
+    "_val": 53.0,
+    "_max": 53.0,
+    "$t": "ACArmorPenetration"
+   },
+   {
+    "$content": 4.0,
+    "$t": "ACWeaponReloadTime"
+   },
+   {
+    "$content": 6.0,
+    "$t": "ACWeaponRange"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

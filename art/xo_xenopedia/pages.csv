@@ -1,0 +1,134 @@
+id,slice,title,category,kind,source,file size,solid part,longest side
+xo_cleaner_arsenal,1,Cleaner Arsenal,xenonaut_weapons,vanilla,research_autopsy_cleaner_soldier.png,1500x1750,1500x1750,1500
+xo_perimeter_study,1,After-Action: ATLAS Perimeter,lore,vanilla,research_cleaner_base.png,1500x1750,1500x1750,1500
+xo_int_cleaner_command,1,Cleaner Command Interrogation,alien_lifeforms,vanilla,research_interrogation_cleaner_leader.png,1500x1750,1500x1750,1500
+xo_salvage_protocol,1,Field Salvage Protocol,alien_technology,vanilla,research_alienalloys.png,1500x1750,1500x1750,1500
+xo_autopsy_secton_warden,1,Secton Warden Examination,alien_lifeforms,vanilla,research_autopsy_psyon_small.png,1500x1750,1500x1750,1500
+xo_division_tech,1,Division Weaponry,xenonaut_weapons,icon,texture/groundcombat/ui/item/weapon/xo_division_rifle_mk1.png,560x224,493x136,493
+xo_flight_computers,1,Alien Flight Computers,alien_technology,vanilla,research_ufo_mimic.png,1500x1750,1500x1750,1500
+xo_division_tech_advanced,2,Advanced Division Weaponry,xenonaut_weapons,icon,texture/groundcombat/ui/item/weapon/xo_division_rifle_mk2.png,560x224,493x137,493
+xo_division_tech_ultimate,2,Division Weaponry MK3,xenonaut_weapons,icon,texture/groundcombat/ui/item/weapon/xo_division_rifle_mk3.png,560x224,493x133,493
+xo_int_officer_psyon,2,Psyon Officer Interrogation,alien_lifeforms,vanilla,research_interrogation_psyon.png,1500x1750,1500x1750,1500
+xo_int_officer_sebillian,2,Sebillian Officer Interrogation,alien_lifeforms,vanilla,research_interrogation_sebillian.png,1500x1750,1500x1750,1500
+xo_int_officer_wraith,2,Wraith Officer Interrogation,alien_lifeforms,vanilla,research_interrogation_wraith.png,1500x1750,1500x1750,1500
+xo_laser_tech_ultimate,2,Laser Weaponry MK3,xenonaut_weapons,icon,texture/groundcombat/ui/item/weapon/xo_laser_rifle_mk3.png,560x224,530x125,530
+xo_alenium_handling,2,Alenium Handling,alien_technology,vanilla,research_alenium.png,1500x1750,1500x1750,1500
+xo_dis_andron_frame,2,Andron Disassembly: Frame,alien_lifeforms,vanilla,research_autopsy_andron.png,1500x1750,1500x1750,1500
+xo_armour_jackal,2,Jackal Armour,xenonaut_armour,painted,texture/strategy/ui/research/xo_armour_jackal.png,1500x1750,1500x1750,1750
+xo_armour_fox,2,Fox Armour,xenonaut_armour,painted,texture/strategy/ui/research/xo_armour_fox.png,1500x1750,1500x1750,1750
+xo_black_market,2,Cleaner Supply Lines,xenonaut_weapons,vanilla,research_cleaner_operations.png,1500x1750,1500x1750,1500
+xo_field_webbing,2,Field Webbing,xenonaut_armour,vanilla,research_armour_tactical.png,1500x1750,1500x1750,1500
+xo_dis_swarm_drone,2,Swarm Drone Teardown,alien_lifeforms,vanilla,research_autopsy_servitor.png,1500x1750,1500x1750,1500
+xo_suppression_study,2,After-Action: Weight of Fire,lore,vanilla,research_weapon_ballistics.png,1500x1750,1500x1750,1500
+xo_signal_intercept,2,Signal Intercept,lore,vanilla,research_waveform_analysis.png,1500x1750,1500x1750,1500
+xo_chieftain_study,2,Sebillian Chieftain Study,alien_lifeforms,vanilla,research_autopsy_sebillian.png,1500x1750,1500x1750,1500
+xo_trauma_kit,3,Field Trauma Kit,xenonaut_weapons,painted,texture/strategy/ui/research/xo_trauma_kit.png,1500x1750,1500x1750,1750
+xo_toxin_samples,3,Toxin Samples,xenonaut_weapons,painted,texture/strategy/ui/research/xo_toxin_samples.png,1500x1750,1500x1750,1750
+xo_alenium_charges,3,Alenium Charges,xenonaut_weapons,vanilla,research_missiles_alenium.png,1500x1750,1500x1750,1500
+xo_alloy_fabrication,3,Alloy Fabrication,alien_technology,vanilla,research_nanofabrication.png,1500x1750,1500x1750,1500
+xo_mag_tech,3,MAG Weaponry,xenonaut_weapons,icon,texture/groundcombat/ui/item/weapon/xo_mag_rifle_mk1.png,560x224,463x129,463
+xo_mag_tech_advanced,3,Advanced MAG Weaponry,xenonaut_weapons,icon,texture/groundcombat/ui/item/weapon/xo_mag_rifle_mk2.png,560x224,463x125,463
+xo_mag_tech_ultimate,3,MAG Weaponry MK3,xenonaut_weapons,icon,texture/groundcombat/ui/item/weapon/xo_mag_rifle_mk3.png,560x224,463x117,463
+xo_pulse_tech,3,Pulse Weaponry,xenonaut_weapons,icon,texture/groundcombat/ui/item/weapon/xo_pulse_rifle_mk1.png,560x224,501x140,501
+xo_pulse_tech_advanced,3,Advanced Pulse Weaponry,xenonaut_weapons,icon,texture/groundcombat/ui/item/weapon/xo_pulse_rifle_mk2.png,560x224,504x140,504
+xo_pulse_tech_ultimate,3,Pulse Weaponry MK3,xenonaut_weapons,icon,texture/groundcombat/ui/item/weapon/xo_pulse_rifle_mk3.png,560x224,530x136,530
+xo_alien_reactor,3,Alien Reactor,alien_technology,vanilla,research_building_aleniumgenerator.png,1500x1750,1500x1750,1500
+xo_stun_gas,3,Stun Gas,xenonaut_weapons,vanilla,research_weapon_stun.png,1500x1750,1500x1750,1500
+xo_genome_secton,3,Secton Genome,alien_lifeforms,painted,texture/strategy/ui/research/xo_genome_secton.png,1500x1750,1500x1750,1750
+xo_genome_sebillian,3,Sebillian Genome,alien_lifeforms,painted,texture/strategy/ui/research/xo_genome_sebillian.png,1500x1750,1500x1750,1750
+xo_genome_wraith,3,Wraith Genome,alien_lifeforms,painted,texture/strategy/ui/research/xo_genome_wraith.png,1500x1750,1500x1750,1750
+xo_gene_therapy,3,Gene Therapy,alien_technology,vanilla,research_abstract_tissue_regeneration.png,1500x1750,1500x1750,1500
+xo_vehicle_gun_mag,3,Vehicle MAG Cannon,xenonaut_vehicles,icon,texture/groundcombat/ui/item/weapon/vehicle/xo_vehicle_cannon_mag.png,560x224,518x194,518
+xo_vehicle_gun_pulse,3,Vehicle Pulse Array,xenonaut_vehicles,icon,texture/groundcombat/ui/item/weapon/vehicle/xo_vehicle_smg_pulse.png,560x224,384x154,384
+xo_armour_buzzard,3,Buzzard Armour,xenonaut_armour,painted,texture/strategy/ui/research/xo_armour_buzzard.png,1500x1750,1500x1750,1750
+xo_armour_direwolf,3,Direwolf Armour,xenonaut_armour,painted,texture/strategy/ui/research/xo_armour_direwolf.png,1500x1750,1500x1750,1750
+xo_dis_andron_warrior,3,Andron Disassembly: Warrior,alien_lifeforms,painted,texture/strategy/ui/research/xo_dis_andron_warrior.png,1500x1750,1500x1750,1750
+xo_shieldbearer_study,3,Shield-Bearer Study,alien_lifeforms,painted,texture/strategy/ui/research/xo_shieldbearer_study.png,1500x1750,1500x1750,1750
+xo_stalker_study,3,Wraith Stalker Study,alien_lifeforms,painted,texture/strategy/ui/research/xo_stalker_study.png,1500x1750,1500x1750,1750
+xo_caller_study,3,Psyon Caller Study,alien_lifeforms,painted,texture/strategy/ui/research/xo_caller_study.png,1500x1750,1500x1750,1750
+xo_ballistics_lab,3,Ballistics Laboratory,xenonaut_weapons,vanilla,research_weapon_accelerated.png,1500x1750,1500x1750,1500
+xo_terror_afteraction,3,After-Action: Terror,lore,vanilla,research_operation_endgame.png,1500x1750,1500x1750,1500
+xo_hardpoint_airframes,4,Four-Hardpoint Airframes,xenonaut_aircraft,painted,texture/strategy/ui/research/xo_hardpoint_airframes.png,1500x1750,1500x1750,1750
+xo_flame_tech,4,Incendiary Rounds,xenonaut_weapons,painted,texture/strategy/ui/research/xo_flame_tech.png,1500x1750,1500x1750,1750
+xo_stun_gas_advanced,4,Heavy Stun Gas,xenonaut_weapons,painted,texture/strategy/ui/research/xo_stun_gas_advanced.png,1500x1750,1500x1750,1750
+xo_rocket_alenium,4,Fusion and Smoke Rounds,xenonaut_weapons,painted,texture/strategy/ui/research/xo_rocket_alenium.png,1500x1750,1500x1750,1750
+xo_control_hub,4,Machine Control Hub,xenonaut_weapons,painted,texture/strategy/ui/research/xo_control_hub.png,1500x1750,1500x1750,1750
+xo_droid_mk1,4,Combat Droid MK1,xenonaut_vehicles,painted,texture/strategy/ui/research/xo_droid_mk1.png,1500x1750,1500x1750,1750
+xo_droid_mk2,4,Combat Droid MK2,xenonaut_vehicles,painted,texture/strategy/ui/research/xo_droid_mk2.png,1500x1750,1500x1750,1750
+xo_escort_doctrine,4,Escort Doctrine,xenonaut_aircraft_equipment,painted,texture/strategy/ui/research/xo_escort_doctrine.png,1500x1750,1500x1750,1750
+xo_int_leader_sebillian,4,Sebillian Leader Interrogation,alien_lifeforms,vanilla,research_interrogation_sebillian.png,1500x1750,1500x1750,1500
+xo_int_leader_wraith,4,Wraith Leader Interrogation,alien_lifeforms,vanilla,research_interrogation_wraith.png,1500x1750,1500x1750,1500
+xo_int_leader_psyon,4,Psyon Leader Interrogation,alien_lifeforms,vanilla,research_interrogation_psyon.png,1500x1750,1500x1750,1500
+xo_alloy_hardening,4,Alloy Hardening,xenonaut_armour,painted,texture/strategy/ui/research/xo_alloy_hardening.png,1500x1750,1500x1750,1750
+xo_gauss_tech_ultimate,4,Gauss Weaponry MK3,xenonaut_weapons,icon,texture/groundcombat/ui/item/weapon/xo_gauss_rifle_mk3.png,560x224,485x185,485
+xo_rail_tech,4,Rail Weaponry,xenonaut_weapons,icon,texture/groundcombat/ui/item/weapon/xo_rail_rifle_mk1.png,560x224,502x138,502
+xo_rail_tech_advanced,4,Advanced Rail Weaponry,xenonaut_weapons,icon,texture/groundcombat/ui/item/weapon/xo_rail_rifle_mk2.png,560x224,532x150,532
+xo_rail_tech_ultimate,4,Rail Weaponry MK3,xenonaut_weapons,icon,texture/groundcombat/ui/item/weapon/xo_rail_rifle_mk3.png,560x224,554x150,554
+xo_sonic_tech,4,Sonic Weaponry,xenonaut_weapons,icon,texture/groundcombat/ui/item/weapon/xo_sonic_rifle_mk1.png,560x224,463x141,463
+xo_sonic_tech_advanced,4,Advanced Sonic Weaponry,xenonaut_weapons,icon,texture/groundcombat/ui/item/weapon/xo_sonic_rifle_mk2.png,560x224,481x153,481
+xo_sonic_tech_ultimate,4,Sonic Weaponry MK3,xenonaut_weapons,icon,texture/groundcombat/ui/item/weapon/xo_sonic_rifle_mk3.png,560x224,497x153,497
+xo_fusion_reactor,4,Fusion Reactor,alien_technology,vanilla,research_ufo_cruiser.png,1500x1750,1500x1750,1500
+xo_hack_navigation,4,Data Hack: Navigation,lore,vanilla,research_ufo_observer.png,1500x1750,1500x1750,1500
+xo_hack_armoury,4,Data Hack: Armoury,lore,vanilla,research_weapon_alienfusionrifle.png,1500x1750,1500x1750,1500
+xo_hack_command,4,Data Hack: Command,lore,vanilla,research_alien_electronics.png,1500x1750,1500x1750,1500
+xo_armour_alphawolf,4,Alphawolf Armour,xenonaut_armour,painted,texture/strategy/ui/research/xo_armour_alphawolf.png,1500x1750,1500x1750,1750
+xo_armour_ripper,4,Ripper Battlesuit,xenonaut_armour,painted,texture/strategy/ui/research/xo_armour_ripper.png,1500x1750,1500x1750,1750
+xo_dis_andron_elite,4,Andron Disassembly: Elite,alien_lifeforms,painted,texture/strategy/ui/research/xo_dis_andron_elite.png,1500x1750,1500x1750,1750
+xo_dis_gundrone,4,Gundrone Teardown,alien_lifeforms,painted,texture/strategy/ui/research/xo_dis_gundrone.png,1500x1750,1500x1750,1750
+xo_autopsy_praetor,4,Praetor Autopsy,alien_lifeforms,painted,texture/strategy/ui/research/xo_autopsy_praetor.png,1500x1750,1500x1750,1750
+xo_genome_psyon,4,Psyon Genome,alien_lifeforms,painted,texture/strategy/ui/research/xo_genome_psyon.png,1500x1750,1500x1750,1750
+xo_genome_mantid,4,Mantid Genome,alien_lifeforms,painted,texture/strategy/ui/research/xo_genome_mantid.png,1500x1750,1500x1750,1750
+xo_surgery_suite,4,Surgery Suite,alien_technology,vanilla,research_abstract_biosurvey_array.png,1500x1750,1500x1750,1500
+xo_air_plasma_weapons,5,Aircraft Fusion Weapons,xenonaut_aircraft_equipment,painted,texture/strategy/ui/research/xo_air_plasma_weapons.png,1500x1750,1500x1750,1750
+xo_plasma_tech_ultimate,5,Plasma Weaponry MK3,xenonaut_weapons,icon,texture/groundcombat/ui/item/weapon/xo_plasma_rifle_mk3.png,560x224,478x149,478
+xo_antimatter_tech,5,AntiMatter Weaponry,xenonaut_weapons,icon,texture/groundcombat/ui/item/weapon/xo_antimatter_rifle_mk1.png,560x224,486x144,486
+xo_antimatter_tech_advanced,5,Advanced AntiMatter Weaponry,xenonaut_weapons,icon,texture/groundcombat/ui/item/weapon/xo_antimatter_rifle_mk2.png,560x224,522x151,522
+xo_antimatter_tech_ultimate,5,AntiMatter Weaponry MK3,xenonaut_weapons,icon,texture/groundcombat/ui/item/weapon/xo_antimatter_rifle_mk3.png,560x224,541x157,541
+xo_antimatter_tech_ancient,5,Ancient AntiMatter Weaponry,xenonaut_weapons,icon,texture/groundcombat/ui/item/weapon/xo_antimatter_rifle_mk4.png,560x224,546x144,546
+xo_singularity_harness,5,Singularity Harness,xenonaut_aircraft_equipment,painted,texture/strategy/ui/research/xo_singularity_harness.png,1500x1750,1500x1750,1750
+xo_genome_eternal,5,Eternal Genome,alien_lifeforms,painted,texture/strategy/ui/research/xo_genome_eternal.png,1500x1750,1500x1750,1750
+xo_dis_andronx,5,Andronx Teardown,alien_lifeforms,painted,texture/strategy/ui/research/xo_dis_andronx.png,1500x1750,1500x1750,1750
+xo_armour_devastator,5,Devastator Armour,xenonaut_armour,painted,texture/strategy/ui/research/xo_armour_devastator.png,1500x1750,1500x1750,1750
+xo_armour_sentinel,5,Sentinel Armour,xenonaut_armour,painted,texture/strategy/ui/research/xo_armour_sentinel.png,1500x1750,1500x1750,1750
+xo_armour_warder,5,Warder Armour,xenonaut_armour,painted,texture/strategy/ui/research/xo_armour_warder.png,1500x1750,1500x1750,1750
+xo_armour_paragon,5,Paragon Armour,xenonaut_armour,painted,texture/strategy/ui/research/xo_armour_paragon.png,1500x1750,1500x1750,1750
+xo_droid_mk3,5,Combat Droid MK3,xenonaut_vehicles,painted,texture/strategy/ui/research/xo_droid_mk3.png,1500x1750,1500x1750,1750
+xo_droid_mk4,5,Combat Droid MK4,xenonaut_vehicles,painted,texture/strategy/ui/research/xo_droid_mk4.png,1500x1750,1500x1750,1750
+xo_ares_weapons,5,Ares Heavy Mounts,xenonaut_vehicles,icon,texture/groundcombat/ui/item/weapon/vehicle/xo_vehicle_cannon_rail.png,560x224,506x156,506
+xo_psion_study,5,Psion Master Study,alien_lifeforms,painted,texture/strategy/ui/research/xo_psion_study.png,1500x1750,1500x1750,1750
+xo_dis_scuttler,5,Scuttler Teardown,alien_lifeforms,painted,texture/strategy/ui/research/xo_dis_scuttler.png,1500x1750,1500x1750,1750
+xo_brood_study,5,Brood Study,alien_lifeforms,painted,texture/strategy/ui/research/xo_brood_study.png,1500x1750,1500x1750,1750
+xo_tank_hunter,6,Hunter Scout Tank,xenonaut_vehicles,painted,texture/strategy/ui/research/xo_tank_hunter.png,1500x1750,1500x1750,1750
+xo_apc_mastiff,6,Mastiff APC,xenonaut_vehicles,painted,texture/strategy/ui/research/xo_apc_mastiff.png,1500x1750,1500x1750,1750
+xo_tank_scimitar,6,Scimitar Support Tank,xenonaut_vehicles,painted,texture/strategy/ui/research/xo_tank_scimitar.png,1500x1750,1500x1750,1750
+xo_tank_siege,6,Siege Heavy Tank,xenonaut_vehicles,painted,texture/strategy/ui/research/xo_tank_siege.png,1500x1750,1500x1750,1750
+xo_mech_spiritwolf,6,Spiritwolf Mech,xenonaut_vehicles,painted,texture/strategy/ui/research/xo_mech_spiritwolf.png,1500x1750,1500x1750,1750
+xo_mech_timberwolf,6,Timberwolf Mech,xenonaut_vehicles,painted,texture/strategy/ui/research/xo_mech_timberwolf.png,1500x1750,1500x1750,1750
+xo_mech_ursa,6,URSA Assault Mech,xenonaut_vehicles,painted,texture/strategy/ui/research/xo_mech_ursa.png,1500x1750,1500x1750,1750
+xo_mech_guns_mag,6,Mech Guns: MAG,xenonaut_vehicles,icon,texture/groundcombat/ui/item/weapon/xo_mech_cannon_mag.png,560x224,550x210,550
+xo_mech_guns_rail,6,Mech Guns: Gauss and Rail,xenonaut_vehicles,icon,texture/groundcombat/ui/item/weapon/xo_mech_cannon_gauss.png,560x224,550x205,550
+xo_mech_guns_ion,6,Mech Guns: Pulse and Ion,xenonaut_vehicles,icon,texture/groundcombat/ui/item/weapon/xo_mech_cannon_pulse.png,560x224,549x200,549
+xo_vehicle_plates,6,Composite Vehicle Plates,xenonaut_vehicles,painted,texture/strategy/ui/research/xo_vehicle_plates.png,1500x1750,1500x1750,1750
+xo_dis_goliath,6,Goliath Teardown,alien_lifeforms,painted,texture/strategy/ui/research/xo_dis_goliath.png,1500x1750,1500x1750,1750
+xo_dis_walker,6,Walker Teardown,alien_lifeforms,painted,texture/strategy/ui/research/xo_dis_walker.png,1500x1750,1500x1750,1750
+xo_lance_study,6,Lance Study,alien_equipment,icon,texture/groundcombat/ui/item/weapon/alien_lance.png,560x224,544x179,544
+xo_field_workshop,6,Field Workshop,xenonaut_vehicles,painted,texture/strategy/ui/research/xo_field_workshop.png,1500x1750,1500x1750,1750
+xo_air_awacs,7,AWACS,xenonaut_aircraft,icon,texture/strategy/ui/aircraft/portrait/normal/xo_awacs.png,1536x864,517x680,680
+xo_air_corsair,7,Corsair Dogfighter,xenonaut_aircraft,icon,texture/strategy/ui/aircraft/portrait/normal/xo_corsair.png,1536x864,645x680,680
+xo_air_contrail,7,Contrail Dogfighter,xenonaut_aircraft,icon,texture/strategy/ui/aircraft/portrait/normal/xo_contrail.png,1536x864,670x680,680
+xo_air_lancer,7,Lancer Missile Hunter,xenonaut_aircraft,icon,texture/strategy/ui/aircraft/portrait/normal/xo_lancer.png,1536x864,1013x544,1013
+xo_air_merlin,7,Merlin Missile Hunter,xenonaut_aircraft,icon,texture/strategy/ui/aircraft/portrait/normal/xo_merlin.png,1536x864,828x680,828
+xo_air_prototype,7,Prototype Z-1,xenonaut_aircraft,icon,texture/strategy/ui/aircraft/portrait/normal/xo_z1.png,1536x864,352x678,678
+xo_air_antimissile,7,Point Defence and Mines,xenonaut_aircraft_equipment,painted,texture/strategy/ui/research/xo_air_antimissile.png,1500x1750,1500x1750,1750
+xo_fs_artillery,8,Fire Support: Artillery,xenonaut_weapons,painted,texture/strategy/ui/research/xo_fs_artillery.png,1500x1750,1500x1750,1750
+xo_fs_heavy_battery,8,Fire Support: Heavy Battery,xenonaut_weapons,painted,texture/strategy/ui/research/xo_fs_heavy_battery.png,1500x1750,1500x1750,1750
+xo_fs_airstrike,8,Fire Support: Airstrike,lore,vanilla,research_missiles_basic.png,1500x1750,1500x1750,1500
+xo_smoke_ladder,8,Dense Smoke,xenonaut_weapons,painted,texture/strategy/ui/research/xo_smoke_ladder.png,1500x1750,1500x1750,1750
+xo_chem_gas,8,Chemical Weapons,xenonaut_weapons,painted,texture/strategy/ui/research/xo_chem_gas.png,1500x1750,1500x1750,1750
+xo_emp_cloud,8,EMP Rounds,xenonaut_weapons,painted,texture/strategy/ui/research/xo_emp_cloud.png,1500x1750,1500x1750,1750
+xo_liaison,8,Local Forces Liaison,lore,vanilla,research_briefing.png,1500x1750,1500x1750,1500
+xo_rally_doctrine,8,Rally Doctrine,xenonaut_weapons,painted,texture/strategy/ui/research/xo_rally_doctrine.png,1500x1750,1500x1750,1750
+xo_int_praetor_overmind,9,Praetor Interrogation,alien_lifeforms,painted,texture/strategy/ui/research/xo_int_praetor_overmind.png,1500x1750,1500x1750,1750
+xo_andronx_command,9,Andronx Command Codes,alien_lifeforms,painted,texture/strategy/ui/research/xo_andronx_command.png,1500x1750,1500x1750,1750
+xo_singularity_weapons,9,Singularity Weapons,xenonaut_vehicles,icon,texture/groundcombat/ui/item/weapon/xo_mech_gun_singularity.png,560x224,548x198,548
+xo_mech_ursa_full,9,URSA: Full Power,xenonaut_vehicles,painted,texture/strategy/ui/research/xo_mech_ursa_full.png,1500x1750,1500x1750,1750

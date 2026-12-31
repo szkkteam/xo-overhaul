@@ -1,0 +1,81 @@
+# T2: five against five by hand: places, formations, cards, keys, result; measures turning, damage and losses (spec amendment 7)
+# needs: strategy, mod _xo_next from 1.10.0 on
+cmd cash 9000000
+cmd clock stop          # else the squadron flies on and the game opens its own interception window
+cmd hangar 5
+wait 0.1
+must cmd air.build 5
+wait 1
+must assert air.ready? >= 5
+must cmd air.ufo 5
+wait 1
+wait strategy 30        # closes the "UFO detected" window, it opens by itself
+must assert air.wing? 5
+
+must cmd air.launch 5            # no window
+wait 1
+wait strategy 30
+must assert air.squad? 5
+
+must cmd air.engage              # no window
+must until 60 air.phase? Deploy
+wait 2
+assert air.planes? xenonaut 5
+assert air.planes? alien 5
+assert air.points? 5
+assert air.hud? 5
+shot deploy_five
+cmd air.formations
+wait 0.5
+shot deploy_last_formation
+cmd air.key 4
+wait 0.3
+assert air.selected? 4
+cmd air.key 5
+wait 0.3
+assert air.selected? 5
+cmd air.key 1
+wait 0.3
+assert air.selected? 1
+cmd air.key 8
+wait 0.3
+assert air.selected? 1
+cmd air.begin 1
+wait 1
+assert air.phase? Combat
+cmd air.attack spread
+cmd air.keep 1          # five fighters shoot all five of ours down in under 30 s
+cmd air.turn 1          # goes round while the UFOs are still far away
+cmd air.straight 2      # flies on at nobody: how long does it live
+shot fight_1
+cmd air.speed 2
+# the half turn itself: t1_corsair_fight, and `air.report` prints it; here the wing may be shot down before it is round (2026-12-24, three times)
+assert air.hud? 5
+cmd air.speed 3
+until 60 air.hurt? xenonaut > 0
+until 40 air.spent? xenonaut > 0
+until 40 air.hurt? alien > 0
+cmd air.speed 1
+shot fight_2
+cmd air.speed 3
+wait 5
+cmd air.attack spread   # a plane whose target fell gets the next one
+until 40 air.measured? lost xenonaut > 0
+cmd air.attack spread
+wait 5
+cmd air.attack spread
+wait 5
+cmd air.speed 1
+shot fight_3
+cmd air.over alien      # what is left of the wing
+until 45 air.ui? AirMissionResult
+cmd air.report          # half turn, behind an enemy, first hit to loss, damage per side
+assert air.phase? none
+wait 1
+assert air.rows? 5
+shot result_five
+cmd air.done
+wait 2
+wait strategy 30
+assert nofail?
+quit

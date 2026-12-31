@@ -1,0 +1,39 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia_starting.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_manual_mutations",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Mutations",
+    "$t": "Name"
+   },
+   {
+    "$content": "After the gene research the workshop can build serums from the bodies of aliens. Each of them changes one soldier for good.\n\n<b>HOW</b>\nOpen the soldier screen of the base that has the serum and click the portrait. You read the effect and the drawback first, and the serum is only used up when you say yes.\n\n<b>RULES</b>\n- There are five places in the body: brain, chest, skin, eyes and legs. Each takes one mutation.\n- After an injection the soldier is at 45% Health and has to recover.\n- With the Surgery Suite each place takes two, and he keeps 70%.\n- From the third mutation on, each one also costs 5 Bravery.\n\nPoint at the portrait to see what a soldier carries. Machines cannot be changed.",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_manual_mutations.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": 6.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/xo_category_manual.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

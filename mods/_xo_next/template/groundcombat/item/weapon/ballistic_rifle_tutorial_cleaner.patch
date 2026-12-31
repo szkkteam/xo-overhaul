@@ -1,0 +1,16 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/weapon/ballistic_rifle_tutorial_cleaner.json",
+ "operations": [
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "_min": 0.0,
+    "_val": 15.0,
+    "_max": 3.402823e+38,
+    "$t": "SuppressionDamage"
+   }
+  }
+ ]
+}

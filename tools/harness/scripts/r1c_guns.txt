@@ -1,0 +1,50 @@
+# The section of r1_repairs that did not run on 2026-12-24 (gun destroyed on the ground); mines, Praetor and Wraith passed. Change r1_repairs, then this one
+# Mod: _xo_slice10r (or later). DLL next_repairs3 or later. About 3 minutes.
+# Each repair has a line marked FAILS ON 10q (the fault) and a control that passes on both copies.
+# needs: strategy
+cmd nogameover
+cmd daylight day
+must mission terror/terror.tier0
+must cmd nowin on
+cmd kill local:*
+cmd kill alien:*
+wait 3
+cmd reveal
+cmd calm soldier:*
+must cmd name one soldier:0
+must cmd name two soldier:1
+must cmd name three soldier:2
+must cmd name man soldier:3
+cmd hp soldier:* 3000
+
+# ---- 2. a gun of ours is destroyed on the ground; the next one of its type
+# Only guns of the aliens have paint of ours (looks.json) and no human may hold them, so the owners are Wraiths of our own crews, spawned with their kit as in a mission (loaded, in hand)
+section guns
+cmd kill alien:*
+need cmd spawn wraith/default/elite/default alien free:three:3 as first loadout=^wraith.default.elite.xo_mass_rifle$
+wait 2
+# control: painted before
+assert xo_painted? first
+cmd kill first
+wait 2
+need assert lies? alien_mass_rifle >= 1
+need cmd wreck alien_mass_rifle
+wait 1
+assert lies? alien_mass_rifle == 0
+assert wrecked? alien_mass_rifle >= 1
+need cmd spawn wraith/default/elite/default alien free:three:3 as second loadout=^wraith.default.elite.xo_mass_rifle$
+wait 2
+# FAILS ON 10q
+assert xo_painted? second
+cmd focus second
+wait 1
+shot second_gun
+# control: another type
+need cmd spawn wraith/default/elite/default alien free:three:3 as third loadout=^wraith.default.elite.xo_mass_lmg$
+wait 2
+assert xo_painted? third
+
+section end
+assert exceptions? == 0
+assert nofail?
+quit

@@ -1,0 +1,167 @@
+# Slice 11 A, squad move: sixteen men go with two clicks. Each on his own good tile? Price as the game shows it? Everybody stops for a new alien? Is the choice gone after another soldier, the end of the turn, loading?
+# Mod: _xo_next with the module squadmove. The commands xo_sq_* call what the clicks call; the clicks, the key G, Esc and Space themselves are for the hand (docs/design/slice-11-handoff/squadmove.md).
+# Read "[xo] test: squad ...": from, to, paid, price, and the message to the player. Look at every picture.
+# needs: strategy
+cmd nogameover
+cmd hire soldier 8
+wait 2
+cmd seat *
+wait 1
+cmd daylight day
+must mission terror/terror.tier0 400
+must cmd nowin on
+cmd kill alien:*
+cmd kill local:*
+wait 3
+must assert count? soldier == 16
+must assert xo_sq_on?
+cmd name man soldier:0
+cmd name second soldier:1
+cmd select man
+wait 1
+save s11_start
+
+section nobody chosen: the game as always
+assert xo_sq? chosen == 0
+assert xo_sq? rings == 0
+cmd mark one free:man:1
+move man mark:one
+assert arrived?
+assert xo_sq? sent == 0
+
+section the choice
+cmd tu soldier:* max
+cmd select man
+cmd xo_sq_near
+wait 1
+assert xo_sq? chosen >= 8
+assert xo_sq? rings >= 7
+assert xo_sq? bars >= 7
+cmd zoom 4
+cmd focus man
+wait 1
+shot chosen
+cmd xo_sq_add second
+wait 0.5
+cmd xo_sq_end
+wait 0.5
+assert xo_sq? chosen == 0
+assert xo_sq? rings == 0
+assert xo_sq? bars == 0
+shot nobody
+
+section sixteen men, no alien
+cmd select man
+cmd xo_sq_add soldier:1 soldier:2 soldier:3 soldier:4 soldier:5 soldier:6 soldier:7 soldier:8 soldier:9 soldier:10 soldier:11 soldier:12 soldier:13 soldier:14 soldier:15
+assert xo_sq? chosen == 16
+cmd mark goal free:man:3
+cmd xo_sq_click mark:goal
+wait 2
+assert xo_sq? tiles >= 14
+assert xo_sq? bad == 0
+assert xo_sq? frames >= 14
+# all have full time units and the tiles are close: a white frame here would be a wrong one
+assert xo_sq? reached >= 15
+cmd focus mark:goal
+wait 1
+shot plan
+cmd xo_sq_click mark:goal
+wait 1
+shot going
+until 180 xo_sq_over?
+assert xo_sq_halt? none
+# nobody may be shut in by those who went first (1.18.0, first build: four of sixteen, the leader among them, stayed in the dropship)
+assert xo_sq? there >= 15
+assert xo_sq? overcharged == 0
+assert xo_sq? exact >= 5
+assert xo_sq? frames == 0
+assert xo_sq? chosen == 16
+wait 1
+shot arrived
+endturn 1 400
+assert xo_sq? chosen == 0
+assert xo_sq? rings == 0
+
+section no time units: named, nobody waits for him
+cmd select man
+cmd tu soldier:* max
+cmd tu second 0
+cmd xo_sq_add second soldier:2 soldier:3
+assert xo_sq? chosen == 4
+cmd mark goal free:man:3
+cmd xo_sq_click mark:goal
+cmd xo_sq_click mark:goal
+until 120 xo_sq_over?
+assert xo_sq_halt? none
+assert xo_sq_said? no time units
+assert xo_sq? moved >= 1
+
+section the player stops them
+cmd tu soldier:* max
+cmd mark goal far:man:8
+cmd xo_sq_click mark:goal
+cmd xo_sq_click mark:goal
+wait 1
+cmd xo_sq_stop
+until 30 xo_sq_over?
+assert xo_sq_halt? player
+assert xo_sq? sent <= 2
+
+section the pause menu during a march
+cmd tu soldier:* max
+cmd mark goal far:man:8
+cmd xo_sq_click mark:goal
+cmd xo_sq_click mark:goal
+wait 1
+need assert !xo_sq_over?
+cmd xo_sq_menu
+wait 1
+assert xo_sq_screen? PauseMenu
+until 30 xo_sq_over?
+assert xo_sq_halt? player
+assert xo_sq? sent <= 2
+shot menu
+# Esc belongs to the menu: it closes, and the choice behind it stays
+cmd xo_sq_key Escape
+wait 1
+assert xo_sq_screen? PlayerControl
+assert xo_sq? chosen >= 2
+wait 3
+assert xo_sq? sent <= 2
+# the next one ends the choice and does not open the menu again
+cmd xo_sq_key Escape
+wait 1
+assert xo_sq? chosen == 0
+assert xo_sq_screen? PlayerControl
+# G by the game's own key function. The leader is far from the others by now, so somebody beside them leads.
+cmd select second
+wait 1
+cmd focus second
+cmd xo_sq_key G
+wait 1
+assert xo_sq? chosen >= 4
+assert selected? second
+shot key
+cmd xo_sq_key Escape
+wait 1
+assert xo_sq? chosen == 0
+assert xo_sq_screen? PlayerControl
+assert exceptions? == 0
+
+section another soldier ends the choice
+cmd select second
+cmd xo_sq_near
+assert xo_sq? chosen >= 2
+cmd select soldier:9
+wait 1
+assert xo_sq? chosen == 0
+
+section loading ends it
+cmd xo_sq_near
+save s11_chosen
+must load s11_chosen
+wait gc 60
+assert xo_sq? chosen == 0
+assert xo_sq? rings == 0
+assert xo_sq_on?
+assert exceptions? == 0

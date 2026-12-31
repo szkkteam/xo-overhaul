@@ -1,0 +1,19 @@
+{
+ "$version": 1,
+ "target": "template/strategy/item/weapon/vehicle_lmg_laser.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Name>/$content",
+   "value": "Laser Heavy Machinegun"
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "$content": "ExcludeFromBaseStoresSell,ShowAmmoInArmory,Transferable",
+    "$t": "SItemMeta"
+   }
+  }
+ ]
+}

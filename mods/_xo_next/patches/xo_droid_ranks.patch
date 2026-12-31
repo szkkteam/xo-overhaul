@@ -1,0 +1,11 @@
+{
+ "$version": 1,
+ "target": "data/common/enums/ranks.json",
+ "operations": [
+  {
+   "op": "add",
+   "path": "/$content/-",
+   "value": "xo_droid"
+  }
+ ]
+}

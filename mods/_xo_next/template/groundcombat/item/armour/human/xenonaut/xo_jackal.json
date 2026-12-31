@@ -1,0 +1,98 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-masters/item/armour/armour_xenonaut.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_jackal",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Jackal Armour",
+    "$t": "Name"
+   },
+   {
+    "$content": "The Jackal is a light plate carrier with thin alloy inserts. It stops far more than Tactical Armour and weighs less, but it cannot match the Warden and has no fittings for Heavy Armour. It carries a light kit.",
+    "$t": "Description"
+   },
+   {
+    "$content": "combat",
+    "$t": "ArmorID"
+   },
+   {
+    "_min": 0.0,
+    "_val": 12.0,
+    "_max": 12.0,
+    "$t": "HitPoints"
+   },
+   {
+    "_min": 0.0,
+    "_val": 4.0,
+    "_max": 4.0,
+    "$t": "Weight"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/armour/human/xenonaut/xo_jackal.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   },
+   {
+    "Portrait": [
+     {
+      "Filename": null,
+      "armor": "combat",
+      "modules": [],
+      "gender": "default",
+      "images": [
+       "ST-::-ui/portraits/torso/xo_jackal^default^torso.png"
+      ]
+     }
+    ],
+    "Paperdoll": [
+     {
+      "Filename": null,
+      "armor": "combat",
+      "modules": [],
+      "gender": "default",
+      "images": [
+       "ST-::-ui/paperdoll/armour/xo_jackal^default^armour.png",
+       "ST-::-ui/paperdoll/armour/xo_jackal^default^collar.png",
+       "ST-::-ui/paperdoll/armour/xo_jackal^default^helmet.png"
+      ]
+     }
+    ],
+    "$t": "PortraitAndPaperdollLayers"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

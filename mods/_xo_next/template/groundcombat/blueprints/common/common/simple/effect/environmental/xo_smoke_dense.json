@@ -1,0 +1,51 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-masters/blueprints/simple/effect/gas.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_smoke_dense",
+  "_components": [
+   {
+    "$content": 40.0,
+    "$t": "AccuracyReduction"
+   },
+   {
+    "$content": [
+     {
+      "Trigger": [
+       {
+        "Triggers": [
+         "Common.FSM.Systems.PhaseStepReport`2[[Xenonauts.GroundCombat.GCPhases+RoundBegin, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null],[Common.FSM.Systems.Steps+End, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]"
+        ],
+        "$t": "131"
+       }
+      ],
+      "Handler": [
+       {
+        "ChanceToDissipate": 40.0,
+        "$t": "127"
+       }
+      ],
+      "$t": "129"
+     }
+    ],
+    "$t": "EnvironmentEffect"
+   },
+   {
+    "$content": 101.0,
+    "$t": "Priority"
+   },
+   {
+    "value": "GC-::-effects/environmental/smoke_heavy.prefab",
+    "addColliders": false,
+    "dontInstantiate": false,
+    "pool": false,
+    "$t": "Prototype"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

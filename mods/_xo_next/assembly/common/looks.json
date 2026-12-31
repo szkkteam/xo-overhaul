@@ -1,0 +1,583 @@
+{
+  "_doc": "Our own looks, read by XoOverhaul.dll at game start. template = the armour (item/armour/... without .json). material: a vanilla body with other textures; the armour keeps its vanilla ArmorID. textures = vanilla material name -> shader property -> texture (path under texture/groundcombat/). mesh: a body of our own; armour = its own ArmorID, base = the vanilla ArmorID whose skeleton is used (and which the armour gets back while the module is off), prefab from our bundle, optional rootBone. body: an ArmorID of ours that shows a whole vanilla prefab of any species; armour = our ArmorID, body = species/group/name of the prefab in prefab/groundcombat/actor/combatant, textures optional, base = the vanilla ArmorID it falls back to while the module is off. corpse (optional in every list, textures may then be left out): the ArmorID part in the names of our corpse pictures (texture/groundcombat/ui/item/corpse/<species>^<group>^<corpse>^<dead|stunned>^default^default.png), for a unit that shares its ArmorID with a vanilla one. scale (optional in mesh, body and material, textures may then be left out): size of the whole unit; what it holds keeps its vanilla size, with scaleHeld true it grows too (turrets, the shell of a drone). gun: a gun on a vanilla prefab with other textures, in the hand and on the ground; template = item/weapon/... without .json, exactly this gun and not guns that have it as Parent; textures as above. If a texture, bundle or bone is missing, the unit keeps the vanilla look and the log says why.",
+  "version": 1,
+  "mesh": [],
+  "body": [
+    {
+      "template": "item/armour/mechanical/xenonaut/xo_droid",
+      "armour": "xo_droid",
+      "base": "mars_steel",
+      "body": "andron/default/andron_tier3",
+      "textures": {
+        "andron_warrior_red": {
+          "_MainTex": "actor/combatant/mechanical/xo_droid/xo_droid_clr.png",
+          "_EmissionMap": "actor/combatant/mechanical/xo_droid/xo_droid_em.png"
+        }
+      }
+    },
+    {
+      "template": "item/armour/mechanical/xenonaut/xo_droid_mk3",
+      "armour": "xo_droid_mk3",
+      "base": "mars_steel",
+      "body": "andron/default/andron_tier3",
+      "textures": {
+        "andron_warrior_red": {
+          "_MainTex": "actor/combatant/mechanical/xo_droid/xo_droid_mk3_clr.png",
+          "_EmissionMap": "actor/combatant/mechanical/xo_droid/xo_droid_mk3_em.png"
+        }
+      }
+    },
+    {
+      "template": "item/armour/mechanical/xenonaut/xo_droid_mk4",
+      "armour": "xo_droid_mk4",
+      "base": "mars_steel",
+      "body": "andron/default/andron_tier2_large",
+      "textures": {
+        "andron_guard_blue_dark": {
+          "_MainTex": "actor/combatant/mechanical/xo_droid/xo_droid_mk4_clr.png",
+          "_EmissionMap": "actor/combatant/mechanical/xo_droid/xo_droid_mk4_em.png"
+        }
+      }
+    },
+    {
+      "template": "item/armour/mechanical/xenonaut/xo_hunter",
+      "armour": "xo_hunter",
+      "base": "mars_steel",
+      "body": "mechanical/xenonaut/mars_steel",
+      "scale": 0.9,
+      "scaleHeld": true,
+      "textures": {
+        "mars_armour_mat": {
+          "_MainTex": "actor/combatant/mechanical/xo_hunter/mars_armour_mat.png"
+        },
+        "mars_base_mat": {
+          "_MainTex": "actor/combatant/mechanical/xo_hunter/mars_base_mat.png"
+        },
+        "mars_body_mat": {
+          "_MainTex": "actor/combatant/mechanical/xo_hunter/mars_body_mat.png"
+        },
+        "mars_cannon_gauss_mat": {
+          "_MainTex": "actor/combatant/mechanical/xo_hunter/mars_cannon_gauss_mat.png"
+        },
+        "mars_cannon_laser_mat": {
+          "_MainTex": "actor/combatant/mechanical/xo_hunter/mars_cannon_laser_mat.png"
+        },
+        "mars_cannon_mat": {
+          "_MainTex": "actor/combatant/mechanical/xo_hunter/mars_cannon_mat.png"
+        },
+        "mars_cannon_plasma": {
+          "_MainTex": "actor/combatant/mechanical/xo_hunter/mars_cannon_plasma.png"
+        },
+        "mars_cannon_plasma_mat": {
+          "_MainTex": "actor/combatant/mechanical/xo_hunter/mars_cannon_plasma_mat.png"
+        },
+        "mars_lmg_mat": {
+          "_MainTex": "actor/combatant/mechanical/xo_hunter/mars_lmg_mat.png"
+        },
+        "mars_rockets_alenium_mat": {
+          "_MainTex": "actor/combatant/mechanical/xo_hunter/mars_rockets_alenium_mat.png"
+        },
+        "mars_rockets_fusion_mat": {
+          "_MainTex": "actor/combatant/mechanical/xo_hunter/mars_rockets_fusion_mat.png"
+        },
+        "mars_rockets_mat": {
+          "_MainTex": "actor/combatant/mechanical/xo_hunter/mars_rockets_mat.png"
+        },
+        "mars_tracks_mat": {
+          "_MainTex": "actor/combatant/mechanical/xo_hunter/mars_tracks_mat.png"
+        }
+      }
+    },
+    {
+      "template": "item/armour/mechanical/xenonaut/xo_scimitar",
+      "armour": "xo_scimitar",
+      "base": "mars_steel",
+      "body": "mechanical/xenonaut/mars_steel_extra_armour",
+      "textures": {
+        "mars_armour_mat": {
+          "_MainTex": "actor/combatant/mechanical/xo_scimitar/mars_armour_mat.png"
+        },
+        "mars_base_mat": {
+          "_MainTex": "actor/combatant/mechanical/xo_scimitar/mars_base_mat.png"
+        },
+        "mars_body_mat": {
+          "_MainTex": "actor/combatant/mechanical/xo_scimitar/mars_body_mat.png"
+        },
+        "mars_cannon_gauss_mat": {
+          "_MainTex": "actor/combatant/mechanical/xo_scimitar/mars_cannon_gauss_mat.png"
+        },
+        "mars_cannon_laser_mat": {
+          "_MainTex": "actor/combatant/mechanical/xo_scimitar/mars_cannon_laser_mat.png"
+        },
+        "mars_cannon_mat": {
+          "_MainTex": "actor/combatant/mechanical/xo_scimitar/mars_cannon_mat.png"
+        },
+        "mars_cannon_plasma": {
+          "_MainTex": "actor/combatant/mechanical/xo_scimitar/mars_cannon_plasma.png"
+        },
+        "mars_cannon_plasma_mat": {
+          "_MainTex": "actor/combatant/mechanical/xo_scimitar/mars_cannon_plasma_mat.png"
+        },
+        "mars_lmg_mat": {
+          "_MainTex": "actor/combatant/mechanical/xo_scimitar/mars_lmg_mat.png"
+        },
+        "mars_rockets_alenium_mat": {
+          "_MainTex": "actor/combatant/mechanical/xo_scimitar/mars_rockets_alenium_mat.png"
+        },
+        "mars_rockets_fusion_mat": {
+          "_MainTex": "actor/combatant/mechanical/xo_scimitar/mars_rockets_fusion_mat.png"
+        },
+        "mars_rockets_mat": {
+          "_MainTex": "actor/combatant/mechanical/xo_scimitar/mars_rockets_mat.png"
+        },
+        "mars_tracks_mat": {
+          "_MainTex": "actor/combatant/mechanical/xo_scimitar/mars_tracks_mat.png"
+        }
+      }
+    },
+    {
+      "template": "item/armour/mechanical/xenonaut/xo_mastiff",
+      "armour": "xo_mastiff",
+      "base": "mars_steel",
+      "body": "mechanical/xenonaut/mars_steel"
+    },
+    {
+      "template": "item/armour/mechanical/xenonaut/xo_ursa",
+      "armour": "xo_ursa",
+      "base": "mars_steel",
+      "body": "andron/default/andron_tier2_large"
+    },
+    {
+      "template": "item/armour/mechanical/xenonaut/xo_siege",
+      "armour": "xo_siege",
+      "base": "mars_steel",
+      "body": "mechanical/xenonaut/mars_steel_extra_armour",
+      "scale": 1.2,
+      "scaleHeld": true,
+      "textures": {
+        "mars_armour_mat": {
+          "_MainTex": "actor/combatant/mechanical/xo_siege/mars_armour_mat.png"
+        },
+        "mars_base_mat": {
+          "_MainTex": "actor/combatant/mechanical/xo_siege/mars_base_mat.png"
+        },
+        "mars_body_mat": {
+          "_MainTex": "actor/combatant/mechanical/xo_siege/mars_body_mat.png"
+        },
+        "mars_cannon_gauss_mat": {
+          "_MainTex": "actor/combatant/mechanical/xo_siege/mars_cannon_gauss_mat.png"
+        },
+        "mars_cannon_laser_mat": {
+          "_MainTex": "actor/combatant/mechanical/xo_siege/mars_cannon_laser_mat.png"
+        },
+        "mars_cannon_mat": {
+          "_MainTex": "actor/combatant/mechanical/xo_siege/mars_cannon_mat.png"
+        },
+        "mars_cannon_plasma": {
+          "_MainTex": "actor/combatant/mechanical/xo_siege/mars_cannon_plasma.png"
+        },
+        "mars_cannon_plasma_mat": {
+          "_MainTex": "actor/combatant/mechanical/xo_siege/mars_cannon_plasma_mat.png"
+        },
+        "mars_lmg_mat": {
+          "_MainTex": "actor/combatant/mechanical/xo_siege/mars_lmg_mat.png"
+        },
+        "mars_rockets_alenium_mat": {
+          "_MainTex": "actor/combatant/mechanical/xo_siege/mars_rockets_alenium_mat.png"
+        },
+        "mars_rockets_fusion_mat": {
+          "_MainTex": "actor/combatant/mechanical/xo_siege/mars_rockets_fusion_mat.png"
+        },
+        "mars_rockets_mat": {
+          "_MainTex": "actor/combatant/mechanical/xo_siege/mars_rockets_mat.png"
+        },
+        "mars_tracks_mat": {
+          "_MainTex": "actor/combatant/mechanical/xo_siege/mars_tracks_mat.png"
+        }
+      }
+    },
+    {
+      "template": "item/armour/mechanical/xenonaut/xo_spiritwolf",
+      "armour": "xo_spiritwolf",
+      "base": "mars_steel",
+      "body": "andron/default/andron_tier3",
+      "scale": 1.2,
+      "textures": {
+        "andron_warrior_red": {
+          "_MainTex": "actor/combatant/mechanical/xo_spiritwolf/andron_warrior_red.png",
+          "_EmissionMap": "actor/combatant/mechanical/xo_spiritwolf/andron_warrior_red_em.png"
+        }
+      }
+    },
+    {
+      "template": "item/armour/mechanical/xenonaut/xo_timberwolf",
+      "armour": "xo_timberwolf",
+      "base": "mars_steel",
+      "body": "andron/default/andron_tier2_large",
+      "scale": 1.3,
+      "textures": {
+        "andron_guard_blue_dark": {
+          "_MainTex": "actor/combatant/mechanical/xo_timberwolf/andron_guard_blue_dark.png",
+          "_EmissionMap": "actor/combatant/mechanical/xo_timberwolf/andron_guard_blue_dark_em.png"
+        }
+      }
+    }
+  ],
+  "material": [
+    {
+      "template": "item/armour/human/xenonaut/xo_jackal",
+      "textures": {
+        "xenonaut_combat": {
+          "_MainTex": "actor/combatant/human/xo_jackal/xo_jackal_combat_clr.png"
+        }
+      }
+    },
+    {
+      "template": "item/armour/human/xenonaut/xo_fox",
+      "textures": {
+        "xenonaut_tactical": {
+          "_MainTex": "actor/combatant/human/xo_fox/xo_fox_tactical_clr.png"
+        },
+        "xenonaut_combat": {
+          "_MainTex": "actor/combatant/human/xo_fox/xo_fox_combat_clr.png"
+        }
+      }
+    },
+    {
+      "template": "item/armour/human/xenonaut/xo_buzzard",
+      "textures": {
+        "xenonaut_warden": {
+          "_MainTex": "actor/combatant/human/xo_buzzard/xo_buzzard_warden_clr.png"
+        }
+      }
+    },
+    {
+      "template": "item/armour/human/xenonaut/xo_direwolf",
+      "textures": {
+        "xenonaut_guardian": {
+          "_MainTex": "actor/combatant/human/xo_direwolf/xo_direwolf_guardian_clr.png"
+        }
+      }
+    },
+    {
+      "template": "item/armour/human/xenonaut/xo_alphawolf",
+      "textures": {
+        "xenonaut_guardian": {
+          "_MainTex": "actor/combatant/human/xo_alphawolf/xo_alphawolf_guardian_clr.png"
+        }
+      }
+    },
+    {
+      "template": "item/armour/human/xenonaut/xo_ripper",
+      "textures": {
+        "xenonaut_colossus_erik": {
+          "_MainTex": "actor/combatant/human/xo_ripper/xo_ripper_colossus_clr.png",
+          "_EmissionMap": "actor/combatant/human/xo_ripper/xo_ripper_colossus_emi.png"
+        }
+      }
+    },
+    {
+      "template": "item/armour/human/xenonaut/xo_devastator",
+      "textures": {
+        "xenonaut_colossus_erik": {
+          "_MainTex": "actor/combatant/human/xo_devastator/xo_devastator_colossus_clr.png"
+        }
+      }
+    },
+    {
+      "template": "item/armour/human/xenonaut/xo_sentinel",
+      "textures": {
+        "xenonaut_exosuit": {
+          "_MainTex": "actor/combatant/human/xo_sentinel/xo_sentinel_exosuit_clr.png"
+        },
+        "jetpack": {
+          "_MainTex": "actor/combatant/human/xo_jetpack_steel/xo_jetpack_steel_clr.png"
+        }
+      }
+    },
+    {
+      "template": "item/armour/human/xenonaut/xo_warder",
+      "textures": {
+        "xenonaut_exosuit": {
+          "_MainTex": "actor/combatant/human/xo_warder/xo_warder_exosuit_clr.png"
+        },
+        "jetpack": {
+          "_MainTex": "actor/combatant/human/xo_jetpack_steel/xo_jetpack_steel_clr.png"
+        }
+      }
+    },
+    {
+      "template": "item/armour/human/xenonaut/xo_paragon",
+      "textures": {
+        "xenonaut_exosuit": {
+          "_MainTex": "actor/combatant/human/xo_paragon/xo_paragon_exosuit_clr.png"
+        },
+        "jetpack": {
+          "_MainTex": "actor/combatant/human/xo_jetpack_paragon/xo_jetpack_paragon_clr.png"
+        }
+      }
+    },
+    {
+      "template": "item/armour/xo_wraith_stalker",
+      "corpse": "xo_wraith_stalker"
+    },
+    {
+      "template": "item/armour/xo_shieldbearer",
+      "corpse": "xo_shieldbearer"
+    },
+    {
+      "template": "item/armour/xo_praetor",
+      "corpse": "xo_praetor",
+      "textures": {
+        "brute_armoured": {
+          "_MainTex": "actor/combatant/brute/xo_praetor/xo_praetor_clr.png",
+          "_EmissionMap": "actor/combatant/brute/xo_praetor/xo_praetor_em.png"
+        }
+      }
+    },
+    {
+      "template": "item/armour/xo_gundrone",
+      "corpse": "xo_gundrone",
+      "textures": {
+        "cyberdrone_upper_heavy": {
+          "_MainTex": "actor/combatant/drone/xo_gundrone/xo_gundrone_upper_clr.png",
+          "_EmissionMap": "actor/combatant/drone/xo_gundrone/xo_gundrone_upper_em.png"
+        },
+        "cyberdrone_lower_heavy": {
+          "_MainTex": "actor/combatant/drone/xo_gundrone/xo_gundrone_lower_clr.png"
+        },
+        "cyberdrone_organic": {
+          "_MainTex": "actor/combatant/drone/xo_gundrone/xo_gundrone_organic_clr.png"
+        },
+        "cyberdrone_lower_emis": {
+          "_MainTex": "actor/combatant/drone/xo_gundrone/xo_gundrone_glow_clr.png",
+          "_EmissionMap": "actor/combatant/drone/xo_gundrone/xo_gundrone_glow_em.png"
+        },
+        "cyberdrone_engine_fx": {
+          "_MainTex": "actor/combatant/drone/xo_gundrone/xo_gundrone_fx_clr.png",
+          "_EmissionMap": "actor/combatant/drone/xo_gundrone/xo_gundrone_fx_em.png"
+        }
+      }
+    },
+    {
+      "template": "item/armour/xo_psion_master",
+      "corpse": "xo_psion_master",
+      "textures": {
+        "psyon_large_armoured_purple": {
+          "_MainTex": "actor/combatant/psyon/xo_psion_master/xo_psion_master_suit_clr.png"
+        },
+        "psyon_large_red": {
+          "_MainTex": "actor/combatant/psyon/xo_psion_master/xo_psion_master_body_clr.png"
+        }
+      }
+    },
+    {
+      "template": "item/armour/xo_andronx",
+      "corpse": "xo_andronx",
+      "textures": {
+        "andron_guard_blue_dark": {
+          "_MainTex": "actor/combatant/andron/xo_andronx/xo_andronx_clr.png",
+          "_EmissionMap": "actor/combatant/andron/xo_andronx/xo_andronx_em.png"
+        }
+      }
+    },
+    {
+      "template": "item/armour/xo_scuttler",
+      "corpse": "xo_scuttler",
+      "textures": {
+        "servitor": {
+          "_MainTex": "actor/combatant/servitor/xo_scuttler/xo_scuttler_clr.png",
+          "_EmissionMap": "actor/combatant/servitor/xo_scuttler/xo_scuttler_em.png"
+        }
+      }
+    },
+    {
+      "template": "item/armour/xo_brood_mother",
+      "corpse": "xo_brood",
+      "textures": {
+        "reaper_alpha": {
+          "_MainTex": "actor/combatant/reaper/xo_brood_mother/xo_brood_mother_clr.png"
+        }
+      }
+    },
+    {
+      "template": "item/armour/xo_broodling",
+      "corpse": "xo_broodling",
+      "textures": {
+        "biter_clr": {
+          "_MainTex": "actor/combatant/biter/xo_broodling/xo_broodling_clr.png"
+        }
+      }
+    },
+    {
+      "template": "item/armour/xo_goliath",
+      "corpse": "xo_goliath",
+      "scale": 1.35,
+      "scaleHeld": true,
+      "textures": {
+        "cyberdrone_engine_fx": {
+          "_MainTex": "actor/combatant/drone/xo_goliath/cyberdrone_engine_fx.png",
+          "_EmissionMap": "actor/combatant/drone/xo_goliath/cyberdrone_engine_fx_em.png"
+        },
+        "cyberdrone_lower_emis": {
+          "_MainTex": "actor/combatant/drone/xo_goliath/cyberdrone_lower_emis.png",
+          "_EmissionMap": "actor/combatant/drone/xo_goliath/cyberdrone_lower_emis_em.png"
+        },
+        "cyberdrone_lower_heavy": {
+          "_MainTex": "actor/combatant/drone/xo_goliath/cyberdrone_lower_heavy.png"
+        },
+        "cyberdrone_organic": {
+          "_MainTex": "actor/combatant/drone/xo_goliath/cyberdrone_organic.png"
+        },
+        "cyberdrone_upper_heavy": {
+          "_MainTex": "actor/combatant/drone/xo_goliath/cyberdrone_upper_heavy.png",
+          "_EmissionMap": "actor/combatant/drone/xo_goliath/cyberdrone_upper_heavy_em.png"
+        }
+      }
+    },
+    {
+      "template": "item/armour/xo_walker",
+      "corpse": "xo_walker",
+      "scale": 1.45,
+      "textures": {
+        "alien_fusion_lmg": {
+          "_MainTex": "actor/combatant/andron/xo_walker/alien_fusion_lmg.png",
+          "_EmissionMap": "actor/combatant/andron/xo_walker/alien_fusion_lmg_em.png"
+        },
+        "andron_guard_blue_dark": {
+          "_MainTex": "actor/combatant/andron/xo_walker/andron_guard_blue_dark.png",
+          "_EmissionMap": "actor/combatant/andron/xo_walker/andron_guard_blue_dark_em.png"
+        }
+      }
+    },
+    {
+      "template": "item/armour/xo_field_officer_psyon",
+      "scale": 1.12,
+      "textures": {
+        "psyon_large_mediumarmour_purple": {
+          "_MainTex": "actor/combatant/psyon/xo_field_officer/xo_field_officer_clr.png"
+        },
+        "psyon_large_armoured_helmet_purple": {
+          "_MainTex": "actor/combatant/psyon/xo_field_officer/xo_field_officer_clr.png"
+        }
+      }
+    },
+    {
+      "template": "item/armour/xo_field_officer_psyon_late",
+      "scale": 1.12,
+      "textures": {
+        "psyon_large_mediumarmour_purple": {
+          "_MainTex": "actor/combatant/psyon/xo_field_officer/xo_field_officer_clr.png"
+        },
+        "psyon_large_armoured_helmet_purple": {
+          "_MainTex": "actor/combatant/psyon/xo_field_officer/xo_field_officer_clr.png"
+        }
+      }
+    },
+    {
+      "template": "item/armour/xo_field_officer_sebillian",
+      "scale": 1.12,
+      "textures": {
+        "alb_armour": {
+          "_MainTex": "actor/combatant/sebillian/xo_field_officer/xo_field_officer_clr.png"
+        },
+        "alb_helmet": {
+          "_MainTex": "actor/combatant/sebillian/xo_field_officer/xo_field_officer_helmet_clr.png"
+        }
+      }
+    },
+    {
+      "template": "item/armour/xo_field_officer_sebillian_late",
+      "scale": 1.12,
+      "textures": {
+        "alb_armour": {
+          "_MainTex": "actor/combatant/sebillian/xo_field_officer/xo_field_officer_clr.png"
+        },
+        "alb_helmet": {
+          "_MainTex": "actor/combatant/sebillian/xo_field_officer/xo_field_officer_helmet_clr.png"
+        }
+      }
+    },
+    {
+      "template": "item/armour/xo_field_officer_wraith",
+      "scale": 1.12,
+      "textures": {
+        "wraith_light_mat": {
+          "_MainTex": "actor/combatant/wraith/xo_field_officer/xo_field_officer_clr.png"
+        }
+      }
+    },
+    {
+      "template": "item/armour/xo_field_officer_wraith_late",
+      "scale": 1.12,
+      "textures": {
+        "wraith_light_mat": {
+          "_MainTex": "actor/combatant/wraith/xo_field_officer/xo_field_officer_clr.png"
+        }
+      }
+    }
+  ],
+  "gun": [
+    {
+      "template": "item/weapon/alien_mass_rifle",
+      "textures": {
+        "alien_fusion_rifle": {
+          "_MainTex": "item/weapon/alien/mass/xo_alien_mass_rifle_clr.png",
+          "_EmissionMap": "item/weapon/alien/mass/xo_alien_mass_rifle_em.png"
+        }
+      }
+    },
+    {
+      "template": "item/weapon/alien_mass_lmg",
+      "textures": {
+        "alien_fusion_lmg": {
+          "_MainTex": "item/weapon/alien/mass/xo_alien_mass_lmg_clr.png",
+          "_EmissionMap": "item/weapon/alien/mass/xo_alien_mass_lmg_em.png"
+        }
+      }
+    },
+    {
+      "template": "item/weapon/alien_ion_rifle",
+      "textures": {
+        "alien_plasma_rifle": {
+          "_MainTex": "item/weapon/alien/ion/xo_alien_ion_rifle_clr.png",
+          "_EmissionMap": "item/weapon/alien/ion/xo_alien_ion_rifle_em.png",
+          "_SpecGlossMap": "item/weapon/alien/ion/xo_alien_ion_rifle_spec.png"
+        },
+        "alien_plasma_rifle_glow": {
+          "_MainTex": "item/weapon/alien/ion/xo_alien_ion_rifle_clr.png",
+          "_EmissionMap": "item/weapon/alien/ion/xo_alien_ion_rifle_em.png"
+        }
+      }
+    },
+    {
+      "template": "item/weapon/alien_ion_pistol",
+      "textures": {
+        "alien_pistol": {
+          "_MainTex": "item/weapon/alien/ion/xo_alien_ion_pistol_clr.png",
+          "_EmissionMap": "item/weapon/alien/ion/xo_alien_ion_pistol_em.png",
+          "_SpecGlossMap": "item/weapon/alien/ion/xo_alien_ion_pistol_spec.png"
+        },
+        "alien_pistol_glow": {
+          "_MainTex": "item/weapon/alien/ion/xo_alien_ion_pistol_clr.png",
+          "_EmissionMap": "item/weapon/alien/ion/xo_alien_ion_pistol_em.png"
+        }
+      }
+    },
+    {
+      "template": "item/weapon/alien_lance",
+      "textures": {
+        "alien_plasma_sniper": {
+          "_MainTex": "item/weapon/alien/lance/alien_plasma_sniper.png",
+          "_EmissionMap": "item/weapon/alien/lance/alien_plasma_sniper_em.png",
+          "_SpecGlossMap": "item/weapon/alien/lance/alien_plasma_sniper_spec.png"
+        },
+        "alien_plasma_sniper_sights": {
+          "_MainTex": "item/weapon/alien/lance/alien_plasma_sniper_sights.png",
+          "_EmissionMap": "item/weapon/alien/lance/alien_plasma_sniper_sights_em.png",
+          "_SpecGlossMap": "item/weapon/alien/lance/alien_plasma_sniper_sights_spec.png"
+        }
+      }
+    }
+  ]
+}

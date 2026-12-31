@@ -1,0 +1,42 @@
+# Release batch: the first 30 days of f2_days (cut from it), then saved and loaded
+# written by tools/xo_livetest.py --campaign, do not edit
+# needs: strategy
+policy missions autoresolve
+cmd nogameover
+cmd cash 50000000
+days 10
+assert exceptions? == 0
+cmd nogameover
+cmd regions.hold
+cmd cash 3000000
+cmd evidence item/corpse/captured_cleaner_agent item/corpse/captured_commander item/corpse/corpse_cleaner item/corpse/corpse_cleaner_agent item/corpse/corpse_commander item/token_atlas_base item/weapon/ballistic_pistol item/weapon/ballistic_smg_local
+wait 1
+cmd project.play research/abstract_waveform_analysis research/vehicle_mars
+wait 1
+days 10
+assert exceptions? == 0
+cmd nogameover
+cmd regions.hold
+cmd cash 3000000
+cmd evidence item/datacore_mimic item/weapon/medikit
+wait 1
+cmd project.play research/autopsy_cleaner_commander research/cleaner_2
+wait 1
+cmd project.play research/xo_perimeter_study
+wait 1
+days 10
+assert exceptions? == 0
+cmd nogameover
+cmd regions.hold
+cmd cash 3000000
+cmd evidence item/alloys item/corpse/corpse_secton item/objective_cleaner_data item/weapon/alien_magnetic_weapon item/weapon/ballistic_rifle
+wait 1
+cmd project.play research/interrogation_commander research/xo_cleaner_arsenal research/xo_int_cleaner_command
+wait 1
+assert exceptions? == 0
+save z_day30
+load z_day30
+wait strategy 60
+assert exceptions? == 0
+assert nofail?
+quit

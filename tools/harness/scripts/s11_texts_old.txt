@@ -1,0 +1,34 @@
+# A campaign saved with 2.1.0 shows the new project texts after loading: what a project gives, no "Leads to" any more; still so after another save
+# Mod: from code 1.18.1 on, with --before xo_overhaul:m1_1_save.txt
+must load m1_old
+wait strategy 60
+cmd nogameover
+assert exceptions? == 0
+assert xo_text? xo_cleaner_arsenal You get: Ballistic Sub-Machine Gun, unlimited supply
+assert !xo_text? xo_cleaner_arsenal Leads to
+assert !xo_text? alien_weapons_magnetic Leads to
+assert xo_text? alien_weapons_magnetic electromagnetic
+assert xo_text? xo_manual_skills the orange button
+must cmd screen ResearchQueue
+wait 2
+shot research_list
+cmd screen GeoscapeMain
+wait 1
+save m1_new
+must load m1_new
+wait strategy 60
+assert exceptions? == 0
+assert xo_text? xo_cleaner_arsenal You get: Ballistic Sub-Machine Gun, unlimited supply
+assert !xo_text? xo_cleaner_arsenal Leads to
+assert !xo_text? alien_weapons_magnetic Leads to
+assert xo_text? alien_weapons_magnetic electromagnetic
+assert xo_text? xo_manual_skills the orange button
+must cmd screen ResearchQueue
+wait 2
+shot research_list_again
+cmd screen GeoscapeMain
+wait 1
+days 1
+assert exceptions? == 0
+assert nofail?
+quit

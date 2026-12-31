@@ -1,0 +1,27 @@
+# Vanilla's own heavy guns with the harness's `arm`: does their magazine ask who carries the gun, as ours do? Read the lines "the magazine of ... asks who carries the gun".
+# needs: strategy
+must mission terror/terror.tier0
+must cmd nowin on
+must cmd reveal
+must cmd name man soldier:0
+cmd arm man plasma_lmg clip=plasma_lmg_cell
+assert ammo? man > 0
+cmd arm man gauss_lmg clip=gauss_lmg_clip
+assert ammo? man > 0
+cmd arm man xo_antimatter_heavy_mk1 clip=xo_antimatter_cell_heavy
+assert ammo? man > 0
+section plates
+# Hardened Plates (module_insert_tier4): +12 armour from the belt; a second set does not add. armour? is the number on the HUD
+must cmd name plated soldier:1
+must cmd name bare soldier:2
+must cmd wear plated tactical
+must cmd wear bare tactical
+wait 1
+must cmd strip plated
+must cmd strip bare
+wait 1
+assert armourover? plated bare == 0
+must cmd stow plated weapon module_insert_tier4 belt
+wait 1
+assert armourover? plated bare == 12
+quit

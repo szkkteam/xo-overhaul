@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_autopsy_praetor",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Praetor Autopsy",
+    "$t": "Name"
+   },
+   {
+    "$content": "While a Praetor stands, the aliens around him neither panic nor keep their heads down, so he is the first target in any room. The skull is mostly brain, and the brain is mostly shielding. The workshop can now make a serum from it that gives one soldier an Iron Will for good, and costs him a few Time Units.\n\nUnlocks: the serum Iron Will",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_autopsy_praetor.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_autopsy_praetor.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 276.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_alien_lifeforms.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

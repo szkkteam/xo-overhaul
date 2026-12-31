@@ -1,0 +1,36 @@
+# A3: does endgame part 1 start with 41 units and 3 gateways, does one full turn pass, and does winning it lead to part 2 with its own crew?
+# Mod: _xo_next alone. Lines with crew?, placed?, crewpick, "win next" need docs/live-tests.md, "Commands wanted", block A3-A8.
+# crew? lines: python tools/xo_crews.py expect _xo_next <regex>  (Soldier difficulty, the harness default)
+# needs: strategy
+cmd hire soldier 8
+# one crew only, no crewpick
+must mission endgame/endgame.stage_1 400
+assert tactical?
+assert count? soldier == 16
+assert count? alien >= 44
+assert count? alien <= 44
+assert crew? alien "andron.alpha=1,andron.elite=4,andron.sniper=1,drone.cyberdrone_heavy=2,drone.gundrone_heavy=1,psyon.elite=4,psyon.general=1,psyon.noncom=3,psyon.praetorian=3,sebillian.elite=6,sebillian.praetorian=2,secton.elite=3,secton.praetorian=1,servitor.elite=1,spawner.spawner1=1,spawner.spawner2=1,spawner.spawner3=1,wraith.elite=7,wraith.praetorian=1"
+assert placed? soldier
+assert placed? alien
+cmd units alien
+cmd focus soldier:0
+wait 1
+assert visible? soldier:0
+shot start
+# one full turn; nobody of ours can react, so the crew acts freely
+cmd tu soldier:* 0
+endturn 1 400
+assert turn? >= 2
+assert count? soldier >= 1
+assert crew? alien "andron.alpha=1,andron.elite=4,andron.sniper=1,drone.cyberdrone_heavy=2,drone.gundrone_heavy=1,psyon.elite=4,psyon.general=1,psyon.noncom=3,psyon.praetorian=3,sebillian.elite=6,sebillian.praetorian=2,secton.elite=3,secton.praetorian=1,servitor.elite=1,spawner.spawner1=1,spawner.spawner2=1,spawner.spawner3=1,wraith.elite=7,wraith.praetorian=1"
+assert placed? alien
+shot turn_2
+assert nofail?
+# the change to part 2 as the player sees it; last, because a step the harness does not know ends the script
+win next 400
+assert crew? alien "brute.general=1,drone.cyberdrone_heavy=2,drone.gundrone_heavy=1,eternal.archon=1,psyon.general=1,psyon.praetorian=2,reaper.elite=1,reaper.reaper=4,sebillian.elite=6,sebillian.praetorian=5,wraith.elite=5,wraith.praetorian=2"
+assert count? soldier >= 1
+assert placed? soldier
+assert placed? alien
+shot part_2
+quit

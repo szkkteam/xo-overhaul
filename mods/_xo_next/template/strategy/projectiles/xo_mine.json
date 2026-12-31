@@ -1,0 +1,48 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-projectiles/xenonaut_missile_heavy.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_mine",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Aerial Mine",
+    "$t": "Name"
+   },
+   {
+    "$content": 0.0,
+    "$t": "ACIntendedSpeed"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 0.0,
+    "$t": "ACSpeed"
+   },
+   {
+    "$content": 0.0,
+    "$t": "ACTurnAcceleration"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 0.0,
+    "$t": "ACTurnSpeed"
+   },
+   {
+    "_min": 0.0,
+    "_val": 30.0,
+    "_max": 30.0,
+    "$t": "ACFuel"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

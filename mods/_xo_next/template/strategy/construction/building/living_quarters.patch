@@ -1,0 +1,13 @@
+{
+  "$version": 1,
+  "target": "template/strategy/construction/building/living_quarters.json",
+  "operations": [
+    {"op": "test", "path": "/_components/<PersonnelCapacity>/_val", "value": 10.0},
+    {"op": "test", "path": "/_components/<PersonnelCapacity>/_max", "value": 10.0},
+    {"op": "test", "path": "/_components/<LocalizableGUID>/$content/1/GUID", "value": "27cf72a4-0fdc-42d8-8508-6570ee780133"},
+    {"op": "replace", "path": "/_components/<PersonnelCapacity>/_max", "value": 16.0},
+    {"op": "replace", "path": "/_components/<PersonnelCapacity>/_val", "value": 16.0},
+    {"op": "replace", "path": "/_components/<Description>/$content", "value": "+16 Living Capacity"},
+    {"op": "remove", "path": "/_components/<LocalizableGUID>/$content/1"}
+  ]
+}

@@ -1,0 +1,7 @@
+id,base,stage,from_day,until_day,hp,armour,guns,alloys,alenium,note
+xo_fighter_2,fighter,2,137,214,120,14,xo_ufo_fighter_missiles_2+xo_ufo_fighter_beam_2,4,1,vanilla body and health; plating 0 -> 14 (28 made a wall: three Phantoms or Angels lost every fight)
+xo_fighter_3,fighter,3,215,303,120,11,xo_ufo_fighter_missiles_3+xo_ufo_fighter_beam_3,4,1,trades plating for a gun that pierces ours
+xo_interceptor_3,interceptor,3,215,303,180,20,ufo_interceptor_missiles+xo_ufo_interceptor_beam_3,6,1,vanilla body and plating
+xo_interceptor_4,interceptor,4,304,999,330,45,xo_ufo_interceptor_missiles_4+xo_ufo_interceptor_beam_4,6,1,"vanilla 180 / 20. Tough instead of deadly: its guns do half of the first draft, so a plane lives 4 s after the first hit"
+xo_defender_3,defender,3,215,303,210,64,xo_ufo_defender_lance_3,4,1,vanilla 160 / 15
+xo_defender_4,defender,4,304,999,220,67,xo_ufo_defender_lance_4,4,1,vanilla 160 / 15

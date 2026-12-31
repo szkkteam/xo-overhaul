@@ -1,0 +1,26 @@
+{
+ "$version": 1,
+ "target": "template/strategy/item/aircraft_equipment/weapon_lance_2.json",
+ "operations": [
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "_min": 16.0,
+    "_val": 19.0,
+    "_max": 22.0,
+    "$t": "ACWeaponDamage"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "_min": 4.0,
+    "_val": 4.0,
+    "_max": 4.0,
+    "$t": "ArmourDestruction"
+   }
+  }
+ ]
+}

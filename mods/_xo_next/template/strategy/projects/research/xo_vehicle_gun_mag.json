@@ -1,0 +1,197 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-masters/projects/research/research_duration0.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_vehicle_gun_mag",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Vehicle MAG Cannon",
+    "$t": "Name"
+   },
+   {
+    "$content": "Vehicles can carry the coils that would break a soldier's back. The workshop can now rebuild the Laser Cannon into a MAG Cannon, and the Laser Autorifle into a MAG Autorifle, so build those first. Alien Wave guns do extra damage to machines, and no plating stops that part.\n\nYou can then build: MAG Autorifle and MAG Cannon (Vehicles)",
+    "$t": "Description"
+   },
+   {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 8000.0,
+    "$t": "ProgressPoints"
+   },
+   {
+    "$content": [
+     {
+      "Operator": "Any",
+      "Number": 0,
+      "selector": {
+       "Player": "xenonauts",
+       "$t": "PlayerSe"
+      },
+      "prerequisites": [
+       {
+        "Selector": {
+         "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+         "$t": "GEntitySe"
+        },
+        "Quantity": 0,
+        "Item": {
+         "$content": "ST-::-item/corpse/corpse_andron.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": false,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Unlocks",
+        "$t": "AggregateItemsPq"
+       },
+       {
+        "Selector": {
+         "Group": "Xenonauts.Strategy.Components.GeoBaseGroup",
+         "$t": "GEntitySe"
+        },
+        "Quantity": 0,
+        "Item": {
+         "$content": "ST-::-item/corpse/corpse_cyberdrone.json",
+         "$t": "ar_Template"
+        },
+        "Consumes": false,
+        "SlotType": {
+         "$content": "Stores",
+         "$t": "MainBaseSlots"
+        },
+        "Variant": "Unlocks",
+        "$t": "AggregateItemsPq"
+       }
+      ],
+      "Variant": "Unlocks",
+      "$t": "ADelegatePq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_mag_tech.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     },
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/vehicle_mars.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     },
+     {
+      "Operator": "None",
+      "Number": 0,
+      "Children": [
+       {
+        "Operator": "All",
+        "Number": 0,
+        "Children": [
+         {
+          "Operator": "Any",
+          "Number": 0,
+          "Children": [
+           {
+            "Project": {
+             "$content": "ST-::-projects/engineering/vehicle_weapon_cannon_gauss.json",
+             "$t": "ar_Template"
+            },
+            "Status": "Finished",
+            "Variant": "Unlocks",
+            "$t": "ProjectPq"
+           },
+           {
+            "Project": {
+             "$content": "ST-::-projects/engineering/vehicle_weapon_cannon_plasma.json",
+             "$t": "ar_Template"
+            },
+            "Status": "Finished",
+            "Variant": "Unlocks",
+            "$t": "ProjectPq"
+           },
+           {
+            "Project": {
+             "$content": "ST-::-projects/engineering/xo_vehicle_cannon_rail.json",
+             "$t": "ar_Template"
+            },
+            "Status": "Finished",
+            "Variant": "Unlocks",
+            "$t": "ProjectPq"
+           }
+          ],
+          "Variant": "Unlocks",
+          "$t": "LogicPq"
+         },
+         {
+          "Operator": "Any",
+          "Number": 0,
+          "Children": [
+           {
+            "Project": {
+             "$content": "ST-::-projects/engineering/vehicle_weapon_smg_gauss.json",
+             "$t": "ar_Template"
+            },
+            "Status": "Finished",
+            "Variant": "Unlocks",
+            "$t": "ProjectPq"
+           },
+           {
+            "Project": {
+             "$content": "ST-::-projects/engineering/vehicle_weapon_smg_plasma.json",
+             "$t": "ar_Template"
+            },
+            "Status": "Finished",
+            "Variant": "Unlocks",
+            "$t": "ProjectPq"
+           },
+           {
+            "Project": {
+             "$content": "ST-::-projects/engineering/xo_vehicle_smg_pulse.json",
+             "$t": "ar_Template"
+            },
+            "Status": "Finished",
+            "Variant": "Unlocks",
+            "$t": "ProjectPq"
+           }
+          ],
+          "Variant": "Unlocks",
+          "$t": "LogicPq"
+         }
+        ],
+        "Variant": "Unlocks",
+        "$t": "LogicPq"
+       }
+      ],
+      "Variant": "Unlocks",
+      "$t": "LogicPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "TriggerEffects": {},
+    "EntryEffects": {},
+    "ExitEffects": {},
+    "Prerequisites": {},
+    "State": "Setup",
+    "$t": "ProjectFSM"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

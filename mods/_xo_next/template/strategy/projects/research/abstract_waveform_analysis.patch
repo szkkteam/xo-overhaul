@@ -1,0 +1,11 @@
+{
+ "$version": 1,
+ "target": "template/strategy/projects/research/abstract_waveform_analysis.json",
+ "operations": [
+  {
+   "op": "replace",
+   "path": "/_components/<SortOrder>/$content",
+   "value": 5.0
+  }
+ ]
+}

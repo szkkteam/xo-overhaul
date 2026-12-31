@@ -1,0 +1,184 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/weapon/laser_rifle.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/Shots",
+   "value": 1
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/Accuracy",
+   "value": 38
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/0/PercentageCostTimeUnits",
+   "value": 24.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/1/Shots",
+   "value": 1
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/1/Accuracy",
+   "value": 72
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/1/PercentageCostTimeUnits",
+   "value": 36.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/2/Shots",
+   "value": 1
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/2/Accuracy",
+   "value": 110
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/2/PercentageCostTimeUnits",
+   "value": 48.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/3/Shots",
+   "value": 3
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/3/Accuracy",
+   "value": 38
+  },
+  {
+   "op": "test",
+   "path": "/_components/<GCAbilityDefinitions>/$content/3/PercentageCostTimeUnits",
+   "value": 50.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Recoil>/_val",
+   "value": 0.1
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Damage>/_val",
+   "value": 40.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<SuppressionDamage>/_val",
+   "value": 23.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<LocalizableGUID>/$content/1/GUID",
+   "value": "a873355a-5aa7-4f4d-b74a-310b218865ba"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<GCAbilityDefinitions>/$content",
+   "value": [
+    {
+     "FireMode": "snap",
+     "Trajectory": "Line",
+     "NoMoveAccuracyBonus": false,
+     "Ik": true,
+     "ConsumesAmmo": true,
+     "Shots": 1,
+     "ShotsDelay": 0.1,
+     "Name": "Snap Shot",
+     "AbsoluteCostTimeUnits": 12,
+     "PercentageCostTimeUnits": 0.0,
+     "ImportanceScale": 1.0,
+     "Crosshair": "GC-::-ui/crosshairs/crosshair_snap",
+     "Accuracy": 38,
+     "Tooltip": false,
+     "$t": "114"
+    },
+    {
+     "FireMode": "aimed",
+     "Trajectory": "Line",
+     "NoMoveAccuracyBonus": false,
+     "Ik": true,
+     "ConsumesAmmo": true,
+     "Shots": 1,
+     "ShotsDelay": 0.1,
+     "Name": "Aimed Shot",
+     "AbsoluteCostTimeUnits": 25,
+     "PercentageCostTimeUnits": 0.0,
+     "ImportanceScale": 1.0,
+     "Crosshair": "GC-::-ui/crosshairs/crosshair_aimed",
+     "Accuracy": 115,
+     "Tooltip": false,
+     "$t": "114"
+    },
+    {
+     "FireMode": "burst",
+     "Trajectory": "Line",
+     "NoMoveAccuracyBonus": false,
+     "Ik": true,
+     "ConsumesAmmo": true,
+     "Shots": 3,
+     "ShotsDelay": 0.05,
+     "Name": "Short Burst",
+     "AbsoluteCostTimeUnits": 26,
+     "PercentageCostTimeUnits": 0.0,
+     "ImportanceScale": 0.75,
+     "Crosshair": "GC-::-ui/crosshairs/crosshair_burst",
+     "Accuracy": 38,
+     "Tooltip": false,
+     "$t": "114"
+    },
+    {
+     "FireMode": "burst5",
+     "Trajectory": "Line",
+     "NoMoveAccuracyBonus": false,
+     "Ik": true,
+     "ConsumesAmmo": true,
+     "Shots": 5,
+     "ShotsDelay": 0.05,
+     "Name": "Long Burst",
+     "AbsoluteCostTimeUnits": 31,
+     "PercentageCostTimeUnits": 0.0,
+     "ImportanceScale": 0.48,
+     "Crosshair": "GC-::-ui/crosshairs/crosshair_burst5.prefab",
+     "Accuracy": 34,
+     "Tooltip": false,
+     "$t": "114"
+    }
+   ]
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Recoil>/_val",
+   "value": 0.05
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Damage>/_val",
+   "value": 42.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<SuppressionDamage>/_val",
+   "value": 14.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Description>/$content",
+   "value": "Rifles are versatile weapons with average damage output. They are effective at long range using single shots, but can also burst fire to {{_context.tooltips.concept filename:\"suppression\" text:\"suppress\"}} enemies or inflict heavy close-quarters damage.\n\nThis makes them reliable weapons that do not excel at any particular role.\n\nLaser weapons are {{_context.tooltips.feature filename:\"weapon_easy_aiming\" text:\"easier to aim\"}} and more effective at destroying terrain than conventional weapons due to inflicting {{_context.tooltips.feature filename:\"weapon_energy\" text:\"Energy\"}} damage."
+  },
+  {
+   "op": "remove",
+   "path": "/_components/<LocalizableGUID>/$content/1"
+  }
+ ]
+}

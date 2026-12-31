@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_alien_reactor",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Alien Reactor",
+    "$t": "Name"
+   },
+   {
+    "$content": "The reactor of a downed UFO is still warm weeks after the crash. An officer's advice on what never to touch let us switch one on and, more to the point, off. It has given us 20 Alenium already, and the power it feeds our laboratories makes all research a little faster.\n\nDelivered to every base: 20 Alenium\nResearch speed: +5%",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/research_building_aleniumgenerator.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_alien_reactor.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 233.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_alien_technology.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

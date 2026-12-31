@@ -1,0 +1,93 @@
+# The Caller calls and no tile within four of him is free: his two men wait, also over a save and a load, and come in the round after a tile is free. Nobody is lost and nobody comes twice.
+# Mod: _xo_slice10u (code 1.17.11) or later. DLL next9. About 5 minutes.
+# He stands in the corner of the map, so only about a fourth of his circle lies on it; eight aliens and our sixteen men stand on what is free there.
+# Rounds as in m9_midsave: he channels in round 2, his men are due in round 3. The log must say once: "[xo] caller: no free tile for 2 of 2 units"; `board` shows who stands where.
+# If the total is 26 after round 3, a tile was still free (look at the first `board`): fault of the script, not of the mod.
+# needs: strategy
+cmd nogameover
+cmd daylight day
+cmd crewpick psyon
+must mission terror/terror.tier0
+must cmd nowin on
+cmd kill local:*
+assert exists? "^Psyon Caller"
+must cmd name caller "^Psyon Caller"
+assert total? alien == 16
+cmd hp soldier:* 3000
+must cmd mark corner free:0,0,0
+must cmd put caller mark:corner
+wait 1
+must cmd spawn sebillian/default/soldier/default alien free:caller as w1 loadout=^sebillian.default.soldier.default$
+must cmd spawn sebillian/default/soldier/default alien free:caller as w2 loadout=^sebillian.default.soldier.default$
+must cmd spawn sebillian/default/soldier/default alien free:caller as w3 loadout=^sebillian.default.soldier.default$
+must cmd spawn sebillian/default/soldier/default alien free:caller as w4 loadout=^sebillian.default.soldier.default$
+must cmd spawn sebillian/default/soldier/default alien free:caller as w5 loadout=^sebillian.default.soldier.default$
+must cmd spawn sebillian/default/soldier/default alien free:caller as w6 loadout=^sebillian.default.soldier.default$
+must cmd spawn sebillian/default/soldier/default alien free:caller as w7 loadout=^sebillian.default.soldier.default$
+must cmd spawn sebillian/default/soldier/default alien free:caller as w8 loadout=^sebillian.default.soldier.default$
+wait 2
+must cmd put soldier:0 free:caller
+must cmd put soldier:1 free:caller
+must cmd put soldier:2 free:caller
+must cmd put soldier:3 free:caller
+must cmd put soldier:4 free:caller
+must cmd put soldier:5 free:caller
+must cmd put soldier:6 free:caller
+must cmd put soldier:7 free:caller
+must cmd put soldier:8 free:caller
+must cmd put soldier:9 free:caller
+must cmd put soldier:10 free:caller
+must cmd put soldier:11 free:caller
+must cmd put soldier:12 free:caller
+must cmd put soldier:13 free:caller
+must cmd put soldier:14 free:caller
+must cmd put soldier:15 free:caller
+wait 1
+assert placed? alien
+assert total? alien == 24
+cmd board caller 6
+cmd freeze alien:*
+cmd calm soldier:*
+cmd hp soldier:* 3000
+cmd tu soldier:* 0
+endturn 1 300
+cmd freeze alien:*
+cmd calm soldier:*
+cmd hp soldier:* 3000
+cmd tu soldier:* 0
+endturn 1 300
+assert alive? caller
+assert total? alien == 24
+# round 3: they are due, and there is no tile
+cmd freeze alien:*
+cmd calm soldier:*
+cmd hp soldier:* 3000
+cmd tu soldier:* 0
+endturn 1 300
+assert alive? caller
+assert total? alien == 24
+cmd board caller 6
+must save callfull
+must load callfull
+wait gc 60
+wait 1
+must cmd nowin on
+assert alive? caller
+assert total? alien == 24
+# round 4: two tiles beside him are free, they come when the next round begins
+must cmd put w1 far:caller:20
+must cmd put w2 far:caller:20
+wait 1
+cmd freeze alien:*
+cmd calm soldier:*
+cmd hp soldier:* 3000
+cmd tu soldier:* 0
+endturn 1 300
+assert total? alien == 26
+assert placed? alien
+cmd board caller 6
+assert exceptions? == 0
+cmd nowin off
+must win
+wait strategy 60
+assert nofail?

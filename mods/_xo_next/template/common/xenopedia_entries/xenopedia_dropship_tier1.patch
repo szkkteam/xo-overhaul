@@ -1,0 +1,25 @@
+{
+ "$version": 1,
+ "target": "template/common/xenopedia_entries/xenopedia_dropship_tier1.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Description>/$content",
+   "value": "The X-2 Skyhawk is our primary dropship design, serving to ferry our strike teams to mission sites all across the globe.\r\n\r\nAdapted from the CH-47 Chinook, the Skyhawk has been fitted with sizable internal fuel tanks that dramatically increase its range but reduce its carrying capacity. It is therefore only capable of carrying eight soldiers and their associated tactical equipment into battle.\r\n\r\nShould it prove necessary, one suspects the flight tolerances have sufficient wiggle room to permit swapping out one of these soldiers for a small tactical support vehicle - however, attempting to carry a second vehicle would be highly inadvisable.\r\n\r\nPlease note that the Skyhawk is purely a transport helicopter, and carries no defensive armament. It would thus be destroyed almost immediately should it be intercepted by hostile aircraft (or UFOs)."
+  },
+  {
+   "op": "test",
+   "path": "/_components/<LocalizableGUID>/$content/1/GUID",
+   "value": "14537e75-aeeb-422f-961a-3d34d4bbbd82"
+  },
+  {
+   "op": "remove",
+   "path": "/_components/<LocalizableGUID>/$content/1"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Description>/$content",
+   "value": "The X-2 Skyhawk is our primary dropship design, serving to ferry our strike teams to mission sites all across the globe.\r\n\r\nAdapted from the CH-47 Chinook, the Skyhawk has been fitted with sizable internal fuel tanks that dramatically increase its range but reduce its carrying capacity. It is therefore only capable of carrying sixteen soldiers and their associated tactical equipment into battle.\r\n\r\nAny of these seats can be given to a combat vehicle instead of a soldier, and there is no limit on their number. Should you wish to fill the entire hold with armour, Commander, the Skyhawk will carry it.\r\n\r\nPlease note that the Skyhawk is purely a transport helicopter, and carries no defensive armament. It would thus be destroyed almost immediately should it be intercepted by hostile aircraft (or UFOs)."
+  }
+ ]
+}

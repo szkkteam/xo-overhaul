@@ -1,0 +1,9 @@
+# Who of the crew is dead when a crash site begins, with the module opening off: does the new place change it? Read "units alien" and "OPENING ... placed:".
+# needs: strategy
+cmd nogameover
+must cmd xo_module opening off
+must mission crash_site/crash_site.destroyer 400
+wait 3
+cmd xo_opening look
+cmd units alien
+shot start

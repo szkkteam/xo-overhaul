@@ -1,0 +1,11 @@
+id,slice,until,additive,replaces,file,gate,species,group,rank,quantity,target,loadout,note
+xo_walker,9,,one,secton.elite:xo_ion_pistol,mission_crews/terror/crew_terror^tier_6^psyon.json,Reduced,andron,default,sniper,1,General,andron^default^sniper^default,Psyon machines: a Walker beside the Goliath
+xo_walker,9,,one,secton.elite:default,mission_crews/terror/crew_terror^tier_7^psyon.json,Reduced,andron,default,sniper,1,General,andron^default^sniper^default,"Psion Master with Goliath, Gundrone and Walker"
+xo_praetor,9,,one,mantid.elite:default,mission_crews/terror/crew_terror^tier_6^sebillian.json,Reduced,brute,default,general,1,General,brute^default^xo_praetor^default,the Praetor and his guard
+brute,9,,one,mantid.elite:default,mission_crews/terror/crew_terror^tier_6^sebillian.json,Reduced,brute,default,elite,1,General,brute^default^elite^xo_mass_lmg,the Praetor's guard
+xo_praetor,9,,one,mantid.elite:default,mission_crews/terror/crew_terror^tier_7^sebillian.json,Reduced,brute,default,general,1,General,brute^default^xo_praetor^default,the Praetor and his guard beside a Brood Mother
+brute,9,,one,mantid.elite:default,mission_crews/terror/crew_terror^tier_7^sebillian.json,Reduced,brute,default,elite,1,General,brute^default^elite^xo_mass_lmg,the Praetor's guard
+xo_shieldbearer,9,,one,mantid.elite:default,mission_crews/terror/crew_terror^tier_7^sebillian.json,Reduced,brute,default,guard,1,General,brute^default^xo_shieldbearer^default,the Praetor's shield
+xo_andronx,9,,one,andron.elite:xo_mass_lmg,mission_crews/terror/crew_terror^tier_6^wraith.json,Reduced,andron,default,alpha,1,General,andron^default^alpha^default,Andronx leads the machines; when he falls they lose a turn
+xo_walker,9,,one,servitor.servitor_heavy:default,mission_crews/terror/crew_terror^tier_6^wraith.json,Reduced,andron,default,sniper,1,General,andron^default^sniper^default,Andronx and his machines
+xo_walker,9,,one,servitor.servitor_heavy:default,mission_crews/terror/crew_terror^tier_7^wraith.json,Reduced,andron,default,sniper,1,General,andron^default^sniper^default,Andronx and his machines

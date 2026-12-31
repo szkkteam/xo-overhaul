@@ -1,0 +1,55 @@
+{
+  "name": "AntiMatter Rifle MK-4",
+  "units": "metres",
+  "objects": [
+    "antimatter_rifle_mk4_v2"
+  ],
+  "triangles": {
+    "antimatter_rifle_mk4_v2": 4864
+  },
+  "dimensions_m": {
+    "length": 1.031515,
+    "width": 0.104,
+    "height": 0.315653
+  },
+  "origin": "grip",
+  "blender_axes": "-Y forward, +Z up",
+  "uv": {
+    "size_px": [
+      1024,
+      1024
+    ],
+    "overlap_pairs": 0,
+    "coverage_percent": 56.73
+  },
+  "sockets_blender_m": {
+    "muzzle": [
+      0,
+      -0.758,
+      0.12
+    ],
+    "left_handler": [
+      0,
+      -0.285,
+      0.05
+    ]
+  },
+  "sockets_unity_local_m": {
+    "muzzle": [
+      0,
+      0.12,
+      0.758
+    ],
+    "left_handler": [
+      0,
+      0.05,
+      0.285
+    ]
+  },
+  "textures": [
+    "../textures/antimatter_rifle_mk4_v2_d.png",
+    "../textures/antimatter_rifle_mk4_v2_e.png"
+  ],
+  "material": "m_antimatter_rifle_mk4_v2",
+  "reference": "../refs/xo_antimatter_rifle_mk4_x3.png"
+}

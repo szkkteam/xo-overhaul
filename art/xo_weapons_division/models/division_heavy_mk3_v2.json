@@ -1,0 +1,70 @@
+{
+  "name": "Division Machinegun MK-3",
+  "units": "metres",
+  "objects": [
+    "division_heavy_mk3_v2",
+    "division_heavy_mk3_v2_mag"
+  ],
+  "triangles": {
+    "division_heavy_mk3_v2": 5520,
+    "division_heavy_mk3_v2_mag": 290
+  },
+  "dimensions_m": {
+    "length": 1.094,
+    "width": 0.104,
+    "height": 0.323
+  },
+  "origin": "grip",
+  "blender_axes": "-Y forward, +Z up",
+  "uv": {
+    "size_px": [
+      1024,
+      1024
+    ],
+    "overlap_pairs": 0,
+    "coverage_percent": 56.33
+  },
+  "socket_rotation_degrees": [
+    0,
+    0,
+    0
+  ],
+  "sockets_blender_m": {
+    "muzzle": [
+      0,
+      -0.781,
+      0.105
+    ],
+    "left_handler": [
+      0,
+      -0.285,
+      0.05
+    ]
+  },
+  "sockets_unity_local_m": {
+    "muzzle": [
+      0,
+      0.105,
+      0.781
+    ],
+    "left_handler": [
+      0,
+      0.05,
+      0.285
+    ]
+  },
+  "textures": [
+    "../textures/division_heavy_mk3_v2_d.png",
+    "../textures/division_heavy_mk3_v2_e.png"
+  ],
+  "material": "m_division_heavy_mk3_v2",
+  "reference": {
+    "sheet": "../../_reference/renders/vanilla_lmg_views.png",
+    "icon_px": [
+      560,
+      224
+    ],
+    "prefab_model_scale": 0.66,
+    "axes": "Unity +Z forward, +Y up, unscaled local sockets"
+  }
+}

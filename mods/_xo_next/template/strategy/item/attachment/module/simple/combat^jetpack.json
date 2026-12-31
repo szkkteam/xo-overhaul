@@ -1,0 +1,13 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-item/attachment/module/simple/jetpack.json",
+   "$t": "ar_Template"
+  },
+  "Name": "jetpack",
+  "_components": [],
+  "$t": "4"
+ },
+ "$t": "15"
+}

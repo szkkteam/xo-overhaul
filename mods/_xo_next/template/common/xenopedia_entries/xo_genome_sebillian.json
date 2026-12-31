@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_genome_sebillian",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Sebillian Genome",
+    "$t": "Name"
+   },
+   {
+    "$content": "Sebillians were bred for war by somebody with patience. The workshop can now make two serums from them: Thick Skin blunts bullets but slows the reflexes, and a Second Heart keeps a wounded soldier on his feet but costs him Time Units. A soldier who takes one takes it for good.\n\nUnlocks: the serums Second Heart and Thick Skin",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_genome_sebillian.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_genome_sebillian.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 236.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_alien_lifeforms.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

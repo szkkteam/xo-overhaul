@@ -1,0 +1,26 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-item/aircraft_equipment/armor_passiveregen.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_reactor_hp4",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Auxiliary Powerpack",
+    "$t": "Name"
+   },
+   {
+    "$content": "The standard powerpack of the Phantom H4 and Gemini H4. It repairs 1 point of armour every hour in the hangar, but gives no extra power or fuel. The Plasma Reactor replaces it.",
+    "$t": "Description"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

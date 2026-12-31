@@ -1,0 +1,75 @@
+# Slice 10, step 3: ten rounds, a squad behind cover against five aliens, always from the save s10_flank. Three scripts, one start each: a = the game alone (makes the save), b = plans, c = plans with 18 points for flankers.
+# b and c need the profile of a and --keep-saves. Compare the lines "[xo] test: fight" of the three logs: shots from the side or rear, turns ended in cover, idle ones, losses, degrees the flankers got round. One fight each says little about losses.
+# Mod: the same copy for all three, code 1.16.1 or later.
+# needs: strategy
+cmd nogameover
+must cmd xo_module tactics on
+must mission terror/terror.tier0 400
+must cmd nowin on
+cmd daylight day
+cmd kill local:*
+cmd kill alien:*
+wait 3
+cmd name man soldier:0
+cmd mark arena free:man:5
+cmd put man mark:arena
+must cmd spawn psyon/default/soldier/default alien far:man:14 as a1 loadout=^psyon.default.soldier.default$
+must cmd spawn psyon/default/soldier/default alien free:a1:2 as a2 loadout=^psyon.default.soldier.default$
+must cmd spawn psyon/default/warrior/default alien free:a1:3 as a3 loadout=^psyon.default.warrior.default$
+must cmd spawn sebillian/default/soldier/default alien free:a1:3 as a4 loadout=^sebillian.default.soldier.default$
+must cmd spawn sebillian/default/soldier/default alien free:a1:4 as a5 loadout=^sebillian.default.soldier.default$
+must cmd xo_dig 6
+cmd face a1 man
+cmd face soldier:1 a1
+cmd face a2 man
+cmd face soldier:2 a1
+cmd face a3 man
+cmd face soldier:3 a1
+cmd face a4 man
+cmd face soldier:4 a1
+cmd face a5 man
+cmd face soldier:5 a1
+cmd face man a1
+wait 2
+save s10_flank
+
+cmd xo_module tactics off
+must load s10_flank
+wait gc 60
+cmd xo_fight off
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+cmd xo_volley
+until 60 xo_silent?
+endturn 1 400
+assert xo_fight? off rounds >= 3
+assert xo_fight? off passed == 0
+cmd nowin off
+win
+wait strategy 240
+assert nofail?

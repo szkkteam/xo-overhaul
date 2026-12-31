@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_surgery_suite",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Surgery Suite",
+    "$t": "Name"
+   },
+   {
+    "$content": "An alien operating table does in an hour what costs our surgeons a day. After an injection a soldier now keeps 70% of his health instead of 45%, so he does not need the infirmary. One part of the body can also carry a second mutation.\n\nSerums: a soldier keeps 70% of his health, and each part of the body can take a second mutation",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/research_abstract_biosurvey_array.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_surgery_suite.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 279.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_alien_technology.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

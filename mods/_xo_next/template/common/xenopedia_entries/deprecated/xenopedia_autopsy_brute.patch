@@ -1,0 +1,31 @@
+{
+ "$version": 1,
+ "target": "template/common/xenopedia_entries/deprecated/xenopedia_autopsy_brute.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Description>/$content",
+   "value": "placeholder"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<ScribanContext>/features/$content/2",
+   "value": "{{_context.tooltips.feature filename:\"alien_sebillian_scaledskin\" text:\"Scaled Skin (10)\" anchor:\"right\"}}"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Description>/$content",
+   "value": "We assumed at first that the Brute was simply a very large Sebillian. The skeleton says otherwise. The bones are half as thick again, the joints are braced for loads no natural animal would carry, and the scars of surgery run along the spine. Somebody took a Sebillian and rebuilt it as a weapons platform.\r\n\r\nThat explains its armament. Each specimen was recovered with a heavy automatic weapon that two of our soldiers would struggle to lift, and calluses on its hands suggest it has carried little else in its life. The elite variety is larger still, and has been trusted with a plasma weapon.\r\n\r\nThe regenerative ability of the common Sebillian is present here too. It works no faster, but the Brute has far more flesh to lose before the damage matters. Wounding one and turning your attention elsewhere merely grants it time to recover.\r\n\r\nIts size is also its weakness. The Brute is no quicker than its smaller relatives, its aim is poorer, and it is very difficult to miss. My advice is therefore uncomplicated: remain behind solid cover while it fires, then have every available soldier shoot the same Brute until it stops moving. Our notes on where to aim should make each of those shots count for a little more."
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<ScribanContext>/features/$content/2",
+   "value": "{{_context.tooltips.feature filename:\"alien_sebillian_scaledskin\" text:\"Scaled Skin (12)\" anchor:\"right\"}}"
+  },
+  {
+   "op": "add",
+   "path": "/_components/<ScribanContext>/features/$content/-",
+   "value": "35% Energy Resistance"
+  }
+ ]
+}

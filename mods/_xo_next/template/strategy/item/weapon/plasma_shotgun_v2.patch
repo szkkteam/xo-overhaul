@@ -1,0 +1,27 @@
+{
+ "$version": 1,
+ "target": "template/strategy/item/weapon/plasma_shotgun_v2.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/Parent/$content",
+   "value": "ST-::-item/weapon/plasma_shotgun.json"
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "$content": 77000.0,
+    "$t": "SellPrice"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "$content": 9625.0,
+    "$t": "SellPriceTransactionDelta"
+   }
+  }
+ ]
+}

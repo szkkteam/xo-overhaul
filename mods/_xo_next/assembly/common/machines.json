@@ -1,0 +1,36 @@
+{
+  "_doc": "Big machines: units on 3x3 tiles. A part set to false is not started; a part that throws switches itself off. While size, riders or hud does not run nobody can ride; while size does not run a machine stands on one tile. hulls: one entry per kind, found by the ArmorID of the armour it wears (plates share it), or else by its rank: model = box (built by code) or an entry of models, seats = how many soldiers fit in (0 = none; with more than 7 the last ones find no place among the buttons). other = every big unit without an entry. Read when the game starts.",
+  "parts": { "size": true, "sight": true, "arrival": true, "puppet": true, "riders": true, "turret": true, "hud": true },
+  "hulls": {
+    "xo_apc_mastiff": { "armour": "xo_mastiff", "rank": "xo_tank_big", "model": "mastiff", "seats": 6 },
+    "xo_mech_ursa": { "armour": "xo_ursa", "rank": "xo_mech_big", "model": "ursa", "seats": 0 }
+  },
+  "boardTimeUnits": 10,
+  "timeUnitsAfterLeaving": 0.5,
+  "wreckDamage": 25,
+  "models": {
+    "_doc": "prefab: path in our bundle, without GC-::-. Its Animator must sit on the FBX root and have a controller that holds the clips (the states do not matter). clips: role -> clip name (the part after '|'). Role walk runs by distance: stride = units per round of the clip. turn_* run by hull angle; without turn_right the left one is stepped backwards. shots: which part of which clip (seconds) runs when that gun fires, the first moment is the shot; burst repeats it while shots keep coming; aim (to aimTo, normally = from) is played before the first shot and held. recoil: for a gun without a clip of its own, done by code: back = units the barrel slides, spin = degrees per second, kick = degrees the torso tips. A clip under any other role name (salvo) runs only by the command bigclip. torso is turned and pitch are tilted by code on top of the clip. pitchUp, pitchDown: how far (degrees); pitchDownRear counts from rearFrom degrees on, to either side. doors: a clip that opens the door, on its own layer and only on these parts, runs backwards to shut; ramp opens when riders get out or in, side for somebody on the left. hatch: the door that stands behind the turret when open; the gun does not go beyond hatchFrom degrees until it is shut. slow: 2 = twice the time of a M.A.R.S. per tile. turnTime: seconds for 45 degrees on the spot (the game: 0.05).",
+    "mastiff": {
+      "prefab": "actor/combatant/mechanical/xo_machines/mastiff.prefab",
+      "clips": { "idle": "idle", "walk": "drive", "turn_left": "turn_left", "turn_right": "turn_right", "death": "destroyed" },
+      "shots": { "main": { "clip": "main_gun", "from": 0.13 }, "mg": { "clip": "mg_burst", "aim": 0, "from": 0.33, "to": 1.33, "burst": true } },
+      "stride": 2.533, "wheels": "wheel_", "wheelTurn": 2.533,
+      "torso": "turret", "pitch": "mount",
+      "pitchDown": 3, "pitchDownRear": 1, "rearFrom": 90,
+      "doors": { "ramp": { "clip": "ramp_open", "parts": [ "ramp", "rear_hatch" ] }, "side": { "clip": "door_open", "parts": [ "side_door" ] } },
+      "hatch": "ramp", "hatchFrom": 138,
+      "muzzles": { "main": "muzzle_main", "mg": "muzzle_mg" },
+      "slow": 1.2, "turnTime": 0.5
+    },
+    "ursa": {
+      "prefab": "actor/combatant/mechanical/xo_machines/ursa.prefab",
+      "clips": { "idle": "idle", "walk": "walk", "turn_left": "turn_left", "stomp": "stomp", "death": "death", "salvo": "fire_all" },
+      "recoil": { "main": { "bone": "barrel", "back": 0.28, "seconds": 0.65, "kick": 4 }, "mg": { "bone": "rotary", "spin": 1300, "kick": 0.4 } },
+      "stride": 2.0, "walkFrom": 0.24, "turnDegrees": 90, "turnEase": true, "turnLead": 0.04,
+      "feet": [ "toe_R", "toe_L" ],
+      "torso": "torso", "pitch": [ "arm_R", "arm_L" ],
+      "muzzles": { "main": "muzzle_cannon", "mg": "muzzle_rotary" },
+      "wheels": "", "slow": 2.0, "turnTime": 0.9, "pickHeight": 3.4
+    }
+  }
+}

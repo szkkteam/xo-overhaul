@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_hardpoint_airframes",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Four-Hardpoint Airframes",
+    "$t": "Name"
+   },
+   {
+    "$content": "The weapon slots of our interceptors work in pairs, so a full-size weapon always takes two of them. The new H4 airframes of the Angel, Phantom and Gemini have four separate slots and enough power for four full weapons, though the Angel H4 takes only two torpedoes. The Phantom and the Gemini come with an Auxiliary Powerpack that mends a little armour in the hangar. They are built from scratch in an empty hangar, and the aircraft we already have stay as they are.\n\nUnlocks: Angel H4, Gemini H4 and Phantom H4 Interceptors",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_hardpoint_airframes.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_hardpoint_airframes.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 249.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_xenonaut_aircraft.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_armour_sentinel",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Sentinel Armour",
+    "$t": "Name"
+   },
+   {
+    "$content": "The Sentinel is light, quick and made for the street that nobody can cross. Its wearer has 15 more Time Units, and every suit comes with a Jetpack and a Sentinel Helmet that sees in every direction. Officers of the enemy have complained about it, which we enjoyed.\n\nUnlocks: Sentinel Armour",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_armour_sentinel.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_armour_sentinel.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 290.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_xenonaut_armour.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

@@ -1,0 +1,44 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/weapon/module_insert_tier4.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Modifiers>/$content/0/Modifier/DeltaMaximum",
+   "value": 12.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Name>/$content",
+   "value": "Shielded Plates"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Portrait>/$content",
+   "value": "GC-::-ui/item/weapon/module_insert_tier4.png"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<LocalizableGUID>/$content",
+   "value": []
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Name>/$content",
+   "value": "Hardened Plates"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Portrait>/$content",
+   "value": "GC-::-ui/item/weapon/xo_module_insert_tier4.png"
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "$content": "Curved plates of hardened alloy, worn on the belt under any armour except a battlesuit. They add 12 Armour to the suit. They are heavy, and a soldier can wear only one set.",
+    "$t": "Description"
+   }
+  }
+ ]
+}

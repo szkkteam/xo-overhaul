@@ -1,0 +1,136 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-item/armour/mechanical/xenonaut/xo_droid.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_droid_mk4",
+  "_components": [
+   {
+    "$content": "Droid Command Shell",
+    "$t": "Name"
+   },
+   {
+    "$content": "xo_droid_mk4",
+    "$t": "ArmorID"
+   },
+   {
+    "$content": "The outer shell of a Combat Droid. It turns aside 72% of the damage of solid shot and 74% of the damage of plasma and other energy weapons. Fire, explosives and EMP still do full damage. It repairs 20 Health at the end of each of the droid's turns.",
+    "$t": "Description"
+   },
+   {
+    "_min": 0.0,
+    "_val": 40.0,
+    "_max": 40.0,
+    "$t": "HitPoints"
+   },
+   {
+    "kinetic": {
+     "_min": 0.0,
+     "_val": 72.0,
+     "_max": 100.0
+    },
+    "shock": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "chemical": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "default": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "thermal": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "gas": {
+     "_min": 0.0,
+     "_val": 100.0,
+     "_max": 100.0
+    },
+    "psionic": {
+     "_min": 0.0,
+     "_val": 100.0,
+     "_max": 100.0
+    },
+    "suppression": {
+     "_min": 0.0,
+     "_val": 100.0,
+     "_max": 100.0
+    },
+    "alien_atmosphere": {
+     "_min": 0.0,
+     "_val": 100.0,
+     "_max": 100.0
+    },
+    "energy": {
+     "_min": 0.0,
+     "_val": 74.0,
+     "_max": 100.0
+    },
+    "$t": "Resistances"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/armour/mechanical/xenonaut/xo_droid_mk4.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   },
+   {
+    "$content": [
+     {
+      "Precedence": 0,
+      "UniqueKey": false,
+      "_modificationType": "Xenonauts.GroundCombat.Components.GCAbilityDefinitionsComponent",
+      "Added": [
+       {
+        "Regenerate": 20,
+        "ReduceStun": 0,
+        "RequiresConsciousness": true,
+        "SoundFX": null,
+        "Name": "Regenerate HP",
+        "Tooltip": false,
+        "$t": "118"
+       }
+      ],
+      "$t": "35"
+     }
+    ],
+    "$t": "Modifiers"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

@@ -1,0 +1,94 @@
+# A Pegasus with 24 aboard is sent at a UFO and shot down (src/BigSquads, WreckHooks: the game's wreck team has 16 seats and throws above that; the plain game also crashed when this result was accepted, repaired from 1.10.21 on).
+# Proves: all 24 are in the wreck, all 24 are home again after its day, their guns come back with them, the campaign flies on with the Skyhawk.
+# Guns: four laser rifles on men of our extra seats (17 to 24), four laser shotguns on men of the game's own seats. Both kinds short = the plain game loses them; only the rifles short = our hook does.
+# Gear: mm.gear? = stores and men together, so neither lost nor doubled; store? = the stores alone, so the rest is on the men; suit.count? = everything else too (clips, grenades, belts), the log names what differs.
+# Spares: 8 rifles and 4 suits are given, 4 men wear rifles and 2 wear suits. All 8 and 4 have to be there on the day of the wreck and at the end.
+# Control inside: 24 are away while the wreck lies there, so "nobody away" afterwards means something. The interception window is opened by command, Commence Attack is a click. There is no fight to see: a dropship has no weapons, so the game gives the UFO the victory at once, without a battle screen.
+# Known and not ours: the game's list of the hurt is always empty at a wreck, so nobody is hurt or killed there.
+# Script fault or mod fault: a failed must/need line or "no closed ..", "cannot be pressed", "no window" = the script did not get there. A failed total?, placed?, crew?, lost?, rows?, same? line = the game lost, doubled or misplaced somebody: that is the mod until shown otherwise.
+# Ours have 3000 health while rounds pass (damage is not the subject), the aliens act freely.
+# needs: strategy
+cmd regions.hold
+cmd cash 9000000
+# the pool holds 15 and fills up again after each hiring; the 16 of the start sit in the Skyhawk, the Pegasus needs 24 free men
+cmd hire soldier 15
+wait 1
+cmd hire soldier 15
+cmd hangar 1
+wait 1
+must cmd air.build 1 profiles/xenonaut/dropship_tier3
+days 1
+must assert mm.ship? Pegasus == 1
+must cmd mm.fill Pegasus 24
+# "give laser_rifle" gives the ammunition: item/ammo and item/weapon both have a laser_rifle, so name the folder.
+must cmd give weapon/laser_rifle(\.|$) 8
+must cmd give weapon/laser_shotgun(\.|$) 4
+must cmd give xenonaut/warden(\.|$) 4
+wait 0.5
+cmd mm.dress Pegasus last:2 armour xenonaut/warden(\.|$)
+must cmd mm.dress Pegasus last:4 primary weapon/laser_rifle(\.|$)
+must cmd mm.dress Pegasus first:4 primary weapon/laser_shotgun(\.|$)
+wait 0.5
+cmd mm.men
+cmd mm.gear weapon/laser_shotgun(\.|$)
+cmd mm.gear weapon/laser_rifle(\.|$)
+cmd mm.gear xenonaut/warden(\.|$)
+cmd suit.count
+assert store? weapon/laser_rifle(\.|$) == 4
+assert store? weapon/laser_shotgun(\.|$) == 0
+assert store? xenonaut/warden(\.|$) == 2
+must assert mm.aboard? Pegasus == 24
+must cmd mm.new abduction/abduction^tier4
+wait 1
+cmd clock stop
+must cmd mm.fly Pegasus
+wait 1
+must assert mm.away? == 24
+must cmd air.ufo 3
+wait 1
+wait strategy 30
+must cmd air.meet ufo
+must until 20 mm.see? AirUFOIntercepted
+shot intercepted
+must cmd air.fight
+must until 60 air.ui? AirMissionResult
+wait 1
+shot shot_down
+must cmd air.done
+wait 2
+wait strategy 60
+must assert mm.wreck? == 24
+assert mm.lost? == 0
+assert mm.away? == 24
+# the day of the wreck: the crew still wears what it wore
+assert mm.gear? weapon/laser_shotgun(\.|$) ==
+assert mm.gear? weapon/laser_rifle(\.|$) ==
+assert mm.gear? xenonaut/warden(\.|$) ==
+assert store? weapon/laser_rifle(\.|$) == 4
+assert store? weapon/laser_shotgun(\.|$) == 0
+assert store? xenonaut/warden(\.|$) == 2
+assert suit.count?
+assert exceptions? == 0
+shot wreck
+days 2
+assert !mm.wreck? >= 0
+assert mm.lost? == 0
+assert mm.away? == 0
+# home: everything is back in the stores
+assert mm.gear? weapon/laser_shotgun(\.|$) ==
+assert mm.gear? weapon/laser_rifle(\.|$) ==
+assert mm.gear? xenonaut/warden(\.|$) ==
+assert store? weapon/laser_shotgun(\.|$) == 4
+assert store? weapon/laser_rifle(\.|$) == 8
+assert store? xenonaut/warden(\.|$) == 4
+assert suit.count?
+assert exceptions? == 0
+must mission terror/terror.tier0 400
+assert total? soldier == 16
+assert placed? soldier
+win
+wait strategy 90
+days 1
+assert mm.away? == 0
+assert nofail?
+quit

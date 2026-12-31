@@ -1,0 +1,27 @@
+file,id,column,old,new
+weapons.csv,xo_division_heavy_mk2,rel,,0.75
+weapons.csv,xo_division_heavy_mk2,blurb,,"It reloads in 30 Time Units, a quarter faster than the MK1."
+weapons.csv,xo_division_heavy_mk3,rel,,0.75
+weapons.csv,xo_division_heavy_mk3,mag,75,85
+weapons.csv,xo_division_heavy_mk3,blurb,,"Its belt holds 85 rounds instead of 75."
+weapons.csv,xo_division_minigun_mk2,weight,24,20
+weapons.csv,xo_division_minigun_mk2,overrides,,weight
+weapons.csv,xo_division_minigun_mk2,blurb,,It is lighter than the MK1: 20 instead of 24.
+weapons.csv,xo_division_minigun_mk3,weight,24,20
+weapons.csv,xo_division_minigun_mk3,rel,,0.8
+weapons.csv,xo_division_minigun_mk3,overrides,,weight
+weapons.csv,xo_division_minigun_mk3,blurb,,"It reloads in 40 Time Units, a fifth faster than before."
+weapons.csv,xo_division_smg_mk3,rel,,0.67
+weapons.csv,xo_division_smg_mk3,blurb,,"It reloads in 10 Time Units, a third faster than before."
+weapons.csv,xo_division_shotgun_mk3,weight,12,9
+weapons.csv,xo_division_shotgun_mk3,overrides,,weight
+weapons.csv,xo_division_shotgun_mk3,blurb,,It is a quarter lighter than before: 9 instead of 12.
+weapons.csv,xo_pulse_minigun_mk2,weight,24,20
+weapons.csv,xo_pulse_minigun_mk2,overrides,,weight
+weapons.csv,xo_pulse_minigun_mk2,blurb,,It is lighter than the MK1: 20 instead of 24.
+weapons.csv,xo_pulse_minigun_mk3,weight,24,20
+weapons.csv,xo_pulse_minigun_mk3,overrides,,weight
+weapons.csv,xo_laser_heavy_mk3,reload_tu,40,30
+weapons.csv,xo_laser_heavy_mk3,overrides,,reload_tu
+weapons.csv,xo_laser_heavy_mk3,blurb,,"It reloads in 30 Time Units, a quarter faster than before."
+branches.csv,laser,mk_handling,,-;-;accuracy

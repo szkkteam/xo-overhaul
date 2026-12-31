@@ -1,0 +1,64 @@
+# The honest campaign goes on, third part again: from the save of c2b_honest, about day 73 to 110
+# Mod: the release candidate, --profile honest --keep-saves, one batch in this order: c2b_honest c3b_honest; needs the save c1_a of c1_honest
+# New against c2_honest/c3_honest: over 85% full he sells surplus corpses, alien and Cleaner guns and ammunition (what offered projects need together, or the dearest locked one, stays) and builds a storeroom (200,000, 15 days, one at a time)
+# Why: in run 3 the workshop stood still from day 45 to 110 (11 things built at both ends); the save of day 73 holds 150.7 of 150. 'HONEST INFO ... the workshop halts' = the popup came; that is no failure as long as he sells and honest.full? holds
+# Proves: with the money, scientists, corpses and captives the game gives, on Soldier, the lab always has work, what is offered can be started, and the dates of docs/design/tech-tree.md are not missed by far
+# How: `cmd honest on` lets `days` play: lab and workshop by the game's gates, prices and queues; dropship and fighters by the calls behind the launch window. Only the shooting is by command: a mission is won by `win`
+#   (up to two aliens stunned instead of killed), an air fight by the game's own auto-resolve. Data and VIPs are put into the extraction zone and the team evacuates: that proves the end of these missions, not the walk. No gift, no force, no defeat removed.
+#   Operation points go to the infiltrators (+0.5 doomsday a day each), the General is questioned first (-10, +100 points): without both the plain game is lost on 1 February too, see c0_plain
+# Does not prove: that a player wins these missions, nor the balance; soldiers hardly get hurt. Lab order is fixed (AutoTestHonest.cs, First), nobody is hired, of ten abducted people five are freed, no second base.
+# Dates: worst of 150 played-through lab plans without any captive, plus 10 to 15 days. Vanilla itself leaves the lab idle up to 12 days in 300 random orders, hence 12.
+# Mod fault: STUCK lines, MISSED lines (they name the missing condition), idle over 12 days. Not a mod fault: 'the campaign is over' (this player has no second base) or MISSED next to 'waits: ' or 'does not let us fly' lines of every mission.
+# Every ten days a report '=== day', read these first. `days` lines after the budget are skipped on purpose.
+must load c1_b2
+wait strategy 60
+cmd mods
+must assert honest.difficulty? soldier
+cmd honest.due 12 research/cleaner_2 research/xo_perimeter_study research/xo_cleaner_arsenal
+cmd honest.due 40 research/alien_weapons_magnetic research/xo_salvage_protocol
+cmd honest.due 55 research/xo_division_tech
+cmd honest.due 60 research/xo_field_webbing
+cmd honest.due 70 research/xo_armour_jackal
+cmd honest.due 75 research/xo_flight_computers
+cmd honest.least 20 offered 1
+cmd honest.least 30 offered 2
+cmd honest.least 45 offered 4
+cmd honest.least 60 offered 6
+cmd honest.least 20 finished 3
+cmd honest.least 30 finished 5
+cmd honest.least 45 finished 8
+cmd honest.least 60 finished 10
+cmd honest.calm 31 70
+cmd honest.calm 60 80
+cmd honest on minutes=11 freed=5
+days 2 420
+days 2 420
+days 2 420
+days 2 420
+days 2 420
+days 2 420
+days 2 420
+days 2 420
+days 2 420
+days 2 420
+days 2 420
+days 2 420
+days 2 420
+days 2 420
+days 2 420
+days 2 420
+days 2 420
+days 2 420
+days 2 420
+days 2 420
+cmd honest off
+cmd honest.report full
+assert honest.day? >= 85
+assert honest.built? >= 15
+assert honest.full? <= 1
+assert honest.lost? == 0
+assert honest.stuck? == 0
+assert honest.idle? <= 12
+assert honest.due?
+assert exceptions? == 0
+assert nofail?

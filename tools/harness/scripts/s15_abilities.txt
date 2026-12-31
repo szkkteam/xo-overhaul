@@ -1,0 +1,156 @@
+# Do the new abilities of the medals do in a mission what they say, and only for their owner?
+# Mod: from code 1.22.0 on, alone. Needs --dll tools/harness/next11/XoAutoTest.dll. About 6 minutes. The picks are written into the History by command.
+# needs: strategy
+policy dialogs none
+wait 3
+must cmd seat *
+must cmd man close next
+cmd history close xo.pick.AwardForBravery.close_and_personal 1
+must cmd man high next
+cmd history high xo.pick.AwardForBravery.high_ground 1
+must cmd man exec next
+cmd history exec xo.pick.GoldenStar.executioner 1
+must cmd man wolf next
+cmd history wolf xo.pick.CruxSolaris.lone_wolf 1
+must cmd man ghost next
+cmd history ghost xo.pick.CruxSolaris.untouchable 1
+must cmd man stand next
+cmd history stand xo.pick.GallantryCitation.last_stand 1
+must cmd man cold next
+cmd history cold xo.pick.clear_mind.cold_blood 1
+must cmd man calm next
+cmd history calm xo.pick.AwardForCourage.steel_nerves 1
+must cmd man shake next
+cmd history shake xo.pick.AwardForCourage.shake_it_off 1
+must cmd man will next
+cmd history will xo.pick.AwardForValor.will_to_survive 1
+must cmd man angry next
+cmd history angry xo.pick.CrimsonHeart.too_angry_to_die 1
+must cmd man wind next
+cmd history wind xo.pick.CrimsonHeart.second_wind 1
+must cmd man medic next
+cmd history medic xo.pick.guardian_angel.field_medic 1
+must cmd man plain next
+must cmd man victim next
+cmd daylight day
+must mission terror/terror.tier0
+must cmd nowin on
+must cmd men
+cmd tu alien:* 0
+cmd kill local:*
+cmd kill alien:*
+wait 2
+must cmd mark arena free:plain:5
+
+section aim
+must cmd put close mark:arena
+must cmd spawn ^sebillian.default.leader.default$ alien free:mark:arena+4,0 as foe
+cmd tu foe 0
+cmd hp foe 200
+cmd freeze foe
+wait 1
+assert xo_aim? close foe == 10
+assert xo_aim? plain foe == 0
+assert xo_aim? exec foe == 0
+cmd hp foe 60
+wait 0.5
+assert xo_aim? exec foe == 15
+must cmd put close far:foe:14
+assert xo_aim? close foe == 0
+# alone: far from everybody, then with a comrade beside him
+must cmd put wolf far:plain:30
+assert xo_aim? wolf foe == 10
+must cmd put victim free:wolf
+assert xo_aim? wolf foe == 0
+must cmd put victim free:plain
+assert xo_aim? stand foe == 0
+assert !pinned? stand
+cmd hp stand 20
+cmd over stand 20
+wait 0.5
+assert xo_aim? stand foe == 15
+assert !pinned? stand
+cmd over plain 20
+wait 0.5
+assert pinned? plain
+cmd pin plain off
+cmd pin stand off
+must cmd put cold free:foe
+cmd face cold foe
+wait 1
+assert xo_aim? cold foe == 5
+
+section hits
+assert xo_shake? shake 40 == 20
+assert xo_shake? plain 40 == 40
+assert xo_soft? will 40 cover == 30
+assert xo_soft? will 40 open == 40
+assert xo_soft? plain 40 cover == 40
+cmd suit.bleed angry 3
+cmd xo_hit plain angry front 3000
+wait 2
+assert alive? angry
+assert hp? angry == 1
+assert suit.value? angry bleed == 0
+assert history? angry xo.run.angry == 1
+shot too_angry
+
+section kill
+assert xo_dodge? foe ghost == 0
+must cmd spawn ^sebillian.default.leader.default$ alien free:ghost as prey
+cmd tu prey 0
+cmd xo_hit ghost prey front 3000
+until 20 !alive? prey
+wait 1
+assert xo_dodge? foe ghost == 20
+assert xo_dodge? foe plain == 0
+
+section medikit
+must cmd put medic free:wind
+must cmd put wind free:medic
+cmd strip medic
+must cmd stow medic weapon medikit belt
+cmd hp wind 100
+cmd history wind xo.run.max 100
+cmd hp wind 40
+cmd tu medic max
+cmd purse medic
+must cmd suit.use medic medikit wind
+until 20 suit.idle? medic
+assert paid? medic <= 13
+assert paid? medic >= 12
+# 100, lost 60: the maximum went down to 70, half of the 30 comes back
+assert hp? wind == 85
+cmd hp wind 45
+cmd tu medic max
+must cmd suit.use medic medikit wind
+until 20 suit.idle? medic
+assert hp? wind == 65
+
+# ---- loaded in the middle: the notes still count
+save s15_mid
+must load s15_mid
+wait gc 60
+must cmd nowin on
+cmd freeze foe
+wait 1
+assert xo_dodge? foe ghost == 20
+assert history? wind xo.run.wind == 1
+cmd xo_hit plain angry front 3000
+until 20 !alive? angry
+
+section morale
+cmd s8.morale calm 100
+cmd s8.morale plain 100
+must cmd put victim free:plain
+must cmd put calm free:victim
+wait 1
+cmd kill victim
+wait 3
+assert s8.morale? calm >= 0
+assert s8.morale? plain >= 0
+must endturn 1 200
+assert xo_dodge? foe ghost == 0
+assert exceptions? == 0
+assert nofail?
+quit

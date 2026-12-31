@@ -1,0 +1,59 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "ST-::-item/aircraft_equipment/armor_passiveregen.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_reactor_plasma",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Plasma Reactor",
+    "$t": "Name"
+   },
+   {
+    "$content": "A reactor for the Phantom H4 and Gemini H4. It gives 20% more fuel and 7 more power, and it repairs 3 points of armour every ten minutes in the hangar.",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/aircraft_weapons/xo_reactor_plasma.png",
+    "$t": "Portrait"
+   },
+   {
+    "_min": 7.0,
+    "_val": 7.0,
+    "_max": 7.0,
+    "$t": "PowerGeneration"
+   },
+   {
+    "amount": 3.0,
+    "duration": "00:10:00",
+    "$t": "ArmorRepair"
+   },
+   {
+    "$content": [
+     {
+      "Target": "Xenonauts.Strategy.Components.Fuel",
+      "Type": "Additive",
+      "DeltaMinimum": 0.0,
+      "DeltaValue": 0.0,
+      "DeltaMaximum": 20.0,
+      "MinimumRounding": "None",
+      "ValueRounding": "None",
+      "MaximumRounding": "None",
+      "Precedence": 0,
+      "UniqueKey": false,
+      "$t": "36"
+     }
+    ],
+    "$t": "Modifiers"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

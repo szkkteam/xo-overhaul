@@ -1,0 +1,39 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia_starting.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_manual_log",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Combat Log and Options",
+    "$t": "Name"
+   },
+   {
+    "$content": "<b>COMBAT LOG</b>\nL, or the button at the bottom left, opens and closes a list of what happened in this mission: who shot at whom, what hit, how much damage it did and who fell. Our side is written in green, the enemy in red.\n\n- A click on a line moves the camera there, in your own turn.\n- What your soldiers did not see stays unknown.\n- The log belongs to the mission. It is not kept in a saved game.\n\n<b>OPTIONS</b>\nSettings, Gameplay, at the very end under XO OVERHAUL. They count from the next mission on, unless it says otherwise.\n\n- Squad size: how many may board a dropship, 1 to 2 times the normal seats. Counts at once; who sits already stays.\n- Squad move, combat log: on or off. The log counts at once.\n- Number of enemies: 1 to 2.5 times the normal game. Reinforcements follow. Commanders always come.\n- Random extra: nobody, up to 20 % or up to 40 % more, by chance.\n- Alien teamwork: off, light (small groups, two in the fight at a time) or full.\n- Ambushes, rear attacks, groups that help others: on or off. The last one needs full teamwork.\n- Quiet first round: no alien opens fire in round 1 and most start out of reach.\n- Faster alien turns: what you cannot see runs at three times the speed.\n- Mutations: switched off, no injections; points stay, sight and healing pause. From the next loading screen on.\n- Mutation drawbacks: switched off, serums only do good. Counts for later injections.\n- Medal abilities: switched off, they pause; medals, points and your choices stay.",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_manual_log.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": 2.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/xo_category_manual.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

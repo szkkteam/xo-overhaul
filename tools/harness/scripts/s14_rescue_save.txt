@@ -1,0 +1,14 @@
+# Crash of 2026-12-29: rescue mission with sixteen men, saved and loaded on the way, won: the game asked for a free seat for the rescued and there was none. Runs on every version.
+# needs: strategy
+cmd nogameover
+must mission rescue/rescue.soldiers 400
+need endturn 1 600
+must save s14_rs
+must load s14_rs
+assert tactical?
+need endturn 1 600
+win
+must assert strategy?
+assert won? >= 1
+days 1
+assert nofail?

@@ -1,0 +1,44 @@
+{
+  "_doc": "Medals, our own awards and the abilities a soldier can learn with them. medals: the eight vanilla medals by class name. stats: points given once, with the medal (timeUnits, hitPoints, accuracy, strength, reflexes, bravery). was: what the medal gave until version 2.3.0; soldiers of older saves get the difference taken back once. options: the abilities of which the player picks one. A medal earned before the mod keeps vanilla's +1 to everything and brings the same choice. awards: ours; patients = different comrades to treat in one mission. abilities: the numbers used in the game and in the texts ({name} is replaced by the number); each belongs to exactly one medal or award. Never rename a medal, an award or an ability: they are in the save.",
+  "schema": 2,
+  "medals": {
+    "AwardForBravery": { "earned": "Granted for the successful completion of a UFO Crash Site mission.", "stats": {"reflexes": 2, "accuracy": 1}, "was": {"reflexes": 2, "accuracy": 1}, "options": ["close_and_personal", "hold_the_line"] },
+    "AwardForCourage": { "earned": "Granted for the successful completion of a Terror Site mission.", "stats": {"bravery": 2, "timeUnits": 1}, "was": {"bravery": 3, "timeUnits": 1}, "options": ["steel_nerves", "shake_it_off"] },
+    "GoldenStar": { "earned": "Granted for eliminating five hostile units over a career.", "stats": {"accuracy": 2, "reflexes": 1}, "was": {"accuracy": 3, "reflexes": 1}, "options": ["executioner", "steady_hands", "on_guard"] },
+    "AwardForValor": { "earned": "Granted for the successful completion of an Alien Base mission.", "stats": {"strength": 1, "hitPoints": 2}, "was": {"strength": 3, "hitPoints": 3, "bravery": 2}, "options": ["will_to_survive", "tactical_sense", "heads_down"] },
+    "DistinguishedServiceMedal": { "earned": "Granted for completing ten missions.", "stats": {"timeUnits": 1, "strength": 2}, "was": {"timeUnits": 2, "strength": 3}, "options": ["quick_pin", "lock_and_load"] },
+    "CrimsonHeart": { "earned": "Granted for surviving a mission after suffering 30 or more HP of damage in it.", "stats": {"hitPoints": 3}, "was": {"hitPoints": 5}, "options": ["run_for_your_life", "second_wind", "too_angry_to_die"] },
+    "CruxSolaris": { "earned": "Granted for eliminating four or more hostile units in a single mission.", "stats": {"accuracy": 3}, "was": {"accuracy": 4}, "options": ["in_the_zone", "untouchable", "make_an_example"] },
+    "GallantryCitation": { "earned": "Granted for the successful completion of a mission in which at least {fallenPercent}% of the participating Xenonauts were reduced to 0 HP, if the soldier was not one of them.", "fallenPercent": 25, "stats": {"bravery": 3}, "was": {"bravery": 5}, "options": ["unbroken", "last_stand"] }
+  },
+  "awards": {
+    "clear_mind": { "name": "Clear Mind Citation", "earned": "came back from a mission in which an alien controlled this mind, or stopped an alien that was controlling a comrade", "stats": {"bravery": 3}, "options": ["snap_out_of_it", "cold_blood"] },
+    "guardian_angel": { "name": "Guardian Angel", "earned": "treated {patients} comrades in one mission", "patients": 3, "stats": {"timeUnits": 1, "bravery": 2}, "options": ["on_your_feet", "field_medic"] }
+  },
+  "abilities": {
+    "close_and_personal": { "name": "Close and Personal", "text": "+{accuracy} Accuracy against enemies within {tiles} tiles.", "accuracy": 15, "tiles": 6 },
+    "hold_the_line": { "name": "Hold the Line", "text": "+{accuracy} Accuracy while this soldier has not moved since the start of your turn.", "accuracy": 15 },
+    "steel_nerves": { "name": "Steel Nerves", "text": "Loses {lessPercent}% less Morale, whatever the cause.", "lessPercent": 50 },
+    "shake_it_off": { "name": "Shake It Off", "text": "Takes {lessPercent}% less suppression.", "lessPercent": 50 },
+    "executioner": { "name": "Executioner", "text": "+{accuracy} Accuracy against enemies below half of their Health.", "accuracy": 15 },
+    "steady_hands": { "name": "Steady Hands", "text": "Bursts lose no accuracy to recoil.", "lessPercent": 100 },
+    "on_guard": { "name": "On Guard", "text": "Reaction fire: Reflexes count {reflexesPercent}% higher, and the shot gets +{accuracy} Accuracy.", "reflexesPercent": 25, "accuracy": 10 },
+    "will_to_survive": { "name": "Will to Survive", "text": "Shots do {lessPercent}% less damage while this soldier has cover against the shooter.", "lessPercent": 25 },
+    "tactical_sense": { "name": "Tactical Sense", "text": "This soldier is {defence} points harder to hit for every enemy in sight, up to {most}.", "defence": 2, "most": 10 },
+    "heads_down": { "name": "Keep Their Heads Down", "text": "The shots of this soldier cause {morePercent}% more suppression.", "morePercent": 30 },
+    "quick_pin": { "name": "Quick Pin", "text": "Throwing costs 30% fewer Time Units." },
+    "lock_and_load": { "name": "Lock and Load", "text": "Reloading costs half when the ammunition is in the vest or a pouch. Reaching into the pouch costs the same as before." },
+    "run_for_your_life": { "name": "Run For Your Life", "text": "Moves up to {fasterPercent}% further as long as this soldier has not attacked in the turn. Together with other boosts never more than {limitPercent}%.", "fasterPercent": 50, "limitPercent": 75 },
+    "second_wind": { "name": "Second Wind", "text": "The first medikit used on this soldier in a mission also gives back all the maximum Health lost to wounds in it.", "backPercent": 100 },
+    "too_angry_to_die": { "name": "Too Angry to Die", "text": "Once per mission a hit that would kill leaves this soldier with 1 Health and stops the bleeding. Passing out is still possible." },
+    "in_the_zone": { "name": "In the Zone", "text": "The first kill in each of your turns gives back {timeUnits} Time Units.", "timeUnits": 15 },
+    "untouchable": { "name": "Untouchable", "text": "After a kill, enemies aim at this soldier with {accuracy} less Accuracy until the end of the alien turn.", "accuracy": 20 },
+    "make_an_example": { "name": "Make an Example", "text": "A kill puts {suppression} suppression on every enemy within {tiles} tiles of the victim.", "suppression": 30, "tiles": 4 },
+    "unbroken": { "name": "Unbroken", "text": "Never panics. Mind control and mesmerising have {resistance} points less chance to succeed. While this soldier stands, comrades within {tiles} tiles act as if they had {bravery} more Bravery.", "resistance": 40, "tiles": 6, "bravery": 15 },
+    "last_stand": { "name": "Last Stand", "text": "Below half Health: +{accuracy} Accuracy, and cannot be pinned.", "accuracy": 15 },
+    "snap_out_of_it": { "name": "Snap Out Of It", "text": "Once per mission: at the start of your turn a mind-controlled comrade within {tiles} tiles and in sight comes back to his senses.", "tiles": 5 },
+    "cold_blood": { "name": "Cold Blood", "text": "+{accuracy} Accuracy for every enemy this soldier sees, up to +{most}.", "accuracy": 5, "most": 15 },
+    "on_your_feet": { "name": "On Your Feet", "text": "Once per mission: at the start of your turn an unconscious comrade right next to this soldier gets up with {timeUnits}% of his Time Units.", "timeUnits": 50 },
+    "field_medic": { "name": "Field Medic", "text": "Using a medikit costs half the Time Units." }
+  }
+}

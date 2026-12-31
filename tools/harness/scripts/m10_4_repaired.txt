@@ -1,0 +1,252 @@
+# Three repaired faults: with the Surgery Suite an injection needs 70 % of the new full health; Night Eyes and Compound Eyes also see further in the dark; regeneration also works inside the Mastiff
+# Mod: _xo_slice10r or later. FAILS on _xo_slice10q, where the three faults still are: sections too_weak ("not enough health now"), night_values (nightVision), night_sight (eyes and compound), rider (regen). The controls in the same sections must pass there too.
+# Needs --dll tools/harness/next11/XoAutoTest.dll. 5 to 6 minutes.
+# At night the night vision of any comrade lights a tile for all (vanilla): whoever is not asked waits up to 30 tiles from the target, more than the 19 of Night Eyes.
+# At night on unlit ground: the spot is searched so that no lamp or comrade lights it, and a man without a mutation must fail to see where they see.
+# Mod fault or script fault: "a window is open already", "page is not open", "N buttons match", "no two free tiles", "no spot found" and every failed must/need are the script or the scene. A failed assert mut.* after a click that is logged as "takes it with PortraitClick" is the mod.
+# needs: strategy
+policy dialogs none
+wait 3
+wait strategy
+cmd dialog.clear
+wait 3
+cmd dialog.clear
+wait 3
+cmd dialog.clear
+wait 3
+must assert dialog? none
+must cmd seat *
+# the first seat carries a shield: he gets no part here
+must cmd man bearer next
+must cmd man weak next
+must cmd man eyes next
+must cmd man compound next
+must cmd man regen next
+must cmd man plain next
+must cmd mut.same eyes plain
+must cmd mut.same compound plain
+must cmd mut.same regen plain
+cmd clock stop
+must cmd project.force research/xo_surgery_suite
+wait 1
+cmd mut.note *
+cmd screen GeoscapeMain
+wait 1
+cmd soldier eyes
+wait 2
+must cmd give ^item/xo_serum_night_eyes(\.|$) 1
+cmd mut.click eyes
+until 10 dialog? eyes "<b>Night Eyes</b>"
+wait 1
+cmd mut.pick "^Yes, inject$"
+until 10 history? eyes xo.mut.night_eyes == 1
+wait 1
+assert store? xo_serum_night_eyes == 0
+cmd screen GeoscapeMain
+wait 1
+cmd soldier compound
+wait 2
+must cmd give ^item/xo_serum_compound_eyes(\.|$) 1
+cmd mut.click compound
+until 10 dialog? compound "<b>Compound Eyes</b>"
+wait 1
+cmd mut.pick "^Yes, inject$"
+until 10 history? compound xo.mut.compound_eyes == 1
+wait 1
+assert store? xo_serum_compound_eyes == 0
+cmd screen GeoscapeMain
+wait 1
+cmd soldier regen
+wait 2
+must cmd give ^item/xo_serum_regeneration(\.|$) 1
+cmd mut.click regen
+until 10 dialog? regen "<b>Regeneration</b>"
+wait 1
+cmd mut.pick "^Yes, inject$"
+until 10 history? regen xo.mut.regeneration == 1
+wait 1
+assert store? xo_serum_regeneration == 0
+cmd screen GeoscapeMain
+wait 1
+must cmd mut.heal eyes
+must cmd mut.heal compound
+must cmd mut.heal regen
+wait 1
+must assert mut.has? eyes night_eyes
+must assert mut.seated? eyes
+must assert mut.has? compound compound_eyes
+must assert mut.seated? compound
+must assert mut.has? regen regeneration
+must assert mut.seated? regen
+must assert mut.has? plain none
+must assert mut.seated? plain
+
+# ---- too little health for the Surgery Suite: 70 % of the NEW full health are needed (Second Heart gives 15); refused with both numbers, nothing used up
+section too_weak
+cmd mut.close
+wait 1
+must cmd give ^item/xo_serum_second_heart(\.|$) 1
+cmd mut.hurt weak 60%
+wait 0.5
+assert mut.state? weak Available
+cmd mut.note *
+cmd screen GeoscapeMain
+wait 1
+cmd soldier weak
+wait 2
+cmd mut.click weak
+need until 10 !dialog? none
+wait 1
+assert dialog? weak "Second Heart: not enough health now, the injection needs [0-9]+ and the soldier has [0-9]+"
+assert !dialog? weak "Yes, inject"
+shot mut_too_weak new
+# on 10q the question stands here instead: No
+cmd mut.pick "^(Close|No)$"
+wait 1
+assert mut.unchanged? weak
+cmd mut.hurt weak 70%
+wait 0.5
+assert mut.state? weak Available
+cmd mut.note *
+cmd screen GeoscapeMain
+wait 1
+cmd soldier weak
+wait 2
+cmd mut.click weak
+need until 10 !dialog? none
+wait 1
+assert dialog? weak "Second Heart: not enough health now, the injection needs [0-9]+ and the soldier has [0-9]+"
+assert !dialog? weak "Yes, inject"
+# on 10q the question stands here instead: No
+cmd mut.pick "^(Close|No)$"
+wait 1
+assert mut.unchanged? weak
+
+# hurt a little, but enough: he gets it, and has 70 % of his new full health
+section enough
+cmd mut.close
+wait 1
+cmd mut.hurt weak 96%
+wait 0.5
+assert !mut.full? weak
+cmd mut.note *
+cmd screen GeoscapeMain
+wait 1
+cmd soldier weak
+wait 2
+cmd mut.click weak
+need until 10 dialog? weak "<b>Second Heart</b>"
+wait 1
+cmd mut.pick "^Yes, inject$"
+need until 10 history? weak xo.mut.second_heart == 1
+wait 1
+assert mut.only? weak hitPoints=15,timeUnits=-5
+assert mut.health? weak 70
+assert mut.state? weak Available
+assert store? xo_serum_second_heart == 0
+
+# ---- the night
+section night
+policy dialogs cancel
+cmd nogameover
+cmd screen GeoscapeMain
+wait 1
+cmd daylight night
+cmd landscape farm
+must mission ambush/ambush.tier1
+must cmd nowin on
+must cmd men
+cmd tu alien:* 0
+cmd kill local:*
+cmd kill alien:*
+wait 3
+must cmd wear eyes tactical
+must cmd strip eyes
+must cmd wear compound tactical
+must cmd strip compound
+must cmd wear regen tactical
+must cmd strip regen
+must cmd wear plain tactical
+must cmd strip plain
+wait 1
+must cmd spawn ^sebillian.default.leader.default$ alien far:plain:20 as target
+cmd freeze target
+cmd tu target 0
+wait 1
+# S: up to 2 tiles beyond the night sight of plain, for both. T: 18 or 19 tiles away, only for Night Eyes (+3)
+cmd mut.sightspot S plain 2
+cmd mut.sightspot T plain 3 2
+
+section night_values
+assert mut.over? eyes plain nightVision == 3
+assert mut.over? compound plain nightVision == 2
+assert mut.over? regen plain nightVision == 0
+
+section night_sight
+need cmd put target mark:S.far
+need cmd put eyes mark:S.from
+cmd face eyes target
+wait 0.5
+assert xo_sees? eyes target
+cmd put eyes far:mark:S.far:30
+need cmd put compound mark:S.from
+cmd face compound target
+wait 0.5
+assert xo_sees? compound target
+cmd put compound far:mark:S.far:30
+need cmd put plain mark:S.from
+cmd face plain target
+wait 0.5
+assert !xo_sees? plain target
+cmd put plain far:mark:S.far:30
+# the control: nearer by, the man without a mutation sees it from the same tile
+need cmd put target mark:S.near
+need cmd put plain mark:S.from
+cmd face plain target
+wait 0.5
+assert xo_sees? plain target
+cmd put plain far:mark:S.far:30
+
+section night_far
+need cmd put target mark:T.far
+need cmd put eyes mark:T.from
+cmd face eyes target
+wait 0.5
+assert xo_sees? eyes target
+shot mut_night new
+cmd put eyes far:mark:T.far:30
+need cmd put compound mark:T.from
+cmd face compound target
+wait 0.5
+assert !xo_sees? compound target
+cmd put compound far:mark:T.far:30
+need cmd put plain mark:T.from
+cmd face plain target
+wait 0.5
+assert !xo_sees? plain target
+cmd put plain far:mark:T.far:30
+
+# ---- inside the Mastiff, beside a man without a mutation
+section rider
+cmd kill target
+wait 3
+need cmd mark spot free:plain:5
+need cmd spawn mechanical^xenonaut^default^xo_apc_mastiff soldier mark:spot as apc
+wait 1
+cmd hp regen 20
+cmd hp plain 20
+cmd xo_beside regen apc
+wait 1
+cmd xo_press in
+wait 1
+cmd xo_beside plain apc
+wait 1
+cmd xo_press in
+wait 1
+need assert xo_seats? apc == 2
+need assert hp? regen == 20
+need endturn 1 200
+assert xo_seats? apc == 2
+assert hp? regen == 25
+assert hp? plain == 20
+assert nofail?

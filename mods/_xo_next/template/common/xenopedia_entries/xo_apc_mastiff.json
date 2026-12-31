@@ -1,0 +1,53 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "NL-::-masters/xenopedia_entry/xenopedia.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_apc_mastiff",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Mastiff APC",
+    "$t": "Name"
+   },
+   {
+    "$content": "Walking across an open field has cost us more soldiers than any alien weapon. The Mastiff takes six of them across under armour, and its cannon and autorifle answer whoever objects. They cannot see or shoot from inside, and it needs a lot of open ground, so tell the driver where to stop.\n\nUnlocks: Mastiff APC",
+    "$t": "Description"
+   },
+   {
+    "$content": "ST-::-ui/research/xo_apc_mastiff.png",
+    "$t": "Portrait"
+   },
+   {
+    "$content": [
+     {
+      "Project": {
+       "$content": "ST-::-projects/research/xo_apc_mastiff.json",
+       "$t": "ar_Template"
+      },
+      "Status": "Finished",
+      "Variant": "Unlocks",
+      "$t": "ProjectPq"
+     }
+    ],
+    "$t": "Prerequisites"
+   },
+   {
+    "$content": 300.0,
+    "$t": "SortOrder"
+   },
+   {
+    "$content": "NL-::-xenopedia_entries/categories/category_xenonaut_vehicles.json",
+    "$t": "XenopediaParent",
+    "$valuetypekey": "ar_Template"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

@@ -1,0 +1,120 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-item/armour/mechanical/xenonaut/xo_ursa.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_ursa_plate_full",
+  "_components": [
+   {
+    "$content": "URSA Singularity Plates",
+    "$t": "Name"
+   },
+   {
+    "$content": "Bolt-on plates for the URSA, worn instead of its standard armour. It turns aside 90% of kinetic damage and 90% of energy damage, and 50% of thermal damage such as rockets and fire. EMP still does full damage.",
+    "$t": "Description"
+   },
+   {
+    "_min": 0.0,
+    "_val": 75.0,
+    "_max": 75.0,
+    "$t": "HitPoints"
+   },
+   {
+    "kinetic": {
+     "_min": 0.0,
+     "_val": 90.0,
+     "_max": 100.0
+    },
+    "shock": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "chemical": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "default": {
+     "_min": 0.0,
+     "_val": 0.0,
+     "_max": 100.0
+    },
+    "thermal": {
+     "_min": 0.0,
+     "_val": 50.0,
+     "_max": 100.0
+    },
+    "gas": {
+     "_min": 0.0,
+     "_val": 100.0,
+     "_max": 100.0
+    },
+    "psionic": {
+     "_min": 0.0,
+     "_val": 100.0,
+     "_max": 100.0
+    },
+    "suppression": {
+     "_min": 0.0,
+     "_val": 100.0,
+     "_max": 100.0
+    },
+    "alien_atmosphere": {
+     "_min": 0.0,
+     "_val": 100.0,
+     "_max": 100.0
+    },
+    "energy": {
+     "_min": 0.0,
+     "_val": 90.0,
+     "_max": 100.0
+    },
+    "$t": "Resistances"
+   },
+   {
+    "_min": 0.0,
+    "_val": 30.0,
+    "_max": 100.0,
+    "$t": "ArmourPenetrationReduction"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/armour/mechanical/xenonaut/xo_ursa_plate_full.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   },
+   {
+    "$content": "GC-::-ui/item/armor/xo_ursa_plate_full.png",
+    "$t": "Portrait"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

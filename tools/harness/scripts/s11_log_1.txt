@@ -1,0 +1,104 @@
+# combat log: does a line say what really happened, does it stay silent about what the player cannot know, and does the window leave the mission alone?
+# Mod: _xo_next with the module combatlog. Look at the pictures: soldiers at the top, weapons and end turn in the middle, shot info bottom right must be free.
+# needs: strategy
+cmd nogameover
+must mission terror/terror.tier0 400
+must cmd nowin on
+cmd kill local:*
+cmd kill alien:*
+wait 4
+cmd mark arena free:soldier:0:5
+cmd name man soldier:0
+cmd name mate soldier:1
+cmd put man mark:arena
+cmd put mate mark:arena+0,1
+must cmd spawn psyon/default/general/default alien mark:arena+2,0 as target
+cmd hp target 900
+cmd hp man 900
+cmd face man target
+cmd face target man
+wait 1
+
+# ---- the window
+cmd xo_log closed
+wait 1
+assert !xo_logopen?
+assert xo_logfree?
+shot closed
+cmd xo_logkey
+wait 1
+assert xo_logopen?
+assert xo_logfree?
+shot open
+
+# ---- ours at an alien in view: one line, and its number is what he lost
+cmd xo_lognote target
+fire man target
+wait 2
+assert xo_loglines? == 1
+assert xo_logtrue? target
+assert xo_logsays? at
+assert xo_logplace? at
+assert xo_loglook?
+cmd xo_logdump
+
+# ---- an alien in view at ours
+cmd xo_lognote man
+cmd tu target max
+cmd tryfire target man
+wait 2
+assert xo_logtrue? man
+cmd xo_logdump
+
+# ---- an alien nobody sees: hit, killed, and hitting us
+must cmd spawn psyon/default/general/default alien far:man:25 as ghost
+wait 2
+must assert !seen? ghost
+cmd hp ghost 300
+cmd xo_logmark
+cmd xo_hit man ghost front 20
+wait 2
+assert xo_loglines? <= 1
+assert !xo_logplace? hits
+cmd xo_logdump
+cmd xo_lognote man
+cmd xo_hit ghost man front 15
+wait 2
+assert !seen? ghost
+assert xo_logsays? Unknown hits
+assert xo_logtrue? man
+cmd xo_logmark
+cmd kill ghost
+wait 3
+assert xo_loglines? == 0
+
+# ---- a death, and a fight of the others
+cmd xo_logmark
+cmd hp target 5
+cmd xo_hit man target front 60
+wait 3
+assert !alive? target
+assert xo_logsays? killed
+cmd xo_logdump
+shot after_fight
+
+# ---- many lines
+cmd xo_logfill 500
+wait 1
+assert xo_logopen?
+assert xo_logfree?
+shot full
+endturn 1 400
+assert !xo_logdead?
+assert xo_logopen?
+
+# ---- after loading: empty, and it says so
+save s11_log
+load s11_log
+wait gc 60
+wait 2
+assert xo_logsays? Game_loaded
+assert !xo_logsays? filler
+assert xo_logopen?
+shot loaded
+assert !xo_logdead?

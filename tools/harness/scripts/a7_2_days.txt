@@ -1,0 +1,65 @@
+# A7: do 200 days of campaign run without an exception, with our crews, phases and modules, and does a late save load?
+# written by tools/xo_livetest.py, do not edit; run it again after a change of the mod
+# needs: strategy
+cmd mods
+policy missions autoresolve
+cmd nogameover
+cmd cash 50000000
+days 20
+assert exceptions? == 0
+cmd regions.hold
+cmd where
+cmd cash 5000000
+days 20
+assert exceptions? == 0
+cmd regions.hold
+cmd where
+cmd cash 5000000
+days 20
+assert exceptions? == 0
+cmd regions.hold
+cmd where
+cmd cash 5000000
+days 20
+assert exceptions? == 0
+cmd regions.hold
+cmd where
+cmd cash 5000000
+days 20
+assert exceptions? == 0
+cmd regions.hold
+cmd where
+cmd cash 5000000
+save a7_mid
+load a7_mid
+wait strategy
+assert strategy?
+policy missions autoresolve
+days 20
+assert exceptions? == 0
+cmd regions.hold
+cmd where
+cmd cash 5000000
+days 20
+assert exceptions? == 0
+cmd regions.hold
+cmd where
+cmd cash 5000000
+days 20
+assert exceptions? == 0
+cmd regions.hold
+cmd where
+cmd cash 5000000
+days 20
+assert exceptions? == 0
+cmd regions.hold
+cmd where
+cmd cash 5000000
+days 20
+assert exceptions? == 0
+cmd regions.hold
+cmd where
+cmd cash 5000000
+shot day200
+assert nofail?
+quit

@@ -1,0 +1,153 @@
+# Save and load IN a mission: what the enemies' and our modules remember comes back, twice from the same save, once out of the running mission; then a second mission in the same session starts clean
+# Mod: _xo_slice10q (or later). DLL next8 or later. Takes 10 to 15 minutes, --timeout 1500.
+# Expected to fail until the whistle's fault is repaired (RallyModule.cs, Broken is only in memory): "assert s8.tupart? two >= 45", and with it "assert nofail?" at the end. Nothing else.
+# Not here: men inside a Mastiff over a save (s6m_mastiff, passed), limits of the strikes over a save (s8_3_limits, passed), mutations (own script).
+# Rounds: the Caller channels in round 2, two of his four men arrive in round 3 (caller.json), the next call is in round 5. The save lies between: his call is under way.
+# needs: strategy
+cmd nogameover
+cmd daylight day
+cmd crewpick psyon
+must mission terror/terror.tier0
+must cmd nowin on
+cmd kill local:*
+cmd name one soldier:0
+cmd name two soldier:1
+cmd name man soldier:2
+assert exists? "^Psyon Caller"
+must cmd name caller "^Psyon Caller"
+assert total? alien == 16
+
+# ---- a Goliath (our look, 1.35 of the size) beside a man; he alone may act, so the attacks are his
+must cmd mark arena free:man:5
+must cmd put man mark:arena
+must cmd spawn ^drone.default.gundrone_heavy.default alien mark:arena+2,0 as drone
+must cmd spawn andron/default/alpha/default alien far:man:14 as andronx loadout=^andron.default.alpha.default$
+wait 1
+assert xo_size? drone == 1.35
+assert total? alien == 18
+cmd freeze alien:*
+cmd freeze drone off
+cmd calm soldier:*
+cmd hp soldier:* 3000
+cmd tu soldier:* 0
+endturn 1 300
+assert did? drone attack >= 1
+cmd hp soldier:* 3000
+cmd tu soldier:* 0
+endturn 1 300
+assert did? drone attack >= 1
+assert total? alien == 18
+assert alive? caller
+
+# ---- round 3, ours: a mine, a broken man, a dead Andronx
+cmd tu alien:* 0
+cmd pin one off
+cmd pin two off
+section mine
+need cmd lane L one 6
+need cmd put one mark:L.from
+need cmd s8.give one grenade_proximity
+cmd tu one 99
+need cmd throw one grenade_proximity mark:L.to
+wait 4
+section whistle
+cmd s8.give one xo_rally
+cmd s8.rank one Sergeant
+cmd put two free:one
+cmd calm two off
+cmd s8.broke two
+cmd s8.morale two 20
+cmd kill andronx
+wait 3
+assert !alive? andronx
+must save mid
+
+# ---- first load
+must load mid
+wait gc 60
+wait 1
+must cmd nowin on
+assert xo_size? drone == 1.35
+assert total? alien == 18
+assert alive? caller
+assert !alive? andronx
+assert s8.rank? one sergeant
+assert s8.tupart? two == 0
+assert s8.morale? two <= 21
+cmd tu one 99
+cmd s8.blow one
+wait 1
+assert s8.morale? two > 35
+assert s8.tupart? two >= 45
+# round 3: every alien machine loses this one turn, and the Caller's men arrive
+cmd freeze alien:*
+cmd freeze drone off
+cmd calm soldier:*
+cmd hp soldier:* 3000
+cmd put man free:drone
+cmd tu soldier:* 0
+endturn 1 300
+assert did? drone attack == 0
+assert did? drone move == 0
+assert total? alien == 20
+assert placed? alien
+# round 4: the machine is back, nobody else comes
+cmd freeze alien:*
+cmd freeze drone off
+cmd hp soldier:* 3000
+cmd put man free:drone
+cmd tu soldier:* 0
+endturn 1 300
+assert did? drone attack >= 1
+assert total? alien == 20
+
+# ---- the same save again, out of the running mission: nothing of the first try is left
+must load mid
+wait gc 60
+wait 1
+must cmd nowin on
+assert xo_size? drone == 1.35
+assert total? alien == 18
+assert s8.tupart? two == 0
+cmd freeze alien:*
+cmd calm soldier:*
+cmd hp soldier:* 3000
+cmd tu soldier:* 0
+endturn 1 300
+assert total? alien == 20
+# the mine was armed when our turn of round 3 was over; it still knows whose it is
+cmd tu alien:* 0
+cmd tu soldier:* 0
+section foe
+need cmd spawn sebillian/default/soldier/default alien free:mark:L.to as foe
+wait 1
+cmd hp foe 1
+cmd tu foe max
+assert alive? foe
+move foe mark:L.to
+wait 3
+assert !alive? foe
+section strike
+# one artillery strike used up, so that the four of the next mission mean something
+need cmd s8.drop xo_marker_artillery far:one:14
+assert s8.left? artillery == 3
+section end
+cmd nowin off
+must win
+wait strategy 60
+
+# ---- the second mission of this session
+cmd daylight day
+cmd crewpick psyon
+must mission terror/terror.tier0
+must cmd nowin on
+assert exists? "^Psyon Caller"
+assert total? alien == 16
+assert s8.left? artillery == 4
+cmd freeze alien:*
+cmd tu soldier:* 0
+endturn 1 300
+assert total? alien == 16
+assert exceptions? == 0
+assert nofail?
+quit

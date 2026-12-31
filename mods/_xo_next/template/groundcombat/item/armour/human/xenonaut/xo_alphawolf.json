@@ -1,0 +1,145 @@
+{
+ "version": "0.1.0",
+ "asset": {
+  "Parent": {
+   "$content": "GC-::-masters/item/armour/armour_xenonaut.json",
+   "$t": "ar_Template"
+  },
+  "Name": "xo_alphawolf",
+  "_components": [
+   {
+    "$content": [],
+    "$t": "LocalizableGUID"
+   },
+   {
+    "$content": "Alphawolf Armour",
+    "$t": "Name"
+   },
+   {
+    "$content": "The Alphawolf is the last of the line suits. Its hardened plate cancels far more Armour Penetration than the Guardian's, so all of its Armour counts, even against Fusion weapons. The frame adds 20 Strength, enough for an average soldier to wear Heavy Armour over a full kit without losing Time Units. It carries a medium kit.",
+    "$t": "Description"
+   },
+   {
+    "$content": "guardian",
+    "$t": "ArmorID"
+   },
+   {
+    "_min": 0.0,
+    "_val": 30.0,
+    "_max": 30.0,
+    "$t": "HitPoints"
+   },
+   {
+    "_min": 0.0,
+    "_val": 20.0,
+    "_max": 100.0,
+    "$t": "ArmourPenetrationReduction"
+   },
+   {
+    "_min": 0.0,
+    "_val": 8.0,
+    "_max": 8.0,
+    "$t": "Weight"
+   },
+   {
+    "$content": [
+     {
+      "Target": "Xenonauts.Common.Stats.Strength",
+      "Type": "Additive",
+      "DeltaMinimum": 0.0,
+      "DeltaValue": 20.0,
+      "DeltaMaximum": 0.0,
+      "MinimumRounding": "None",
+      "ValueRounding": "None",
+      "MaximumRounding": "None",
+      "Precedence": 0,
+      "UniqueKey": false,
+      "$t": "36"
+     }
+    ],
+    "$t": "Modifiers"
+   },
+   {
+    "$content": [
+     {
+      "Elements": [
+       [
+        1.0,
+        {
+         "Value": {
+          "Parent": {
+           "$content": "ST-::-item/armour/human/xenonaut/xo_alphawolf.json",
+           "$t": "ar_Template"
+          },
+          "_components": [
+           {
+            "_min": 0.0,
+            "_val": 1.0,
+            "_max": Infinity,
+            "$t": "Quantity"
+           }
+          ]
+         },
+         "$t": "0"
+        }
+       ]
+      ]
+     }
+    ],
+    "$t": "RecoveredItems"
+   },
+   {
+    "Portrait": [
+     {
+      "Filename": null,
+      "armor": "guardian",
+      "modules": [
+       "extra_armour"
+      ],
+      "gender": "default",
+      "images": [
+       "ST-::-ui/portraits/torso/xo_alphawolf_extra_armour^default^collar.png",
+       "ST-::-ui/portraits/torso/xo_alphawolf_extra_armour^default^torso.png"
+      ]
+     },
+     {
+      "Filename": null,
+      "armor": "guardian",
+      "modules": [],
+      "gender": "default",
+      "images": [
+       "ST-::-ui/portraits/torso/xo_alphawolf^default^collar.png",
+       "ST-::-ui/portraits/torso/xo_alphawolf^default^torso.png"
+      ]
+     }
+    ],
+    "Paperdoll": [
+     {
+      "Filename": null,
+      "armor": "guardian",
+      "modules": [
+       "extra_armour"
+      ],
+      "gender": "default",
+      "images": [
+       "ST-::-ui/paperdoll/armour/xo_alphawolf_extra_armour^default^armour.png",
+       "ST-::-ui/paperdoll/armour/xo_alphawolf_extra_armour^default^helmet.png"
+      ]
+     },
+     {
+      "Filename": null,
+      "armor": "guardian",
+      "modules": [],
+      "gender": "default",
+      "images": [
+       "ST-::-ui/paperdoll/armour/xo_alphawolf^default^armour.png"
+      ]
+     }
+    ],
+    "$t": "PortraitAndPaperdollLayers"
+   }
+  ],
+  "$t": "4"
+ },
+ "$t": "15"
+}

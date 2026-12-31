@@ -1,0 +1,29 @@
+# T2: five against five by auto-resolve
+# needs: strategy, mod _xo_next from 1.10.0 on
+cmd cash 9000000
+cmd clock stop          # else the squadron flies on and the game opens its own interception window
+cmd hangar 5
+wait 0.1
+must cmd air.build 5
+wait 1
+must assert air.ready? >= 5
+must cmd air.ufo 5
+wait 1
+wait strategy 30        # closes the "UFO detected" window, it opens by itself
+must assert air.wing? 5
+
+must cmd air.launch 5            # no window
+wait 1
+wait strategy 30
+must assert air.squad? 5
+
+must cmd air.engage auto         # no window
+until 60 air.ui? AirMissionResult
+wait 1
+assert air.rows? 5
+shot auto_result_five
+cmd air.done
+wait 2
+wait strategy 30
+assert nofail?
+quit

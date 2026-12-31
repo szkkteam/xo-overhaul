@@ -1,0 +1,9 @@
+"""Workshop pictures of the droid rebuild projects: the arm over the wreck, bars = the mark.   python art/xo_release_ammo/src/droids.py [--write]"""
+import sys, zlib; from pathlib import Path; H = Path(__file__).resolve().parents[1]; R = H.parents[1]; sys.path[:0] = [str(R / 'art/xo_slice6_icons/src'), str(R / 'art/xo_weapons_division/src')]
+import shutil, workshop as W, gunkit; from workshop import *
+O = W.O = H / 'icons'; E = 'strategy/ui/engineering'; M = R / 'mods/_xo_next'; dead = {p.name.split('^')[2]: p for p in (M / 'texture').rglob('mechanical^xenonaut^xo_droid*^dead^default^default.png')}; print(sorted(dead))
+for k in (1, 2, 3, 4):
+    gunkit.RNG = np.random.default_rng(zlib.crc32(b'xo_droid')); w = Image.open(dead[f'xo_droid_mk{k}' if k > 2 else 'xo_droid']).convert('RGBA'); w = w.crop(w.getchannel('A').point(lambda v: 255 * (v > 150)).getbbox()).rotate(90, expand=True, resample=Image.BICUBIC); s = min(176 / w.width, 132 / w.height); w = w.resize((round(w.width * s), round(w.height * s)), Image.LANCZOS)
+    B = Image.new('RGBA', (248, 165)); B.alpha_composite(w, (243 - w.width, 160 - w.height)); g = Gun((248, 165)); X, Y = arm_(g, 30, 158, (128, 64)); [g.block(236 - i * 13, 8, 245 - i * 13, 30, (226, 112, 40), cut=2) for i in range(k)]; crop_out(g, 'tmp_arm'); B.alpha_composite(Image.open(O / 'tmp_arm.png').convert('RGBA')); (O / 'tmp_arm.png').unlink(); spark(B, X, Y).save(O / f'xo_droid_mk{k}_workshop.png')
+    if '--write' in sys.argv:                             # the droid projects are hand-written templates, no table
+        shutil.copy2(O / f'xo_droid_mk{k}_workshop.png', M / 'texture' / E / f'xo_droid_mk{k}_workshop.png'); p = M / f'template/strategy/projects/engineering/xo_droid_mk{k}_wreckage.json'; t = p.read_bytes(); a, b = f'ui/engineering/xo_droid_mk{k}.png'.encode(), f'ui/engineering/xo_droid_mk{k}_workshop.png'.encode(); assert t.count(a) + t.count(b) == 1; p.write_bytes(t.replace(a, b))

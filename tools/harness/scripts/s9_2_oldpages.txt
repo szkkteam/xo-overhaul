@@ -1,0 +1,35 @@
+# An old save gets the pages of finished research without a window and as read; pages that are earned later still announce themselves
+# Mod: _xo_next from code 1.12.0.
+# needs: strategy
+cmd nogameover
+must cmd project.force research/xo_chem_gas
+days 0.25
+assert xo_page? xo_chem_gas open
+assert xo_page? xo_emp_cloud locked
+# as if saved before our pages existed
+must cmd xo_oldpages
+assert xo_page? xo_chem_gas gone
+save s9_old
+cmd xo_announcedreset
+load s9_old
+wait strategy 60
+assert xo_page? xo_chem_gas read
+assert xo_page? xo_emp_cloud locked
+assert xo_announced? == 0
+# some hours only: after a day a story page of the game itself may come (The Cleaners, 2020-01-02)
+days 0.25
+assert xo_announced? == 0
+shot no_window
+# earned now
+must cmd project.force research/xo_emp_cloud
+days 0.25
+assert xo_page? xo_emp_cloud open
+assert xo_announced? > 0
+# a second load adds nothing and says nothing
+cmd xo_announcedreset
+save s9_new
+load s9_new
+wait strategy 60
+days 0.25
+assert xo_page? xo_chem_gas read
+assert xo_announced? == 0

@@ -1,0 +1,51 @@
+{
+ "$version": 1,
+ "target": "template/strategy/projects/engineering/armour_soldier_colossus.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/Parent/$content",
+   "value": "ST-::-masters/projects/engineering/engineering_duration4.json"
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Prerequisites>/$content/2/prerequisites/0/value",
+   "value": 120000.0
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Prerequisites>/$content/3/prerequisites/0/Quantity",
+   "value": 20
+  },
+  {
+   "op": "test",
+   "path": "/_components/<Prerequisites>/$content/3/prerequisites/1/Quantity",
+   "value": 8
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "_min": 0.0,
+    "_val": 0.0,
+    "_max": 300.0,
+    "$t": "ProgressPoints"
+   }
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Prerequisites>/$content/2/prerequisites/0/value",
+   "value": 72000.0
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Prerequisites>/$content/3/prerequisites/0/Quantity",
+   "value": 12
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Prerequisites>/$content/3/prerequisites/1/Quantity",
+   "value": 5
+  }
+ ]
+}

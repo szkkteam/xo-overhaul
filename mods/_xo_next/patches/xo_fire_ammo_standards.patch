@@ -1,0 +1,21 @@
+{
+ "$version": 1,
+ "target": "data/groundcombat/enums/ammo_standards.json",
+ "operations": [
+  {
+   "op": "add",
+   "path": "/$content/-",
+   "value": "xo_mortar"
+  },
+  {
+   "op": "add",
+   "path": "/$content/-",
+   "value": "xo_rocket_emp"
+  },
+  {
+   "op": "add",
+   "path": "/$content/-",
+   "value": "xo_rocket_chem"
+  }
+ ]
+}

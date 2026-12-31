@@ -1,0 +1,73 @@
+{
+  "name": "pulse_rifle_mk3_v2",
+  "units": "metres",
+  "objects": [
+    "pulse_rifle_mk3",
+    "pulse_rifle_mk3_mag"
+  ],
+  "triangles": {
+    "pulse_rifle_mk3": 5717,
+    "pulse_rifle_mk3_mag": 1118
+  },
+  "dimensions_m": {
+    "length": 1.025,
+    "width": 0.084,
+    "height": 0.302545
+  },
+  "origin": "grip",
+  "blender_axes": "-Y forward, +Z up",
+  "uv": {
+    "size_px": [
+      1024,
+      1024
+    ],
+    "overlap_pairs": 0,
+    "coverage_percent": 58.5
+  },
+  "socket_rotation_degrees": [
+    0,
+    0,
+    0
+  ],
+  "sockets_blender_m": {
+    "muzzle": [
+      0,
+      -0.744,
+      0.105
+    ],
+    "left_handler": [
+      0,
+      -0.285,
+      0.05
+    ]
+  },
+  "sockets_unity_local_m": {
+    "muzzle": [
+      0,
+      0.105,
+      0.744
+    ],
+    "left_handler": [
+      0,
+      0.05,
+      0.285
+    ]
+  },
+  "textures": [
+    "../textures/pulse_rifle_mk3_v2_d.png",
+    "../textures/pulse_rifle_mk3_v2_e.png"
+  ],
+  "material": "m_pulse_rifle_mk3_v2",
+  "construction": {
+    "bell": 714,
+    "vanes": 11,
+    "cells": 3,
+    "lights": 3,
+    "vents": 7,
+    "scope": true,
+    "crown": 30,
+    "loop": false,
+    "segments": 18,
+    "pack": 123.5
+  }
+}

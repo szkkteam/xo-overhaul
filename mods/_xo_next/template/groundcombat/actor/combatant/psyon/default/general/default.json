@@ -1,0 +1,49 @@
+{
+  "version": "0.1.0",
+  "asset": {
+    "Parent": {
+      "$content": "GC-::-actor/combatant/psyon/default/leader/default.json",
+      "$t": "ar_Template"
+    },
+    "Name": "default",
+    "_components": [
+      {
+        "$content": [],
+        "$t": "LocalizableGUID"
+      },
+      {
+        "$content": "Psion Master",
+        "$t": "Name"
+      },
+      {
+        "$content": "general",
+        "$t": "Rank"
+      },
+      {
+        "_min": 0.0,
+        "_val": 230.0,
+        "_max": 230.0,
+        "$t": "HitPoints"
+      },
+      {
+        "Dead": {
+          "$content": "GC-::-item/corpse/corpse_xo_psion_master.json",
+          "$t": "ar_Template"
+        },
+        "Unconscious": {
+          "$content": "GC-::-item/corpse/captured_xo_psion_master.json",
+          "$t": "ar_Template"
+        },
+        "$t": "RecoveredBody"
+      },
+      {
+        "$content": [
+          "Common.Validation.TemplateValidators.PrototypeComponentValidator"
+        ],
+        "$t": "IgnoredValidators"
+      }
+    ],
+    "$t": "4"
+  },
+  "$t": "15"
+}

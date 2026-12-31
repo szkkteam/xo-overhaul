@@ -1,0 +1,37 @@
+{
+ "$version": 1,
+ "target": "template/groundcombat/item/ammo/ballistic_grenadelauncher_tier4.json",
+ "operations": [
+  {
+   "op": "replace",
+   "path": "/_components/<LocalizableGUID>/$content",
+   "value": []
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "$content": "The heaviest round for the HEVY Launcher. It strips plates from a machine and hurts everybody else in the blast. Do not fire it at a wall you are standing behind.",
+    "$t": "Description"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "$content": "GC-::-ui/item/ammo/xo_hevy_fusion.png",
+    "$t": "Portrait"
+   }
+  },
+  {
+   "op": "add",
+   "path": "/_components/-",
+   "value": {
+    "_min": 0.0,
+    "_val": 50.0,
+    "_max": 50.0,
+    "$t": "ArmourDestructionModifier"
+   }
+  }
+ ]
+}

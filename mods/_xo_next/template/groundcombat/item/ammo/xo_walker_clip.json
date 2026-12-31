@@ -1,0 +1,36 @@
+{
+  "version": "0.1.0",
+  "asset": {
+    "Parent": {
+      "$content": "GC-::-item/ammo/alien_mass_clip.json",
+      "$t": "ar_Template"
+    },
+    "Name": "xo_walker_clip",
+    "_components": [
+      {
+        "$content": [],
+        "$t": "LocalizableGUID"
+      },
+      {
+        "$content": "Walker Cannon Clip",
+        "$t": "Name"
+      },
+      {
+        "$content": "xo_walker_clip",
+        "$t": "AmmoStandard"
+      },
+      {
+        "$content": "kinetic",
+        "$t": "DamageType"
+      },
+      {
+        "_min": 0.0,
+        "_val": 30.0,
+        "_max": 30.0,
+        "$t": "Shots"
+      }
+    ],
+    "$t": "4"
+  },
+  "$t": "15"
+}

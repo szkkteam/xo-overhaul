@@ -1,0 +1,20 @@
+# Codex review pass: AntiMatter Rifle MK-1, MK-2, MK-3 and MK-4 (rule: every generated model gets one)
+
+You are the 3D modelling reviewer and fixer. Read `AGENTS.md`, `art/STYLE.txt`, `.agents/skills/blender-game-model/SKILL.md`.
+
+Under review: `art/xo_weapons_division/src/antimatter_rifle.py`, original brief `art/xo_weapons_division/briefs/antimatter_rifle_model.md` (its shape, hand and budget rules still hold, **6,500 tris per mark is a hard limit**).
+Attached in order: views, comparison with the icons, posed renders on a soldier in the game engine, the vanilla quality target, our finished guns on a soldier, the icons.
+
+1. **Look** and write a critique against vanilla Xenonauts 2 and the icons: silhouette, proportions, faceting, missing details, overlaps and hidden faces, value range, texture sharpness, readability from the battle camera (about 45 degrees above, gun about 90 px long), hands. Rank the fixes by impact.
+2. **Improve once**, all marks: `src/antimatter_rifle_v2.py` producing `models/antimatter_rifle_mkN_v2.{fbx,blend,json}`, `textures/antimatter_rifle_mkN_v2_d.png` and `_v2_e.png` where the mark glows. Keep the first version. Sockets stay. Run `src/grip_views.py` on each mark (0 vertices in the hand box) and look again.
+3. Write `renders/antimatter_rifle_v2_views.png`, `renders/antimatter_rifle_v2_vs_ref.png`, `renders/antimatter_rifle_v2_before_after.png` (same camera and scale) and `review_antimatter_rifle_v2.md`.
+
+Write only inside `art/xo_weapons_division/`, only files named `antimatter_rifle*v2*` (never `division_rifle_mk1*`) and the review file, scratch in `art/xo_weapons_division/tmp/antimatter_rifle/`. Other jobs run next to you: leave their files, `refs/`, `icons/`, `mods/` and `unity/` alone.
+
+What the engineer saw: - **Much darker, this is the most menacing gun of the game.** In the engine (gamma space, bright top light) it comes out clearly lighter than the icon. Multiply the albedo of everything that is not bone ceramic by about 0.6: receiver, casing, polymer about 20-28 (sRGB, 0-255) with a very slight violet-brown tint, lead cage and shield plate about 42-52, MK-1's steel tube, feed pipe and wire stock about 58-66, small bolts and cables darker too. Only narrow worn edges may be light (up to about 115), and few of them. Upward-facing surfaces another 25 % darker. Smoothness must stay matt.
+- **Bone ceramic:** right idea, but too clean and yellow-white. About 134,127,112 on the sides, 100,95,84 on upward faces, with dark scratches, chipped edges, soot between the plates and at the muzzle.
+- **The rim round the core must survive at battle distance** (camera 48 degrees above and behind; one screen pixel is 11 mm of gun). Rim band on both side faces **10 to 12 mm wide**, as a cone tilted outward and upward; the frame of the top opening gets the same band, 10 mm wide, on both long edges and the rear and front edge, facing up. Emission about 178,171,216 over the full band, a brighter thin inner line (215,210,240) next to the sphere, soft falloff outside painted in the diffuse only. Marks: one, two or three lit arcs on the sides that together cover at least half of the circle and always the whole upper third, closed on MK-4; the top frame is lit on every mark. Sphere pure black, and the cage round the band dark, so that at 90 px one sees a black dot in a pale ring. MK-4: slit edges 8 mm wide.
+- **Grip and receiver are one piece.** Now the grip hangs on a thin block below a high receiver. Bring the full-width receiver down to a straight underside at **Z +0.058** from the shield plate to Y +0.100, with a sloped rear end into the stock. Directly below it a slim trigger group (at most 0.013 half width, fingers of the soldier lie beside it) whose sides slope into the head of the grip; no overhanging block, no step. Trigger guard joins the receiver.
+- Render the battle camera view yourself (48 degrees above and behind, gun 90 px long, also 4x enlarged) before and after, for all marks. The black dot in its pale ring must be the first thing one sees.
+
+Final message (at most 150 words): top five critique points, fixes made, tris before and after per mark, paths.

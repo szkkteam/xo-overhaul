@@ -1,0 +1,25 @@
+{
+ "$version": 1,
+ "target": "template/common/tooltips/concepts/storage_capacity.json",
+ "operations": [
+  {
+   "op": "test",
+   "path": "/_components/<Description>/$content",
+   "value": "Bases have limited capacity for storing items, which can be increased by constructing additional Storeroom buildings.\n\nEach item in the stores fills 1 Storage Capacity, except Alien Alloys and Alenium which each fill 0.1 Storage Capacity.\n\nIf a base exceeds its Storage Capacity, all engineering work at that base will cease immediately and it will not be possible to transfer items to that base."
+  },
+  {
+   "op": "test",
+   "path": "/_components/<LocalizableGUID>/$content/1/GUID",
+   "value": "756dae9a-66f3-4687-824b-38de7e0460ad"
+  },
+  {
+   "op": "remove",
+   "path": "/_components/<LocalizableGUID>/$content/1"
+  },
+  {
+   "op": "replace",
+   "path": "/_components/<Description>/$content",
+   "value": "Bases have limited capacity for storing items, which can be increased by constructing additional Storeroom buildings.\n\nEach item in the stores fills 1 Storage Capacity, except corpses, which each fill 0.2, and Alien Alloys and Alenium, which each fill 0.1 Storage Capacity.\n\nIf a base exceeds its Storage Capacity, all engineering work at that base will cease immediately and it will not be possible to transfer items to that base."
+  }
+ ]
+}
