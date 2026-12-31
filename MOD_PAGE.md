@@ -2,7 +2,7 @@
 
 **One big overhaul for Xenonauts 2.** Bigger squads, louder firefights, a much longer arsenal, war machines, a real air war, and aliens that fight as a team.
 
-Version **2.6.1** · for game version **7.29.0** · one mod, nothing else needed
+Version **2.6.2** · for game version **7.29.0** · one mod, nothing else needed
 
 > **No spoilers here.** This page tells you what changes. What the new enemies are and can do, when they come, and what waits at the end of the research tree is for you to find out.
 

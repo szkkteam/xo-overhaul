@@ -17,6 +17,8 @@ def faults(mod):
     a, bad = x2.manifest_of(mod), []
     if len(a.get("Description", "").encode("utf-8")) >= 8000:
         bad.append("description: Steam takes less than 8000 bytes")
+    if re.search(r"\[/?(b|i|u|h\d|list|olist|\*|url|img)\b[^\]]*\]|\[\*\]|\*\*|^#+ |\]\(", a.get("Description", ""), re.M):
+        bad.append("description: plain text only (the user, 2027-01-01), no [b], [h2], ** or #")
     if a.get("WorkshopID") != ID or a.get("Source") != "SteamWorkshop":
         bad.append(f"WorkshopID is not {ID}: the upload would make a second page")
     if a.get("Visibility") not in ("Private", "FriendsOnly", "Public"):
@@ -40,7 +42,7 @@ def main():
         a = man["asset"]
         new = {"Source": "SteamWorkshop", "WorkshopID": ID, "Description": text, "Author": AUTHOR,
                "Visibility": "Public" if "--public" in sys.argv else "Private",
-               "Credits": re.sub(r"\[/?(b|i|h2|list|\*)\]", "", text.split("[h2]Credits[/h2]")[1]).strip()}
+               "Credits": text.split("\nCREDITS\n")[1].strip()}
         kind = a.pop("$t")
         a.update(new)
         a["$t"] = kind
