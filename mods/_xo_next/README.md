@@ -2,7 +2,7 @@
 
 > **This guide spoils everything:** every enemy, every late weapon, the way to the end. The short page without spoilers is the `README.md` in the main folder of the repository.
 
-**Version 2.6.0**, for game version 7.29.0. The whole overhaul in one mod. What each version changed stands at the end, under Changelog.
+**Version 2.6.1**, for game version 7.29.0. The whole overhaul in one mod. What each version changed stands at the end, under Changelog.
 
 **What is new, in short:** six families of weapons, from Division to AntiMatter; combat droids, three tanks, two light mechs, the Mastiff APC and the URSA; six new aircraft and squadrons of five; artillery and air strikes on both sides; medals and mutations; a deeper research tree with a Xenopedia page for each project; and new aliens that bring the same firepower to you.
 
@@ -291,6 +291,7 @@ Everything else is in `docs/final-test-list.md`. If something goes wrong, note w
 
 ## Changelog
 
+- 2.6.1 (code 1.24.0): ready for the Steam Workshop: preview picture, page text, credits. Nothing changes in play.
 - 2.6.0 (code 1.24.0): **real settings.** Squad size, number of enemies, random extra enemies, alien teamwork in three steps, ambushes, rear attacks, help between groups, the quiet first round, mutations and medal abilities can be chosen under Settings > Gameplay (see Settings). The defaults are what the mod did before. The choice about mutation drawbacks now also holds when mutations are switched on again. Tested offline only, not yet seen in game.
 - 2.5.1 (code 1.23.1): the tooltip of an earned medal on the soldier's page shows the ability you chose. Before the choice, and for medals not earned yet, it lists all of them.
 - 2.5.0 (code 1.23.0): **better choices for the medals.** Seven new abilities: Steady Hands, On Guard, Make an Example, Hold the Line, Lock and Load (any gun, takes the place of Belt-Fed), Tactical Sense, Keep Their Heads Down. Gone: Quickdraw, High Ground, Pack Mule, Leap, Old Hand (its points stay), Lone Wolf. Stronger: Second Wind gives back all the maximum Health, Quick Pin 30%, Close and Personal +15, Steel Nerves counts for every loss of Morale. Weaker: Cold Blood up to +15. All abilities together: at most +25 Accuracy and 25 points harder to hit. The Gallantry Citation asks for a quarter of the squad down, not half. Whoever had chosen may choose once more.

@@ -13,6 +13,7 @@ import argparse, hashlib, json, os, re, shutil, subprocess, sys, time
 from pathlib import Path
 
 import x2
+import xo_workshop
 from xo_freeze import checks
 
 TITLE, LIVE = "XO Overhaul", "xo_overhaul"
@@ -52,6 +53,12 @@ def tree(folder, skip=(".deploy.json",)):
 
 def files_of(folder, files):
     return {f.relative_to(folder).as_posix(): hashlib.sha256(f.read_bytes()).hexdigest() for f in files}
+
+
+def same_manifest(a, b):
+    """The game writes the manifest anew when Steam makes the page: other layout, empty fields, and the page's number."""
+    a, b = ({k: v for k, v in x2.manifest_of(m).items() if v and k not in ("Source", "WorkshopID", "Visibility")} for m in (a, b))
+    return a == b
 
 
 def aside(version):
@@ -183,9 +190,9 @@ def back():
     rest = [p for p in UNDO.rglob("*") if p.is_file() and p != JOURNAL]
     if wrong or rest:
         raise Fault("not as before: " + ", ".join(map(str, wrong + rest)))
-    shutil.rmtree(UNDO)
-    if j.get("earlier") and Path(j["earlier"]).exists():  # an older way back that was thrown away is no fault
-        insist(os.rename, j["earlier"], UNDO)
+    erase(UNDO)
+    if j.get("earlier") and filled(Path(j["earlier"])):  # an older way back that was thrown away is no fault
+        shift(Path(j["earlier"]), UNDO)
     print(f"  back: {len(j['before'])} folders have the same hash as before")
 
 
@@ -202,7 +209,7 @@ def plan(name, version):
     if not re.fullmatch(r"_xo_slice\w+", name) or not (src / "manifest.json").exists():
         raise Fault(f"mods/{name} is no frozen copy")
     number(version)
-    update = UNDO.exists()
+    update = filled(UNDO)
     if not (live / "manifest.json").exists():
         raise Fault(f"missing: {live}")
     if not (game / "manifest.json").exists():  # e.g. the old folder under Documents, which the game no longer reads
@@ -213,10 +220,18 @@ def plan(name, version):
     if update:
         if not JOURNAL.exists() or not json.loads(JOURNAL.read_text(encoding="utf-8")).get("made"):
             raise Fault("the last release stopped half way (mods/_xo_undo): --undo first")
-        if aside(now).exists():
+        if filled(aside(now)):
             raise Fault(f"{aside(now)} is in the way")
-        if files_of(live, x2.deploy_files(live)) != files_of(game, [f for f in game.rglob("*") if f.is_file()]):
+        have, want = files_of(game, [f for f in game.rglob("*") if f.is_file()]), files_of(live, x2.deploy_files(live))
+        if same_manifest(live, game):
+            have["manifest.json"] = want["manifest.json"]
+        if have != want:
             raise Fault(f"mods/{LIVE} and the installed copy differ: look at them first")
+    page = x2.manifest_of(game).get("WorkshopID")
+    if page and page != x2.manifest_of(src).get("WorkshopID"):
+        raise Fault(f"the installed mod belongs to Workshop page {page}, {name} does not: put the number into tools/xo_workshop.py")
+    if x2.manifest_of(src).get("WorkshopID") and xo_workshop.faults(src):
+        raise Fault("Workshop: " + "; ".join(xo_workshop.faults(src)))
     files = [f.relative_to(src).as_posix() for f in x2.deploy_files(src)]
     odd = [f for f in files if LEFTOVER.search(f) or f.endswith(".dll") and f != "assembly/common/XoOverhaul.dll"]
     if odd:
@@ -317,10 +332,14 @@ def main():
         return
     game_closed()
     before = {str(p): tree(p, ()) for p in touched}
-    earlier = aside(x2.manifest_of(MODS / LIVE).get("Version")) if UNDO.exists() else None
+    earlier = aside(x2.manifest_of(MODS / LIVE).get("Version")) if filled(UNDO) else None
     if earlier:
-        insist(os.rename, UNDO, earlier)
-    UNDO.mkdir()
+        try:
+            shift(UNDO, earlier)
+        except BaseException:
+            shift(earlier, UNDO)
+            raise
+    UNDO.mkdir(exist_ok=True)
     j = {"copy": a.copy, "earlier": earlier and str(earlier), "steps": [], "made": {}, "before": before}
     save(j)
     try:

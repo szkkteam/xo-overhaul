@@ -734,7 +734,7 @@ def validate_mod(mod: Path, all_uids: dict) -> tuple[list, list]:
 
     for f in deploy_files(mod):
         rel = f.relative_to(mod).as_posix()
-        if rel == "manifest.json" or rel.endswith(".meta"):
+        if rel in ("manifest.json", "preview.png") or rel.endswith(".meta"):  # preview.png: the picture of the Workshop page
             continue
         top = rel.split("/", 1)[0]
         if "/" not in rel:
@@ -868,7 +868,7 @@ def cmd_new(a):
             "Name": title,
             "UID": str(uuid.uuid4()),
             "Description": a.desc or title,
-            "Author": "xenonauts-mods",
+            "Author": "szkkteam",
             "Website": "",
             "Tags": ["Mod"],
             "Version": "1.0.0",

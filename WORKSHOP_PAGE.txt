@@ -1,0 +1,70 @@
+[b]One big overhaul for Xenonauts 2.[/b] Bigger squads, louder firefights, a much longer arsenal, war machines, a real air war, and aliens that fight as a team. For game version 7.29.0. One mod, nothing else needed.
+
+[i]No spoilers here. What the new enemies are, when they come and what waits at the end of the research tree is for you to find out.[/i]
+
+[h2]In numbers[/h2]
+[list]
+[*][b]16 soldiers[/b] from the start, up to 24 later
+[*][b]167 new guns[/b]: six new weapon families in eight classes, and a third mark for the laser, gauss and plasma guns
+[*][b]10 new armours[/b]
+[*][b]War machines[/b]: 3 tanks, 2 light mechs, an APC, an assault mech, 4 marks of combat droids
+[*][b]6 new aircraft[/b], and squadrons of five
+[*][b]More than 15 new enemy types[/b], each with something of its own to answer
+[*][b]133 new research projects[/b], each with its own illustrated page, and about 300 new engineering projects
+[*][b]10 medals[/b] with 24 abilities to choose from, and [b]12 mutation serums[/b], each with a price to pay
+[/list]
+
+[h2]Your soldiers[/h2]
+[list]
+[*][b]Pack your own kit.[/b] Vest, pouches and backpack on one screen. Where you carry a thing decides what it costs to reach.
+[*][b]Medals mean something.[/b] Each makes a soldier a little better and lets you choose one of two or three abilities, for good.
+[*][b]Mutations.[/b] Alien tissue can become a serum. Every one gives something and takes something, and it is permanent.
+[/list]
+
+[h2]The firefight[/h2]
+[list]
+[*][b]More bullets, on both sides.[/b] Long bursts win up close and pin people down. At a distance, aimed shots are better.
+[*][b]Fire support.[/b] Throw a marker, get your people out, and the shells come down on friend and foe alike. Heavy fire is always announced one step ahead, theirs too.
+[*][b]Any seat may hold a machine.[/b] Take one tank or fill the dropship with them. The Mastiff carries six soldiers, and the URSA does not use doors.
+[/list]
+
+[h2]The enemy[/h2]
+[list]
+[*][b]More of them[/b], to match your squad, and never quite the number you expect.
+[*][b]They think in groups.[/b] They pin you and come round the side, set traps, gather for a rush, wait in silence, or pull back when it goes badly.
+[*][b]They do not cheat.[/b] A group knows only what one of them has seen or heard, and their health and aim are not raised for it.
+[/list]
+
+[h2]Comfort[/h2]
+Squad move (Shift + click, or G), a combat log (L), faster alien turns, research that says what you get, and a Field Manual with all rules and keys in the Xenopedia.
+
+[h2]Settings[/h2]
+In [b]Settings > Gameplay[/b], at the very end of the list: squad size, number of enemies, random extra enemies, alien teamwork, quiet first round, mutations and their drawbacks, medal abilities, combat log and more. All of it works in a running campaign.
+
+[h2]Before you start[/h2]
+[olist]
+[*]Main Menu > Mods: tick XO Overhaul, Apply Changes, restart the game.
+[*][b]Start a new campaign[/b], best on the difficulty Soldier. The balance is made for it.
+[*]Keep the mod on for the whole campaign. A save with its content may not load without it.
+[/olist]
+
+[b]Good to know[/b]
+[list]
+[*]Do not run Ballistics Overhaul or another inventory mod beside it.
+[*]The new texts are in English only.
+[*]Nobody has finished a whole campaign with it yet, so the late months may need more balancing. Keep a few older saves.
+[/list]
+
+[h2]Credits[/h2]
+XO Overhaul takes ideas from these mods and builds them anew:
+[list]
+[*][b]X-Division[/b] for Xenonauts 1, by Drages and team, and Charon
+[*][b]Weapons, Aliens & Tech Expansion[/b] by HK Ivan
+[*][b]Stronger Soldier[/b] by [TW][BAHA]Alane
+[*][b]Absolute Shots[/b] by silentw
+[*][b]Impactful Medals[/b] by Methius
+[*][b]Combat Droids[/b] by Slayerjerman
+[*][b]Aircraft Hardpoint[/b] by Mitchell52
+[*][b]Ballistics Overhaul[/b] (author not known to us)
+[/list]
+Xenonauts 2 is made by Goldhawk Interactive. XO Overhaul is an unofficial fan project by szkkteam.
