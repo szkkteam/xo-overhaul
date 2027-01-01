@@ -1,0 +1,16 @@
+L|10|45|1.15|.5
+F|town_western/common/floor/townwest_grass|-20|-20|20|20
+F|town_western/common/floor/townwest_gravel_1x1|-5|-5|6|5
+B|ursa|idle@0|0|0|200
+T|-1|-1|1|1|.35,1,.4|.22
+B|mastiff|idle@0|4|-4|230
+T|3|-5|5|-3|.35,1,.4|.22
+A|human/xenonaut/guardian^default^male|human_ballistic_rifle|-|human^2h^rifle^default|idle1|-3|-2|200
+A|human/xenonaut/combat^default^male|human_ballistic_rifle|-|human^2h^rifle^default|aim|-3|-4|200
+P|town_western/common/cover/park_bench_1x1|-5|0|3|0
+P|temperate/town_american/simple/cover/half/military_halfcov_ammo_crate|-4|0|1|0
+P|common/common/cover/vehicle/vehicle_jeep_green_3x1|3|0|5|0
+C|45|30|9.5|.3|1.2|-.7
+S|multi_tile_front|1920|1080
+C|225|30|9.5|.3|1.2|-.7
+S|multi_tile_back|1920|1080

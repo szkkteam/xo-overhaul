@@ -4,8 +4,8 @@ Live sync state: `python tools/x2.py status`.
 
 | Folder | What it is | Status |
 |---|---|---|
-| **`mods/_xo_next`** | **XO Overhaul, the working copy.** Every change goes here. What it does in play: `README.md` in the root (short, no spoilers) and its own `README.md` (full guide, spoilers); why it is built so: its `NOTES.md` | code 1.24.0: the same as the released 2.6.1 |
-| **`mods/xo_overhaul`** | the released version, written only by `tools/xo_release.py` | **2.6.1**, installed 2027-01-01, enabled. Not in git: `tools/xo_release.py` makes it from `mods/_xo_next` |
+| **`mods/_xo_next`** | **XO Overhaul, the working copy.** Every change goes here. What it does in play: `README.md` in the root (short, no spoilers) and its own `README.md` (full guide, spoilers); why it is built so: its `NOTES.md` | code 1.24.0: the same as the released 2.6.2 |
+| **`mods/xo_overhaul`** | the released version, written only by `tools/xo_release.py` | **2.6.3**, installed 2027-01-01, enabled. Not in git: `tools/xo_release.py` makes it from `mods/_xo_next` |
 | `mods/xo_devtools` | F10 developer console (geoscape and battle): cash, research, items, aircraft, recruits, soldier stats, day skip, missions; reveal, heal, spawn | in the game's Mods folder, not enabled |
 | `mods/xo_autotest` | runs the scripts of `tools/harness/run.py`; does nothing without the environment variable `XO_AUTOTEST` | tests only, never installed |
 | `mods/_xo_undo` | the release before (2.5.0), git-ignored, for `tools/xo_release.py --undo` | |
@@ -14,6 +14,8 @@ Live sync state: `python tools/x2.py status`.
 
 | Version | Date | New |
 |---|---|---|
+| 2.6.3 | 2027-01-01 | eleven tags for the Workshop page; same play as 2.6.0 |
+| 2.6.2 | 2027-01-01 | Workshop text without formatting marks; same play as 2.6.0 |
 | 2.6.1 | 2027-01-01 | ready for the Steam Workshop: cover, page text, credits; same play as 2.6.0 |
 | 2.6.0 | 2027-01-01 | settings menu: squad size, number of enemies, parts of the alien teamwork, quiet first round, mutations, medal abilities |
 | 2.5.1 | 2026-12-31 | the tooltip of an earned medal shows the chosen ability |
