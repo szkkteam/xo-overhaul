@@ -7,9 +7,19 @@
 		"Author": "szkkteam",
 		"Website": "",
 		"Tags": [
-			"Mod"
+			"Mod",
+			"Overhaul",
+			"Gameplay",
+			"Balance",
+			"Ground Combat",
+			"Weapon",
+			"Armour",
+			"Units",
+			"Aircraft",
+			"Technology",
+			"Items"
 		],
-		"Version": "1.19.2",
+		"Version": "1.19.3",
 		"Source": "SteamWorkshop",
 		"WorkshopID": "3867559234",
 		"Visibility": "Private",

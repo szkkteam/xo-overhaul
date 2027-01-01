@@ -1,4 +1,4 @@
-"""Puts the Steam Workshop page into the mod: the text, the credits, the author and the page's number. The game's own "Upload To Steam" button
+"""Puts the Steam Workshop page into the mod: the text, the tags, the credits, the author and the page's number. The game's own "Upload To Steam" button
 sends exactly what stands in manifest.json (and preview.png), at every update again, so nothing is edited on the Steam page itself.
 
   python tools/xo_workshop.py [--public]    writes WORKSHOP_PAGE.txt into mods/_xo_next/manifest.json, then checks; without --public the page is private
@@ -11,6 +11,7 @@ import x2
 MOD = x2.MODS / "_xo_next"
 PAGE = x2.ROOT / "WORKSHOP_PAGE.txt"
 ID, AUTHOR = "3867559234", "szkkteam"  # the page Steam made on 2027-01-01
+TAGS = ["Mod", "Overhaul", "Gameplay", "Balance", "Ground Combat", "Weapon", "Armour", "Units", "Aircraft", "Technology", "Items"]  # free words; these are the ones other mods use
 
 
 def faults(mod):
@@ -40,7 +41,7 @@ def main():
         man = x2.load_json(path)
         text = PAGE.read_text(encoding="utf-8").strip()
         a = man["asset"]
-        new = {"Source": "SteamWorkshop", "WorkshopID": ID, "Description": text, "Author": AUTHOR,
+        new = {"Source": "SteamWorkshop", "WorkshopID": ID, "Description": text, "Author": AUTHOR, "Tags": TAGS,
                "Visibility": "Public" if "--public" in sys.argv else "Private",
                "Credits": text.split("\nCREDITS\n")[1].strip()}
         kind = a.pop("$t")

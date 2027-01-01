@@ -68,6 +68,7 @@ art/xo_weapons_division/cores/*.png
 art/xo_weapons_division/textures/alien/
 art/xo_xenopedia/hangar/
 art/xo_xenopedia/pages/
+art/xo_workshop/steam/
 
 # the game's skeleton and body, taken out by art/xo_slice6_units/src/rig.py
 art/xo_slice6_units/armour/ref/body.*
